@@ -1,4 +1,4 @@
-const CACHE_NAME = "kiabokka-pwa-v48";
+const CACHE_NAME = "kiabokka-pwa-v49";
 // v48: 어종 스프라이트 261장은 절대 ASSETS(프리캐시)에 넣지 않습니다.
 // 기본 어항에 들어 있는 2장(guppy·greenpuffer)만 프리캐시하고, 나머지는 아래 fetch 핸들러가
 // 첫 요청 때 런타임 캐시에 저장(cache-first)합니다. → 설치 시 다운로드 가볍게 유지

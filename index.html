@@ -2090,29 +2090,46 @@ body {
 .alarm-save-btn { min-height: 48px; border-radius: 14px; }
 
 /* =====================================================================
-   v45: AI 상담 복어 — 물에 둥실둥실 + Dongle 이름표 (AI 상담 ↔ 무러보까?)
+   v49: AI 상담 복어 — 물에 둥실둥실 (멈춤 없음!) + 큰 Dongle 이름표 크로스페이드
+   - OS '애니메이션 줄이기'(prefers-reduced-motion: reduce)에서도 복어·이름표는 항상 움직인다
    ===================================================================== */
-.ai-fab img { animation: aiFloat 4.4s ease-in-out infinite; will-change: transform; }
+.ai-fab img { animation: aiFloat 3.8s ease-in-out infinite; will-change: transform; transform-origin: 50% 55%; }
 @keyframes aiFloat {
-  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-  50% { transform: translateY(-5px) rotate(2deg); }
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50% { transform: translateY(-7px) rotate(2.5deg); }
 }
+.ai-fab { width: auto; min-width: 78px; }
 .ai-fab-label {
+  display: inline-grid;
+  grid-template-columns: auto;
+  grid-template-rows: auto;
+  align-items: center;
+  justify-items: center;
   font-family: "Dongle Label", "Dongle", "Pretendard", sans-serif;
-  font-size: 20px;
+  font-size: 27px;
   font-weight: 700;
   line-height: 1;
-  min-width: 58px;
+  min-width: 68px;
   text-align: center;
-  padding: 1px 10px 4px;
-  margin-top: -12px;
-  transition: opacity 0.26s ease, transform 0.26s ease;
+  padding: 0 13px 5px;
+  margin-top: -14px;
+  white-space: nowrap;
+  overflow: visible;
+  transition: none;
 }
-.ai-fab-label.is-swapping { opacity: 0; transform: translateY(4px) scale(0.94); }
-@media (max-width: 599px) { .ai-fab-label { font-size: 19px; padding: 1px 9px 4px; } }
-@media (prefers-reduced-motion: reduce) {
-  .ai-fab img { animation: none; }
-  .ai-fab-label { transition: none; }
+.ai-fab-label > span {
+  grid-area: 1 / 1;
+  display: block;
+  white-space: nowrap;
+  transition: opacity 0.7s cubic-bezier(.4, 0, .2, 1), transform 0.7s cubic-bezier(.4, 0, .2, 1);
+  will-change: opacity, transform;
+}
+.ai-fab-label .ai-fab-lbl-a { opacity: 1; transform: translateY(0); }
+.ai-fab-label .ai-fab-lbl-b { opacity: 0; transform: translateY(5px); }
+.ai-fab-label.show-b .ai-fab-lbl-a { opacity: 0; transform: translateY(-5px); }
+.ai-fab-label.show-b .ai-fab-lbl-b { opacity: 1; transform: translateY(0); }
+@media (max-width: 599px) {
+  .ai-fab-label { font-size: 24px; min-width: 62px; padding: 0 11px 5px; margin-top: -13px; }
 }
 @media (prefers-color-scheme: light) {
   .alarm-sheet-error { color: #be123c; }
@@ -2149,61 +2166,81 @@ body {
 
 /* 수면 물결 */
 .tank-surface { position: absolute; left: 0; right: 0; top: 0; height: 26px; z-index: 5; pointer-events: none; overflow: hidden; }
-.tank-wave { position: absolute; top: 0; left: 0; width: 200%; height: 26px; }
-.tank-wave path { fill: rgba(206, 249, 255, 0.36); }
-.tank-wave-a { animation: tankWave 9s linear infinite; }
-.tank-wave-b { top: 5px; opacity: 0.6; animation: tankWave 14s linear infinite reverse; }
-.tank-wave-b path { fill: rgba(140, 235, 250, 0.42); }
+.tank-wave { position: absolute; top: 0; left: 0; width: 200%; height: 26px; will-change: transform; }
+.tank-wave path { fill: rgba(222, 252, 255, 0.52); }
+.tank-wave-a { animation: tankWave 7s linear infinite; }
+.tank-wave-b { top: 5px; opacity: 0.72; animation: tankWave 10.5s linear infinite reverse; }
+.tank-wave-b path { fill: rgba(150, 238, 252, 0.56); }
 @keyframes tankWave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* 위쪽 빛줄기 */
 .tank-rays { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .tank-rays span {
   position: absolute; top: -10%; width: 70px; height: 120%;
-  background: linear-gradient(180deg, rgba(205, 251, 255, 0.34), rgba(205, 251, 255, 0.08) 55%, transparent 85%);
+  background: linear-gradient(180deg, rgba(215, 253, 255, 0.46), rgba(215, 253, 255, 0.14) 55%, transparent 85%);
   transform: skewX(-14deg); filter: blur(5px);
   animation: tankRay 9s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 .tank-rays span:nth-child(1) { left: 12%; animation-delay: 0s; }
 .tank-rays span:nth-child(2) { left: 46%; width: 96px; animation-delay: -3.5s; animation-duration: 11s; }
 .tank-rays span:nth-child(3) { left: 76%; width: 58px; animation-delay: -6s; }
 @keyframes tankRay {
-  0%, 100% { opacity: 0.35; transform: skewX(-14deg) translateX(-10px); }
-  50% { opacity: 0.75; transform: skewX(-14deg) translateX(14px); }
+  0%, 100% { opacity: 0.45; transform: skewX(-14deg) translateX(-12px); }
+  50% { opacity: 0.95; transform: skewX(-14deg) translateX(16px); }
 }
 
-/* 뽀글뽀글 기포 */
+/* 뽀글뽀글 기포 — v49: 바닥 4군데 고정 지점(에어스톤: 16% · 38% · 64% · 86%)에서만 올라온다 */
 .tank-bubbles { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-.tb {
-  position: absolute; bottom: 26px; border-radius: 50%;
-  border: 1.4px solid rgba(220, 250, 255, 0.75);
-  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.9), rgba(190, 244, 255, 0.28) 55%, rgba(190, 244, 255, 0) 75%);
-  animation: tankBubble linear infinite; opacity: 0;
+.tb-stone {
+  position: absolute; bottom: 30px; width: 30px; height: 9px; margin-left: -15px; border-radius: 50%;
+  background: linear-gradient(180deg, #c6d4d6 0%, #8ea3a8 55%, #5d7277 100%);
+  box-shadow: 0 1px 3px rgba(2, 26, 34, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  opacity: 0.9;
 }
-.tb1 { left: 6%; width: 8px; height: 8px; animation-duration: 7.5s; animation-delay: 0s; }
-.tb2 { left: 21%; width: 6px; height: 6px; animation-duration: 6.2s; animation-delay: 1.6s; }
-.tb3 { left: 37%; width: 10px; height: 10px; animation-duration: 9.4s; animation-delay: 0.8s; }
-.tb4 { left: 54%; width: 7px; height: 7px; animation-duration: 6.8s; animation-delay: 2.6s; }
-.tb5 { left: 69%; width: 9px; height: 9px; animation-duration: 8.4s; animation-delay: 0.4s; }
-.tb6 { left: 84%; width: 6px; height: 6px; animation-duration: 5.9s; animation-delay: 3.1s; }
-.tb7 { left: 93%; width: 8px; height: 8px; animation-duration: 7.9s; animation-delay: 1.2s; }
+.tb {
+  position: absolute; bottom: 34px; border-radius: 50%;
+  border: 1.8px solid rgba(240, 254, 255, 0.95);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 1) 0%, rgba(222, 251, 255, 0.82) 36%, rgba(160, 238, 252, 0.32) 68%, rgba(150, 235, 250, 0.05) 100%);
+  box-shadow: 0 0 7px rgba(190, 248, 255, 0.85), inset 0 0 3px rgba(255, 255, 255, 0.95);
+  animation: tankBubble linear infinite; opacity: 0; will-change: transform, opacity;
+}
+/* 왼쪽 군집 (16%) */
+.tb1 { left: 15.0%; width: 8px; height: 8px; animation-duration: 5.4s; animation-delay: -0.4s; --bx: 5px; }
+.tb2 { left: 16.7%; width: 11px; height: 11px; animation-duration: 7.2s; animation-delay: -2.6s; --bx: -4px; }
+.tb3 { left: 17.8%; width: 6px; height: 6px; animation-duration: 4.6s; animation-delay: -3.3s; --bx: 3px; }
+/* 중좌 군집 (38%) */
+.tb4 { left: 36.9%; width: 9px; height: 9px; animation-duration: 6.3s; animation-delay: -1.2s; --bx: -5px; }
+.tb5 { left: 38.6%; width: 6px; height: 6px; animation-duration: 4.9s; animation-delay: -0.7s; --bx: 4px; }
+.tb6 { left: 39.8%; width: 10px; height: 10px; animation-duration: 7.8s; animation-delay: -4.1s; --bx: 4px; }
+/* 중우 군집 (64%) */
+.tb7 { left: 62.8%; width: 7px; height: 7px; animation-duration: 5.1s; animation-delay: -2.0s; --bx: -4px; }
+.tb8 { left: 64.4%; width: 11px; height: 11px; animation-duration: 7.5s; animation-delay: -5.0s; --bx: 5px; }
+.tb9 { left: 65.7%; width: 6px; height: 6px; animation-duration: 4.4s; animation-delay: -1.5s; --bx: 3px; }
+/* 오른쪽 군집 (86%) */
+.tb10 { left: 84.8%; width: 9px; height: 9px; animation-duration: 6.6s; animation-delay: -3.0s; --bx: 4px; }
+.tb11 { left: 86.4%; width: 7px; height: 7px; animation-duration: 5.2s; animation-delay: -0.2s; --bx: -4px; }
+.tb12 { left: 87.6%; width: 10px; height: 10px; animation-duration: 8.1s; animation-delay: -6.2s; --bx: -5px; }
+.tb13 { left: 86.0%; width: 5px; height: 5px; animation-duration: 4.2s; animation-delay: -2.9s; --bx: 3px; }
 @keyframes tankBubble {
-  0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
-  12% { opacity: 0.9; }
-  60% { transform: translateY(-90px) translateX(5px) scale(1); }
-  100% { transform: translateY(-200px) translateX(-4px) scale(1.05); opacity: 0; }
+  0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  8% { opacity: 1; }
+  30% { transform: translate3d(var(--bx, 4px), -58px, 0) scale(1); }
+  55% { transform: translate3d(calc(var(--bx, 4px) * -0.9), -112px, 0) scale(1.03); opacity: 0.95; }
+  80% { transform: translate3d(var(--bx, 4px), -164px, 0) scale(1.06); opacity: 0.75; }
+  100% { transform: translate3d(0, -206px, 0) scale(1.1); opacity: 0; }
 }
 
-/* 살짝 흔들리는 수초 */
+/* 살랑살랑 흔들리는 수초 — v49: 각도·주기 확대 */
 .tank-plants { position: absolute; left: 0; right: 0; bottom: 6px; height: 86px; z-index: 2; pointer-events: none; }
-.tank-plant { position: absolute; bottom: 0; height: 64px; width: auto; transform-origin: 50% 100%; animation: tankSway 4.8s ease-in-out infinite; }
+.tank-plant { position: absolute; bottom: 0; height: 64px; width: auto; transform-origin: 50% 100%; animation: tankSway 3.8s ease-in-out infinite; will-change: transform; }
 .tank-plant.plant-a { left: 2%; height: 70px; animation-delay: -0.4s; }
-.tank-plant.plant-b { left: 10%; height: 54px; animation-delay: -2.1s; animation-duration: 5.4s; }
-.tank-plant.plant-c { right: 2%; height: 66px; animation-delay: -1.2s; }
-.tank-plant.plant-d { right: 10%; height: 50px; animation-delay: -3.0s; animation-duration: 5.8s; }
+.tank-plant.plant-b { left: 10%; height: 54px; animation-delay: -1.9s; animation-duration: 4.4s; }
+.tank-plant.plant-c { right: 2%; height: 66px; animation-delay: -1.1s; animation-duration: 3.3s; }
+.tank-plant.plant-d { right: 10%; height: 50px; animation-delay: -2.6s; animation-duration: 4.9s; }
 @keyframes tankSway {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3.5deg); }
+  0%, 100% { transform: rotate(-5.5deg) skewX(-2deg); }
+  50% { transform: rotate(5.5deg) skewX(2deg); }
 }
 
 /* 부드러운 모래 바닥 */
@@ -2363,9 +2400,24 @@ body {
   box-shadow: 0 6px 16px rgba(20, 160, 190, 0.3);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tank-wave, .tank-rays span, .tank-bubbles .tb, .tank-plant { animation: none !important; }
-  .tank-fish-inner { transition: none; }
+/* v49: 사료 주기 인터랙션 (어항 빈 곳을 누르면 사료 1알 → 천천히 가라앉고, 물고기가 다가와 냠냠) */
+.tank-food-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.tank-food {
+  position: absolute; left: 0; top: 0; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff4c8 0%, #f6c95e 38%, #bb7a22 80%, #7a4a12 100%);
+  box-shadow: 0 1px 3px rgba(20, 30, 10, 0.45), 0 0 5px rgba(255, 214, 120, 0.6);
+  opacity: 1; transition: opacity 0.4s ease; will-change: transform, opacity;
+}
+.tank-food.fade { opacity: 0; }
+.tank-food-pop {
+  position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  border: 2px solid rgba(232, 253, 255, 0.95);
+  box-shadow: 0 0 8px rgba(190, 246, 255, 0.8);
+  animation: tankFoodPop 0.55s ease-out forwards; pointer-events: none;
+}
+@keyframes tankFoodPop {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.9); opacity: 0; }
 }
 
 </style>
@@ -2487,7 +2539,8 @@ body {
         <div class="tank-glass" id="tankGlass">
           <div class="tank-rays" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="tank-bubbles" aria-hidden="true">
-            <span class="tb tb1"></span><span class="tb tb2"></span><span class="tb tb3"></span><span class="tb tb4"></span><span class="tb tb5"></span><span class="tb tb6"></span><span class="tb tb7"></span>
+            <span class="tb-stone" style="left:16%"></span><span class="tb-stone" style="left:38%"></span><span class="tb-stone" style="left:64%"></span><span class="tb-stone" style="left:86%"></span>
+            <span class="tb tb1"></span><span class="tb tb2"></span><span class="tb tb3"></span><span class="tb tb4"></span><span class="tb tb5"></span><span class="tb tb6"></span><span class="tb tb7"></span><span class="tb tb8"></span><span class="tb tb9"></span><span class="tb tb10"></span><span class="tb tb11"></span><span class="tb tb12"></span><span class="tb tb13"></span>
           </div>
           <div class="tank-plants" aria-hidden="true">
             <svg class="tank-plant plant-a" viewBox="0 0 44 76" focusable="false">
@@ -2509,6 +2562,7 @@ body {
           </div>
           <div class="tank-fish-layer" id="tankFishLayer"></div>
           <div class="tank-sand" aria-hidden="true"></div>
+          <div class="tank-food-layer" id="tankFoodLayer" aria-hidden="true"></div>
           <div class="tank-empty" id="tankEmpty" hidden>도감에서 어항에 담아 보세요 🐠</div>
           <div class="tank-tip" id="tankFishTip" role="dialog" aria-label="물고기" hidden>
             <div class="tank-tip-name" id="tankFishTipName"></div>
@@ -2766,7 +2820,7 @@ body {
     </div>
     <button type="button" class="ai-fab ai-fab-mobile" id="aiFabMobile" aria-label="AI 상담 열기" title="AI 상담 열기">
       <img src="ai-puffer-icon.png" alt="" aria-hidden="true" width="64" height="64">
-      <span class="ai-fab-label">AI 상담</span>
+      <span class="ai-fab-label"><span class="ai-fab-lbl-a">AI 상담</span><span class="ai-fab-lbl-b">무러보까?</span></span>
     </button>
     <button type="button" class="fab" id="fabAdd">
       <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-plus"></use></svg>
@@ -2774,7 +2828,7 @@ body {
     </button>
     <button type="button" class="ai-fab ai-fab-pc" id="aiFabDesktop" aria-label="AI 상담 열기" title="AI 상담 열기">
       <img src="ai-puffer-icon.png" alt="" aria-hidden="true" width="64" height="64">
-      <span class="ai-fab-label">AI 상담</span>
+      <span class="ai-fab-label"><span class="ai-fab-lbl-a">AI 상담</span><span class="ai-fab-lbl-b">무러보까?</span></span>
     </button>
   </div>
 
@@ -5762,9 +5816,22 @@ body {
   let tankEls = [];
   let tankRafId = null;
   let tankLastTs = 0;
-  let tankReduced = false;
   let tankLastW = 0;
   let tankLastH = 0;
+
+  // v49: 사료 주기 상수 · 상태
+  const TANK_FOOD_MAX = 15;          // 동시에 유지되는 사료 최대 15알
+  const TANK_FOOD_LIFE = 10000;      // 생긴 뒤 10초 지나면 fade out
+  const TANK_FOOD_LAND_LIFE = 4000;  // 모래에 닿은 뒤 4초 머물다 fade out
+  const TANK_FOOD_FLOOR_PAD = 38;    // 모래 윗면까지 남기는 여유(px)
+  const TANK_EAT_R = 24;             // 물고기 중심이 사료에 닿는 거리(px)
+  const TANK_CHASE_SPEED = 58;       // 사료를 향해 헤엄치는 속도(px/s @ 390px)
+  const TANK_RETURN_SPEED = 46;      // 원래 수층으로 돌아가는 속도(px/s @ 390px)
+  const TANK_POP_DUR = 0.5;          // 먹은 뒤 들썩(scale pop) 시간(초)
+  let tankFoods = [];
+  function tankNowMs() {
+    return (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+  }
 
   function tankNormalize(arr) {
     const out = [];
@@ -5842,12 +5909,16 @@ body {
     const t = tSec || 0;
     for (const f of tankEls) {
       const w = parseFloat(f.el.style.width) || tankBaseFishSize();
-      const cx = w / 2 + f.x * Math.max(1, W - w);
+      const cx = (typeof f.freeCx === "number") ? f.freeCx : w / 2 + f.x * Math.max(1, W - w);
       const wave = Math.sin(t * f.bobFreq + f.phase);
-      const cy = H * laneY[f.lane] + wave * f.bobAmp * H;
-      const tilt = Math.cos(t * f.bobFreq + f.phase) * 3.5;
+      const homeCy = H * laneY[f.lane] + wave * f.bobAmp * H;
+      const cy = (typeof f.freeCy === "number") ? f.freeCy : homeCy;
+      f.cx = cx; f.cy = cy;
+      const tilt = Math.cos(t * f.bobFreq + f.phase) * 3.5 + (f.tilt || 0);
       f.el.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      if (f.inner) f.inner.style.transform = `scaleX(${f.dir}) rotate(${tilt.toFixed(1)}deg)`;
+      let pop = 1;
+      if (f.popAge >= 0 && f.popAge < TANK_POP_DUR) pop = 1 + 0.12 * Math.sin((f.popAge / TANK_POP_DUR) * Math.PI);
+      if (f.inner) f.inner.style.transform = `scaleX(${f.dir}) rotate(${tilt.toFixed(1)}deg) scale(${pop.toFixed(3)})`;
       if (tankTipId === f.id) tankPlaceTip(f, cx, cy);
     }
   }
@@ -5865,21 +5936,196 @@ body {
     tip.style.top = topY.toFixed(1) + "px";
   }
 
+  // v49: 사료 — 마지막 알갱이까지 냠냠
+  function tankFoodPop(x, y) {
+    const layer = document.getElementById("tankFoodLayer");
+    if (!layer) return;
+    if (layer.querySelectorAll(".tank-food-pop").length > 6) return;
+    const pop = document.createElement("span");
+    pop.className = "tank-food-pop";
+    pop.style.left = x.toFixed(1) + "px";
+    pop.style.top = y.toFixed(1) + "px";
+    layer.appendChild(pop);
+    setTimeout(() => { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 640);
+  }
+  function tankReleaseEaters(food) {
+    if (!food || !food.eaters) return;
+    for (const e of food.eaters) {
+      if (e.chase === food) { e.chase = null; e.mode = "return"; e.tilt = 0; }
+    }
+    food.eaters.length = 0;
+  }
+  function tankRemoveFood(food) {
+    if (!food) return;
+    food.alive = false;
+    const idx = tankFoods.indexOf(food);
+    if (idx !== -1) tankFoods.splice(idx, 1);
+    if (food.el && food.el.parentNode) food.el.parentNode.removeChild(food.el);
+    tankReleaseEaters(food);
+  }
+  function tankEatFood(food, f) {
+    if (!food || !food.alive) return;
+    const px = food.x, py = food.y;
+    tankRemoveFood(food);
+    tankFoodPop(px, py);
+    if (f) f.popAge = 0;
+  }
+  function tankClearFoods() {
+    for (const food of tankFoods) {
+      food.alive = false;
+      if (food.el && food.el.parentNode) food.el.parentNode.removeChild(food.el);
+      tankReleaseEaters(food);
+    }
+    tankFoods = [];
+    const layer = document.getElementById("tankFoodLayer");
+    if (layer) layer.innerHTML = "";
+  }
+  function tankDropFood(x, y) {
+    const layer = document.getElementById("tankFoodLayer");
+    if (!layer) return;
+    const { W, H } = tankDims();
+    x = Math.max(10, Math.min(W - 10, x));
+    y = Math.max(12, Math.min(H - TANK_FOOD_FLOOR_PAD, y));
+    while (tankFoods.length >= TANK_FOOD_MAX) tankRemoveFood(tankFoods[0]);
+    const sz = Math.round((6 + Math.random() * 1.4) * 10) / 10;
+    const el = document.createElement("span");
+    el.className = "tank-food";
+    el.style.width = sz + "px";
+    el.style.height = sz + "px";
+    el.style.transform = `translate3d(${(x - sz / 2).toFixed(1)}px, ${(y - sz / 2).toFixed(1)}px, 0)`;
+    layer.appendChild(el);
+    tankFoods.push({
+      el, x, x0: x, y, size: sz,
+      vy: 13 + Math.random() * 6,
+      swayAmp: 2.5 + Math.random() * 2.5,
+      swayFreq: 1.4 + Math.random() * 1.1,
+      swayPhase: Math.random() * Math.PI * 2,
+      t: 0,
+      born: tankNowMs(),
+      landedAt: 0, fading: false, fadeAt: 0,
+      alive: true, eaters: []
+    });
+    // 물고기가 0마리여도 사료가 가라앉도록 rAF 루프를 켠다
+    if (!tankRafId && !tankCollapsed && activeTab === "calendar") tankStart();
+  }
+  function tankStepFood(nowMs, dt) {
+    if (!tankFoods.length) return;
+    const { W, H } = tankDims();
+    const floor = H - TANK_FOOD_FLOOR_PAD;
+    // 1) 사료마다 가까운 물고기 최대 2마리만 배정 (한 알갱이에 몰리지 않게 분산)
+    for (const food of tankFoods) {
+      if (!food.alive) continue;
+      let guard = 0;
+      while (food.eaters.length < 2 && guard++ < 2) {
+        if (food.eaters.length === 1 && tankEls.length < 4) break;
+        let best = null, bestD = Infinity;
+        for (const f of tankEls) {
+          if (f.chase) continue;
+          if (f.popAge >= 0) continue;
+          if (typeof f.cx !== "number") continue;
+          const dx = f.cx - food.x, dy = f.cy - food.y;
+          const d = dx * dx + dy * dy;
+          if (d < bestD) { bestD = d; best = f; }
+        }
+        if (!best) break;
+        best.chase = food; best.mode = "chase";
+        food.eaters.push(best);
+      }
+    }
+    // 2) 가라앉기 · 좌우 흔들림 · 수명
+    for (let i = tankFoods.length - 1; i >= 0; i--) {
+      const food = tankFoods[i];
+      if (!food.alive) { tankFoods.splice(i, 1); continue; }
+      if (food.y < floor) {
+        food.y = Math.min(floor, food.y + food.vy * dt);
+        food.t += dt;
+      } else if (!food.landedAt) {
+        food.landedAt = nowMs;
+      }
+      const sway = food.y < floor ? Math.sin(food.t * food.swayFreq + food.swayPhase) * food.swayAmp : 0;
+      food.x = food.x0 + sway;
+      if (food.el) food.el.style.transform = `translate3d(${(food.x - food.size / 2).toFixed(1)}px, ${(food.y - food.size / 2).toFixed(1)}px, 0)`;
+      const age = nowMs - food.born;
+      const rested = food.landedAt && (nowMs - food.landedAt) > TANK_FOOD_LAND_LIFE;
+      if (age > TANK_FOOD_LIFE || rested) {
+        if (!food.fading) {
+          food.fading = true; food.fadeAt = nowMs;
+          if (food.el) food.el.classList.add("fade");
+        } else if (nowMs - food.fadeAt > 420) {
+          tankRemoveFood(food);
+        }
+      }
+    }
+  }
+  function tankStepFish(tSec, dt) {
+    const { W, H } = tankDims();
+    const laneY = [0.22, 0.49, 0.73];
+    for (const f of tankEls) {
+      if (f.popAge >= 0) { f.popAge += dt; if (f.popAge >= TANK_POP_DUR) f.popAge = -1; }
+      const w = parseFloat(f.el.style.width) || tankBaseFishSize();
+      const span = Math.max(1, W - w);
+      const v = f.speed * (W / 390);
+      const wave = Math.sin(tSec * f.bobFreq + f.phase);
+      const homeCy = H * laneY[f.lane] + wave * f.bobAmp * H;
+
+      if (f.chase && !f.chase.alive) { f.chase = null; f.mode = "return"; }
+
+      if (f.chase) {
+        // 사료를 향해 천천히 방향을 틀어(scaleX 반전 포함) 다가간다
+        const food = f.chase;
+        const curCx = (typeof f.freeCx === "number") ? f.freeCx : w / 2 + f.x * span;
+        const curCy = (typeof f.freeCy === "number") ? f.freeCy : homeCy;
+        const dx = food.x - curCx, dy = food.y - curCy;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist <= TANK_EAT_R) { tankEatFood(food, f); continue; }
+        if (Math.abs(dx) > 4) f.dir = dx >= 0 ? 1 : -1;
+        const step = Math.min(dist, TANK_CHASE_SPEED * (W / 390) * dt);
+        const nx = curCx + (dx / Math.max(dist, 0.001)) * step;
+        const ny = curCy + (dy / Math.max(dist, 0.001)) * step;
+        f.freeCx = Math.max(w / 2, Math.min(W - w / 2, nx));
+        f.freeCy = Math.max(w * 0.35, Math.min(H - 30, ny));
+        f.x = Math.max(0, Math.min(1, (f.freeCx - w / 2) / span));
+        f.tilt = Math.max(-14, Math.min(14, (dy / Math.max(dist, 1)) * 14 * f.dir));
+        continue;
+      }
+
+      if (f.mode === "return") {
+        // 먹고 난 뒤 원래 수층으로 부드럽게 복귀
+        const curCx = (typeof f.freeCx === "number") ? f.freeCx : w / 2 + f.x * span;
+        const curCy = (typeof f.freeCy === "number") ? f.freeCy : homeCy;
+        const targetCx = w / 2 + f.x * span;
+        const dx = targetCx - curCx, dy = homeCy - curCy;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        f.tilt = (f.tilt || 0) * 0.9;
+        if (dist < 2.5) {
+          delete f.freeCx; delete f.freeCy;
+          f.mode = "home"; f.tilt = 0;
+        } else {
+          const step = Math.min(dist, TANK_RETURN_SPEED * (W / 390) * dt);
+          f.freeCx = curCx + (dx / dist) * step;
+          f.freeCy = curCy + (dy / dist) * step;
+        }
+        continue;
+      }
+
+      // 일반 유영
+      if (typeof f.freeCx === "number" || typeof f.freeCy === "number") { delete f.freeCx; delete f.freeCy; }
+      f.x += (f.dir * v * dt) / span;
+      if (f.x >= 1) { f.x = 1; f.dir = -1; }
+      else if (f.x <= 0) { f.x = 0; f.dir = 1; }
+    }
+  }
+
   function tankFrame(ts) {
     tankRafId = requestAnimationFrame(tankFrame);
     if (document.hidden || activeTab !== "calendar" || tankCollapsed) { tankLastTs = ts; return; }
     const dt = Math.min(0.05, Math.max(0, (ts - tankLastTs) / 1000));
     tankLastTs = ts;
-    const { W } = tankDims();
-    for (const f of tankEls) {
-      const w = parseFloat(f.el.style.width) || tankBaseFishSize();
-      const span = Math.max(1, W - w);
-      const v = f.speed * (W / 390);
-      f.x += (f.dir * v * dt) / span;
-      if (f.x >= 1) { f.x = 1; f.dir = -1; }
-      else if (f.x <= 0) { f.x = 0; f.dir = 1; }
-    }
+    tankStepFood(ts, dt);
+    tankStepFish(ts / 1000, dt);
     tankLayout(ts / 1000);
+    // 물고기도 사료도 없으면 루프를 잠시 멈춘다 (다음에 사료를 누르면 다시 시작)
+    if (!tankEls.length && !tankFoods.length) tankStop();
   }
   function tankStop() {
     if (tankRafId != null && typeof cancelAnimationFrame === "function") cancelAnimationFrame(tankRafId);
@@ -5887,17 +6133,16 @@ body {
   }
   function tankStart() {
     tankStop();
-    const mq = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-    tankReduced = !!(mq && mq.matches);
-    if (tankReduced || !tankEls.length || tankCollapsed) return;
+    // v49: OS '애니메이션 줄이기'(prefers-reduced-motion: reduce) 때문에 멈추지 않는다 — 항상 움직인다
+    if ((!tankEls.length && !tankFoods.length) || tankCollapsed) return;
     if (typeof requestAnimationFrame !== "function") return;
-    tankLastTs = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    tankLastTs = tankNowMs();
     tankRafId = requestAnimationFrame(tankFrame);
   }
   function tankOnShow() {
     tankMeasure();
     if (!tankRafId) tankStart();
-    tankLayout((typeof performance !== "undefined" && performance.now ? performance.now() : Date.now()) / 1000);
+    tankLayout(tankNowMs() / 1000);
   }
 
   function tankRenderTank() {
@@ -5912,6 +6157,7 @@ body {
     if (tankBuiltKey === key) return;
     if (tankTipId) tankCloseTip(false);
     tankBuiltKey = key;
+    if (typeof tankClearFoods === "function") tankClearFoods();
     tankEls = [];
     const baseW = tankBaseFishSize();
     const n = myTank.length;
@@ -5926,8 +6172,8 @@ body {
       const depth = lane === 0 ? 0.9 : lane === 2 ? 1.06 : 1;
       const x = Math.min(0.94, Math.max(0.06, (col + 0.5 + (rnd() - 0.5) * 0.24) / cols));
       const dir = rnd() < 0.5 ? -1 : 1;
-      const speed = 15 + rnd() * 18;
-      const bobAmp = 0.024 + rnd() * 0.03;
+      const speed = 24 + rnd() * 20;
+      const bobAmp = 0.028 + rnd() * 0.032;
       const bobFreq = 0.7 + rnd() * 0.9;
       const phase = rnd() * Math.PI * 2;
       params.push({ id, sp, lane, depth, x, dir, speed, bobAmp, bobFreq, phase });
@@ -5954,7 +6200,7 @@ body {
         if (ev && ev.stopPropagation) ev.stopPropagation();
         tankFishClick(p.id);
       });
-      tankEls.push({ id: p.id, el, inner, x: p.x, dir: p.dir, speed: p.speed, lane: p.lane, bobAmp: p.bobAmp, bobFreq: p.bobFreq, phase: p.phase, depth: p.depth });
+      tankEls.push({ id: p.id, el, inner, x: p.x, dir: p.dir, speed: p.speed, lane: p.lane, bobAmp: p.bobAmp, bobFreq: p.bobFreq, phase: p.phase, depth: p.depth, mode: "home", chase: null, popAge: -1, tilt: 0, cx: NaN, cy: NaN });
     });
     tankMeasure();
     tankLayout((typeof performance !== "undefined" && performance.now ? performance.now() : Date.now()) / 1000);
@@ -6092,9 +6338,16 @@ body {
     if (go) go.addEventListener("click", () => switchTab("guide"));
     const glass = document.getElementById("tankGlass");
     if (glass) glass.addEventListener("click", (e) => {
-      if (!tankTipId) return;
-      const inside = e.target && e.target.closest ? e.target.closest(".tank-fish, .tank-tip") : null;
-      if (!inside) tankCloseTip(false);
+      // 물고기 · 말풍선 · 버튼이 아닌 어항 빈 곳을 누르면 그 자리에 사료 1알 (v49)
+      const ctrl = e.target && e.target.closest ? e.target.closest(".tank-fish, .tank-tip, button, a") : null;
+      if (ctrl) return;
+      if (tankTipId) tankCloseTip(false);
+      tankMeasure();
+      const r = glass.getBoundingClientRect ? glass.getBoundingClientRect() : null;
+      if (r && r.width > 0 && r.height > 0) {
+        const px = e.clientX - r.left, py = e.clientY - r.top;
+        if (px >= 0 && px <= r.width && py >= 0 && py <= r.height) tankDropFood(px, py);
+      }
     });
     const tg = document.getElementById("btnTankTipGuide");
     if (tg) tg.addEventListener("click", (e) => {
@@ -6119,7 +6372,14 @@ body {
     });
     window.addEventListener("resize", () => {
       tankMeasure();
-      tankLayout((typeof performance !== "undefined" && performance.now ? performance.now() : Date.now()) / 1000);
+      tankLayout(tankNowMs() / 1000);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) return;
+      if (activeTab !== "calendar" || tankCollapsed) return;
+      tankMeasure();
+      tankLastTs = tankNowMs();
+      if (!tankRafId) tankStart();
     });
   }
 
@@ -8015,25 +8275,25 @@ body {
     if (location.hash === "#alarms" || location.hash === "#alarm") switchTab("alarms");
   }
 
-  // ---------- v45: AI 상담 복어 이름표 (AI 상담 ↔ 무러보까? 자동 반복) ----------
+  // ---------- v49: AI 상담 복어 이름표 — 두 문구 크로스페이드 (AI 상담 ↔ 무러보까? / AI Help ↔ Ask me?) ----------
   let aiFabAltOn = false;
   let aiFabSwapTimer = null;
   function renderAiFabLabels() {
     const L = t();
-    const txt = aiFabAltOn ? L.aiFabAlt : L.aiFab;
-    document.querySelectorAll(".ai-fab-label").forEach((el) => { el.textContent = txt; });
+    document.querySelectorAll(".ai-fab-label").forEach((el) => {
+      const a = el.querySelector(".ai-fab-lbl-a");
+      const b = el.querySelector(".ai-fab-lbl-b");
+      if (a) a.textContent = L.aiFab;
+      if (b) b.textContent = L.aiFabAlt;
+      el.classList.toggle("show-b", aiFabAltOn);
+    });
   }
   function startAiFabLabelRotation() {
+    renderAiFabLabels();
     if (aiFabSwapTimer) clearInterval(aiFabSwapTimer);
     aiFabSwapTimer = setInterval(() => {
-      const labels = document.querySelectorAll(".ai-fab-label");
-      if (!labels.length) return;
-      labels.forEach((el) => el.classList.add("is-swapping"));
-      setTimeout(() => {
-        aiFabAltOn = !aiFabAltOn;
-        renderAiFabLabels();
-        labels.forEach((el) => el.classList.remove("is-swapping"));
-      }, 260);
+      aiFabAltOn = !aiFabAltOn;
+      document.querySelectorAll(".ai-fab-label").forEach((el) => el.classList.toggle("show-b", aiFabAltOn));
     }, 3000);
   }
 
