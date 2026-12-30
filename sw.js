@@ -1,4 +1,4 @@
-const CACHE_NAME = "kiabokka-pwa-v36";
+const CACHE_NAME = "kiabokka-pwa-v37";
 const ASSETS = [
   "./",
   "./index.html",

@@ -1393,6 +1393,36 @@ body {
 .guide-chip-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .guide-chip-link { appearance: none; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); font-family: inherit; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 6px 11px; cursor: pointer; min-height: 34px; }
 .guide-tip-box { margin: 0 0 14px; background: var(--surface-soft); border: 1px dashed var(--accent); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.guide-item-thumb { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 12px; overflow: hidden; background: var(--surface-soft); display: block; }
+.guide-item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.guide-gallery { margin: 0 0 14px; }
+.guide-gallery-main { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #0d1418; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-subtle); touch-action: pan-y; }
+.guide-gallery-main img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.guide-gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; padding: 0; border-radius: 50%; border: none; background: rgba(0,0,0,0.55); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.guide-gallery-nav.prev { left: 8px; }
+.guide-gallery-nav.next { right: 8px; }
+.guide-gallery-count { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,0.62); color: #fff; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+.guide-gallery-caption { margin: 6px 2px 0; font-size: 13px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+.guide-gallery-credit { margin: 2px 2px 0; font-size: 10.5px; line-height: 1.4; color: var(--ink-muted); word-break: break-all; }
+.guide-gallery-credit a { color: var(--ink-muted); text-decoration: underline; }
+.guide-gallery-thumbs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 2px 4px; -webkit-overflow-scrolling: touch; }
+.guide-gallery-thumb { flex: 0 0 auto; width: 62px; height: 46px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; padding: 0; background: var(--surface-soft); cursor: pointer; }
+.guide-gallery-thumb.active { border-color: var(--accent); }
+.guide-gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.guide-profile-cell.wide { grid-column: 1 / -1; }
+.guide-mate-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-mate-chip { appearance: none; border: 1px solid #2e8b57; background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 6px 11px; min-height: 34px; cursor: pointer; }
+.guide-avoid-list { display: flex; flex-direction: column; gap: 6px; }
+.guide-avoid-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 12.5px; line-height: 1.5; color: var(--ink); background: var(--surface-soft); border-radius: 10px; padding: 7px 10px; word-break: keep-all; }
+.guide-avoid-name { appearance: none; border: 1px solid #c0572b; background: var(--surface-strong); color: #c0572b; font-family: inherit; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 3px 9px; cursor: pointer; }
+.guide-avoid-name.plain { cursor: default; border-style: dashed; }
+.guide-dis-list { display: flex; flex-direction: column; gap: 8px; }
+.guide-dis-card { border: 1px solid var(--border-subtle); background: var(--surface-soft); border-radius: 12px; padding: 10px 11px; }
+.guide-dis-head { appearance: none; border: none; background: none; padding: 0; font-family: inherit; font-size: 14px; font-weight: 800; color: var(--accent-strong); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.guide-dis-note { margin: 4px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+.guide-dis-row { font-size: 12.5px; line-height: 1.5; color: var(--ink); margin-top: 3px; word-break: keep-all; }
+.guide-dis-row b { color: var(--ink-muted); font-weight: 800; margin-right: 4px; }
+.guide-dis-meds { margin-top: 7px; }
 
 </style>
 </head>
@@ -1673,7 +1703,6 @@ body {
       </div>
     </section>
 
-    <p class="footer-note" id="footerNote"></p>
   </div>
 
   <div class="quick-bar" id="quickBar"></div>
@@ -1873,7 +1902,7 @@ body {
       guideSecBasic: "기본 상식",
       guideCount: (s, d, m, b) => `${s}어종 · ${d}질병 · ${m}약품 · ${b}상식`,
       guideFound: (n) => `${n}건`,
-      guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항" },
+      guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진" },
       guideCatL: { fresh: "담수어", orn: "관상어", marine: "해수어", other: "기타" },
       photosHeading: "사진 모아보기",
       photosEmpty: "아직 사진이 없어요.\n기록에 사진을 붙이면 여기에 모여요!",
@@ -1911,7 +1940,6 @@ body {
       csv: "CSV 받기",
       json: "JSON 받기",
       promptLabel: "피클에게 이번 달 관리 점검 물어보기",
-      footer: "엑셀 2026년 2월~12월 기록 574건 + 12/22 청소 내역 포함",
       fab: "기록하기",
       sheetNew: "새 일지 기록",
       sheetEdit: "일지 수정",
@@ -1980,7 +2008,7 @@ body {
       guideSecBasic: "Basics",
       guideCount: (s, d, m, b) => `${s} species · ${d} diseases · ${m} meds · ${b} basics`,
       guideFound: (n) => `${n} found`,
-      guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish" },
+      guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo" },
       guideCatL: { fresh: "Freshwater", orn: "Ornamental", marine: "Saltwater", other: "Other" },
       photosHeading: "Photo Album",
       photosEmpty: "No photos yet.\nAttach a photo to a record and it will appear here!",
@@ -2018,7 +2046,6 @@ body {
       csv: "Export CSV",
       json: "Export JSON",
       promptLabel: "Ask Pickle to review this month's care",
-      footer: "Includes 574 Excel entries (Feb–Dec 2026) + Dec 22 clean log",
       fab: "New Log",
       sheetNew: "New Entry",
       sheetEdit: "Edit Entry",
@@ -2358,7 +2385,6 @@ body {
     document.getElementById("lblCsv").textContent = L.csv;
     document.getElementById("lblJson").textContent = L.json;
     
-    document.getElementById("footerNote").textContent = L.footer;
     document.getElementById("fabLabel").textContent = L.fab;
     document.getElementById("lblFormDate").textContent = L.formDate;
     document.getElementById("lblFormTanks").textContent = L.formTanks;
@@ -2937,6 +2963,64 @@ body {
   let guideFilter = "all";
   let guideQuery = "";
   let guideDetailStack = [];
+  let guideGalleryIdx = 0;
+  let guideGalleryPhotos = [];
+  function guideFindSpeciesByName(name) {
+    const n = String(name || "").trim();
+    return (GUIDE.species || []).find((s) => s.name === n) || null;
+  }
+  function guidePhotoCountLabel(n) {
+    return lang === "en" ? `${n} photo${n > 1 ? "s" : ""}` : `사진 ${n}장`;
+  }
+  function guideGalleryHtml(photos, idx) {
+    if (!photos || !photos.length) return "";
+    const L = t();
+    idx = Math.min(Math.max(idx, 0), photos.length - 1);
+    const cur = photos[idx] || photos[0];
+    const creditLink = cur.sourceUrl
+      ? `<a href="${guideEsc(cur.sourceUrl)}" target="_blank" rel="noopener noreferrer">${guideEsc(cur.credit || cur.author || "Wikimedia Commons")}</a>`
+      : guideEsc(cur.credit || cur.author || "Wikimedia Commons");
+    const thumbs = photos.length > 1
+      ? `<div class="guide-gallery-thumbs">${photos.map((p, i) => `<button type="button" class="guide-gallery-thumb${i === idx ? " active" : ""}" data-gal-idx="${i}" aria-label="${guideEsc((p.caption || L.guideL.photo) + " " + (i + 1))}"><img src="${guideEsc(p.src)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`
+      : "";
+    const nav = photos.length > 1
+      ? `<button type="button" class="guide-gallery-nav prev" data-gal-step="-1" aria-label="${guideEsc(L.guideL.prevPhoto)}">‹</button><button type="button" class="guide-gallery-nav next" data-gal-step="1" aria-label="${guideEsc(L.guideL.nextPhoto)}">›</button>`
+      : "";
+    return `<div class="guide-gallery" data-gal-total="${photos.length}">`
+      + `<div class="guide-gallery-main"><img id="guideGalleryMain" src="${guideEsc(cur.src)}" alt="${guideEsc(cur.caption || "")}" decoding="async">${nav}`
+      + `<span class="guide-gallery-count" id="guideGalleryCount">${idx + 1} / ${photos.length}</span></div>`
+      + `<div class="guide-gallery-caption" id="guideGalleryCaption">${guideEsc(cur.caption || "")}</div>`
+      + `<div class="guide-gallery-credit" id="guideGalleryCredit">${L.guideL.photo}: ${creditLink}</div>`
+      + thumbs + `</div>`;
+  }
+  function setGalleryIndex(i) {
+    const photos = guideGalleryPhotos || [];
+    if (photos.length < 1) return;
+    if (guideGalleryIdx >= photos.length) guideGalleryIdx = 0;
+    guideGalleryIdx = ((i % photos.length) + photos.length) % photos.length;
+    const cur = photos[guideGalleryIdx];
+    const main = document.getElementById("guideGalleryMain");
+    if (main) { main.src = cur.src; main.alt = cur.caption || ""; }
+    const cap = document.getElementById("guideGalleryCaption");
+    if (cap) cap.textContent = cur.caption || "";
+    const cnt = document.getElementById("guideGalleryCount");
+    if (cnt) cnt.textContent = `${guideGalleryIdx + 1} / ${photos.length}`;
+    const L = t();
+    const cr = document.getElementById("guideGalleryCredit");
+    if (cr) {
+      cr.innerHTML = `${guideEsc(L.guideL.photo)}: ` + (cur.sourceUrl
+        ? `<a href="${guideEsc(cur.sourceUrl)}" target="_blank" rel="noopener noreferrer">${guideEsc(cur.credit || cur.author || "Wikimedia Commons")}</a>`
+        : guideEsc(cur.credit || cur.author || "Wikimedia Commons"));
+    }
+    document.querySelectorAll("#guideDetailBody .guide-gallery-thumb").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.galIdx) === guideGalleryIdx);
+    });
+    const thumbs = document.querySelector("#guideDetailBody .guide-gallery-thumbs");
+    const act = document.querySelector("#guideDetailBody .guide-gallery-thumb.active");
+    if (thumbs && act && act.scrollIntoView) {
+      try { act.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (err) {}
+    }
+  }
 
   function guideEsc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -2952,7 +3036,7 @@ body {
     for (const sp of GUIDE.species || []) {
       idx.push({
         type: "species", ref: sp, my: !!sp.my, cat: sp.cat,
-        hay: guideText([sp.name, sp.en, sp.sci, sp.aka, sp.tags, sp.level, sp.temp, sp.ph, sp.tank, sp.size, sp.feed, sp.food, sp.temper, sp.care, sp.tip, sp.my ? "내 어항 내어항 my" : ""]).toLowerCase(),
+        hay: guideText([sp.name, sp.en, sp.sci, sp.aka, sp.tags, sp.level, sp.temp, sp.ph, sp.tank, sp.size, sp.feed, sp.food, sp.temper, sp.care, sp.tip, sp.distribution, sp.tankMates, sp.avoid, sp.commonDiseases, (sp.photos || []).map((p) => p.caption), sp.my ? "내 어항 내어항 my" : ""]).toLowerCase(),
         nameHay: guideText([sp.name, sp.en, sp.sci, sp.aka]).toLowerCase()
       });
     }
@@ -3043,11 +3127,16 @@ body {
       const catL = L.guideCatL[r.cat] || L.guideOther;
       const subs = [r.en, r.size].filter(Boolean).join(" · ");
       const tags = [catL, r.level, r.temp].filter(Boolean).slice(0, 3);
+      const pCnt = (r.photos || []).length;
+      const thumbHtml = r.image
+        ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async"></span>`
+        : `<span class="guide-item-emoji" aria-hidden="true">${GUIDE_CAT_EMOJI[r.cat] || "🐟"}</span>`;
+      const pCountTag = pCnt > 1 ? `<span class="guide-tag">${lang === "en" ? `${pCnt} photos` : `사진 ${pCnt}장`}</span>` : "";
       return `<button type="button" class="guide-item" data-gtype="species" data-gid="${guideEsc(r.id)}">`
-        + `<span class="guide-item-emoji" aria-hidden="true">${GUIDE_CAT_EMOJI[r.cat] || "🐟"}</span>`
+        + thumbHtml
         + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}${r.my ? `<span class="guide-star">★ ${guideEsc(L.guideL.myBadge)}</span>` : ""}</span>`
         + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
-        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
+        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${pCountTag}</span></span></button>`;
     }
     if (item.type === "disease") {
       const tags = ["🩺", ...(r.tags || [])].slice(0, 3);
@@ -3134,6 +3223,7 @@ body {
     if (!item) return;
     if (!fromJump || !guideDetailStack.length) guideDetailStack = [{ type, id }];
     else guideDetailStack.push({ type, id });
+    guideGalleryIdx = 0;
     const bd = document.getElementById("guideBackdrop");
     if (bd.hidden) {
       bd.hidden = false;
@@ -3179,17 +3269,57 @@ body {
         + `<span class="guide-d-badge">${guideEsc(L.guideL.level)} · ${guideEsc(r.level)}</span>`
         + (r.sci ? `<span class="guide-d-badge">${guideEsc(r.sci)}</span>` : "")
         + `</div>`;
+      guideGalleryPhotos = (r.photos || []).slice();
+      if (guideGalleryIdx >= guideGalleryPhotos.length) guideGalleryIdx = 0;
+      html += guideGalleryHtml(guideGalleryPhotos, guideGalleryIdx);
       html += `<div class="guide-profile">`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(r.temp)}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(r.ph)}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.tank)}</div><div class="guide-profile-val">${guideEsc(r.tank)}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size)}</div></div>`
+        + (r.distribution ? `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(L.guideL.dist)}</div><div class="guide-profile-val">${guideEsc(r.distribution)}</div></div>` : "")
         + `</div>`;
       html += sec(L.guideL.feed, p(r.feed));
       html += sec(L.guideL.food, `<div class="guide-chip-links">${(r.food || []).map((f) => `<span class="guide-d-badge">${guideEsc(f)}</span>`).join("")}</div>`);
       html += sec(L.guideL.temper, p(r.temper));
+      if ((r.tankMates || []).length) {
+        const mateHtml = r.tankMates.map((nm) => {
+          const mSp = guideFindSpeciesByName(nm);
+          if (mSp) return `<button type="button" class="guide-mate-chip" data-gjump="species" data-gjid="${guideEsc(mSp.id)}">✅ ${guideEsc(nm)}</button>`;
+          return `<span class="guide-d-badge">${guideEsc(nm)}</span>`;
+        }).join("");
+        html += sec(L.guideL.tankMates, `<div class="guide-mate-chips">${mateHtml}</div>`);
+      } else {
+        html += sec(L.guideL.tankMates, `<p class="guide-section-text">${guideEsc(L.guideL.avoid.includes("주의") ? "단독 사육을 권장해요 — 합사보다 한 마리만 기르는 편이 안전해요." : "Best kept alone — solitary is safest.")}</p>`);
+      }
+      if ((r.avoid || []).length) {
+        const avHtml = r.avoid.map((a) => {
+          const aSp = guideFindSpeciesByName(a.name);
+          const nmHtml = aSp
+            ? `<button type="button" class="guide-avoid-name" data-gjump="species" data-gjid="${guideEsc(aSp.id)}">⚠️ ${guideEsc(a.name)}</button>`
+            : `<span class="guide-avoid-name plain">⚠️ ${guideEsc(a.name)}</span>`;
+          return `<div class="guide-avoid-item">${nmHtml}<span>${guideEsc(a.reason)}</span></div>`;
+        }).join("");
+        html += sec(L.guideL.avoid, `<div class="guide-avoid-list">${avHtml}</div>`);
+      }
       html += sec(L.guideL.care, p(r.care));
       if (r.tip) html += `<div class="guide-tip-box"><b>💡 ${guideEsc(L.guideL.tip)}</b><br>${guideEsc(r.tip)}</div>`;
+      const cdList = (r.commonDiseases || []).map((x) => ({ d: guideFind("disease", x.id), note: x.note })).filter((x) => x.d);
+      if (cdList.length) {
+        const cdHtml = cdList.map(({ d, note }) => {
+          const mds = (d.meds || []).map((id) => guideFind("med", id)).filter(Boolean);
+          const stepsShort = (d.steps || []).slice(0, 3).map((st, i) => `${i + 1}) ${st}`).join(" ");
+          return `<div class="guide-dis-card">`
+            + `<button type="button" class="guide-dis-head" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(d.name)} ›</button>`
+            + `<div class="guide-dis-note">${guideEsc(note)}</div>`
+            + `<div class="guide-dis-row"><b>${guideEsc(L.guideL.symptomsShort)}</b>${guideEsc(d.symptoms)}</div>`
+            + `<div class="guide-dis-row"><b>${guideEsc(L.guideL.isolation)}</b>${guideEsc(d.contagious)}</div>`
+            + `<div class="guide-dis-row"><b>${guideEsc(L.guideL.treatment)}</b>${guideEsc(stepsShort)}</div>`
+            + (mds.length ? `<div class="guide-chip-links guide-dis-meds">${mds.map((m) => `<button type="button" class="guide-chip-link" data-gjump="med" data-gjid="${guideEsc(m.id)}">💊 ${guideEsc(m.name)}</button>`).join("")}</div>` : "")
+            + `</div>`;
+        }).join("");
+        html += sec(L.guideL.commonDis, `<div class="guide-dis-list">${cdHtml}</div>`);
+      }
       const dis = (r.dis || []).map((id) => guideFind("disease", id)).filter(Boolean);
       if (dis.length) {
         html += sec(L.guideL.dis, `<div class="guide-chip-links">`
@@ -3210,6 +3340,12 @@ body {
       if (meds.length) {
         html += sec(L.guideL.meds, `<div class="guide-chip-links">`
           + meds.map((m) => `<button type="button" class="guide-chip-link" data-gjump="med" data-gjid="${guideEsc(m.id)}">💊 ${guideEsc(m.name)}</button>`).join("")
+          + `</div>`);
+      }
+      const prone = (GUIDE.species || []).filter((sp) => (sp.commonDiseases || []).some((x) => x.id === r.id));
+      if (prone.length) {
+        html += sec(L.guideL.proneSpecies, `<div class="guide-chip-links">`
+          + prone.map((sp) => `<button type="button" class="guide-chip-link" data-gjump="species" data-gjid="${guideEsc(sp.id)}">🐟 ${guideEsc(sp.name)}</button>`).join("")
           + `</div>`);
       }
     } else if (cur.type === "med") {
@@ -3267,6 +3403,7 @@ body {
     });
     const backBtn = document.getElementById("guideDetailBack");
     if (backBtn) backBtn.addEventListener("click", () => {
+      guideGalleryIdx = 0;
       if (guideDetailStack.length > 1) { guideDetailStack.pop(); renderGuideDetail(); }
       else closeGuideDetail();
     });
@@ -3276,10 +3413,28 @@ body {
     if (bd) bd.addEventListener("click", (e) => { if (e.target && e.target.id === "guideBackdrop") closeGuideDetail(); });
     const body = document.getElementById("guideDetailBody");
     if (body) body.addEventListener("click", (e) => {
+      const th = e.target && e.target.closest ? e.target.closest("[data-gal-idx]") : null;
+      if (th) { setGalleryIndex(Number(th.dataset.galIdx)); return; }
+      const st = e.target && e.target.closest ? e.target.closest("[data-gal-step]") : null;
+      if (st) { setGalleryIndex(guideGalleryIdx + Number(st.dataset.galStep)); return; }
       const b = e.target && e.target.closest ? e.target.closest("[data-gjump]") : null;
       if (!b) return;
       openGuideDetail(b.dataset.gjump, b.dataset.gjid, true);
     });
+    if (body) {
+      let galTouchX = null;
+      body.addEventListener("touchstart", (e) => {
+        const g = e.target && e.target.closest ? e.target.closest(".guide-gallery-main") : null;
+        if (g && e.touches && e.touches[0]) galTouchX = e.touches[0].clientX;
+      }, { passive: true });
+      body.addEventListener("touchend", (e) => {
+        if (galTouchX == null) return;
+        const t0 = e.changedTouches && e.changedTouches[0];
+        const dx = t0 ? t0.clientX - galTouchX : 0;
+        galTouchX = null;
+        if (Math.abs(dx) > 40) setGalleryIndex(guideGalleryIdx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
   })();
 
   function renderAll() {
