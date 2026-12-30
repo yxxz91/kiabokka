@@ -1728,6 +1728,136 @@ body {
   word-break: keep-all;
 }
 
+/* AI 상담 사진 첨부 (v44) */
+.ai-photo-preview {
+  display: flex;
+  gap: 8px;
+  padding: 2px 2px 8px;
+  flex: 0 0 auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ai-photo-preview[hidden] { display: none; }
+.ai-photo-item {
+  position: relative;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #0a5265;
+}
+.ai-photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ai-photo-del {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(3, 24, 31, 0.78);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.ai-attach-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.ai-attach-btn:active { transform: scale(0.95); }
+.ai-attach-btn:disabled { opacity: 0.55; cursor: default; }
+.ai-msg .ai-msg-imgs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.ai-msg .ai-msg-imgs.single { grid-template-columns: minmax(0, 1fr); }
+.ai-msg-img-btn {
+  appearance: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: zoom-in;
+  display: block;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.ai-msg-img-btn img {
+  width: 100%;
+  max-width: 170px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+  background: #0a5265;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.ai-msg .ai-msg-text { white-space: pre-wrap; }
+.ai-msg-note {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 11.5px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: normal;
+  word-break: keep-all;
+}
+/* v44: AI 상담 첨부 사진 크게 보기 */
+.ai-img-viewer {
+  z-index: 85;
+  flex-direction: column;
+  gap: 12px;
+}
+.ai-img-viewer-img {
+  max-width: min(94vw, 900px);
+  max-height: 82vh;
+  max-height: 82dvh;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #062b36;
+  display: block;
+}
+.ai-img-viewer-close {
+  background: rgba(3, 24, 31, 0.8);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
 </style>
 </head>
 <body>
@@ -2168,15 +2298,24 @@ body {
           </button>
         </div>
       </div>
-      <p class="ai-notice" id="aiNotice">질문과 내 어항 기록·도감 내용이 AI(Google Gemini)로 전송돼요.</p>
+      <p class="ai-notice" id="aiNotice">질문·사진·어항 기록이 AI(Google Gemini)로 전송돼요. 얼굴·개인정보는 피해 주세요.</p>
       <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
       <div class="ai-suggest" id="aiSuggest"></div>
+      <div class="ai-photo-preview" id="aiPhotoPreview" hidden></div>
       <div class="ai-input-row">
+        <button type="button" class="ai-attach-btn" id="btnAiAttach" aria-label="사진 첨부" title="사진 첨부">📷</button>
+        <input type="file" id="aiPhotoInput" accept="image/*" multiple hidden>
         <textarea class="field-textarea ai-input" id="aiInput" rows="1" placeholder="예: 구피가 백점병인데 어떻게 해?" maxlength="500"></textarea>
         <button type="button" class="ai-send-btn" id="btnAiSend">전송</button>
       </div>
       <p class="ai-footer" id="aiFooter">AI 조언은 참고용이에요. 약품은 꼭 제품 라벨과 전문가 지침을 확인하세요.</p>
     </div>
+  </div>
+
+  <!-- AI 상담 첨부 사진 크게 보기 (v44) -->
+  <div class="photo-viewer ai-img-viewer" id="aiImgViewer" hidden>
+    <img class="ai-img-viewer-img" id="aiImgViewerImg" alt="">
+    <button type="button" class="circle-btn ai-img-viewer-close" id="btnCloseAiImgViewer">닫기</button>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2250,7 +2389,7 @@ body {
       aiFabAria: "AI 상담 열기",
       aiSheetTitle: "🐠 AI 어항 상담",
       aiClear: "대화 지우기",
-      aiNotice: "질문과 내 어항 기록·도감 내용이 AI(Google Gemini)로 전송돼요.",
+      aiNotice: "질문·사진·어항 기록이 AI(Google Gemini)로 전송돼요. 얼굴·개인정보는 피해 주세요.",
       aiPlaceholder: "예: 구피가 백점병인데 어떻게 해?",
       aiSend: "전송",
       aiSending: "생각 중…",
@@ -2262,6 +2401,18 @@ body {
       aiErrorNetwork: "AI 서버에 연결하지 못했어요. 인터넷 연결을 확인하고 잠시 후 다시 시도해 주세요.",
       aiErrorTimeout: "답변이 너무 늦어지고 있어요. 잠시 후 다시 시도해 주세요.",
       aiErrorQuota: "오늘 무료 AI 사용량을 다 썼어요. 내일 다시 이용해 주세요.",
+      aiAttach: "사진 첨부",
+      aiPhotoRemove: "사진 빼기",
+      aiPhotoMax: "사진은 최대 3장까지 첨부할 수 있어요.",
+      aiPhotoOnlyImage: "이미지 파일만 첨부할 수 있어요.",
+      aiPhotoReadFail: "사진을 읽지 못했어요.",
+      aiDefaultPhotoQuestion: "이 사진을 보고 자세히 알려 줘.",
+      aiHistoryPhotoTag: (n) => `[사진 ${n}장 첨부]`,
+      aiStaleNote: "⚠️ 아직 서버 AI 함수가 업데이트되지 않아 사진은 반영되지 않았어요.",
+      aiImagesIgnoredNote: "⚠️ 첨부한 사진이 AI 답변에 반영되지 않았어요. 사진을 다시 첨부해 보세요.",
+      aiPartialNote: (n, total) => `⚠️ 사진 ${total}장 중 ${n}장만 AI에 반영되었어요.`,
+      aiErrorPhotoServerOld: "사진을 보내지 못했어요. 서버 AI 함수가 아직 사진 기능으로 업데이트되지 않았을 수 있어요. 함수 업데이트 후 다시 시도해 주세요.",
+      aiPhotoViewerLabel: "첨부 사진 크게 보기",
       photosHeading: "사진 모아보기",
       photosEmpty: "아직 사진이 없어요.\n기록에 사진을 붙이면 여기에 모여요!",
       close: "닫기",
@@ -2375,7 +2526,7 @@ body {
       aiFabAria: "Open AI chat",
       aiSheetTitle: "🐠 Tank AI Chat",
       aiClear: "Clear chat",
-      aiNotice: "Your question, tank logs and guide excerpts are sent to AI (Google Gemini).",
+      aiNotice: "Your questions, photos, tank logs and guide excerpts are sent to AI (Google Gemini). Please avoid faces or personal info in photos.",
       aiPlaceholder: "e.g., My guppy has white spots — what should I do?",
       aiSend: "Send",
       aiSending: "Thinking…",
@@ -2387,6 +2538,18 @@ body {
       aiErrorNetwork: "Couldn't reach the AI server. Check your connection and try again.",
       aiErrorTimeout: "The answer is taking too long. Please try again in a moment.",
       aiErrorQuota: "Today's free AI usage is used up. Please try again tomorrow.",
+      aiAttach: "Attach photo",
+      aiPhotoRemove: "Remove photo",
+      aiPhotoMax: "You can attach up to 3 photos.",
+      aiPhotoOnlyImage: "Only image files can be attached.",
+      aiPhotoReadFail: "Couldn't read the photo.",
+      aiDefaultPhotoQuestion: "Please look at this photo and tell me what you see.",
+      aiHistoryPhotoTag: (n) => `[${n} photo${n > 1 ? "s" : ""} attached]`,
+      aiStaleNote: "⚠️ The server AI function hasn't been updated yet, so the photo wasn't used.",
+      aiImagesIgnoredNote: "⚠️ The attached photo wasn't included in the AI's answer. Please try attaching it again.",
+      aiPartialNote: (n, total) => `⚠️ Only ${n} of ${total} photos were included in the AI's answer.`,
+      aiErrorPhotoServerOld: "Couldn't send the photo. The server AI function may not be updated for photos yet. Please try again after updating the function.",
+      aiPhotoViewerLabel: "View attached photo larger",
       photosHeading: "Photo Album",
       photosEmpty: "No photos yet.\nAttach a photo to a record and it will appear here!",
       close: "Close",
@@ -2760,9 +2923,14 @@ body {
       document.getElementById("aiNotice").textContent = L.aiNotice;
       document.getElementById("aiInput").placeholder = L.aiPlaceholder;
       document.getElementById("aiFooter").textContent = L.aiFooter;
+      document.getElementById("btnAiAttach").setAttribute("aria-label", L.aiAttach);
+      document.getElementById("btnAiAttach").setAttribute("title", L.aiAttach);
+      document.getElementById("btnCloseAiImgViewer").textContent = L.close;
+      document.getElementById("aiImgViewerImg").alt = L.aiPhotoViewerLabel;
       document.getElementById("btnCloseAi").setAttribute("aria-label", L.close);
       if (typeof buildAiSuggest === "function") buildAiSuggest();
       if (typeof renderAiMessages === "function") renderAiMessages();
+      if (typeof renderAiPhotoPreview === "function") renderAiPhotoPreview();
       if (typeof updateAiComposer === "function") updateAiComposer();
       document.querySelectorAll(".ai-fab-label").forEach((el) => { el.textContent = L.aiFab; });
       ["aiFabDesktop", "aiFabMobile"].forEach((id) => {
@@ -3904,7 +4072,7 @@ body {
     }
   })();
 
-  // ===== AI 어항 상담 (v38) — Supabase Edge Function 'ask' → Gemini =====
+  // ===== AI 어항 상담 (v38 / v44 사진 첨부) — Supabase Edge Function 'ask' → Gemini =====
   const AI_ENDPOINT = "https://ezpfoforxpgobosxqvza.supabase.co/functions/v1/ask";
   // 공개(publishable) 키예요. 비밀 키가 아니고, 앱의 클라우드 연동에도 이미 쓰이는 값이에요. Gemini 키는 함수 서버에만 있어요.
   const AI_PUBLISHABLE_KEY = "sb_publishable_e0g9qQhDMbWrZQDFIYsYkA_2UomEKh8";
@@ -3912,8 +4080,12 @@ body {
   const AI_HISTORY_TURNS = 8;
   const AI_RECENT_LOGS = 25;
   const AI_MAX_CONTEXT = 14000;
-  let aiMessages = [];   // { role: "user"|"assistant", text, error? }
+  let aiMessages = [];   // { role: "user"|"assistant", text, error?, images?: [dataUrl], note?: string }
   let aiBusy = false;
+  let aiAttached = [];   // v44: { dataUrl, mimeType, data } — 최대 AI_MAX_IMAGES장
+  const AI_MAX_IMAGES = 3;
+  const AI_IMAGE_MAX_SIDE = 1024;
+  const AI_IMAGE_QUALITY = 0.78;
 
   function aiClip(v, n) {
     const s = String(v == null ? "" : v).replace(/\s+/g, " ").trim();
@@ -4051,17 +4223,32 @@ body {
     wrap.innerHTML = (L.aiSuggest || []).map((s) => `<button type="button" class="chip" data-aisuggest="${guideEsc(s)}">${guideEsc(s)}</button>`).join("");
   }
 
-  function aiRowHtml(cls, text, extraClass, idAttr) {
+  function aiRowHtml(cls, text, extraClass, idAttr, rich) {
     const isUser = cls === "user";
     const avatar = isUser
       ? `<img class="ai-avatar ai-avatar-user" src="lumi.png" alt="" aria-hidden="true">`
       : `<img class="ai-avatar ai-avatar-ai" src="ai-puffer-icon.png" alt="" aria-hidden="true">`;
-    const attrs = (extraClass ? " " + extraClass : "") + (idAttr ? ` id="${idAttr}"` : "");
+    const inner = rich && rich.html != null ? rich.html : guideEsc(text);
+    const note = rich && rich.note ? `<div class="ai-msg-note">${guideEsc(rich.note)}</div>` : "";
     return `<div class="ai-row ${isUser ? "user" : "assistant"}">`
       + (isUser ? "" : avatar)
-      + `<div class="ai-msg ${cls}${attrs}">${guideEsc(text)}</div>`
+      + `<div class="ai-msg ${cls}${extraClass ? " " + extraClass : ""}"${idAttr ? ` id="${idAttr}"` : ""}>${inner}${note}</div>`
       + (isUser ? avatar : "")
       + `</div>`;
+  }
+
+  // v44: 사용자 말풍선 안의 첨부 사진 썸네일 + 글
+  function aiUserMsgHtml(m, idx) {
+    const L = t();
+    const imgs = Array.isArray(m.images) ? m.images : [];
+    let h = "";
+    if (imgs.length) {
+      h += `<div class="ai-msg-imgs${imgs.length === 1 ? " single" : ""}">`
+        + imgs.map((src, j) => `<button type="button" class="ai-msg-img-btn" data-aiimg="${idx}:${j}" aria-label="${guideEsc(L.aiPhotoViewerLabel)}"><img src="${guideEsc(src)}" alt=""></button>`).join("")
+        + `</div>`;
+    }
+    if (m.text) h += `<div class="ai-msg-text">${guideEsc(m.text)}</div>`;
+    return h;
   }
 
   function renderAiMessages() {
@@ -4070,21 +4257,43 @@ body {
     if (!wrap) return;
     let html = "";
     if (!aiMessages.length) html += aiRowHtml("assistant", L.aiWelcome);
-    for (const m of aiMessages) {
+    for (let i = 0; i < aiMessages.length; i++) {
+      const m = aiMessages[i];
       const cls = m.role === "user" ? "user" : (m.error ? "error" : "assistant");
-      html += aiRowHtml(cls, m.text);
+      if (m.role === "user" && Array.isArray(m.images) && m.images.length) {
+        html += aiRowHtml(cls, m.text, "", null, { html: aiUserMsgHtml(m, i) });
+      } else {
+        html += aiRowHtml(cls, m.text, "", null, m.note ? { note: m.note } : null);
+      }
     }
     if (aiBusy) html += aiRowHtml("assistant", L.aiSending, "thinking", "aiThinking");
     wrap.innerHTML = html;
     wrap.scrollTop = wrap.scrollHeight;
   }
 
+  // v44: 입력창 위 첨부 사진 미리보기 줄
+  function renderAiPhotoPreview() {
+    const L = t();
+    const box = document.getElementById("aiPhotoPreview");
+    if (!box) return;
+    if (!aiAttached.length) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    box.innerHTML = aiAttached.map((it, idx) =>
+      `<div class="ai-photo-item"><img src="${guideEsc(it.dataUrl)}" alt="">`
+      + `<button type="button" class="ai-photo-del" data-aiphoto-del="${idx}" aria-label="${guideEsc(L.aiPhotoRemove)}" title="${guideEsc(L.aiPhotoRemove)}">✕</button></div>`
+    ).join("");
+  }
+
   function updateAiComposer() {
     const L = t();
     const btn = document.getElementById("btnAiSend");
     const input = document.getElementById("aiInput");
+    const attachBtn = document.getElementById("btnAiAttach");
+    const fileInput = document.getElementById("aiPhotoInput");
     if (btn) { btn.disabled = aiBusy; btn.textContent = aiBusy ? L.aiSending : L.aiSend; }
     if (input) input.disabled = aiBusy;
+    if (attachBtn) attachBtn.disabled = aiBusy;
+    if (fileInput) fileInput.disabled = aiBusy;
   }
 
   function openAiSheet() {
@@ -4103,18 +4312,83 @@ body {
     bd.hidden = true;
   }
 
+  // v44: AI 상담 첨부 사진 크게 보기 (뒤로 가기 스택 유지)
+  function openAiImgViewer(src) {
+    const v = document.getElementById("aiImgViewer");
+    const img = document.getElementById("aiImgViewerImg");
+    if (!v || !img) return;
+    img.src = src;
+    if (v.hidden) {
+      v.hidden = false;
+      kbPushBack(() => closeAiImgViewer(true));
+    }
+  }
+  function closeAiImgViewer(fromPop) {
+    const v = document.getElementById("aiImgViewer");
+    if (!v || v.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    v.hidden = true;
+    const img = document.getElementById("aiImgViewerImg");
+    if (img) img.src = "";
+  }
+
+  // v44: 고른 사진을 긴 변 최대 1024px·JPEG 0.78 로 줄여 base64 로 보관
+  async function addAiPhotoFiles(fileList) {
+    const L = t();
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    for (const file of files) {
+      if (aiAttached.length >= AI_MAX_IMAGES) { showToast(L.aiPhotoMax); break; }
+      const type = String((file && file.type) || "").toLowerCase();
+      const name = String((file && file.name) || "").toLowerCase();
+      if (type && type.indexOf("image/") !== 0 && !/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/.test(name)) {
+        showToast(L.aiPhotoOnlyImage);
+        continue;
+      }
+      try {
+        const dataUrl = await resizeImageToDataUrl(file, AI_IMAGE_MAX_SIDE, AI_IMAGE_QUALITY);
+        const comma = dataUrl.indexOf(",");
+        const data = comma >= 0 ? dataUrl.slice(comma + 1) : "";
+        if (!data) throw new Error("empty");
+        aiAttached.push({ dataUrl, mimeType: "image/jpeg", data });
+      } catch (err) {
+        showToast(L.aiPhotoReadFail);
+      }
+    }
+    renderAiPhotoPreview();
+    updateAiComposer();
+  }
+
+  // v44: history에는 텍스트만 보낸다 (지난 턴 사진 base64를 매번 다시 보내지 않도록)
+  function aiHistoryText(m) {
+    const L = t();
+    let txt = String(m && m.text != null ? m.text : "").trim();
+    const n = m && Array.isArray(m.images) ? m.images.length : 0;
+    if (m && m.role === "user" && n > 0) {
+      const tag = typeof L.aiHistoryPhotoTag === "function" ? L.aiHistoryPhotoTag(n) : `[사진 ${n}장 첨부]`;
+      txt = txt ? txt + " " + tag : tag;
+    }
+    return txt;
+  }
+
   async function sendAiQuestion(textArg) {
     const L = t();
     const input = document.getElementById("aiInput");
-    const question = String(textArg != null ? textArg : (input ? input.value : "")).trim();
+    const typed = String(textArg != null ? textArg : (input ? input.value : "")).trim();
+    const attached = aiAttached.slice(0, AI_MAX_IMAGES);
+    const question = typed || (attached.length ? L.aiDefaultPhotoQuestion : "");
     if (!question || aiBusy) return;
-    aiMessages.push({ role: "user", text: question });
+    const sentImages = attached.map((it) => ({ mimeType: it.mimeType, data: it.data }));
+    aiMessages.push({ role: "user", text: question, images: attached.map((it) => it.dataUrl) });
+    aiAttached = [];
     if (input) { input.value = ""; input.style.height = "auto"; }
+    renderAiPhotoPreview();
     aiBusy = true;
     updateAiComposer();
     renderAiMessages();
 
     let errorText = "";
+    let note = "";
     try {
       const records = loadMergedRecords();
       const context = buildAiContext(question, records);
@@ -4122,7 +4396,10 @@ body {
         .filter((m) => !m.error)
         .slice(0, -1)
         .slice(-AI_HISTORY_TURNS)
-        .map((m) => ({ role: m.role, text: m.text }));
+        .map((m) => ({ role: m.role, text: aiHistoryText(m) }))
+        .filter((m) => m.text);
+      const payload = { question, context, history };
+      if (sentImages.length) payload.images = sentImages;
       const ctrl = new AbortController();
       const timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 40000);
       let res = null;
@@ -4130,7 +4407,7 @@ body {
         res = await fetch(AI_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", "apikey": AI_PUBLISHABLE_KEY },
-          body: JSON.stringify({ question, context, history }),
+          body: JSON.stringify(payload),
           signal: ctrl.signal
         });
       } finally {
@@ -4139,7 +4416,15 @@ body {
       let data = null;
       try { data = await res.json(); } catch (e) { data = null; }
       if (data && data.ok && typeof data.answer === "string" && data.answer.trim()) {
-        aiMessages.push({ role: "assistant", text: data.answer.trim() });
+        if (sentImages.length) {
+          if (typeof data.usedImages !== "number") note = L.aiStaleNote;
+          else if (data.usedImages < 1) note = L.aiImagesIgnoredNote;
+          else if (data.usedImages < sentImages.length) note = L.aiPartialNote(data.usedImages, sentImages.length);
+        }
+        aiMessages.push({ role: "assistant", text: data.answer.trim(), note });
+      } else if (res.status === 413 && sentImages.length) {
+        // v44: 예전 함수(본문 80KB 제한)에 사진을 보내면 413이 온다 → 친절한 안내
+        errorText = L.aiErrorPhotoServerOld;
       } else if (data && typeof data.error === "string" && data.error) {
         errorText = data.error;
       } else if (res.status === 404) {
@@ -4172,6 +4457,44 @@ body {
     if (bd) bd.addEventListener("click", (e) => { if (e.target && e.target.id === "aiBackdrop") closeAiSheet(); });
     const sendBtn = document.getElementById("btnAiSend");
     if (sendBtn) sendBtn.addEventListener("click", () => sendAiQuestion());
+    // v44: 사진 첨부 버튼 + 파일 입력(촬영/갤러리 선택창은 브라우저가 알아서 띄운다 — capture 강제 안 함)
+    const attachBtn = document.getElementById("btnAiAttach");
+    const photoInput = document.getElementById("aiPhotoInput");
+    if (attachBtn && photoInput) {
+      attachBtn.addEventListener("click", () => { if (!aiBusy) photoInput.click(); });
+      photoInput.addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        e.target.value = "";
+        await addAiPhotoFiles(files);
+      });
+    }
+    const preview = document.getElementById("aiPhotoPreview");
+    if (preview) preview.addEventListener("click", (e) => {
+      const del = e.target && e.target.closest ? e.target.closest("[data-aiphoto-del]") : null;
+      if (!del || aiBusy) return;
+      const idx = Number(del.dataset.aiphotoDel);
+      if (Number.isInteger(idx) && idx >= 0 && idx < aiAttached.length) {
+        aiAttached.splice(idx, 1);
+        renderAiPhotoPreview();
+      }
+    });
+    const msgWrap = document.getElementById("aiMessages");
+    if (msgWrap) msgWrap.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-aiimg]") : null;
+      if (!b) return;
+      const parts = String(b.dataset.aiimg || "").split(":");
+      const mi = Number(parts[0]), ji = Number(parts[1]);
+      const msg = aiMessages[mi];
+      if (msg && Array.isArray(msg.images) && msg.images[ji]) openAiImgViewer(msg.images[ji]);
+    });
+    const imgViewer = document.getElementById("aiImgViewer");
+    if (imgViewer) imgViewer.addEventListener("click", (e) => { if (e.target && e.target.id === "aiImgViewer") closeAiImgViewer(); });
+    const imgClose = document.getElementById("btnCloseAiImgViewer");
+    if (imgClose) imgClose.addEventListener("click", () => closeAiImgViewer());
+    document.addEventListener("keydown", (e) => {
+      const v = document.getElementById("aiImgViewer");
+      if (e.key === "Escape" && v && !v.hidden) closeAiImgViewer();
+    });
     const input = document.getElementById("aiInput");
     if (input) {
       input.addEventListener("keydown", (e) => {
@@ -4192,6 +4515,9 @@ body {
     if (clearBtn) clearBtn.addEventListener("click", () => {
       if (aiBusy) return;
       aiMessages = [];
+      aiAttached = [];
+      renderAiPhotoPreview();
+      updateAiComposer();
       renderAiMessages();
     });
   })();
