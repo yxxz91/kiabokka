@@ -3047,6 +3047,37 @@ body {
     };
     img.addEventListener("pointerup", endDrag);
     img.addEventListener("pointercancel", endDrag);
+
+    // 두 손가락으로 확대·축소 (핀치 줌)
+    let pinchDist = 0, pinchZoom = 1, pinchMidX = 0, pinchMidY = 0, pinchPanX = 0, pinchPanY = 0;
+    const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    stage.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 2) return;
+      drag = false;
+      pinchDist = dist(e.touches[0], e.touches[1]);
+      pinchZoom = viewerZoom;
+      pinchPanX = viewerPanX;
+      pinchPanY = viewerPanY;
+      pinchMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      pinchMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+    }, { passive: true });
+    stage.addEventListener("touchmove", (e) => {
+      if (e.touches.length !== 2 || !pinchDist) return;
+      e.preventDefault();
+      const next = pinchZoom * (dist(e.touches[0], e.touches[1]) / pinchDist);
+      viewerZoom = Math.max(1, Math.min(4, Math.round(next * 100) / 100));
+      const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      const my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      viewerPanX = pinchPanX + (mx - pinchMidX);
+      viewerPanY = pinchPanY + (my - pinchMidY);
+      clampViewerPan();
+      applyViewerZoom();
+    }, { passive: false });
+    const endPinch = (e) => {
+      if (e.touches && e.touches.length < 2) { pinchDist = 0; applyViewerZoom(); }
+    };
+    stage.addEventListener("touchend", endPinch, { passive: true });
+    stage.addEventListener("touchcancel", endPinch, { passive: true });
   })();
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("photoViewer").hidden) closePhotoViewer(); });
   (function () {
@@ -3054,7 +3085,7 @@ body {
     let sx = 0, sy = 0, tracking = false;
     pv.addEventListener("touchstart", (e) => {
       if (viewerZoom > 1) { tracking = false; return; }
-      if (!e.touches || e.touches.length !== 1) return;
+      if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
     }, { passive: true });
     pv.addEventListener("touchend", (e) => {
