@@ -5795,7 +5795,21 @@ body {
       const tilt = Math.cos(t * f.bobFreq + f.phase) * 3.5;
       f.el.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
       if (f.inner) f.inner.style.transform = `scaleX(${f.dir}) rotate(${tilt.toFixed(1)}deg)`;
+      if (tankTipId === f.id) tankPlaceTip(f, cx, cy);
     }
+  }
+
+  function tankPlaceTip(f, cx, cy) {
+    const tip = document.getElementById("tankFishTip");
+    if (!tip || tip.hidden) return;
+    const { W } = tankDims();
+    const half = 92;
+    const tx = Math.max(half, Math.min(W - half, cx));
+    tip.classList.remove("below");
+    let topY = cy - 12;
+    if (f.lane === 0 || cy < 100) { tip.classList.add("below"); topY = cy + 12; }
+    tip.style.left = tx.toFixed(1) + "px";
+    tip.style.top = topY.toFixed(1) + "px";
   }
 
   function tankFrame(ts) {
@@ -5996,21 +6010,18 @@ body {
     if (nameEl) nameEl.textContent = `${GUIDE_CAT_EMOJI[sp.cat] || "🐟"} ${sp.name}`;
     const { W, H } = tankDims();
     const f = tankEls.find((x) => x.id === id);
-    let cx = W / 2, cy = H * 0.5, lane = 1;
+    tip.hidden = false;
     if (f) {
       const w = parseFloat(f.el.style.width) || tankBaseFishSize();
-      cx = w / 2 + f.x * Math.max(1, W - w);
-      cy = H * ([0.24, 0.51, 0.78][f.lane] || 0.5);
-      lane = f.lane;
+      const cx = w / 2 + f.x * Math.max(1, W - w);
+      const cy = H * ([0.24, 0.51, 0.78][f.lane] || 0.5);
+      tankPlaceTip(f, cx, cy);
+    } else {
+      const half = 92;
+      tip.classList.remove("below");
+      tip.style.left = Math.max(half, Math.min(W - half, W / 2)).toFixed(1) + "px";
+      tip.style.top = (H * 0.5 - 12).toFixed(1) + "px";
     }
-    const half = 92;
-    cx = Math.max(half, Math.min(W - half, cx));
-    tip.classList.remove("below");
-    let topY = cy - 12;
-    if (lane === 0 || cy < 100) { tip.classList.add("below"); topY = cy + 12; }
-    tip.style.left = cx.toFixed(1) + "px";
-    tip.style.top = topY.toFixed(1) + "px";
-    tip.hidden = false;
   }
   function tankCloseTip(fromPop) {
     const tip = document.getElementById("tankFishTip");
