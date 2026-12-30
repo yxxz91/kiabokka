@@ -1,4 +1,4 @@
-const CACHE_NAME = "kiabokka-pwa-v45";
+const CACHE_NAME = "kiabokka-pwa-v46";
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,6 +11,8 @@ const ASSETS = [
   "./icon-512-r3.png",
   "./icon-192-r3.png",
   "./ai-puffer-icon.png",
+  "./images/tank-sprites/guppy.png",
+  "./images/tank-sprites/greenpuffer.png",
   "./fonts/dongle-title.woff2",
   "./fonts/dongle-label.woff2",
   "./fonts/OFL-Dongle.txt"
