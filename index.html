@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-tab="calendar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -10,9 +10,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192-r3.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preload" href="fonts/jua-title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dongle-title.woff2" as="font" type="font/woff2" crossorigin>
 <script src="data.js"></script>
 <script src="guide-data.js"></script>
+<script src="terms-data.js"></script>
 <style>
 /*
   세 가지 시각 콘셉트:
@@ -27,11 +28,11 @@
   배치: 히어로(마스코트·이름·KO/EN 토글·핵심 숫자 3개) → 4개 탭(달력·어항별·검색·리포트) → 깔끔한 유리 카드.
 */
 
-/* v39: 제목 전용 Jua (키아보까 · Kiabokka 서브셋) */
+/* v40: 제목 전용 Dongle Bold (키아보까 · Kiabokka 서브셋) */
 @font-face {
-  font-family: "Jua";
-  src: url("fonts/jua-title.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Dongle";
+  src: url("fonts/dongle-title.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -257,7 +258,7 @@ body {
   .mascot-wrap { width: 50px; height: 44px; }
   .mascot-lumi { width: 46px; height: 46px; margin-left: -10px; }
   .brand-row { gap: 2px; }
-  .tank-title { font-size: 25px; line-height: 1; padding-top: 2px; }
+  .tank-title { font-size: 42px; line-height: 1; top: 4px; }
   .top-actions { gap: 4px; }
   .sync-pill, .lang-toggle { min-height: 32px; padding: 0 8px; font-size: 11px; }
 }
@@ -276,14 +277,16 @@ body {
 
 .tank-title {
   margin: 0;
-  font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 29px;
-  font-weight: 400;
-  line-height: 1.05;
+  font-family: "Dongle", "Pretendard", sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
   color: #ffffff;
   letter-spacing: 0;
   white-space: nowrap;
   flex: 0 0 auto;
+  position: relative;
+  top: 5px;
 }
 
 .tank-sub {
@@ -322,7 +325,7 @@ body {
   z-index: 1;
   margin-top: 14px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -1101,11 +1104,11 @@ body {
   font-weight: 700;
 }
 
-/* 플로팅 버튼 — v39: 기록하기 + AI 상담 도크 */
+/* 플로팅 버튼 — v40: 모바일은 날짜이동 · 가운데 기록하기 · 맨오른쪽 AI 상담 / PC는 기록하기 오른쪽 AI 상담 */
 .fab-dock {
   position: fixed;
   right: max(16px, calc((100vw - 960px) / 2 + 16px));
-  bottom: calc(10px + env(safe-area-inset-bottom));
+  bottom: calc(8px + env(safe-area-inset-bottom));
   z-index: 30;
   display: flex;
   align-items: center;
@@ -1115,6 +1118,7 @@ body {
 .fab {
   appearance: none;
   flex: 0 0 auto;
+  order: 2;
   border: none;
   border-radius: 999px;
   min-height: 52px;
@@ -1133,51 +1137,119 @@ body {
 
 .fab:active { transform: scale(0.96); }
 
-/* v39: 메인 화면 AI 상담 원형 버튼 (안경 쓴 복어) — 기록하기보다 조금 크게 */
+/* v40: 메인 화면 AI 상담 버튼 — 배경 원 없이 안경 쓴 복어 캐릭터만 크게 + 아래 네임카드(알약) 'AI 상담' */
 .ai-fab {
   appearance: none;
   flex: 0 0 auto;
-  width: 68px;
-  height: 68px;
-  padding: 5px 0 0;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.78);
-  background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0) 58%), var(--accent);
+  width: 72px;
+  min-height: 72px;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
   color: var(--accent-ink);
   font-family: inherit;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 2px;
-  box-shadow: 0 12px 28px rgba(0, 82, 102, 0.38), 0 0 0 4px rgba(255, 255, 255, 0.14);
+  justify-content: flex-end;
+  gap: 0;
+  box-shadow: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .ai-fab:active { transform: scale(0.95); }
 .ai-fab img {
-  width: 38px;
-  height: 38px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
   display: block;
   pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(0, 62, 78, 0.32));
 }
 .ai-fab-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-top: -10px;
+  padding: 2px 9px 3px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1.5px solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 3px 8px rgba(0, 62, 78, 0.30);
   font-size: 11px;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.15;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
-/* PC(넓은 폭)에서는 기록하기 오른쪽 버튼만, 모바일에서는 기록하기 왼쪽(옆) 버튼만 보임 */
-.ai-fab-mobile { display: none; }
+/* PC(넓은 폭)에서는 기록하기 오른쪽 버튼만, 모바일에서는 맨 오른쪽 버튼만 보임 */
+.ai-fab-mobile { display: none; order: 3; }
+.ai-fab-pc { order: 3; }
+/* 모바일 하단 날짜 이동(캘린더 탭에서만 보임) — 기본은 숨김 */
+.m-date-nav {
+  display: none;
+  order: 1;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.m-day-arrow {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-strong);
+  color: var(--ink);
+  border-radius: 10px;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.m-day-arrow:active { transform: scale(0.94); }
+.m-date-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  text-align: center;
+}
 
 @media (max-width: 599px) {
-  .fab-dock { gap: 8px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .fab-dock {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 24px rgba(4, 44, 56, 0.14);
+    backdrop-filter: blur(12px);
+  }
+  .m-date-nav { display: flex; justify-self: start; max-width: 100%; }
+  .fab { justify-self: center; padding: 0 18px; }
   .ai-fab-pc { display: none; }
-  .ai-fab-mobile { display: inline-flex; width: 60px; height: 60px; padding-top: 4px; }
-  .ai-fab-mobile img { width: 32px; height: 32px; }
-  .ai-fab-mobile .ai-fab-label { font-size: 10px; }
+  /* PC와 같은 모양·크기 (배경 원 없이 캐릭터 크게 + 이름표) */
+  .ai-fab-mobile { display: inline-flex; justify-self: end; }
+  html:not([data-tab="calendar"]) .m-date-nav { visibility: hidden; }
+  /* 날짜 이동과 '+ 추가'가 하단 바로 옮겨졌으니 모바일에서는 카드 머리 숨김 */
+  #dayPanel > .card-head { display: none; }
 }
 
 /* 원터치 버튼들 */
@@ -1229,7 +1301,7 @@ body {
     left: 12px;
     right: 12px;
     max-width: none;
-    bottom: calc(80px + env(safe-area-inset-bottom));
+    bottom: calc(98px + env(safe-area-inset-bottom));
     align-items: flex-start;
   }
   .quick-strip {
@@ -1244,7 +1316,7 @@ body {
     max-width: 150px;
   }
   .quick-btn.edit { min-height: 42px; padding: 0 11px; }
-  body { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(230px + env(safe-area-inset-bottom)); }
 }
 .quick-btn.edit {
   padding: 0 13px;
@@ -1441,6 +1513,10 @@ body {
 .guide-item-name { font-size: 14.5px; font-weight: 800; line-height: 1.25; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; word-break: keep-all; }
 .guide-item-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
 .guide-item-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1px; }
+/* v39: 초보자 용어사전 */
+.guide-term-en { font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-left: 4px; letter-spacing: 0; }
+.guide-term-short { font-size: 15px; font-weight: 800; color: var(--ink); margin: 0 0 10px; line-height: 1.5; word-break: keep-all; }
+.guide-term-detail { margin-bottom: 14px; }
 .guide-tag { font-size: 10.5px; font-weight: 700; color: var(--accent-strong); background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
 .guide-star { font-size: 10px; font-weight: 800; color: #7a4e00; background: #ffe9a8; border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
 .guide-sheet { max-width: 620px; }
@@ -1711,10 +1787,6 @@ body {
           <div class="stat-pill-label" id="lblStatEntries">전체 기록</div>
           <div class="stat-pill-val" id="statEntries">0</div>
         </div>
-        <div class="stat-pill">
-          <div class="stat-pill-label" id="lblStatLumi">루미 밥</div>
-          <div class="stat-pill-val" id="statLumi">-</div>
-        </div>
       </div>
     </section>
 
@@ -1880,7 +1952,7 @@ body {
         </button>
 
         <div class="search-bar">
-          <input type="search" class="search-input" id="guideSearch" placeholder="어종·증상·약품·먹이 검색 (예: 구피, 백점, 익크, 냉짱)" autocomplete="off">
+          <input type="search" class="search-input" id="guideSearch" placeholder="어종·증상·약품·먹이·용어 검색 (예: 구피, 백점, 익크, 냉짱, 물잡이)" autocomplete="off">
           <button type="button" class="circle-btn" id="btnGuideClear">지우기</button>
         </div>
 
@@ -1936,10 +2008,15 @@ body {
 
   <div class="quick-bar" id="quickBar"></div>
 
-  <!-- v39: 하단 도크 — 모바일 AI 버튼(기록하기 왼쪽) · 기록하기 · PC AI 버튼(기록하기 오른쪽) -->
+  <!-- v40: 하단 도크 — 모바일: 날짜 이동 · 가운데 기록하기 · 맨오른쪽 AI 상담 / PC: 기록하기 오른쪽 AI 상담 -->
   <div class="fab-dock">
+    <div class="m-date-nav" id="mDateNav">
+      <button type="button" class="m-day-arrow" id="btnPrevDayM" aria-label="이전 날">‹</button>
+      <span class="m-date-label" id="selectedDateTitleM">오늘 기록</span>
+      <button type="button" class="m-day-arrow" id="btnNextDayM" aria-label="다음 날">›</button>
+    </div>
     <button type="button" class="ai-fab ai-fab-mobile" id="aiFabMobile" aria-label="AI 상담 열기" title="AI 상담 열기">
-      <img src="ai-puffer-icon.png" alt="" aria-hidden="true" width="32" height="32">
+      <img src="ai-puffer-icon.png" alt="" aria-hidden="true" width="64" height="64">
       <span class="ai-fab-label">AI 상담</span>
     </button>
     <button type="button" class="fab" id="fabAdd">
@@ -1947,7 +2024,7 @@ body {
       <span id="fabLabel">기록하기</span>
     </button>
     <button type="button" class="ai-fab ai-fab-pc" id="aiFabDesktop" aria-label="AI 상담 열기" title="AI 상담 열기">
-      <img src="ai-puffer-icon.png" alt="" aria-hidden="true" width="38" height="38">
+      <img src="ai-puffer-icon.png" alt="" aria-hidden="true" width="64" height="64">
       <span class="ai-fab-label">AI 상담</span>
     </button>
   </div>
@@ -2134,7 +2211,6 @@ body {
       appTitle: "키아보까",
       statDays: "기록한 날",
       statEntries: "전체 기록",
-      statLumi: "루미 밥",
       dayUnit: "일",
       cntUnit: "건",
       today: "오늘",
@@ -2145,7 +2221,7 @@ body {
       tabReport: "리포트",
       tabGuide: "도감",
       guideHeading: "물고기 도감",
-      guideSearchPlaceholder: "어종·증상·약품·먹이 검색 (예: 구피, 백점, 익크, 냉짱)",
+      guideSearchPlaceholder: "어종·증상·약품·먹이·용어 검색 (예: 구피, 백점, 익크, 냉짱, 물잡이)",
       guideClear: "지우기",
       guideAll: "전체",
       guideMy: "★ 내 어항",
@@ -2156,6 +2232,9 @@ body {
       guideDisease: "질병·치료",
       guideMed: "약품",
       guideBasic: "기본 상식",
+      guideTerm: "용어",
+      guideSecTerm: "초보자 용어사전",
+      guideTermCat: { basic: "기본", water: "수질", feed: "먹이", equip: "장비", health: "질병·치료", breed: "번식" },
       guideQuick: "빠른 검색",
       guideEmpty: "검색 결과가 없어요.\n다른 낱말이나 필터로 찾아보세요.",
       guideDisclaimer: "참고용 기본 상식이에요. 약품 용량·사용법은 제품 라벨과 수의사·전문가 지침을 따라요.",
@@ -2163,9 +2242,9 @@ body {
       guideSecDisease: "질병·치료",
       guideSecMed: "약품",
       guideSecBasic: "기본 상식",
-      guideCount: (s, d, m, b) => `${s}어종 · ${d}질병 · ${m}약품 · ${b}상식`,
+      guideCount: (s, d, m, b, tm) => `${s}어종 · ${d}질병 · ${m}약품 · ${b}상식 · ${tm}용어`,
       guideFound: (n) => `${n}건`,
-      guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진" },
+      guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진", termMeaning: "무슨 뜻이에요?", termAliases: "다른 말", termRelated: "함께 보면 좋은 용어", termSee: "관련 도감 항목" },
       guideCatL: { fresh: "담수어", orn: "관상어", marine: "해수어", other: "기타" },
       aiOpenTitle: "AI에게 물어보기",
       aiOpenSub: "내 어항 기록과 도감을 바탕으로 상담해요",
@@ -2258,7 +2337,6 @@ body {
       appTitle: "Kiabokka",
       statDays: "Active Days",
       statEntries: "Entries",
-      statLumi: "Lumi Fed",
       dayUnit: "d",
       cntUnit: "",
       today: "Today",
@@ -2269,7 +2347,7 @@ body {
       tabReport: "Report",
       tabGuide: "Guide",
       guideHeading: "Fish Guide",
-      guideSearchPlaceholder: "Search fish, symptoms, meds, food (e.g. guppy, ich, brine)",
+      guideSearchPlaceholder: "Search fish, symptoms, meds, food, terms (e.g. guppy, ich, brine, cycling)",
       guideClear: "Clear",
       guideAll: "All",
       guideMy: "★ My Fish",
@@ -2280,6 +2358,9 @@ body {
       guideDisease: "Diseases",
       guideMed: "Meds",
       guideBasic: "Basics",
+      guideTerm: "Terms",
+      guideSecTerm: "Beginner Glossary",
+      guideTermCat: { basic: "Basics", water: "Water", feed: "Feeding", equip: "Equipment", health: "Health", breed: "Breeding" },
       guideQuick: "Quick search",
       guideEmpty: "No results.\nTry another keyword or filter.",
       guideDisclaimer: "Reference guide only. Follow product labels and expert/vet guidance for any medication dosage.",
@@ -2287,9 +2368,9 @@ body {
       guideSecDisease: "Diseases & Treatment",
       guideSecMed: "Medications",
       guideSecBasic: "Basics",
-      guideCount: (s, d, m, b) => `${s} species · ${d} diseases · ${m} meds · ${b} basics`,
+      guideCount: (s, d, m, b, tm) => `${s} species · ${d} diseases · ${m} meds · ${b} basics · ${tm} terms`,
       guideFound: (n) => `${n} found`,
-      guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo" },
+      guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo", termMeaning: "What it means", termAliases: "Also called", termRelated: "Related terms", termSee: "Related guide entries" },
       guideCatL: { fresh: "Freshwater", orn: "Ornamental", marine: "Saltwater", other: "Other" },
       aiOpenTitle: "Ask AI",
       aiOpenSub: "Chat based on my tank logs and the guide",
@@ -2411,6 +2492,19 @@ body {
 
   const t = () => I18N[lang];
   const tankLabel = (name) => (lang === "en" ? (TANK_EN[name] || name) : name);
+
+  function shortDateDisplay(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    if (lang === "en") {
+      const wks = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const mons = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${mons[m - 1]} ${d} (${wks[dt.getDay()]})`;
+    }
+    const wk = ["일", "월", "화", "수", "목", "금", "토"][dt.getDay()];
+    return `${m}.${d} (${wk})`;
+  }
 
   function formatDateDisplay(iso) {
     if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
@@ -2651,7 +2745,6 @@ body {
     document.getElementById("langToggle").textContent = lang === "ko" ? "KO · EN" : "EN · KO";
     document.getElementById("lblStatDays").textContent = L.statDays;
     document.getElementById("lblStatEntries").textContent = L.statEntries;
-    document.getElementById("lblStatLumi").textContent = L.statLumi;
     document.getElementById("tabLblCalendar").textContent = L.tabCalendar;
     document.getElementById("tabLblTanks").textContent = L.tabTanks;
     document.getElementById("tabLblSearch").textContent = L.tabSearch;
@@ -2855,14 +2948,6 @@ body {
     const days = new Set(records.map((r) => r.date)).size;
     document.getElementById("statDays").textContent = `${days}${L.dayUnit}`;
     document.getElementById("statEntries").textContent = `${records.length}${L.cntUnit}`;
-
-    const lastLumi = records.find((r) => (r.tanks || []).includes("루미") || r.text.includes("루미") || r.text.toLowerCase().includes("lumi"));
-    if (lastLumi) {
-      const d = diffDays(lastLumi.date);
-      document.getElementById("statLumi").textContent = d === 0 ? L.today : (d > 0 ? `D+${d}` : `D${d}`);
-    } else {
-      document.getElementById("statLumi").textContent = "-";
-    }
   }
 
   function renderCalendar(records) {
@@ -2921,6 +3006,8 @@ body {
     }
 
     document.getElementById("selectedDateTitle").textContent = formatDateDisplay(selectedDate);
+    const sdM = document.getElementById("selectedDateTitleM");
+    if (sdM) sdM.textContent = shortDateDisplay(selectedDate);
     const listEl = document.getElementById("dayEntryList");
     listEl.innerHTML = "";
     const dayRecs = records.filter((r) => r.date === selectedDate);
@@ -3273,10 +3360,14 @@ body {
   const GUIDE = (window.GUIDE_DATA && typeof window.GUIDE_DATA === "object")
     ? window.GUIDE_DATA
     : { species: [], diseases: [], meds: [], basics: [] };
+  const GUIDE_TERMS = (window.GUIDE_TERMS && Array.isArray(window.GUIDE_TERMS.terms))
+    ? window.GUIDE_TERMS
+    : { cats: [], terms: [] };
   const GUIDE_CAT_EMOJI = { fresh: "🐟", orn: "🎏", marine: "🐠", other: "🦎" };
-  const GUIDE_TYPE_EMOJI = { disease: "🩺", med: "💊", basic: "📘" };
-  const GUIDE_TYPE_ORDER = ["species", "disease", "med", "basic"];
-  const GUIDE_FILTERS = ["all", "my", "fresh", "orn", "marine", "other", "disease", "med", "basic"];
+  const GUIDE_TYPE_EMOJI = { disease: "🩺", med: "💊", basic: "📘", term: "📖" };
+  const TERM_CAT_EMOJI = { basic: "📘", water: "💧", feed: "🍤", equip: "🛠️", health: "🩺", breed: "🐣" };
+  const GUIDE_TYPE_ORDER = ["species", "disease", "med", "basic", "term"];
+  const GUIDE_FILTERS = ["all", "my", "fresh", "orn", "marine", "other", "disease", "med", "basic", "term"];
   const GUIDE_QUICK = ["백점", "익크", "냉짱", "합사", "초보", "소금욕", "해수", "치어"];
   let guideFilter = "all";
   let guideQuery = "";
@@ -3379,6 +3470,14 @@ body {
         nameHay: guideText([b.name, b.tags]).toLowerCase()
       });
     }
+    for (const tm of GUIDE_TERMS.terms || []) {
+      const catL = ((I18N.ko.guideTermCat || {})[tm.cat] || "") + " " + ((I18N.en.guideTermCat || {})[tm.cat] || "");
+      idx.push({
+        type: "term", ref: tm, cat: tm.cat,
+        hay: guideText([tm.term, tm.en, tm.aliases, tm.cat, catL, tm.short, tm.detail, tm.tags]).toLowerCase(),
+        nameHay: guideText([tm.term, tm.en, tm.aliases]).toLowerCase()
+      });
+    }
     return idx;
   }
   const GUIDE_INDEX = buildGuideIndex();
@@ -3393,6 +3492,7 @@ body {
       case "other": return L.guideOther;
       case "disease": return L.guideDisease;
       case "med": return L.guideMed;
+      case "term": return L.guideTerm;
       default: return L.guideBasic;
     }
   }
@@ -3420,9 +3520,8 @@ body {
     else if (f === "fresh" || f === "orn" || f === "marine" || f === "other") {
       if (item.type !== "species" || item.cat !== f) return false;
     }
-    else if (f === "disease" || f === "med" || f === "basic") {
-      const want = f === "disease" ? "disease" : f === "med" ? "med" : "basic";
-      if (item.type !== want) return false;
+    else if (f === "disease" || f === "med" || f === "basic" || f === "term") {
+      if (item.type !== f) return false;
     }
     const q = guideQuery.trim().toLowerCase();
     if (!q) return true;
@@ -3435,6 +3534,12 @@ body {
     let sc = item.my ? 2 : 0;
     for (const tk of q.split(/\s+/).filter(Boolean)) {
       if (item.nameHay.indexOf(tk) !== -1) sc += 20;
+    }
+    if (item.type === "term") {
+      const r = item.ref || {};
+      const names = [r.term, r.en, ...(r.aliases || [])].filter(Boolean).map((x) => String(x).toLowerCase());
+      if (names.indexOf(q) !== -1) sc += 30;
+      else if (names.some((nm) => nm.indexOf(q) === 0)) sc += 8;
     }
     return sc;
   }
@@ -3472,6 +3577,15 @@ body {
         + `<span class="guide-item-sub">${guideEsc(r.kind)}</span>`
         + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
     }
+    if (item.type === "term") {
+      const catLabel = (L.guideTermCat || {})[r.cat] || "";
+      const tags = [catLabel, ...(r.aliases || [])].filter(Boolean).slice(0, 2);
+      return `<button type="button" class="guide-item guide-item-term" data-gtype="term" data-gid="${guideEsc(r.id)}">`
+        + `<span class="guide-item-emoji" aria-hidden="true">${TERM_CAT_EMOJI[r.cat] || "📖"}</span>`
+        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.term)}${r.en ? `<span class="guide-term-en">${guideEsc(r.en)}</span>` : ""}</span>`
+        + `<span class="guide-item-sub">${guideEsc(r.short)}</span>`
+        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
+    }
     const tags = (r.tags || []).slice(0, 3);
     return `<button type="button" class="guide-item" data-gtype="basic" data-gid="${guideEsc(r.id)}">`
       + `<span class="guide-item-emoji" aria-hidden="true">${r.icon || "📘"}</span>`
@@ -3497,19 +3611,19 @@ body {
     if (note) {
       note.textContent = q
         ? L.guideFound(scored.length)
-        : L.guideCount((GUIDE.species || []).length, (GUIDE.diseases || []).length, (GUIDE.meds || []).length, (GUIDE.basics || []).length);
+        : L.guideCount((GUIDE.species || []).length, (GUIDE.diseases || []).length, (GUIDE.meds || []).length, (GUIDE.basics || []).length, (GUIDE_TERMS.terms || []).length);
     }
     if (!scored.length) {
       wrap.innerHTML = `<div class="empty-box" style="white-space:pre-line">${guideEsc(L.guideEmpty)}</div>`;
       return;
     }
-    const groups = { species: [], disease: [], med: [], basic: [] };
+    const groups = { species: [], disease: [], med: [], basic: [], term: [] };
     for (const x of scored) groups[x.it.type].push(x.it);
     let html = "";
     for (const tp of GUIDE_TYPE_ORDER) {
       const arr = groups[tp];
       if (!arr.length) continue;
-      const title = tp === "species" ? L.guideSecSpecies : tp === "disease" ? L.guideSecDisease : tp === "med" ? L.guideSecMed : L.guideSecBasic;
+      const title = tp === "species" ? L.guideSecSpecies : tp === "disease" ? L.guideSecDisease : tp === "med" ? L.guideSecMed : tp === "basic" ? L.guideSecBasic : L.guideSecTerm;
       const emoji = tp === "species" ? "🐟" : GUIDE_TYPE_EMOJI[tp];
       html += `<section class="guide-group" data-group="${tp}">`
         + `<div class="guide-group-head"><h3 class="guide-group-title"><span aria-hidden="true">${emoji}</span>${guideEsc(title)}</h3>`
@@ -3520,7 +3634,7 @@ body {
   }
 
   function guideFind(type, id) {
-    const list = type === "species" ? GUIDE.species : type === "disease" ? GUIDE.diseases : type === "med" ? GUIDE.meds : GUIDE.basics;
+    const list = type === "species" ? GUIDE.species : type === "disease" ? GUIDE.diseases : type === "med" ? GUIDE.meds : type === "term" ? GUIDE_TERMS.terms : GUIDE.basics;
     return (list || []).find((x) => x.id === id) || null;
   }
   function guideFindDiseaseByName(name) {
@@ -3682,13 +3796,38 @@ body {
       }
       html += sec(L.guideL.usage, p(r.usage));
       if (r.caution) html += `<div class="guide-tip-box"><b>⚠️ ${guideEsc(L.guideL.caution)}</b><br>${guideEsc(r.caution)}</div>`;
+    } else if (cur.type === "term") {
+      emoji = TERM_CAT_EMOJI[r.cat] || "📖";
+      const catLabel = (L.guideTermCat || {})[r.cat] || "";
+      html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecTerm)}</span>`
+        + (catLabel ? `<span class="guide-d-badge">${guideEsc(catLabel)}</span>` : "")
+        + (r.en ? `<span class="guide-d-badge">${guideEsc(r.en)}</span>` : "")
+        + `</div>`;
+      html += `<p class="guide-section-text guide-term-short">${guideEsc(r.short)}</p>`;
+      html += `<div class="guide-tip-box guide-term-detail"><b>📖 ${guideEsc(L.guideL.termMeaning)}</b><br>${guideEsc(r.detail)}</div>`;
+      if ((r.aliases || []).length) {
+        html += sec(L.guideL.termAliases, `<div class="guide-chip-links">${r.aliases.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
+      }
+      const rel = (r.related || []).map((id) => guideFind("term", id)).filter(Boolean);
+      if (rel.length) {
+        html += sec(L.guideL.termRelated, `<div class="guide-chip-links">`
+          + rel.map((x) => `<button type="button" class="guide-chip-link" data-gjump="term" data-gjid="${guideEsc(x.id)}">📖 ${guideEsc(x.term)}</button>`).join("")
+          + `</div>`);
+      }
+      const sees = (r.see || []).map((x) => ({ x, it: guideFind(x.type, x.id) })).filter((o) => o.it);
+      if (sees.length) {
+        const ic = { species: "🐟", disease: "🩺", med: "💊", basic: "📘", term: "📖" };
+        html += sec(L.guideL.termSee, `<div class="guide-chip-links">`
+          + sees.map(({ x, it }) => `<button type="button" class="guide-chip-link" data-gjump="${x.type}" data-gjid="${guideEsc(x.id)}">${ic[x.type] || "📖"} ${guideEsc(it.name || it.term)}</button>`).join("")
+          + `</div>`);
+      }
     } else {
       emoji = r.icon || "📘";
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecBasic)}</span></div>`;
       html += `<p class="guide-section-text" style="margin-bottom:10px">${guideEsc(r.summary)}</p>`;
       html += `<div class="guide-steps">${(r.points || []).map((pt) => `<div class="guide-steps-item" style="font-size:13.5px;line-height:1.55;color:var(--ink);background:var(--surface-soft);border-radius:10px;padding:8px 10px;word-break:keep-all">${guideEsc(pt)}</div>`).join("")}</div>`;
     }
-    if (titleEl) titleEl.innerHTML = `<span class="guide-detail-head-emoji" aria-hidden="true">${emoji}</span><span>${guideEsc(r.name)}</span>`;
+    if (titleEl) titleEl.innerHTML = `<span class="guide-detail-head-emoji" aria-hidden="true">${emoji}</span><span>${guideEsc(r.name || r.term)}</span>`;
     if (body) body.innerHTML = html;
   }
 
@@ -3783,7 +3922,7 @@ body {
       const s = String(v == null ? "" : v).trim().toLowerCase();
       if (s.length >= 2) arr.push(s);
     };
-    const rawName = String(r.name || "");
+    const rawName = String(r.term || r.name || "");
     add(nameKws, rawName);
     add(nameKws, rawName.replace(/\(.*?\)/g, "").trim());
     const paren = rawName.match(/\(([^)]+)\)/);
@@ -3796,11 +3935,12 @@ body {
     add(nameKws, r.en);
     add(nameKws, r.sci);
     (r.aka || []).forEach((x) => add(nameKws, x));
+    (r.aliases || []).forEach((x) => add(nameKws, x));
     (r.tags || []).forEach((x) => add(tagKws, x));
     return { nameKws: Array.from(new Set(nameKws)), tagKws: Array.from(new Set(tagKws)) };
   }
   const AI_GUIDE_KEYWORDS = GUIDE_INDEX.map((it) => ({ it, kws: aiGuideKeywordSets(it) }));
-  const AI_TYPE_RANK = { basic: 0, disease: 1, med: 2, species: 3 };
+  const AI_TYPE_RANK = { term: 0, basic: 0, disease: 1, med: 2, species: 3 };
 
   function aiPickGuide(question) {
     const q = String(question || "").toLowerCase();
@@ -3840,6 +3980,9 @@ body {
     if (item.type === "med") {
       return `[약품] ${r.name}${r.kind ? ` (${r.kind})` : ""} · 성분 ${aiClip(r.active, 180)} · 대상 ${(r.targets || []).join(", ")}`
         + ` · 사용 요령 ${aiClip(r.usage, 320)} · 주의 ${aiClip(r.caution, 220)}`;
+    }
+    if (item.type === "term") {
+      return `[용어] ${r.term}${r.en ? ` (${r.en})` : ""}${(r.aliases || []).length ? ` · 다른 말 ${(r.aliases || []).join(", ")}` : ""} · 뜻 ${aiClip(r.short, 140)} · 설명 ${aiClip(r.detail, 400)}`;
     }
     return `[상식] ${r.name} · ${aiClip(r.summary, 220)} · ${aiClip((r.points || []).join(" "), 520)}`;
   }
@@ -4051,6 +4194,7 @@ body {
 
   function switchTab(tab) {
     activeTab = tab;
+    document.documentElement.dataset.tab = tab;
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== `panel-${tab}`; });
     renderAll();
@@ -4257,6 +4401,10 @@ body {
   }
   document.getElementById("btnPrevDay").addEventListener("click", () => shiftSelectedDay(-1));
   document.getElementById("btnNextDay").addEventListener("click", () => shiftSelectedDay(1));
+  const btnPrevDayM = document.getElementById("btnPrevDayM");
+  if (btnPrevDayM) btnPrevDayM.addEventListener("click", () => shiftSelectedDay(-1));
+  const btnNextDayM = document.getElementById("btnNextDayM");
+  if (btnNextDayM) btnNextDayM.addEventListener("click", () => shiftSelectedDay(1));
 
   (function bindDaySwipe() {
     const panel = document.getElementById("dayPanel");
