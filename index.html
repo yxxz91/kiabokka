@@ -1576,29 +1576,6 @@ body {
 .guide-dis-meds { margin-top: 7px; }
 
 /* AI 상담 (v38) */
-.ai-open-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  appearance: none;
-  border: 1px solid var(--accent);
-  background: linear-gradient(135deg, rgba(0, 130, 154, 0.12), rgba(56, 189, 248, 0.10));
-  color: var(--ink);
-  font-family: inherit;
-  border-radius: 14px;
-  padding: 10px 12px;
-  min-height: 52px;
-  cursor: pointer;
-  margin: 0 0 12px;
-}
-.ai-open-btn:active { transform: scale(0.985); }
-.ai-open-emoji { font-size: 22px; line-height: 1.2; flex: 0 0 auto; }
-.ai-open-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
-.ai-open-title { font-size: 14.5px; font-weight: 800; line-height: 1.25; }
-.ai-open-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; }
-.ai-open-arrow { font-size: 18px; color: var(--accent-strong); flex: 0 0 auto; }
 .ai-sheet {
   max-width: 620px;
   display: flex;
@@ -1970,15 +1947,6 @@ body {
           <span class="card-note" id="guideCountNote"></span>
         </div>
 
-        <button type="button" class="ai-open-btn" id="btnAiOpen">
-          <span class="ai-open-emoji" aria-hidden="true">🤖</span>
-          <span class="ai-open-main">
-            <span class="ai-open-title" id="aiOpenTitle">AI에게 물어보기</span>
-            <span class="ai-open-sub" id="aiOpenSub">내 어항 기록과 도감을 바탕으로 상담해요</span>
-          </span>
-          <span class="ai-open-arrow" aria-hidden="true">›</span>
-        </button>
-
         <div class="search-bar">
           <input type="search" class="search-input" id="guideSearch" placeholder="어종·증상·약품·먹이·용어 검색 (예: 구피, 백점, 익크, 냉짱, 물잡이)" autocomplete="off">
           <button type="button" class="circle-btn" id="btnGuideClear">지우기</button>
@@ -2274,8 +2242,6 @@ body {
       guideFound: (n) => `${n}건`,
       guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진", termMeaning: "무슨 뜻이에요?", termAliases: "다른 말", termRelated: "함께 보면 좋은 용어", termSee: "관련 도감 항목" },
       guideCatL: { fresh: "담수어", orn: "관상어", marine: "해수어", other: "기타" },
-      aiOpenTitle: "AI에게 물어보기",
-      aiOpenSub: "내 어항 기록과 도감을 바탕으로 상담해요",
       aiFab: "AI 상담",
       aiFabAria: "AI 상담 열기",
       aiSheetTitle: "🐠 AI 어항 상담",
@@ -2400,8 +2366,6 @@ body {
       guideFound: (n) => `${n} found`,
       guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo", termMeaning: "What it means", termAliases: "Also called", termRelated: "Related terms", termSee: "Related guide entries" },
       guideCatL: { fresh: "Freshwater", orn: "Ornamental", marine: "Saltwater", other: "Other" },
-      aiOpenTitle: "Ask AI",
-      aiOpenSub: "Chat based on my tank logs and the guide",
       aiFab: "AI Chat",
       aiFabAria: "Open AI chat",
       aiSheetTitle: "🐠 Tank AI Chat",
@@ -2784,11 +2748,9 @@ body {
     document.getElementById("btnGuideClear").textContent = L.guideClear;
     document.getElementById("btnCloseGuideDetail").setAttribute("aria-label", L.close);
     if (typeof buildGuideChips === "function") buildGuideChips();
-    const aiTitleEl = document.getElementById("aiOpenTitle");
-    if (aiTitleEl) {
-      aiTitleEl.textContent = L.aiOpenTitle;
-      document.getElementById("aiOpenSub").textContent = L.aiOpenSub;
-      document.getElementById("aiSheetTitle").textContent = L.aiSheetTitle;
+    const aiSheetEl = document.getElementById("aiSheetTitle");
+    if (aiSheetEl) {
+      aiSheetEl.textContent = L.aiSheetTitle;
       document.getElementById("btnAiClear").textContent = L.aiClear;
       document.getElementById("aiNotice").textContent = L.aiNotice;
       document.getElementById("aiInput").placeholder = L.aiPlaceholder;
@@ -4180,8 +4142,6 @@ body {
   }
 
   (function bindAi() {
-    const openBtn = document.getElementById("btnAiOpen");
-    if (openBtn) openBtn.addEventListener("click", openAiSheet);
     ["aiFabDesktop", "aiFabMobile"].forEach((id) => {
       const b = document.getElementById(id);
       if (b) b.addEventListener("click", openAiSheet);
