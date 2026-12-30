@@ -20,7 +20,10 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      // 설치 시에는 브라우저 HTTP 캐시를 건너뛰고 새 파일을 받는다(버전 올린 직후 옛 파일이 캐시에 남는 것 방지)
+      cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))
+    )
   );
   self.skipWaiting();
 });
