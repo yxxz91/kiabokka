@@ -1,4 +1,4 @@
-const CACHE_NAME = "kiabokka-pwa-v38";
+const CACHE_NAME = "kiabokka-pwa-v39";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,10 @@ const ASSETS = [
   "./lumi.png",
   "./fish.png",
   "./icon-512-r3.png",
-  "./icon-192-r3.png"
+  "./icon-192-r3.png",
+  "./ai-puffer-icon.png",
+  "./fonts/jua-title.woff2",
+  "./fonts/OFL-Jua.txt"
 ];
 
 self.addEventListener("install", (event) => {

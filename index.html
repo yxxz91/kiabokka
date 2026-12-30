@@ -10,6 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192-r3.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/jua-title.woff2" as="font" type="font/woff2" crossorigin>
 <script src="data.js"></script>
 <script src="guide-data.js"></script>
 <style>
@@ -25,6 +26,15 @@
   바탕색: 라이트 모드는 맑은 아쿠아(#D1F0F4 → #B2E4EC), 다크 모드는 밤의 수조등(#071D26 → #0C313F).
   배치: 히어로(마스코트·이름·KO/EN 토글·핵심 숫자 3개) → 4개 탭(달력·어항별·검색·리포트) → 깔끔한 유리 카드.
 */
+
+/* v39: 제목 전용 Jua (키아보까 · Kiabokka 서브셋) */
+@font-face {
+  font-family: "Jua";
+  src: url("fonts/jua-title.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --bg-top: #d1f0f4;
@@ -241,9 +251,15 @@ body {
 }
 
 @media (max-width: 599px) {
-  .mascot-wrap { width: 56px; height: 50px; }
-  .mascot-lumi { width: 52px; height: 52px; }
-  .brand-row { gap: 8px; }
+  /* v39 모바일 헤더: 마스코트를 붙이고 제목 한 줄 고정 */
+  .tank-hero { padding: 14px 14px 16px; }
+  .hero-top-bar { gap: 6px; flex-wrap: wrap; row-gap: 8px; }
+  .mascot-wrap { width: 50px; height: 44px; }
+  .mascot-lumi { width: 46px; height: 46px; margin-left: -10px; }
+  .brand-row { gap: 2px; }
+  .tank-title { font-size: 25px; line-height: 1; padding-top: 2px; }
+  .top-actions { gap: 4px; }
+  .sync-pill, .lang-toggle { min-height: 32px; padding: 0 8px; font-size: 11px; }
 }
 
 @keyframes bob {
@@ -263,9 +279,11 @@ body {
   font-family: "Jua", "Pretendard", sans-serif;
   font-size: 29px;
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.05;
   color: #ffffff;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .tank-sub {
@@ -323,7 +341,7 @@ body {
 }
 
 .stat-pill-val {
-  font-family: "Jua", "Pretendard", sans-serif;
+  font-family: "Pretendard", sans-serif;
   font-size: 20px;
   margin-top: 2px;
   color: #ffffff;
@@ -571,7 +589,7 @@ body {
 
 .card-title {
   margin: 0;
-  font-family: "Jua", "Pretendard", sans-serif;
+  font-family: "Pretendard", sans-serif;
   font-size: 19px;
   font-weight: 400;
   color: var(--ink);
@@ -609,7 +627,7 @@ body {
 }
 
 .cal-month-label {
-  font-family: "Jua", "Pretendard", sans-serif;
+  font-family: "Pretendard", sans-serif;
   font-size: 21px;
   color: var(--ink);
 }
@@ -932,7 +950,7 @@ body {
 
 .tank-card-name {
   margin: 0;
-  font-family: "Jua", "Pretendard", sans-serif;
+  font-family: "Pretendard", sans-serif;
   font-size: 19px;
   font-weight: 400;
   color: var(--ink);
@@ -1083,13 +1101,20 @@ body {
   font-weight: 700;
 }
 
-/* 플로팅 버튼 */
-.fab {
+/* 플로팅 버튼 — v39: 기록하기 + AI 상담 도크 */
+.fab-dock {
   position: fixed;
   right: max(16px, calc((100vw - 960px) / 2 + 16px));
-  bottom: calc(18px + env(safe-area-inset-bottom));
+  bottom: calc(10px + env(safe-area-inset-bottom));
   z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fab {
   appearance: none;
+  flex: 0 0 auto;
   border: none;
   border-radius: 999px;
   min-height: 52px;
@@ -1108,13 +1133,60 @@ body {
 
 .fab:active { transform: scale(0.96); }
 
+/* v39: 메인 화면 AI 상담 원형 버튼 (안경 쓴 복어) — 기록하기보다 조금 크게 */
+.ai-fab {
+  appearance: none;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+  padding: 5px 0 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0) 58%), var(--accent);
+  color: var(--accent-ink);
+  font-family: inherit;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 12px 28px rgba(0, 82, 102, 0.38), 0 0 0 4px rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ai-fab:active { transform: scale(0.95); }
+.ai-fab img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+.ai-fab-label {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+/* PC(넓은 폭)에서는 기록하기 오른쪽 버튼만, 모바일에서는 기록하기 왼쪽(옆) 버튼만 보임 */
+.ai-fab-mobile { display: none; }
+
+@media (max-width: 599px) {
+  .fab-dock { gap: 8px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .ai-fab-pc { display: none; }
+  .ai-fab-mobile { display: inline-flex; width: 60px; height: 60px; padding-top: 4px; }
+  .ai-fab-mobile img { width: 32px; height: 32px; }
+  .ai-fab-mobile .ai-fab-label { font-size: 10px; }
+}
+
 /* 원터치 버튼들 */
 .quick-bar {
   position: fixed;
   left: max(12px, calc((100vw - 960px) / 2 + 12px));
   bottom: calc(18px + env(safe-area-inset-bottom));
   z-index: 30;
-  max-width: calc(100vw - 150px);
+  max-width: calc(100vw - 238px);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1223,7 +1295,7 @@ body {
 
 .sheet-title {
   margin: 0;
-  font-family: "Jua", "Pretendard", sans-serif;
+  font-family: "Pretendard", sans-serif;
   font-size: 22px;
   font-weight: 400;
   color: var(--ink);
@@ -1351,7 +1423,7 @@ body {
 .guide-group { margin-top: 14px; }
 .guide-group:first-child { margin-top: 2px; }
 .guide-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 8px; }
-.guide-group-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 16px; font-weight: 400; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.guide-group-title { margin: 0; font-family: "Pretendard", sans-serif; font-size: 16px; font-weight: 400; color: var(--ink); display: flex; align-items: center; gap: 6px; }
 .guide-group-count { font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
 .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 @media (min-width: 460px) { .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1373,7 +1445,7 @@ body {
 .guide-star { font-size: 10px; font-weight: 800; color: #7a4e00; background: #ffe9a8; border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
 .guide-sheet { max-width: 620px; }
 .guide-sheet .sheet-head { gap: 6px; align-items: center; }
-.guide-detail-title { flex: 1; min-width: 0; margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 20px; font-weight: 400; line-height: 1.25; color: var(--ink); display: flex; align-items: center; gap: 7px; word-break: keep-all; }
+.guide-detail-title { flex: 1; min-width: 0; margin: 0; font-family: "Pretendard", sans-serif; font-size: 20px; font-weight: 400; line-height: 1.25; color: var(--ink); display: flex; align-items: center; gap: 7px; word-break: keep-all; }
 .guide-detail-head-emoji { font-size: 24px; line-height: 1; flex: 0 0 auto; }
 #guideDetailBack[hidden] { display: none; }
 .guide-d-badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; }
@@ -1864,10 +1936,21 @@ body {
 
   <div class="quick-bar" id="quickBar"></div>
 
-  <button type="button" class="fab" id="fabAdd">
-    <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-    <span id="fabLabel">기록하기</span>
-  </button>
+  <!-- v39: 하단 도크 — 모바일 AI 버튼(기록하기 왼쪽) · 기록하기 · PC AI 버튼(기록하기 오른쪽) -->
+  <div class="fab-dock">
+    <button type="button" class="ai-fab ai-fab-mobile" id="aiFabMobile" aria-label="AI 상담 열기" title="AI 상담 열기">
+      <img src="ai-puffer-icon.png" alt="" aria-hidden="true" width="32" height="32">
+      <span class="ai-fab-label">AI 상담</span>
+    </button>
+    <button type="button" class="fab" id="fabAdd">
+      <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+      <span id="fabLabel">기록하기</span>
+    </button>
+    <button type="button" class="ai-fab ai-fab-pc" id="aiFabDesktop" aria-label="AI 상담 열기" title="AI 상담 열기">
+      <img src="ai-puffer-icon.png" alt="" aria-hidden="true" width="38" height="38">
+      <span class="ai-fab-label">AI 상담</span>
+    </button>
+  </div>
 
   <!-- 사진 크게 보기 + 그날 기록 -->
   <div class="photo-viewer" id="photoViewer" hidden>
@@ -2086,6 +2169,8 @@ body {
       guideCatL: { fresh: "담수어", orn: "관상어", marine: "해수어", other: "기타" },
       aiOpenTitle: "AI에게 물어보기",
       aiOpenSub: "내 어항 기록과 도감을 바탕으로 상담해요",
+      aiFab: "AI 상담",
+      aiFabAria: "AI 상담 열기",
       aiSheetTitle: "🐠 AI 어항 상담",
       aiClear: "대화 지우기",
       aiNotice: "질문과 내 어항 기록·도감 내용이 AI(Google Gemini)로 전송돼요.",
@@ -2208,6 +2293,8 @@ body {
       guideCatL: { fresh: "Freshwater", orn: "Ornamental", marine: "Saltwater", other: "Other" },
       aiOpenTitle: "Ask AI",
       aiOpenSub: "Chat based on my tank logs and the guide",
+      aiFab: "AI Chat",
+      aiFabAria: "Open AI chat",
       aiSheetTitle: "🐠 Tank AI Chat",
       aiClear: "Clear chat",
       aiNotice: "Your question, tank logs and guide excerpts are sent to AI (Google Gemini).",
@@ -2589,6 +2676,11 @@ body {
       if (typeof buildAiSuggest === "function") buildAiSuggest();
       if (typeof renderAiMessages === "function") renderAiMessages();
       if (typeof updateAiComposer === "function") updateAiComposer();
+      document.querySelectorAll(".ai-fab-label").forEach((el) => { el.textContent = L.aiFab; });
+      ["aiFabDesktop", "aiFabMobile"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) { el.setAttribute("aria-label", L.aiFabAria); el.setAttribute("title", L.aiFabAria); }
+      });
     }
     document.getElementById("photosHeading").textContent = L.photosHeading;
     document.getElementById("photosEmpty").textContent = L.photosEmpty;
@@ -3034,7 +3126,7 @@ body {
 
     for (const [dateIso, items] of groups.entries()) {
       const hdr = document.createElement("div");
-      hdr.style.cssText = "font-family:'Jua','Pretendard',sans-serif; font-size:17px; color:var(--accent-strong); margin-top:8px; padding-bottom:2px; border-bottom:1px solid var(--border-subtle);";
+      hdr.style.cssText = "font-family:'Pretendard',sans-serif; font-size:17px; color:var(--accent-strong); margin-top:8px; padding-bottom:2px; border-bottom:1px solid var(--border-subtle);";
       hdr.textContent = formatDateDisplay(dateIso);
       listEl.appendChild(hdr);
       for (const r of items) listEl.appendChild(renderEntryCard(r, false));
@@ -3906,6 +3998,10 @@ body {
   (function bindAi() {
     const openBtn = document.getElementById("btnAiOpen");
     if (openBtn) openBtn.addEventListener("click", openAiSheet);
+    ["aiFabDesktop", "aiFabMobile"].forEach((id) => {
+      const b = document.getElementById(id);
+      if (b) b.addEventListener("click", openAiSheet);
+    });
     const closeBtn = document.getElementById("btnCloseAi");
     if (closeBtn) closeBtn.addEventListener("click", () => closeAiSheet());
     const bd = document.getElementById("aiBackdrop");
