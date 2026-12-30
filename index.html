@@ -1544,6 +1544,9 @@ body {
 .guide-chip-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .guide-chip-link { appearance: none; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); font-family: inherit; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 6px 11px; cursor: pointer; min-height: 34px; }
 .guide-tip-box { margin: 0 0 14px; background: var(--surface-soft); border: 1px dashed var(--accent); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.guide-tag-status { color: #8a4b00; border-color: #e0b25c; background: #fff6e0; }
+.guide-d-badge.status { color: #8a4b00; border-color: #e0b25c; background: #fff6e0; }
+.guide-legal-box { border-style: solid; border-color: #d9902f; background: #fff6e0; }
 .guide-item-thumb { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 12px; overflow: hidden; background: var(--surface-soft); display: block; }
 .guide-item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .guide-gallery { margin: 0 0 14px; }
@@ -2222,6 +2225,7 @@ body {
       guideAll: "전체",
       guideMy: "★ 내 어항",
       guideFresh: "담수어",
+      guideNative: "국내 담수어",
       guideOrn: "관상어",
       guideMarine: "해수어",
       guideOther: "기타",
@@ -2240,7 +2244,7 @@ body {
       guideSecBasic: "기본 상식",
       guideCount: (s, d, m, b, tm) => `${s}어종 · ${d}질병 · ${m}약품 · ${b}상식 · ${tm}용어`,
       guideFound: (n) => `${n}건`,
-      guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진", termMeaning: "무슨 뜻이에요?", termAliases: "다른 말", termRelated: "함께 보면 좋은 용어", termSee: "관련 도감 항목" },
+      guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", aka: "다른 이름", endemicBadge: "한국 고유종", legalBadge: "법적 지위", careNotes: "국내종 사육 유의사항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진", termMeaning: "무슨 뜻이에요?", termAliases: "다른 말", termRelated: "함께 보면 좋은 용어", termSee: "관련 도감 항목" },
       guideCatL: { fresh: "담수어", orn: "관상어", marine: "해수어", other: "기타" },
       aiFab: "AI 상담",
       aiFabAria: "AI 상담 열기",
@@ -2346,6 +2350,7 @@ body {
       guideAll: "All",
       guideMy: "★ My Fish",
       guideFresh: "Freshwater",
+      guideNative: "Korean Native",
       guideOrn: "Ornamental",
       guideMarine: "Saltwater",
       guideOther: "Other",
@@ -2364,7 +2369,7 @@ body {
       guideSecBasic: "Basics",
       guideCount: (s, d, m, b, tm) => `${s} species · ${d} diseases · ${m} meds · ${b} basics · ${tm} terms`,
       guideFound: (n) => `${n} found`,
-      guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo", termMeaning: "What it means", termAliases: "Also called", termRelated: "Related terms", termSee: "Related guide entries" },
+      guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", aka: "Also known as", endemicBadge: "Korean Endemic", legalBadge: "Legal status", careNotes: "Notes for keeping", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo", termMeaning: "What it means", termAliases: "Also called", termRelated: "Related terms", termSee: "Related guide entries" },
       guideCatL: { fresh: "Freshwater", orn: "Ornamental", marine: "Saltwater", other: "Other" },
       aiFab: "AI Chat",
       aiFabAria: "Open AI chat",
@@ -3357,7 +3362,8 @@ body {
   const GUIDE_TYPE_EMOJI = { disease: "🩺", med: "💊", basic: "📘", term: "📖" };
   const TERM_CAT_EMOJI = { basic: "📘", water: "💧", feed: "🍤", equip: "🛠️", health: "🩺", breed: "🐣" };
   const GUIDE_TYPE_ORDER = ["species", "disease", "med", "basic", "term"];
-  const GUIDE_FILTERS = ["all", "my", "fresh", "orn", "marine", "other", "disease", "med", "basic", "term"];
+  const GUIDE_FILTERS = ["all", "my", "fresh", "native", "orn", "marine", "other", "disease", "med", "basic", "term"];
+  const GUIDE_NATIVE_LABEL = { ko: "국내 담수어", en: "Korean Native" };
   const GUIDE_QUICK = ["백점", "익크", "냉짱", "합사", "초보", "소금욕", "해수", "치어"];
   let guideFilter = "all";
   let guideQuery = "";
@@ -3435,7 +3441,7 @@ body {
     for (const sp of GUIDE.species || []) {
       idx.push({
         type: "species", ref: sp, my: !!sp.my, cat: sp.cat,
-        hay: guideText([sp.name, sp.en, sp.sci, sp.aka, sp.tags, sp.level, sp.temp, sp.ph, sp.tank, sp.size, sp.feed, sp.food, sp.temper, sp.care, sp.tip, sp.distribution, sp.tankMates, sp.avoid, sp.commonDiseases, (sp.photos || []).map((p) => p.caption), sp.my ? "내 어항 내어항 my" : ""]).toLowerCase(),
+        hay: guideText([sp.name, sp.en, sp.sci, sp.aka, sp.tags, sp.level, sp.temp, sp.ph, sp.tank, sp.size, sp.feed, sp.food, sp.temper, sp.care, sp.tip, sp.distribution, sp.tankMates, sp.avoid, sp.commonDiseases, (sp.photos || []).map((p) => p.caption), sp.my ? "내 어항 내어항 my" : "", sp.domestic ? "국내 담수어 국내어 토종 민물고기 korean native" : "", sp.endemic ? "고유종 endemic" : "", sp.status, sp.careNotes]).toLowerCase(),
         nameHay: guideText([sp.name, sp.en, sp.sci, sp.aka]).toLowerCase()
       });
     }
@@ -3477,6 +3483,7 @@ body {
       case "all": return L.guideAll;
       case "my": return L.guideMy;
       case "fresh": return L.guideFresh;
+      case "native": return L.guideNative || GUIDE_NATIVE_LABEL[lang] || GUIDE_NATIVE_LABEL.ko;
       case "orn": return L.guideOrn;
       case "marine": return L.guideMarine;
       case "other": return L.guideOther;
@@ -3507,6 +3514,7 @@ body {
   function guideMatches(item) {
     const f = guideFilter;
     if (f === "my") { if (item.type !== "species" || !item.my) return false; }
+    else if (f === "native") { if (item.type !== "species" || !item.ref.domestic) return false; }
     else if (f === "fresh" || f === "orn" || f === "marine" || f === "other") {
       if (item.type !== "species" || item.cat !== f) return false;
     }
@@ -3538,9 +3546,11 @@ body {
     const r = item.ref;
     if (item.type === "species") {
       const catL = L.guideCatL[r.cat] || L.guideOther;
+      const domL = r.domestic ? (L.guideNative || GUIDE_NATIVE_LABEL[lang]) : "";
       const subs = [r.en, r.size].filter(Boolean).join(" · ");
-      const tags = [catL, r.level, r.temp].filter(Boolean).slice(0, 3);
+      const tags = [domL || catL, r.level, r.temp].filter(Boolean).slice(0, 3);
       const pCnt = (r.photos || []).length;
+      const stTags = (r.status || []).map((s) => `<span class="guide-tag guide-tag-status">${guideEsc((/교란/.test(s) ? "⚠️ " : /멸종위기|천연기념물/.test(s) ? "🛡️ " : "") + s)}</span>`).join("");
       const thumbHtml = r.image
         ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async"></span>`
         : `<span class="guide-item-emoji" aria-hidden="true">${GUIDE_CAT_EMOJI[r.cat] || "🐟"}</span>`;
@@ -3549,7 +3559,7 @@ body {
         + thumbHtml
         + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}${r.my ? `<span class="guide-star">★ ${guideEsc(L.guideL.myBadge)}</span>` : ""}</span>`
         + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
-        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${pCountTag}</span></span></button>`;
+        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${pCountTag}${stTags}</span></span></button>`;
     }
     if (item.type === "disease") {
       const tags = ["🩺", ...(r.tags || [])].slice(0, 3);
@@ -3687,9 +3697,12 @@ body {
       emoji = GUIDE_CAT_EMOJI[r.cat] || "🐟";
       const catL = L.guideCatL[r.cat] || L.guideOther;
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(catL)}</span>`
+        + (r.domestic ? `<span class="guide-d-badge">🇰🇷 ${guideEsc(L.guideNative || GUIDE_NATIVE_LABEL[lang])}</span>` : "")
+        + (r.endemic ? `<span class="guide-d-badge">${guideEsc(L.guideL.endemicBadge)}</span>` : "")
         + (r.my ? `<span class="guide-d-badge star">★ ${guideEsc(L.guideL.myBadge)}</span>` : "")
         + `<span class="guide-d-badge">${guideEsc(L.guideL.level)} · ${guideEsc(r.level)}</span>`
         + (r.sci ? `<span class="guide-d-badge">${guideEsc(r.sci)}</span>` : "")
+        + (r.status || []).map((s) => `<span class="guide-d-badge status">${guideEsc((/교란/.test(s) ? "⚠️ " : /멸종위기|천연기념물/.test(s) ? "🛡️ " : "") + s)}</span>`).join("")
         + `</div>`;
       guideGalleryPhotos = (r.photos || []).slice();
       if (guideGalleryIdx >= guideGalleryPhotos.length) guideGalleryIdx = 0;
@@ -3701,6 +3714,9 @@ body {
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size)}</div></div>`
         + (r.distribution ? `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(L.guideL.dist)}</div><div class="guide-profile-val">${guideEsc(r.distribution)}</div></div>` : "")
         + `</div>`;
+      if ((r.aka || []).length) {
+        html += sec(L.guideL.aka, `<div class="guide-chip-links">${r.aka.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
+      }
       html += sec(L.guideL.feed, p(r.feed));
       html += sec(L.guideL.food, `<div class="guide-chip-links">${(r.food || []).map((f) => `<span class="guide-d-badge">${guideEsc(f)}</span>`).join("")}</div>`);
       html += sec(L.guideL.temper, p(r.temper));
@@ -3725,6 +3741,10 @@ body {
         html += sec(L.guideL.avoid, `<div class="guide-avoid-list">${avHtml}</div>`);
       }
       html += sec(L.guideL.care, p(r.care));
+      if (r.careNotes) {
+        const legal = (r.status || []).some((s) => /교란|멸종위기|천연기념물/.test(s));
+        html += sec(L.guideL.careNotes, `<div class="guide-tip-box${legal ? " guide-legal-box" : ""}">${guideEsc(r.careNotes)}</div>`);
+      }
       if (r.tip) html += `<div class="guide-tip-box"><b>💡 ${guideEsc(L.guideL.tip)}</b><br>${guideEsc(r.tip)}</div>`;
       const cdList = (r.commonDiseases || []).map((x) => ({ d: guideFind("disease", x.id), note: x.note })).filter((x) => x.d);
       if (cdList.length) {
