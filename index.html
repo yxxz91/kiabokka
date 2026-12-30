@@ -730,10 +730,14 @@ body {
 .entry-photo {
   display: block;
   margin-top: 10px;
+  align-self: flex-start;
+  width: auto;
+  height: auto;
   max-width: 100%;
-  max-height: 170px;
+  max-height: 240px;
   border-radius: 12px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #0a5265;
   cursor: zoom-in;
   border: 1px solid var(--border-subtle);
 }
@@ -781,7 +785,8 @@ body {
 .entry-photo-sm {
   width: 100%;
   aspect-ratio: 1 / 1;
-  object-fit: cover;
+  object-fit: contain;
+  background: #0a5265;
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
   cursor: zoom-in;
