@@ -9005,11 +9005,14 @@ body {
       lines.push({ kind: "bad", text: T.lineMixed(a.name, waL, b.name, wbL) });
     } else {
       const aAv = compatAvoidReason(a, b), bAv = compatAvoidReason(b, a);
-      if (aAv || bAv) {
+      const hasAvoid = !!(aAv || bAv);
+      if (hasAvoid) {
         level = "bad"; kind = "avoid";
         if (aAv) lines.push({ kind: "bad", text: T.lineAvoid(a.name, b.name, aAv) });
         if (bAv) lines.push({ kind: "bad", text: T.lineAvoid(b.name, a.name, bAv) });
       }
+      // 피해야 할 조합이면 수온·pH 공통 구간 문구는 생략(사유와 서로 엇갈려 보이지 않게)
+      if (!hasAvoid) {
       const ta = compatRange(a.temp, "temp"), tb = compatRange(b.temp, "temp");
       if (ta && tb) {
         const lo = Math.max(ta[0], tb[0]), hi = Math.min(ta[1], tb[1]);
@@ -9033,6 +9036,7 @@ body {
         const mate = compatIsMate(a, b) || compatIsMate(b, a);
         if (mate) lines.push({ kind: "good", text: T.lineMate });
         else { level = "caution"; if (!kind) kind = "neutral"; lines.push({ kind: "warn", text: T.lineNeutral }); }
+      }
       }
     }
     let badge;
