@@ -513,6 +513,22 @@ body {
   margin-bottom: 12px;
 }
 
+.day-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.day-nav-group .card-title {
+  white-space: nowrap;
+}
+.day-arrow {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+}
+#dayPanel { touch-action: pan-y; }
+
 .card-title {
   margin: 0;
   font-family: "Jua", "Pretendard", sans-serif;
@@ -1405,9 +1421,17 @@ body {
           <div class="legend" id="legendRow"></div>
         </div>
 
-        <div class="glass-card">
+        <div class="glass-card" id="dayPanel">
           <div class="card-head">
-            <h2 class="card-title" id="selectedDateTitle">오늘 기록</h2>
+            <div class="day-nav-group">
+              <button type="button" class="circle-btn day-arrow" id="btnPrevDay" aria-label="이전 날">
+                <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+              </button>
+              <h2 class="card-title" id="selectedDateTitle">오늘 기록</h2>
+              <button type="button" class="circle-btn day-arrow" id="btnNextDay" aria-label="다음 날">
+                <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+              </button>
+            </div>
             <button type="button" class="circle-btn" id="btnAddOnSelected">+ 추가</button>
           </div>
           <div class="entry-list" id="dayEntryList"></div>
@@ -2854,6 +2878,40 @@ body {
     viewYear = y; viewMonth = m; selectedDate = today; renderAll();
   });
   document.getElementById("btnAddOnSelected").addEventListener("click", () => openSheet(null));
+
+  function shiftSelectedDay(delta) {
+    const [y, m, d] = selectedDate.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + delta);
+    selectedDate = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+    viewYear = dt.getFullYear();
+    viewMonth = dt.getMonth() + 1;
+    confirmDeleteId = null;
+    renderAll();
+  }
+  document.getElementById("btnPrevDay").addEventListener("click", () => shiftSelectedDay(-1));
+  document.getElementById("btnNextDay").addEventListener("click", () => shiftSelectedDay(1));
+
+  (function bindDaySwipe() {
+    const panel = document.getElementById("dayPanel");
+    let sx = 0, sy = 0, tracking = false;
+    panel.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    panel.addEventListener("touchend", (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      if (Math.abs(dx) < 60) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      shiftSelectedDay(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    panel.addEventListener("touchcancel", () => { tracking = false; }, { passive: true });
+  })();
   document.getElementById("fabAdd").addEventListener("click", () => openSheet(null));
   document.getElementById("btnQuickAddRow").addEventListener("click", () => {
     if (quickDraft.length >= 6) { showToast("버튼은 6개까지 넣을 수 있어요"); return; }
