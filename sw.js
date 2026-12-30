@@ -1,4 +1,8 @@
-const CACHE_NAME = "kiabokka-pwa-v47";
+const CACHE_NAME = "kiabokka-pwa-v48";
+// v48: 어종 스프라이트 261장은 절대 ASSETS(프리캐시)에 넣지 않습니다.
+// 기본 어항에 들어 있는 2장(guppy·greenpuffer)만 프리캐시하고, 나머지는 아래 fetch 핸들러가
+// 첫 요청 때 런타임 캐시에 저장(cache-first)합니다. → 설치 시 다운로드 가볍게 유지
+const SPRITE_PATH = "/images/tank-sprites/";
 const ASSETS = [
   "./",
   "./index.html",
@@ -46,6 +50,25 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("manifest.webmanifest") ||
     url.pathname.endsWith("index.html") ||
     url.pathname === "/";
+
+  // v48: 어종 스프라이트 — 캐시 우선(cache-first) + 첫 요청 시 런타임 캐시 저장
+  if (url.origin === self.location.origin && url.pathname.indexOf(SPRITE_PATH) !== -1) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(req, { ignoreSearch: true }).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((res) => {
+            if (res && res.status === 200) {
+              const copy = res.clone();
+              cache.put(req, copy);
+            }
+            return res;
+          });
+        })
+      )
+    );
+    return;
+  }
 
   if (netFirst) {
     event.respondWith(

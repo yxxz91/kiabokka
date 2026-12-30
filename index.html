@@ -5479,8 +5479,43 @@ body {
   const TANK_MAX = 15;
   const TANK_DEFAULT = ["greenpuffer", "guppy"];
   // 실제 그림 스프라이트가 있는 어종 → images/tank-sprites/{id}.png 를 불러옵니다.
-  // 새 그림을 추가할 때: PNG를 images/tank-sprites/에 넣고, 여기 한 줄 + sw.js ASSETS 한 줄만 추가!
-  const TANK_SPRITES = new Set(["guppy", "greenpuffer"]);
+  // v48: 전 어종 일러스트 261종(도감 262종 중 크레스티드 게코 루미 제외) — 256×256 투명 PNG
+  // 새 그림을 추가할 때: PNG를 images/tank-sprites/에 넣고 여기 id만 추가하세요. 스프라이트는 sw.js 런타임 캐시로 받아서 ASSETS에 넣지 않습니다.
+  const TANK_SPRITES = new Set([
+    "albinocory", "allangnuchi", "amano", "ancistrus", "anemone", "angelfish", "apisto", "applesnail",
+    "arowana", "azuredamsel", "baemjangeo", "balloonmolly", "banggai", "beodeulchi", "beodeulgae", "beodeulmaechi",
+    "betta", "beullugil", "bichir", "bicolorblenny", "bicolordottyback", "bingeo", "blackaxilchromis", "blackneon",
+    "blackphantom", "blackwidow", "bleedingheart", "blenny", "bloodparrot", "bluedevil", "bluetang", "bronzecory",
+    "buanjonggae", "bungeo", "cardinal", "chambungeo", "chamdukjeonggae", "chamgalgyeoni", "chamjonggae", "chamjunggogi",
+    "chammaja", "chammolgae", "chamswiri", "cherrybarb", "cherryshrimp", "chromis", "cleanershrimp", "cleanerwrasse",
+    "clownfish", "clownloach", "clownpleco", "clowntrigger", "comet", "congo", "copperband", "coralbeauty",
+    "cory", "corypanda", "daehwangeo", "daenonggaengi", "daeryukjonggae", "daeryuksongsari", "desjardinitang", "deureongheori",
+    "diamondgoby", "discus", "doenggyeongmochi", "dolgogi", "dolsangeo", "dongbeodeulgae", "dongjagae", "dongsari",
+    "dujulmangduk", "dukjeonggae", "dwarfgourami", "dwarfpuffer", "ember", "emperor", "endler", "engineergoby",
+    "eollukdongsari", "eolluksaekomikkuri", "eoreumchi", "euneo", "fantailgoldfish", "filefish", "firefish", "flameangel",
+    "flamehawkfish", "flowerhorn", "foxface", "gaksibungeo", "galaxyrasbora", "galgyeoni", "galmunmangduk", "gamdolgogi",
+    "gamulchi", "ganeundolgogi", "gangjunchi", "gasigogi", "gasinapjiri", "gasungeo", "geomjeongmangduk", "geumgangmochi",
+    "ginmolgae", "gireumjonggae", "glowlight", "goldfish", "gondeulmaegi", "greenneon", "greenpuffer", "guppy",
+    "halfbeak", "handukjeonggae", "harlequin", "heniochus", "hermit", "hillstreamloach", "honeygourami", "hongsongeo",
+    "hornnerite", "huinjulnapjulgae", "huinsumaja", "hwangbok", "hwangeo", "hyangeo", "ingeo", "jagasari",
+    "jankasigogi", "jeomjuljonggae", "jomgugulchi", "jomsusuchi", "jonggae", "julnapjaru", "kalnapjaru", "keunipbaeseu",
+    "keunkasigogi", "kissinggourami", "kkeokjeogi", "kkeokji", "kkeuri", "kkotchidongjagae", "kkuguri", "kkuukjeogu",
+    "koi", "kuhlioach", "lemon", "lionfish", "lyretailanthias", "maegi", "mandarin", "maroonclown",
+    "melanuruswrasse", "mickeyplaty", "midasblenny", "mihoujonggae", "mikkuraji", "mikkuri", "minmulgeomjeongmangduk", "mireo",
+    "miyugi", "mochimangduk", "molgae", "molly", "moraejusa", "moraemuji", "mujigaesongeo", "munjeolmangduk",
+    "mutaejangeo", "nambangdongsari", "napjaru", "napjiri", "napjulgae", "neocaridina", "neonbluegoby", "neonrainbow",
+    "neontetra", "nerite", "nongeo", "nuchi", "nunbulgae", "nundongjagae", "onespotfoxface", "oranda",
+    "oscar", "otocinclus", "pajama", "parrot", "pearlgourami", "pearlscale", "penguin", "pepperedcory",
+    "peppermint", "perculaclown", "pirami", "platy", "pleco", "powderbluetang", "pristella", "purpledottyback",
+    "purplefirefish", "purpletang", "pygmycory", "ram", "ranchu", "rosybarb", "royalgramma", "rummynose",
+    "ryukin", "saekomikkuri", "sailfintang", "sajica", "salchi", "sancheon-eo", "sapphiredamsel", "sarugi",
+    "scopastang", "seahorse", "severum", "siamalgaeater", "silverdollar", "silvertip", "sixline", "sleepergoby",
+    "songsari", "spottedmandarin", "ssalmikkuri", "sseugari", "starryblenny", "sterbaicory", "sungeo", "susumikkuri",
+    "swiri", "swordtail", "tailspotblenny", "threespot", "tigerbarb", "tominitang", "triangleplaty", "trilineatuscory",
+    "tteokbungeo", "tunggari", "tungsari", "turbo", "valentini", "waemolgae", "watchman", "waxplaty",
+    "whitecloud", "whiteskirt", "yare", "yellowcoriswrasse", "yellowlab", "yellowtaildamsel", "yellowtang", "yeolmogeo",
+    "yeoneo", "yeonjunmochi", "yoyoloach", "zebradanio", "zebrambuna"
+  ]);
 
   const TANK_SPECIES = {};
   for (const sp of (GUIDE.species || [])) TANK_SPECIES[sp.id] = sp;
