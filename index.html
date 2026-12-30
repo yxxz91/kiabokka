@@ -452,6 +452,45 @@ body {
   object-fit: contain;
   background: transparent;
   display: block;
+  transform-origin: center center;
+  transition: transform 0.16s ease;
+  touch-action: none;
+}
+.photo-viewer-img.zoomed { cursor: grab; }
+.photo-viewer-img.dragging { cursor: grabbing; transition: none; }
+.photo-viewer-zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 3;
+}
+.photo-viewer-zoom button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(3, 24, 31, 0.74);
+  color: #fff;
+  border-radius: 10px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.photo-viewer-zoom button:active { transform: scale(0.94); }
+.photo-viewer-zoom-reset { min-width: 56px; font-size: 12.5px; }
+@media (min-width: 820px) {
+  .photo-viewer-card { max-width: 760px; }
+  .photo-viewer-stage { height: 58vh; }
 }
 .photo-viewer-arrow {
   appearance: none;
@@ -1562,6 +1601,11 @@ body {
     <div class="photo-viewer-card" role="dialog" aria-modal="true" aria-labelledby="photoViewerDate">
       <div class="photo-viewer-stage">
         <img class="photo-viewer-img" id="photoViewerImg" alt="">
+        <div class="photo-viewer-zoom" id="photoZoomBar">
+          <button type="button" id="photoZoomOut" aria-label="축소">−</button>
+          <button type="button" class="photo-viewer-zoom-reset" id="photoZoomReset" aria-label="원래 크기">100%</button>
+          <button type="button" id="photoZoomIn" aria-label="확대">＋</button>
+        </div>
       </div>
       <div class="photo-viewer-nav" id="photoViewerNav" hidden>
         <button type="button" class="photo-viewer-arrow" id="photoViewerPrev" aria-label="이전 사진">◀ 이전</button>
@@ -2573,6 +2617,34 @@ body {
 
   let viewerList = [];
   let viewerPos = 0;
+  let viewerZoom = 1, viewerPanX = 0, viewerPanY = 0;
+
+  function applyViewerZoom() {
+    const img = document.getElementById("photoViewerImg");
+    if (!img) return;
+    img.style.transform = `translate(${viewerPanX}px, ${viewerPanY}px) scale(${viewerZoom})`;
+    img.classList.toggle("zoomed", viewerZoom > 1);
+    const reset = document.getElementById("photoZoomReset");
+    if (reset) reset.textContent = `${Math.round(viewerZoom * 100)}%`;
+  }
+  function clampViewerPan() {
+    const stage = document.querySelector(".photo-viewer-stage");
+    if (!stage) return;
+    if (viewerZoom <= 1) { viewerPanX = 0; viewerPanY = 0; return; }
+    const maxX = (stage.clientWidth * (viewerZoom - 1)) / 2;
+    const maxY = (stage.clientHeight * (viewerZoom - 1)) / 2;
+    viewerPanX = Math.max(-maxX, Math.min(maxX, viewerPanX));
+    viewerPanY = Math.max(-maxY, Math.min(maxY, viewerPanY));
+  }
+  function setViewerZoom(next) {
+    viewerZoom = Math.max(1, Math.min(4, Math.round(next * 100) / 100));
+    clampViewerPan();
+    applyViewerZoom();
+  }
+  function resetViewerZoom() {
+    viewerZoom = 1; viewerPanX = 0; viewerPanY = 0;
+    applyViewerZoom();
+  }
 
   function renderViewerItem() {
     if (!viewerList.length) { closePhotoViewer(); return; }
@@ -2584,6 +2656,7 @@ body {
     const photos = parsePhotos(rec);
     document.getElementById("photoViewerImg").src = photos[item.idx] || photos[0] || "";
     document.getElementById("photoViewerImg").alt = rec.text || "";
+    resetViewerZoom();
     const nav = document.getElementById("photoViewerNav");
     const multi = viewerList.length > 1;
     nav.hidden = !multi;
@@ -2938,11 +3011,49 @@ body {
   document.getElementById("photoViewerPrev").addEventListener("click", () => { viewerPos--; renderViewerItem(); });
   document.getElementById("photoViewerNext").addEventListener("click", () => { viewerPos++; renderViewerItem(); });
   document.getElementById("photoViewer").addEventListener("click", (e) => { if (e.target.id === "photoViewer") closePhotoViewer(); });
+
+  (function bindPhotoZoom() {
+    const img = document.getElementById("photoViewerImg");
+    const stage = img.parentElement;
+    document.getElementById("photoZoomIn").addEventListener("click", (e) => { e.stopPropagation(); setViewerZoom(viewerZoom + 0.5); });
+    document.getElementById("photoZoomOut").addEventListener("click", (e) => { e.stopPropagation(); setViewerZoom(viewerZoom - 0.5); });
+    document.getElementById("photoZoomReset").addEventListener("click", (e) => { e.stopPropagation(); setViewerZoom(1); });
+    stage.addEventListener("wheel", (e) => {
+      if (document.getElementById("photoViewer").hidden) return;
+      e.preventDefault();
+      setViewerZoom(viewerZoom + (e.deltaY < 0 ? 0.25 : -0.25));
+    }, { passive: false });
+    img.addEventListener("dblclick", () => setViewerZoom(viewerZoom > 1 ? 1 : 2));
+    let drag = false, sx = 0, sy = 0, bx = 0, by = 0;
+    img.addEventListener("pointerdown", (e) => {
+      if (viewerZoom <= 1) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      drag = true; sx = e.clientX; sy = e.clientY; bx = viewerPanX; by = viewerPanY;
+      img.classList.add("dragging");
+      try { img.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    img.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      viewerPanX = bx + (e.clientX - sx);
+      viewerPanY = by + (e.clientY - sy);
+      clampViewerPan();
+      applyViewerZoom();
+    });
+    const endDrag = (e) => {
+      if (!drag) return;
+      drag = false;
+      img.classList.remove("dragging");
+      try { img.releasePointerCapture(e.pointerId); } catch (err) {}
+    };
+    img.addEventListener("pointerup", endDrag);
+    img.addEventListener("pointercancel", endDrag);
+  })();
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("photoViewer").hidden) closePhotoViewer(); });
   (function () {
     const pv = document.getElementById("photoViewer");
     let sx = 0, sy = 0, tracking = false;
     pv.addEventListener("touchstart", (e) => {
+      if (viewerZoom > 1) { tracking = false; return; }
       if (!e.touches || e.touches.length !== 1) return;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
     }, { passive: true });
