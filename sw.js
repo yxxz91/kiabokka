@@ -1,4 +1,5 @@
-const CACHE_NAME = "kiabokka-pwa-v51";
+const CACHE_NAME = "kiabokka-pwa-v52";
+// v52: 도감 도구(합사 체크기·용량/환수량 계산기) 추가 — index.html 안에서만 동작(새 정적 자산 없음) → ASSETS 그대로.
 // v51: 수초 도감 105종(plants-data.js) 추가. 수초 사진(images/plants/)은 스프라이트처럼 런타임 캐시(cache-first).
 // v50: '우리 어항'(담은 물고기) Supabase 실시간 연동은 앱 index.html 안에서만 동작(새 정적 자산 없음) → ASSETS 그대로.
 //      AI 상담↔무러보까? 이름표 정중앙 정렬(CSS)도 index.html 안. 캐시 이름만 v50으로 올림.

@@ -82,6 +82,9 @@
 
   --shadow: 0 8px 22px rgba(6, 52, 66, 0.08);
   --radius: 20px;
+  --c-good: #1c8a5f;
+  --c-warn: #a86b00;
+  --c-bad: #c62f3d;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -118,6 +121,9 @@
     --c-note-bg: rgba(148, 163, 184, 0.17);
 
     --shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+    --c-good: #6fe0b0;
+    --c-warn: #ffd166;
+    --c-bad: #ff9aa2;
   }
 }
 
@@ -2423,6 +2429,137 @@ body {
   100% { transform: scale(1.9); opacity: 0; }
 }
 
+
+/* ===== v52: 도감 도구 — 🤝 합사 체크기 & 📏 어항 용량 · 환수량 계산기 ===== */
+.guide-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.guide-tool-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(135deg, var(--surface-soft), var(--surface-strong));
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.guide-tool-btn:hover { border-color: var(--accent); }
+.guide-tool-btn:active { transform: scale(0.985); }
+.guide-tool-emoji { font-size: 24px; line-height: 1; flex: 0 0 auto; }
+.guide-tool-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.guide-tool-name { font-size: 13.5px; font-weight: 800; line-height: 1.25; word-break: keep-all; }
+.guide-tool-sub { font-size: 10.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.3; word-break: keep-all; }
+@media (max-width: 380px) {
+  .guide-tool-name { font-size: 12px; }
+  .guide-tool-sub { font-size: 10px; }
+  .guide-tool-emoji { font-size: 20px; }
+  .guide-tool-btn { padding: 8px 9px; gap: 6px; }
+}
+
+/* 🤝 합사 체크기 */
+.compat-intro { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--ink-muted); word-break: keep-all; }
+.compat-top-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.compat-tank-btn {
+  appearance: none; flex: 1 1 180px; min-height: 42px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.compat-clear-btn {
+  appearance: none; min-height: 42px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink-muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.compat-search-bar { margin-bottom: 8px; }
+.compat-search-results {
+  max-height: 230px; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: 14px;
+  padding: 8px; margin-bottom: 10px; background: var(--surface-soft);
+}
+.compat-search-results[hidden] { display: none; }
+.compat-search-title { font-size: 11.5px; font-weight: 800; color: var(--accent-strong); margin: 4px 2px 5px; }
+.compat-search-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
+.compat-search-item {
+  appearance: none; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  text-align: left; width: 100%; min-height: 40px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink);
+  font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.compat-search-item:disabled { opacity: 0.45; cursor: default; }
+.compat-search-sub { font-size: 11px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+.compat-selected { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+.compat-chip { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); overflow: hidden; }
+.compat-chip-name { appearance: none; border: none; background: transparent; color: inherit; font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 6px 4px 6px 11px; cursor: pointer; }
+.compat-chip-x { appearance: none; border: none; background: transparent; color: var(--ink-muted); font-size: 12px; font-weight: 800; padding: 6px 9px 6px 6px; cursor: pointer; }
+.compat-empty { white-space: pre-line; }
+.compat-verdict { border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--border-subtle); background: var(--surface-soft); }
+.compat-verdict.good { border-color: var(--c-good); box-shadow: inset 4px 0 0 var(--c-good); }
+.compat-verdict.caution { border-color: var(--c-warn); box-shadow: inset 4px 0 0 var(--c-warn); }
+.compat-verdict.bad { border-color: var(--c-bad); box-shadow: inset 4px 0 0 var(--c-bad); }
+.compat-verdict-badge { font-size: 17px; font-weight: 800; line-height: 1.3; }
+.compat-verdict-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 3px; word-break: keep-all; }
+.compat-warn-box { border: 1px solid #e0b25c; background: #fff6e0; color: #6b3a00; border-radius: 12px; padding: 9px 11px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+.compat-tip { border: 1px dashed var(--c-good); background: rgba(60, 160, 110, 0.12); border-radius: 12px; padding: 9px 11px; margin-bottom: 10px; font-size: 12.5px; line-height: 1.5; word-break: keep-all; }
+.compat-section-title { font-size: 12.5px; font-weight: 800; color: var(--accent-strong); margin: 12px 0 6px; display: flex; align-items: center; gap: 5px; }
+.compat-section-title::before { content: ""; width: 4px; height: 12px; border-radius: 2px; background: var(--accent); display: inline-block; }
+.compat-pair { border: 1px solid var(--border-subtle); background: var(--surface-strong); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+.compat-pair.bad { border-color: var(--c-bad); }
+.compat-pair.caution { border-color: var(--c-warn); }
+.compat-pair-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+.compat-pair-names { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13.5px; font-weight: 800; }
+.compat-link { appearance: none; border: none; background: transparent; padding: 0; color: var(--accent-strong); font: inherit; font-weight: 800; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.compat-pair-badge { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border-subtle); white-space: nowrap; }
+.compat-pair-lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.compat-line { font-size: 12.5px; line-height: 1.45; color: var(--ink-muted); word-break: keep-all; }
+.compat-line.bad { color: var(--c-bad); font-weight: 700; }
+.compat-line.warn { color: var(--c-warn); font-weight: 700; }
+.compat-line.good { color: var(--c-good); font-weight: 700; }
+.compat-recs { display: flex; flex-wrap: wrap; gap: 6px; }
+.compat-rec-btn { appearance: none; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); border-radius: 999px; padding: 7px 12px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; min-height: 36px; }
+.compat-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin: 6px 0 0; word-break: keep-all; }
+
+/* 📏 어항 용량 · 환수량 계산기 */
+.calc-sec { margin-bottom: 10px; }
+.calc-label { font-size: 12px; font-weight: 800; color: var(--ink-muted); margin-bottom: 6px; }
+.calc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.calc-preset { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 6px 11px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 34px; }
+.calc-preset.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.calc-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+.calc-field { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); min-width: 0; }
+.calc-field .field-input { padding: 8px 8px; font-size: 15px; font-weight: 800; text-align: center; min-height: 42px; }
+.calc-row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; align-items: end; margin-bottom: 8px; }
+.calc-check { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--ink); background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 6px 8px; min-height: 42px; cursor: pointer; }
+.calc-check input[type="checkbox"] { width: 16px; height: 16px; flex: 0 0 auto; accent-color: var(--accent); }
+.calc-pct-input { width: 46px; min-height: 30px !important; padding: 3px 4px !important; font-size: 13px !important; text-align: center; }
+.calc-inner-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin: 0 0 10px; word-break: keep-all; }
+.calc-invalid { border: 1px solid var(--c-bad); color: var(--c-bad); background: var(--surface-soft); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+.calc-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.calc-res-card { border-radius: 16px; padding: 11px 12px; background: var(--surface-soft); border: 1px solid var(--border-subtle); min-width: 0; }
+.calc-res-card.accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.calc-res-label { font-size: 11.5px; font-weight: 700; opacity: 0.9; word-break: keep-all; }
+.calc-res-val { font-size: 26px; font-weight: 800; line-height: 1.15; margin-top: 2px; }
+.calc-res-unit { font-size: 14px; font-weight: 700; margin-left: 3px; }
+.calc-res-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.calc-res-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface-strong); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 9px 11px; font-size: 13px; }
+.calc-res-k { color: var(--ink-muted); font-weight: 700; word-break: keep-all; }
+.calc-res-v { font-weight: 800; text-align: right; word-break: keep-all; }
+.calc-res-sub { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink-muted); margin-top: 2px; }
+.calc-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin: 0 0 6px; word-break: keep-all; }
+@media (max-width: 380px) {
+  .calc-res-val { font-size: 22px; }
+  .calc-row2 { grid-template-columns: minmax(0, 1fr); }
+}
+
 </style>
 </head>
 <body>
@@ -2708,6 +2845,24 @@ body {
           <span class="card-note" id="guideCountNote"></span>
         </div>
 
+        <!-- v52: 도감 도구 — 🤝 합사 체크기 · 📏 어항 용량 · 환수량 계산기 -->
+        <div class="guide-tools" id="guideTools">
+          <button type="button" class="guide-tool-btn" id="btnOpenCompat" title="🤝 합사 체크기">
+            <span class="guide-tool-emoji" aria-hidden="true">🤝</span>
+            <span class="guide-tool-text">
+              <span class="guide-tool-name" id="lblToolCompat">합사 체크기</span>
+              <span class="guide-tool-sub" id="lblToolCompatSub">같이 키워도 될까?</span>
+            </span>
+          </button>
+          <button type="button" class="guide-tool-btn" id="btnOpenCalc" title="📏 용량 · 환수량 계산기">
+            <span class="guide-tool-emoji" aria-hidden="true">📏</span>
+            <span class="guide-tool-text">
+              <span class="guide-tool-name" id="lblToolCalc">용량 · 환수량 계산기</span>
+              <span class="guide-tool-sub" id="lblToolCalcSub">L · 환수 · 히터 · 여과기</span>
+            </span>
+          </button>
+        </div>
+
         <div class="search-bar">
           <input type="search" class="search-input" id="guideSearch" placeholder="어종·증상·약품·먹이·용어 검색 (예: 구피, 백점, 익크, 냉짱, 물잡이)" autocomplete="off">
           <button type="button" class="circle-btn" id="btnGuideClear">지우기</button>
@@ -2947,6 +3102,70 @@ body {
       <div class="form-sec" id="quickEditRows"></div>
       <button type="button" class="outline-btn" id="btnQuickAddRow" style="width:100%;min-height:44px;margin-bottom:8px;">+ 버튼 추가</button>
       <button type="button" class="primary-btn" id="btnQuickSave">저장하기</button>
+    </div>
+  </div>
+
+  <!-- v52: 🤝 합사 체크기 시트 -->
+  <div class="sheet-backdrop" id="compatBackdrop" hidden>
+    <div class="sheet guide-sheet compat-sheet" role="dialog" aria-modal="true" aria-labelledby="compatTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="compatTitle">🤝 합사 체크기</h2>
+        <button type="button" class="circle-btn" id="btnCloseCompat" aria-label="닫기">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <p class="compat-intro" id="compatIntro">같이 키우고 싶은 친구를 2~15종 담아 보세요. 도감 데이터로 수온·pH·성격·합사 정보를 바로 비교해 드려요.</p>
+      <div class="compat-top-actions">
+        <button type="button" class="compat-tank-btn" id="btnCompatLoadTank">★ 내 어항 친구들 불러오기</button>
+        <button type="button" class="compat-clear-btn" id="btnCompatClear">전체 비우기</button>
+      </div>
+      <div class="search-bar compat-search-bar">
+        <input type="search" class="search-input" id="compatSearch" placeholder="어종·수초 검색해서 담기 (예: 구피, 네온테트라)" autocomplete="off">
+        <button type="button" class="circle-btn" id="btnCompatSearchClear">지우기</button>
+      </div>
+      <div class="compat-search-results" id="compatSearchResults" hidden></div>
+      <div class="compat-selected" id="compatSelected"></div>
+      <div id="compatResult"></div>
+    </div>
+  </div>
+
+  <!-- v52: 📏 어항 용량 · 환수량 계산기 시트 -->
+  <div class="sheet-backdrop" id="calcBackdrop" hidden>
+    <div class="sheet guide-sheet calc-sheet" role="dialog" aria-modal="true" aria-labelledby="calcTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="calcTitle">📏 어항 용량 · 환수량 계산기</h2>
+        <button type="button" class="circle-btn" id="btnCloseCalc" aria-label="닫기">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="calc-sec">
+        <div class="calc-label" id="lblCalcPresets">빠른 규격</div>
+        <div class="calc-presets" id="calcPresets">
+          <button type="button" class="calc-preset" data-cpreset="cube30">큐브 30</button>
+          <button type="button" class="calc-preset" data-cpreset="jar1">1자(표준)</button>
+          <button type="button" class="calc-preset" data-cpreset="jaban45">자반(45)</button>
+          <button type="button" class="calc-preset" data-cpreset="jar2">2자(표준)</button>
+          <button type="button" class="calc-preset" data-cpreset="jar2wide">2자 광폭</button>
+          <button type="button" class="calc-preset" data-cpreset="jar3">3자(표준)</button>
+          <button type="button" class="calc-preset" data-cpreset="jar4">4자(표준)</button>
+        </div>
+      </div>
+      <div class="calc-inputs">
+        <label class="calc-field" for="calcW"><span id="lblCalcW">가로 (W)</span><input type="number" class="field-input" id="calcW" inputmode="decimal" min="1" max="1000" step="0.1" value="60"></label>
+        <label class="calc-field" for="calcD"><span id="lblCalcD">세로 (D)</span><input type="number" class="field-input" id="calcD" inputmode="decimal" min="1" max="1000" step="0.1" value="30"></label>
+        <label class="calc-field" for="calcH"><span id="lblCalcH">높이 (H)</span><input type="number" class="field-input" id="calcH" inputmode="decimal" min="1" max="1000" step="0.1" value="36"></label>
+      </div>
+      <div class="calc-row2">
+        <label class="calc-field" for="calcGlass"><span id="lblCalcGlass">유리 두께 (cm)</span><input type="number" class="field-input" id="calcGlass" inputmode="decimal" min="0" max="5" step="0.1" value="0.5"></label>
+        <label class="calc-check" for="calcDeduct">
+          <input type="checkbox" id="calcDeduct" checked>
+          <span id="lblCalcDeduct">바닥재·장식 빼기</span>
+          <input type="number" class="field-input calc-pct-input" id="calcDeductPct" inputmode="numeric" min="0" max="40" step="1" value="10" aria-label="차감 비율">
+          <span id="lblCalcDeductUnit">%</span>
+        </label>
+      </div>
+      <p class="calc-inner-note" id="calcInnerNote"></p>
+      <div class="calc-result" id="calcResult"></div>
     </div>
   </div>
 
@@ -3972,6 +4191,7 @@ body {
       .map((c) => `<span class="legend-item"><span class="dot ${c}"></span>${L.cats[c]}</span>`)
       .join("");
     if (typeof tankApplyStrings === "function") tankApplyStrings();
+    if (typeof toolsApplyLang === "function") toolsApplyLang();
   }
 
   function parsePhotos(rec) {
@@ -8519,8 +8739,729 @@ body {
   }
 
 
+  // ===== v52: 도감 도구 — 🤝 합사 체크기 & 📏 어항 용량 · 환수량 계산기 =====
+  const COMPAT_MAX = 15;
+  const COMPAT_KEY = "kiabokka_compat_v1";
+  const CALC_KEY = "kiabokka_calc_v1";
+  const COMPAT_SPECIES = (GUIDE.species || []);
+  const COMPAT_PLANTS = PLANTS || [];
+  const COMPAT_SPECIES_BY_ID = {};
+  COMPAT_SPECIES.forEach((s) => { COMPAT_SPECIES_BY_ID[s.id] = s; });
+  const COMPAT_PLANT_NIBBLE = {};
+  COMPAT_PLANTS.forEach((p) => { (p.avoidFish || []).forEach((id) => { COMPAT_PLANT_NIBBLE[id] = (COMPAT_PLANT_NIBBLE[id] || 0) + 1; }); });
+
+  const CALC_PRESETS = [
+    { id: "cube30", w: 30, d: 30, h: 30, ko: "큐브 30", en: "Cube 30" },
+    { id: "jar1", w: 35, d: 22, h: 26, ko: "1자(표준)", en: "1-ja (35)" },
+    { id: "jaban45", w: 45, d: 30, h: 30, ko: "자반(45)", en: "Jaban (45)" },
+    { id: "jar2", w: 60, d: 30, h: 36, ko: "2자(표준)", en: "2-ja (60)" },
+    { id: "jar2wide", w: 60, d: 45, h: 45, ko: "2자 광폭", en: "2-ja wide" },
+    { id: "jar3", w: 90, d: 45, h: 45, ko: "3자(표준)", en: "3-ja (90)" },
+    { id: "jar4", w: 120, d: 45, h: 45, ko: "4자(표준)", en: "4-ja (120)" }
+  ];
+  const CALC_HEATERS = [25, 50, 100, 150, 200, 300, 500];
+
+  const TOOLS_TXT = {
+    ko: {
+      toolCompatName: "합사 체크기",
+      toolCompatSub: "같이 키워도 될까?",
+      toolCalcName: "용량 · 환수량 계산기",
+      toolCalcSub: "L · 환수 · 히터 · 여과기",
+      compatTitle: "🤝 합사 체크기",
+      calcTitle: "📏 어항 용량 · 환수량 계산기",
+      close: "닫기",
+      compatIntro: "같이 키우고 싶은 친구를 2~15종 담아 보세요. 도감 데이터로 수온·pH·성격·합사 정보를 바로 비교해 드려요.",
+      loadTank: "★ 내 어항 친구들 불러오기",
+      clearAll: "전체 비우기",
+      compatSearchPlaceholder: "어종·수초 검색해서 담기 (예: 구피, 네온테트라)",
+      clear: "지우기",
+      fishGroup: "🐟 어종",
+      plantGroup: "🌿 수초",
+      alreadyAdded: "담김",
+      noSearchResults: "검색 결과가 없어요.",
+      selectedEmpty: "아직 담은 친구가 없어요.\n위에서 검색해 담거나 ★ 내 어항 친구들 불러오기를 눌러 보세요.",
+      oneMore: "한 종 더 담으면 합사 궁합을 비교해 드려요!",
+      maxAlert: "합사 체크는 최대 15종까지 담을 수 있어요",
+      tankEmpty: "우리 어항이 비어 있어요. 도감에서 먼저 담아 주세요 🐠",
+      tankLoaded: (n) => `★ 우리 어항 친구 ${n}종을 담았어요`,
+      removeAria: (n) => `${n} 빼기`,
+      verdictGood: "🟢 잘 맞아요",
+      verdictCaution: "🟡 주의가 필요해요",
+      verdictBad: "🔴 피하는 게 좋아요",
+      verdictGoodSub: "모든 쌍이 충돌 없이 잘 어울려요.",
+      verdictCautionSub: "수온·pH 차이 또는 확인할 점이 있어요.",
+      verdictBadSub: "같이 키우기 어려운 조합이 들어 있어요.",
+      verdictBadStatusSub: "법정보호종·생태계교란 생물이 포함돼 있어요.",
+      pairSection: "쌍별 비교",
+      recsSection: "💡 이런 친구는 어때요?",
+      recsNote: "고른 친구들과 충돌하지 않는 어종을 도감에서 골라 봤어요. 눌러서 바로 담을 수 있어요.",
+      mixNote: "여러 어항에 나눠 키우는 친구가 섞여 있을 수 있어요. 같은 어항 친구만 남기려면 ✕로 빼 주세요.",
+      nibbleCount: (n, total) => `수초 도감 ${total}종 중 ${n}종이 뜯기·파헤침 주의`,
+      plantTipTitle: "수초 뜯기 주의 어종 포함",
+      legalWarn: (n, st) => `🛡️ ${n} — ${st} · 사육 부적합(법정보호종)`,
+      invasiveWarn: (n, st) => `⚠️ ${n} — ${st} · 생태계교란 생물 (유입·방사 금지)`,
+      watchWarn: (n, st) => `👀 ${n} — ${st}`,
+      badgeAvoid: "🔴 피하세요",
+      badgeMixed: "🔴 불가 (담수·해수 혼합)",
+      badgeOtherMix: "🔴 불가 (어류·파충류)",
+      badgeTemp: "🔴 수온 불일치",
+      badgePh: "🟡 pH 차이 주의",
+      badgeMate: "🟢 궁합 좋아요",
+      badgeNeutral: "🟡 주의 · 추천 합사 아님",
+      badgePlantGood: "🟢 어울리는 수초",
+      badgePlantNibble: "🟡 수초를 뜯거나 파헤쳐요",
+      badgePlantNeutral: "⚪ 특별한 주의 없음",
+      lineOtherMix: "어류와 파충류는 사는 환경이 달라 함께 키울 수 없어요.",
+      lineMixed: (a, wa, b, wb) => `${a}(${wa})와 ${b}(${wb})는 사는 물이 달라요 — 담수·해수 혼합 불가!`,
+      lineAvoid: (from, to, reason) => `${from} → ${to} ❌ ${reason}`,
+      lineTempCommon: (lo, hi) => `공통 수온 ${lo}~${hi}℃`,
+      lineTempBad: (a, at, b, bt) => `수온 불일치 — ${a} ${at} / ${b} ${bt} (겹치는 구간 없음)`,
+      linePhCommon: (lo, hi) => `공통 pH ${lo}~${hi}`,
+      linePhBad: (a, ap, b, bp) => `pH 차이 — ${a} ${ap} / ${b} ${bp} (겹치는 구간 없음)`,
+      lineMate: "도감에 합사 추천 어종으로 등록된 조합이에요.",
+      lineNeutral: "도감에 합사 추천 어종으로 등록되지 않은 조합이에요 — 성격·체급을 한 번 더 확인해 주세요.",
+      linePlantNibble: (p, f) => `${p}은(는) ${f}에게 뜯기거나 파헤쳐질 수 있어요.`,
+      linePlantGood: (p, f) => `${p}과(와) 잘 어울리는 어종이에요.`,
+      calcPresetsLabel: "빠른 규격",
+      calcW: "가로 (W)",
+      calcD: "세로 (D)",
+      calcH: "높이 (H)",
+      calcGlass: "유리 두께",
+      calcDeduct: "바닥재·장식 빼기",
+      calcDeductUnit: "%",
+      calcInnerNote: (g, iw, id, ih, l) => `유리 두께 ${g}cm 기준 안쪽 실측 ${iw} × ${id} × ${ih}cm · 안쪽 용량 ${l}L (시판 용량은 보통 바깥 치수 기준이에요)`,
+      calcTotal: "전체 용량",
+      calcActual: "실제 물 양",
+      calcActualDeducted: (pct) => `실제 물 양 (${pct}% 차감)`,
+      calcChange20: "🔄 환수량 20%",
+      calcChange30: "🔄 환수량 30%",
+      calcChange50: "🔄 환수량 50%",
+      calcHeater: "🔥 권장 히터",
+      calcHeaterNote: (base, cold) => `약 ${base}W (1W/L) · 겨울 ${cold}W (1.2W/L) 기준`,
+      calcHeaterOver: "500W 기준으로도 부족해요 — 500W 히터 2대를 나눠 쓰거나 더 큰 용량을 찾아보세요",
+      calcHeaterUnit: "W",
+      calcFilter: "🌊 권장 여과기 유량",
+      calcFilterSub: "실제 물 양의 4~6배/시간",
+      calcWeight: "⚖️ 예상 물 무게",
+      calcFish: "🐟 적정 소형어 수 (참고)",
+      calcFishUnit: "마리",
+      calcNoteFish: "※ 적정 소형어 수는 실제 물 양 ÷ 2~3L의 단순 계산이에요. 어종 크기·여과력·수초량에 따라 크게 달라져요.",
+      calcNoteWeight: "※ 예상 물 무게는 물 1L = 1kg 기준이에요. 어항 자체(유리·바닥재) 무게는 별도로 더해 주세요.",
+      calcInvalid: "가로·세로·높이를 1~1000cm 사이 숫자로 입력해 주세요. (유리 두께는 0~5cm)"
+    },
+    en: {
+      toolCompatName: "Tank Mate Checker",
+      toolCompatSub: "Can they live together?",
+      toolCalcName: "Volume & Change Calc",
+      toolCalcSub: "L · change · heater · filter",
+      compatTitle: "🤝 Tank Mate Checker",
+      calcTitle: "📏 Tank Volume & Water Change Calculator",
+      close: "Close",
+      compatIntro: "Add 2–15 fish or plants. We compare temperature, pH, temperament and guide tank-mate data right away.",
+      loadTank: "★ Load my tank",
+      clearAll: "Clear all",
+      compatSearchPlaceholder: "Search fish or plants to add (e.g. guppy, neon tetra)",
+      clear: "Clear",
+      fishGroup: "🐟 Fish",
+      plantGroup: "🌿 Plants",
+      alreadyAdded: "Added",
+      noSearchResults: "No matches.",
+      selectedEmpty: "Nothing added yet.\nSearch above or tap ★ Load my tank.",
+      oneMore: "Add one more to compare tank-mate compatibility!",
+      maxAlert: "You can compare up to 15 species",
+      tankEmpty: "Your tank is empty. Add fish from the guide first 🐠",
+      tankLoaded: (n) => `★ Added ${n} fish from my tank`,
+      removeAria: (n) => `Remove ${n}`,
+      verdictGood: "🟢 Great match",
+      verdictCaution: "🟡 Needs caution",
+      verdictBad: "🔴 Better to avoid",
+      verdictGoodSub: "Every pair gets along without conflict.",
+      verdictCautionSub: "Some temperature/pH differences or points to check.",
+      verdictBadSub: "The group includes a pairing that should not live together.",
+      verdictBadStatusSub: "Includes a protected or invasive species.",
+      pairSection: "Pair-by-pair",
+      recsSection: "💡 Suggested tank mates",
+      recsNote: "Species that do not conflict with your picks, from the guide. Tap to add.",
+      mixNote: "Fish from different tanks may be mixed in. Tap ✕ to remove the ones not in this tank.",
+      nibbleCount: (n, total) => `${n} of ${total} plants flagged as nibbled / uprooted`,
+      plantTipTitle: "Includes species that nibble plants",
+      legalWarn: (n, st) => `🛡️ ${n} — ${st} · protected species`,
+      invasiveWarn: (n, st) => `⚠️ ${n} — ${st} · invasive species (do not release)`,
+      watchWarn: (n, st) => `👀 ${n} — ${st}`,
+      badgeAvoid: "🔴 Avoid",
+      badgeMixed: "🔴 No (fresh + salt)",
+      badgeOtherMix: "🔴 No (fish + reptile)",
+      badgeTemp: "🔴 Temperature mismatch",
+      badgePh: "🟡 pH differs",
+      badgeMate: "🟢 Good match",
+      badgeNeutral: "🟡 Caution · not a listed mate",
+      badgePlantGood: "🟢 Good plant mate",
+      badgePlantNibble: "🟡 May nibble / uproot",
+      badgePlantNeutral: "⚪ No specific caution",
+      lineOtherMix: "Fish and reptiles need different environments — they cannot share a tank.",
+      lineMixed: (a, wa, b, wb) => `${a} (${wa}) and ${b} (${wb}) need different water — fresh and salt cannot mix!`,
+      lineAvoid: (from, to, reason) => `${from} → ${to} ❌ ${reason}`,
+      lineTempCommon: (lo, hi) => `Shared temperature ${lo}~${hi}℃`,
+      lineTempBad: (a, at, b, bt) => `Temperature mismatch — ${a} ${at} / ${b} ${bt} (no overlap)`,
+      linePhCommon: (lo, hi) => `Shared pH ${lo}~${hi}`,
+      linePhBad: (a, ap, b, bp) => `pH differs — ${a} ${ap} / ${b} ${bp} (no overlap)`,
+      lineMate: "Listed as compatible tank mates in the guide.",
+      lineNeutral: "Not listed as compatible tank mates in the guide — double-check temperament and size.",
+      linePlantNibble: (p, f) => `${f} may nibble or uproot ${p}.`,
+      linePlantGood: (p, f) => `${f} is a good match for ${p}.`,
+      calcPresetsLabel: "Quick sizes",
+      calcW: "Width (W)",
+      calcD: "Depth (D)",
+      calcH: "Height (H)",
+      calcGlass: "Glass thickness",
+      calcDeduct: "Substrate & decor",
+      calcDeductUnit: "%",
+      calcInnerNote: (g, iw, id, ih, l) => `With ${g}cm glass: inner ${iw} × ${id} × ${ih}cm · inner volume ${l}L (retail volumes usually use outside size)`,
+      calcTotal: "Total volume",
+      calcActual: "Actual water",
+      calcActualDeducted: (pct) => `Actual water (−${pct}%)`,
+      calcChange20: "🔄 Water change 20%",
+      calcChange30: "🔄 Water change 30%",
+      calcChange50: "🔄 Water change 50%",
+      calcHeater: "🔥 Heater",
+      calcHeaterNote: (base, cold) => `about ${base}W (1W/L) · winter ${cold}W (1.2W/L)`,
+      calcHeaterOver: "Even 500W is short — use two 500W heaters or a larger model",
+      calcHeaterUnit: "W",
+      calcFilter: "🌊 Filter flow",
+      calcFilterSub: "4–6× actual water per hour",
+      calcWeight: "⚖️ Water weight",
+      calcFish: "🐟 Small fish (rough guide)",
+      calcFishUnit: "fish",
+      calcNoteFish: "※ Fish count is a simple actual water ÷ 2–3L estimate. It varies a lot with species size, filtration and plants.",
+      calcNoteWeight: "※ Water weight assumes 1L = 1kg. Tank, glass and substrate weight is extra.",
+      calcInvalid: "Enter width, depth and height between 1 and 1000 cm (glass 0–5 cm)."
+    }
+  };
+  function toolsTxt() { return TOOLS_TXT[lang] || TOOLS_TXT.ko; }
+  function toolNum(n) { return String(Math.round(Number(n) * 100) / 100); }
+
+  // ---------- 🤝 합사 체크기 데이터·로직 ----------
+  let compatItems = [];
+  function compatSave() { writeStorage(COMPAT_KEY, JSON.stringify(compatItems.map((it) => it.type + ":" + it.id))); }
+  function compatLoad() {
+    const out = [];
+    try {
+      const arr = JSON.parse(readStorage(COMPAT_KEY) || "[]");
+      if (Array.isArray(arr)) {
+        arr.forEach((x) => {
+          let type = "species", id = String(x || "");
+          if (id.indexOf(":") !== -1) { const p = id.split(":"); type = p[0]; id = p.slice(1).join(":"); }
+          if (type !== "species" && type !== "plant") return;
+          if (!guideFind(type, id)) return;
+          if (out.length >= COMPAT_MAX) return;
+          if (out.some((o) => o.type === type && o.id === id)) return;
+          out.push({ type, id });
+        });
+      }
+    } catch (e) {}
+    compatItems = out;
+  }
+  // "24~28℃", "22~27℃ · 바스킹 스폿 24~28℃", "냉수 8~22℃", "8~24℃ (회유·기수)" → 첫 숫자 범위
+  function compatRange(str, kind) {
+    const s = String(str == null ? "" : str);
+    if (kind === "ph" && /습도/.test(s)) return null;
+    const m = /(\d+(?:\.\d+)?)\s*(?:~|～|-|–|—)\s*(\d+(?:\.\d+)?)/.exec(s);
+    if (!m) return null;
+    let lo = parseFloat(m[1]), hi = parseFloat(m[2]);
+    if (!isFinite(lo) || !isFinite(hi)) return null;
+    if (lo > hi) { const t = lo; lo = hi; hi = t; }
+    if (kind === "ph" && (lo < 0 || hi > 14)) return null;
+    if (kind === "temp" && (lo < -5 || hi > 50)) return null;
+    return [lo, hi];
+  }
+  function compatWater(sp) {
+    if (!sp) return "other";
+    if (sp.cat === "marine") return "salt";
+    if (sp.cat === "other") return "other";
+    return "fresh";
+  }
+  function compatAvoidReason(a, b) {
+    const list = Array.isArray(a.avoid) ? a.avoid : [];
+    const hit = list.find((x) => x && (x.name === b.name || x.name === b.id || x.id === b.id));
+    return hit ? String(hit.reason || "") : "";
+  }
+  function compatIsMate(a, b) {
+    const list = Array.isArray(a.tankMates) ? a.tankMates : [];
+    return list.some((n) => n === b.name || n === b.id);
+  }
+  function compatFishPair(a, b, T) {
+    const lines = [];
+    const wa = compatWater(a), wb = compatWater(b);
+    let level = "good";
+    let kind = null; // other | mixed | avoid | temp | ph | neutral
+    const isOther = wa === "other" || wb === "other";
+    if (isOther) {
+      level = "bad"; kind = "other";
+      lines.push({ kind: "bad", text: T.lineOtherMix });
+    } else if (wa !== wb) {
+      level = "bad"; kind = "mixed";
+      const L = t();
+      const waL = (L.guideCatL || {})[a.cat] || wa, wbL = (L.guideCatL || {})[b.cat] || wb;
+      lines.push({ kind: "bad", text: T.lineMixed(a.name, waL, b.name, wbL) });
+    } else {
+      const aAv = compatAvoidReason(a, b), bAv = compatAvoidReason(b, a);
+      if (aAv || bAv) {
+        level = "bad"; kind = "avoid";
+        if (aAv) lines.push({ kind: "bad", text: T.lineAvoid(a.name, b.name, aAv) });
+        if (bAv) lines.push({ kind: "bad", text: T.lineAvoid(b.name, a.name, bAv) });
+      }
+      const ta = compatRange(a.temp, "temp"), tb = compatRange(b.temp, "temp");
+      if (ta && tb) {
+        const lo = Math.max(ta[0], tb[0]), hi = Math.min(ta[1], tb[1]);
+        if (lo <= hi + 1e-9) lines.push({ kind: "info", text: T.lineTempCommon(toolNum(lo), toolNum(hi)) });
+        else {
+          level = "bad"; if (!kind) kind = "temp";
+          lines.push({ kind: "bad", text: T.lineTempBad(a.name, a.temp, b.name, b.temp) });
+        }
+      }
+      const pa = compatRange(a.ph, "ph"), pb = compatRange(b.ph, "ph");
+      if (pa && pb) {
+        const lo = Math.max(pa[0], pb[0]), hi = Math.min(pa[1], pb[1]);
+        if (lo <= hi + 1e-9) lines.push({ kind: "info", text: T.linePhCommon(toolNum(lo), toolNum(hi)) });
+        else {
+          if (level !== "bad") level = "caution";
+          if (!kind) kind = "ph";
+          lines.push({ kind: "warn", text: T.linePhBad(a.name, a.ph, b.name, b.ph) });
+        }
+      }
+      if (level !== "bad") {
+        const mate = compatIsMate(a, b) || compatIsMate(b, a);
+        if (mate) lines.push({ kind: "good", text: T.lineMate });
+        else { level = "caution"; if (!kind) kind = "neutral"; lines.push({ kind: "warn", text: T.lineNeutral }); }
+      }
+    }
+    let badge;
+    if (level === "bad") badge = kind === "other" ? T.badgeOtherMix : kind === "mixed" ? T.badgeMixed : kind === "avoid" ? T.badgeAvoid : T.badgeTemp;
+    else if (level === "caution") badge = kind === "ph" ? T.badgePh : T.badgeNeutral;
+    else badge = T.badgeMate;
+    return { aType: "species", aId: a.id, aName: a.name, bType: "species", bId: b.id, bName: b.name, level, badge, lines };
+  }
+  function compatPlantPair(plant, fish, T) {
+    const avoid = (plant.avoidFish || []).indexOf(fish.id) !== -1;
+    const good = (plant.goodFish || []).indexOf(fish.id) !== -1;
+    let level = "neutral", badge = T.badgePlantNeutral, lines = [];
+    if (avoid) { level = "caution"; badge = T.badgePlantNibble; lines = [{ kind: "warn", text: T.linePlantNibble(plant.name, fish.name) }]; }
+    else if (good) { level = "good"; badge = T.badgePlantGood; lines = [{ kind: "good", text: T.linePlantGood(plant.name, fish.name) }]; }
+    return { aType: "plant", aId: plant.id, aName: plant.name, bType: "species", bId: fish.id, bName: fish.name, level, badge, lines };
+  }
+  function compatRecommend(fishIds) {
+    if (!fishIds.length) return [];
+    const sel = fishIds.map((id) => COMPAT_SPECIES_BY_ID[id]).filter(Boolean);
+    if (sel.length !== fishIds.length) return [];
+    const waters = new Set(sel.map(compatWater));
+    if (waters.size !== 1 || waters.has("other")) return [];
+    const water = Array.from(waters)[0];
+    const picked = new Set(fishIds);
+    const scored = [];
+    COMPAT_SPECIES.forEach((c) => {
+      if (picked.has(c.id) || compatWater(c) !== water) return;
+      if ((c.status || []).some((s) => /멸종위기|천연기념물|교란/.test(s))) return;
+      let good = 0;
+      for (const s of sel) {
+        if (compatAvoidReason(s, c) || compatAvoidReason(c, s)) return;
+        const ts = compatRange(s.temp, "temp"), tc = compatRange(c.temp, "temp");
+        if (ts && tc && Math.min(ts[1], tc[1]) < Math.max(ts[0], tc[0]) - 1e-9) return;
+        const ps = compatRange(s.ph, "ph"), pc = compatRange(c.ph, "ph");
+        if (ps && pc && Math.min(ps[1], pc[1]) < Math.max(ps[0], pc[0]) - 1e-9) return;
+        if (compatIsMate(s, c) || compatIsMate(c, s)) good++;
+      }
+      if (good > 0) scored.push({ c, good });
+    });
+    scored.sort((x, y) => y.good - x.good || (y.c.my ? 1 : 0) - (x.c.my ? 1 : 0) || String(x.c.name).localeCompare(String(y.c.name)));
+    const full = scored.filter((x) => x.good === sel.length);
+    const pool = full.length >= 3 ? full : scored;
+    return pool.slice(0, 6).map((x) => x.c);
+  }
+  function compatPairHtml(p) {
+    const lines = p.lines.map((l) => `<li class="compat-line ${l.kind}">${guideEsc(l.text)}</li>`).join("");
+    return `<div class="compat-pair ${p.level}" data-compat-pair="${guideEsc(p.aId)}|${guideEsc(p.bId)}" data-level="${p.level}">`
+      + `<div class="compat-pair-head"><div class="compat-pair-names">`
+      + `<button type="button" class="compat-link" data-compat-detail="${p.aType}:${guideEsc(p.aId)}">${guideEsc(p.aName)}</button>`
+      + `<span aria-hidden="true">×</span>`
+      + `<button type="button" class="compat-link" data-compat-detail="${p.bType}:${guideEsc(p.bId)}">${guideEsc(p.bName)}</button>`
+      + `</div><span class="compat-pair-badge">${guideEsc(p.badge)}</span></div>`
+      + (lines ? `<ul class="compat-pair-lines">${lines}</ul>` : "")
+      + `</div>`;
+  }
+  function compatSingleProfile(item) {
+    const L = t();
+    const r = item.ref;
+    if (item.type === "plant") {
+      const zL = (L.guidePlantZone || {})[r.zone] || r.zone || "";
+      return `<div class="guide-profile">`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.zone)}</div><div class="guide-profile-val">${guideEsc(zL)}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(r.temp)}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(r.ph)}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size)}</div></div>`
+        + `</div>`;
+    }
+    return `<div class="guide-profile">`
+      + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(r.temp)}</div></div>`
+      + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(r.ph)}</div></div>`
+      + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.tank)}</div><div class="guide-profile-val">${guideEsc(r.tank || "-")}</div></div>`
+      + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size || "-")}</div></div>`
+      + `</div>`;
+  }
+  function compatResultHtml() {
+    const T = toolsTxt();
+    const items = compatItems.map((it) => ({ type: it.type, id: it.id, ref: guideFind(it.type, it.id) })).filter((x) => x.ref);
+    if (!items.length) return `<div class="empty-box compat-empty">${guideEsc(T.selectedEmpty)}</div>`;
+    const fish = items.filter((x) => x.type === "species");
+    let html = "";
+    const warnRows = [];
+    let hasLegal = false, hasInvasive = false, hasWatch = false;
+    fish.forEach((it) => {
+      const st = Array.isArray(it.ref.status) ? it.ref.status : [];
+      const legalSt = st.filter((s) => /멸종위기|천연기념물/.test(s));
+      const invSt = st.filter((s) => /교란/.test(s));
+      const watchSt = st.filter((s) => /관찰종/.test(s));
+      if (legalSt.length) { hasLegal = true; warnRows.push(T.legalWarn(it.ref.name, legalSt.join(" · "))); }
+      if (invSt.length) { hasInvasive = true; warnRows.push(T.invasiveWarn(it.ref.name, invSt.join(" · "))); }
+      if (watchSt.length) { hasWatch = true; warnRows.push(T.watchWarn(it.ref.name, watchSt.join(" · "))); }
+    });
+    if (warnRows.length) html += `<div class="compat-warn-box" id="compatStatusWarn">${warnRows.map(guideEsc).join("<br>")}</div>`;
+    const pairs = [];
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j];
+        if (a.type === "plant" && b.type === "plant") continue;
+        if (a.type === "species" && b.type === "species") pairs.push(compatFishPair(a.ref, b.ref, T));
+        else if (a.type === "plant") pairs.push(compatPlantPair(a.ref, b.ref, T));
+        else pairs.push(compatPlantPair(b.ref, a.ref, T));
+      }
+    }
+    const nibble = fish.filter((it) => (COMPAT_PLANT_NIBBLE[it.id] || 0) > 0)
+      .map((it) => `${it.ref.name} (${T.nibbleCount(COMPAT_PLANT_NIBBLE[it.id], COMPAT_PLANTS.length)})`);
+    if (pairs.length) {
+      const hasBadPair = pairs.some((p) => p.level === "bad");
+      const hasCautionPair = pairs.some((p) => p.level === "caution");
+      const anyBad = hasBadPair || hasLegal || hasInvasive;
+      const anyCaution = hasCautionPair || hasWatch;
+      const verdict = anyBad ? "bad" : anyCaution ? "caution" : "good";
+      const badge = verdict === "bad" ? T.verdictBad : verdict === "caution" ? T.verdictCaution : T.verdictGood;
+      let sub = verdict === "bad" ? T.verdictBadSub : verdict === "caution" ? T.verdictCautionSub : T.verdictGoodSub;
+      if (verdict === "bad" && (hasLegal || hasInvasive)) sub = T.verdictBadStatusSub + (hasBadPair ? " " + T.verdictBadSub : "");
+      html += `<div class="compat-verdict ${verdict}" id="compatVerdict" data-verdict="${verdict}"><div class="compat-verdict-badge" id="compatVerdictBadge">${guideEsc(badge)}</div><div class="compat-verdict-sub">${guideEsc(sub)}</div></div>`;
+    }
+    if (nibble.length) html += `<div class="compat-tip plant" id="compatPlantTip">🌿 ${guideEsc(T.plantTipTitle)}<br>${guideEsc(nibble.join(" · "))}</div>`;
+    if (items.length === 1) {
+      html += compatSingleProfile(items[0]);
+      html += `<p class="compat-note">${guideEsc(T.oneMore)}</p>`;
+      return html;
+    }
+    if (pairs.length) {
+      html += `<div class="compat-section-title">${guideEsc(T.pairSection)}</div>`;
+      html += pairs.map(compatPairHtml).join("");
+    }
+    html += `<p class="compat-note">${guideEsc(T.mixNote)}</p>`;
+    if (fish.length) {
+      const recs = compatRecommend(fish.map((f) => f.id));
+      if (recs.length) {
+        html += `<div class="compat-section-title">${guideEsc(T.recsSection)}</div>`;
+        html += `<div class="compat-recs" id="compatRecs">${recs.map((sp) => `<button type="button" class="compat-rec-btn" data-compat-add="species:${guideEsc(sp.id)}">＋ ${guideEsc(sp.name)}</button>`).join("")}</div>`;
+        html += `<p class="compat-note">${guideEsc(T.recsNote)}</p>`;
+      }
+    }
+    return html;
+  }
+  function compatRender() {
+    const T = toolsTxt();
+    const sel = document.getElementById("compatSelected");
+    const res = document.getElementById("compatResult");
+    if (!sel || !res) return;
+    sel.innerHTML = compatItems.map((it) => {
+      const ref = guideFind(it.type, it.id);
+      if (!ref) return "";
+      const emoji = it.type === "plant" ? "🌿" : (GUIDE_CAT_EMOJI[ref.cat] || "🐟");
+      const key = it.type + ":" + it.id;
+      return `<span class="compat-chip" data-compat-chip="${guideEsc(key)}">`
+        + `<button type="button" class="compat-chip-name" data-compat-detail="${guideEsc(key)}">${emoji} ${guideEsc(ref.name)}</button>`
+        + `<button type="button" class="compat-chip-x" data-compat-remove="${guideEsc(key)}" aria-label="${guideEsc(T.removeAria(ref.name))}">✕</button></span>`;
+    }).join("");
+    res.innerHTML = compatResultHtml();
+    compatRenderSearch();
+  }
+  function compatSearchItem(type, obj) {
+    const T = toolsTxt();
+    const L = t();
+    const key = type + ":" + obj.id;
+    const added = compatItems.some((x) => x.type === type && x.id === obj.id);
+    const sub = type === "plant" ? ((L.guidePlantZone || {})[obj.zone] || obj.zone || "") : ((L.guideCatL || {})[obj.cat] || "");
+    const emoji = type === "plant" ? "🌿" : (GUIDE_CAT_EMOJI[obj.cat] || "🐟");
+    return `<button type="button" class="compat-search-item" data-compat-add="${guideEsc(key)}"${added ? " disabled" : ""}>`
+      + `<span>${emoji} ${guideEsc(obj.name)}</span>`
+      + `<span class="compat-search-sub">${guideEsc(added ? T.alreadyAdded : sub)}</span></button>`;
+  }
+  function compatRenderSearch() {
+    const T = toolsTxt();
+    const input = document.getElementById("compatSearch");
+    const box = document.getElementById("compatSearchResults");
+    if (!input || !box) return;
+    const q = String(input.value || "").trim().toLowerCase();
+    if (!q) { box.hidden = true; box.innerHTML = ""; return; }
+    const hay = (o) => [o.name, o.en, o.sci].concat(o.aka || [], o.tags || []).filter(Boolean).join(" ").toLowerCase();
+    const match = (o) => hay(o).indexOf(q) !== -1;
+    const rank = (a, b) => {
+      const an = String(a.name || "").toLowerCase(), bn = String(b.name || "").toLowerCase();
+      const ar = an.indexOf(q) === 0 ? 0 : an.indexOf(q) > 0 ? 1 : 2;
+      const br = bn.indexOf(q) === 0 ? 0 : bn.indexOf(q) > 0 ? 1 : 2;
+      return ar - br || an.length - bn.length || an.localeCompare(bn);
+    };
+    const sp = COMPAT_SPECIES.filter(match).sort(rank).slice(0, 24);
+    const pl = COMPAT_PLANTS.filter(match).sort(rank).slice(0, 12);
+    let html = "";
+    if (sp.length) html += `<div class="compat-search-title">${guideEsc(T.fishGroup)}</div><div class="compat-search-list">${sp.map((s) => compatSearchItem("species", s)).join("")}</div>`;
+    if (pl.length) html += `<div class="compat-search-title">${guideEsc(T.plantGroup)}</div><div class="compat-search-list">${pl.map((p) => compatSearchItem("plant", p)).join("")}</div>`;
+    if (!html) html = `<p class="compat-note">${guideEsc(T.noSearchResults)}</p>`;
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+  function compatAdd(type, id) {
+    const T = toolsTxt();
+    if (compatItems.some((x) => x.type === type && x.id === id)) return false;
+    if (compatItems.length >= COMPAT_MAX) { showToast(T.maxAlert); return false; }
+    if (!guideFind(type, id)) return false;
+    compatItems.push({ type, id });
+    compatSave();
+    compatRender();
+    return true;
+  }
+  function compatRemove(type, id) {
+    compatItems = compatItems.filter((x) => !(x.type === type && x.id === id));
+    compatSave();
+    compatRender();
+  }
+  function compatClear() {
+    compatItems = [];
+    compatSave();
+    compatRender();
+  }
+  function compatLoadTank() {
+    const T = toolsTxt();
+    const src = (typeof myTank !== "undefined" && Array.isArray(myTank)) ? myTank : [];
+    const ids = [];
+    src.forEach((id) => {
+      if (!COMPAT_SPECIES_BY_ID[id]) return;
+      if (ids.length >= COMPAT_MAX || ids.indexOf(id) !== -1) return;
+      ids.push(id);
+    });
+    if (!ids.length) { showToast(T.tankEmpty); return; }
+    compatItems = ids.map((id) => ({ type: "species", id }));
+    compatSave();
+    compatRender();
+    showToast(T.tankLoaded(ids.length));
+  }
+  function openCompat() {
+    const bd = document.getElementById("compatBackdrop");
+    if (!bd || !bd.hidden) return;
+    bd.hidden = false;
+    kbPushBack(() => closeCompat(true));
+    compatRender();
+    const sheet = bd.querySelector(".compat-sheet");
+    if (sheet) sheet.scrollTop = 0;
+  }
+  function closeCompat(fromPop) {
+    const bd = document.getElementById("compatBackdrop");
+    if (!bd || bd.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    bd.hidden = true;
+    const box = document.getElementById("compatSearchResults");
+    if (box) box.hidden = true;
+  }
+
+  // ---------- 📏 어항 용량 · 환수량 계산기 ----------
+  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10 };
+  function calcSave() { writeStorage(CALC_KEY, JSON.stringify(calcState)); }
+  function calcLoad() {
+    const raw = readStorage(CALC_KEY);
+    if (!raw) return;
+    try {
+      const o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return;
+      const num = (v, lo, hi) => (typeof v === "number" && isFinite(v) && v >= lo && v <= hi ? v : null);
+      const w = num(o.w, 1, 1000), d = num(o.d, 1, 1000), h = num(o.h, 1, 1000), g = num(o.glass, 0, 5), pct = num(o.deductPct, 0, 40);
+      if (w != null) calcState.w = w;
+      if (d != null) calcState.d = d;
+      if (h != null) calcState.h = h;
+      if (g != null) calcState.glass = g;
+      if (typeof o.deduct === "boolean") calcState.deduct = o.deduct;
+      if (pct != null) calcState.deductPct = pct;
+    } catch (e) {}
+  }
+  function calcCompute(st) {
+    const w = st.w, d = st.d, h = st.h, g = st.glass;
+    if (![w, d, h].every((n) => typeof n === "number" && isFinite(n) && n >= 1 && n <= 1000)) return null;
+    if (typeof g !== "number" || !isFinite(g) || g < 0 || g > 5) return null;
+    const totalRaw = (w * d * h) / 1000;
+    if (!(totalRaw > 0)) return null;
+    const pct = st.deduct ? st.deductPct : 0;
+    const actual = totalRaw * (1 - pct / 100);
+    const r1 = (x) => Math.round(x * 10 + 1e-7) / 10;
+    const coldW = actual * 1.2;
+    const heaterOk = CALC_HEATERS.find((x) => x >= coldW);
+    const heaterW = heaterOk || 500;
+    const innerW = w - 2 * g, innerD = d - 2 * g, innerH = h - g;
+    const innerL = (innerW > 0 && innerD > 0 && innerH > 0) ? (innerW * innerD * innerH) / 1000 : 0;
+    return {
+      pct,
+      total: r1(totalRaw),
+      actual: r1(actual),
+      ch20: r1(actual * 0.2),
+      ch30: r1(actual * 0.3),
+      ch50: r1(actual * 0.5),
+      heaterW,
+      heaterOver: !heaterOk,
+      heaterBaseW: Math.round(actual * 1.0),
+      heaterColdW: Math.round(coldW),
+      filterLo: Math.round(actual * 4),
+      filterHi: Math.round(actual * 6),
+      weight: r1(actual),
+      fishLo: Math.floor(actual / 3),
+      fishHi: Math.floor(actual / 2),
+      innerW: r1(innerW), innerD: r1(innerD), innerH: r1(innerH), innerL: r1(innerL)
+    };
+  }
+  function calcRender() {
+    const T = toolsTxt();
+    const res = document.getElementById("calcResult");
+    if (!res) return;
+    const activeBtn = document.querySelectorAll("#calcPresets .calc-preset");
+    for (let i = 0; i < activeBtn.length; i++) {
+      const b = activeBtn[i];
+      const p = CALC_PRESETS.find((x) => x.id === b.dataset.cpreset);
+      b.classList.toggle("active", !!p && p.w === calcState.w && p.d === calcState.d && p.h === calcState.h);
+    }
+    const note = document.getElementById("calcInnerNote");
+    const c = calcCompute(calcState);
+    if (!c) {
+      if (note) note.textContent = "";
+      res.innerHTML = `<div class="calc-invalid" id="calcInvalid">${guideEsc(T.calcInvalid)}</div>`;
+      return;
+    }
+    if (note) note.textContent = c.innerL > 0 ? T.calcInnerNote(toolNum(calcState.glass), toolNum(c.innerW), toolNum(c.innerD), toolNum(c.innerH), c.innerL.toFixed(1)) : "";
+    const actualLabel = calcState.deduct ? T.calcActualDeducted(calcState.deductPct) : T.calcActual;
+    const heaterLine = c.heaterOver ? T.calcHeaterOver : T.calcHeaterNote(c.heaterBaseW, c.heaterColdW);
+    res.innerHTML = `<div class="calc-result-grid">`
+      + `<div class="calc-res-card"><div class="calc-res-label">${guideEsc(T.calcTotal)}</div><div class="calc-res-val"><span id="calcTotalVol">${c.total.toFixed(1)}</span><span class="calc-res-unit">L</span></div></div>`
+      + `<div class="calc-res-card accent"><div class="calc-res-label">${guideEsc(actualLabel)}</div><div class="calc-res-val"><span id="calcActualVol">${c.actual.toFixed(1)}</span><span class="calc-res-unit">L</span></div></div>`
+      + `</div><div class="calc-res-list">`
+      + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcChange20)}</span><span class="calc-res-v"><b id="calcChange20">${c.ch20.toFixed(1)}</b> L</span></div>`
+      + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcChange30)}</span><span class="calc-res-v"><b id="calcChange30">${c.ch30.toFixed(1)}</b> L</span></div>`
+      + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcChange50)}</span><span class="calc-res-v"><b id="calcChange50">${c.ch50.toFixed(1)}</b> L</span></div>`
+      + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcHeater)}</span><span class="calc-res-v"><b id="calcHeater">${guideEsc(c.heaterOver ? "500W × 2" : c.heaterW + T.calcHeaterUnit)}</b><span class="calc-res-sub" id="calcHeaterNote">${guideEsc(heaterLine)}</span></span></div>`
+      + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcFilter)}</span><span class="calc-res-v"><b id="calcFilter">${c.filterLo}~${c.filterHi}</b> L/h<span class="calc-res-sub">${guideEsc(T.calcFilterSub)}</span></span></div>`
+      + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcWeight)}</span><span class="calc-res-v"><b id="calcWeight">${c.weight.toFixed(1)}</b> kg</span></div>`
+      + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcFish)}</span><span class="calc-res-v"><b id="calcFish">${c.fishLo}~${c.fishHi}</b> ${guideEsc(T.calcFishUnit)}</span></div>`
+      + `</div>`
+      + `<p class="calc-note">${guideEsc(T.calcNoteFish)}</p>`
+      + `<p class="calc-note">${guideEsc(T.calcNoteWeight)}</p>`;
+  }
+  function calcSyncInputs() {
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = (typeof v === "number" && isFinite(v)) ? String(v) : ""; };
+    set("calcW", calcState.w); set("calcD", calcState.d); set("calcH", calcState.h);
+    set("calcGlass", calcState.glass); set("calcDeductPct", calcState.deductPct);
+    const ded = document.getElementById("calcDeduct"); if (ded) ded.checked = !!calcState.deduct;
+  }
+  function openCalc() {
+    const bd = document.getElementById("calcBackdrop");
+    if (!bd || !bd.hidden) return;
+    bd.hidden = false;
+    kbPushBack(() => closeCalc(true));
+    calcSyncInputs();
+    calcRender();
+    const sheet = bd.querySelector(".calc-sheet");
+    if (sheet) sheet.scrollTop = 0;
+  }
+  function closeCalc(fromPop) {
+    const bd = document.getElementById("calcBackdrop");
+    if (!bd || bd.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    bd.hidden = true;
+  }
+  function toolsApplyLang() {
+    const T = toolsTxt();
+    const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
+    txt("lblToolCompat", T.toolCompatName);
+    txt("lblToolCompatSub", T.toolCompatSub);
+    txt("lblToolCalc", T.toolCalcName);
+    txt("lblToolCalcSub", T.toolCalcSub);
+    txt("compatTitle", T.compatTitle);
+    txt("compatIntro", T.compatIntro);
+    txt("btnCompatLoadTank", T.loadTank);
+    txt("btnCompatClear", T.clearAll);
+    txt("btnCompatSearchClear", T.clear);
+    const cs = document.getElementById("compatSearch"); if (cs) cs.placeholder = T.compatSearchPlaceholder;
+    txt("calcTitle", T.calcTitle);
+    txt("lblCalcPresets", T.calcPresetsLabel);
+    txt("lblCalcW", T.calcW); txt("lblCalcD", T.calcD); txt("lblCalcH", T.calcH);
+    txt("lblCalcGlass", T.calcGlass);
+    txt("lblCalcDeduct", T.calcDeduct);
+    txt("lblCalcDeductUnit", T.calcDeductUnit);
+    const closeBtns = ["btnCloseCompat", "btnCloseCalc"];
+    closeBtns.forEach((id) => { const el = document.getElementById(id); if (el) el.setAttribute("aria-label", T.close); });
+    const pbox = document.getElementById("calcPresets");
+    if (pbox) pbox.innerHTML = CALC_PRESETS.map((p) => `<button type="button" class="calc-preset" data-cpreset="${p.id}">${guideEsc(lang === "en" ? p.en : p.ko)}</button>`).join("");
+    compatRender();
+    calcRender();
+  }
+  function initToolsModule() {
+    compatLoad();
+    calcLoad();
+    const oc = document.getElementById("btnOpenCompat");
+    if (oc) oc.addEventListener("click", openCompat);
+    const ok = document.getElementById("btnOpenCalc");
+    if (ok) ok.addEventListener("click", openCalc);
+    const cb = document.getElementById("compatBackdrop");
+    if (cb) cb.addEventListener("click", (e) => {
+      if (e.target && e.target.id === "compatBackdrop") { closeCompat(); return; }
+      const rm = e.target && e.target.closest ? e.target.closest("[data-compat-remove]") : null;
+      if (rm) { const p = rm.dataset.compatRemove.split(":"); compatRemove(p[0], p.slice(1).join(":")); return; }
+      const ad = e.target && e.target.closest ? e.target.closest("[data-compat-add]") : null;
+      if (ad) { const p = ad.dataset.compatAdd.split(":"); compatAdd(p[0], p.slice(1).join(":")); return; }
+      const dt = e.target && e.target.closest ? e.target.closest("[data-compat-detail]") : null;
+      if (dt) { const p = dt.dataset.compatDetail.split(":"); openGuideDetail(p[0], p.slice(1).join(":")); return; }
+    });
+    const closeC = document.getElementById("btnCloseCompat");
+    if (closeC) closeC.addEventListener("click", () => closeCompat());
+    const lt = document.getElementById("btnCompatLoadTank");
+    if (lt) lt.addEventListener("click", compatLoadTank);
+    const cl = document.getElementById("btnCompatClear");
+    if (cl) cl.addEventListener("click", compatClear);
+    const cs = document.getElementById("compatSearch");
+    if (cs) cs.addEventListener("input", compatRenderSearch);
+    const csc = document.getElementById("btnCompatSearchClear");
+    if (csc) csc.addEventListener("click", () => { if (cs) cs.value = ""; compatRenderSearch(); });
+    const kb = document.getElementById("calcBackdrop");
+    if (kb) kb.addEventListener("click", (e) => { if (e.target && e.target.id === "calcBackdrop") closeCalc(); });
+    const closeK = document.getElementById("btnCloseCalc");
+    if (closeK) closeK.addEventListener("click", () => closeCalc());
+    const presetBox = document.getElementById("calcPresets");
+    if (presetBox) presetBox.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-cpreset]") : null;
+      if (!b) return;
+      const p = CALC_PRESETS.find((x) => x.id === b.dataset.cpreset);
+      if (!p) return;
+      calcState.w = p.w; calcState.d = p.d; calcState.h = p.h;
+      calcSave(); calcSyncInputs(); calcRender();
+    });
+    const numFrom = (id) => { const el = document.getElementById(id); if (!el) return NaN; const v = parseFloat(el.value); return isFinite(v) ? v : NaN; };
+    const bindNum = (id, key) => { const el = document.getElementById(id); if (!el) return; el.addEventListener("input", () => { calcState[key] = numFrom(id); calcSave(); calcRender(); }); };
+    bindNum("calcW", "w"); bindNum("calcD", "d"); bindNum("calcH", "h"); bindNum("calcGlass", "glass");
+    const pctEl = document.getElementById("calcDeductPct");
+    if (pctEl) pctEl.addEventListener("input", () => { const v = numFrom("calcDeductPct"); calcState.deductPct = isFinite(v) ? Math.max(0, Math.min(40, v)) : 10; calcSave(); calcRender(); });
+    const dedEl = document.getElementById("calcDeduct");
+    if (dedEl) dedEl.addEventListener("change", () => { calcState.deduct = !!dedEl.checked; calcSave(); calcRender(); });
+    try { toolsApplyLang(); } catch (e) {}
+  }
+
   initAlarmModule();
   initTankModule();
+  initToolsModule();
   startAiFabLabelRotation();
   renderAll();
 })();
