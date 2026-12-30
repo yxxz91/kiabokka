@@ -11,6 +11,7 @@
 <link rel="icon" href="icon-192-r3.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/dongle-title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dongle-label.woff2" as="font" type="font/woff2" crossorigin>
 <script src="data.js"></script>
 <script src="guide-data.js"></script>
 <script src="terms-data.js"></script>
@@ -32,6 +33,15 @@
 @font-face {
   font-family: "Dongle";
   src: url("fonts/dongle-title.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* v45: AI 상담 복어 이름표 전용 Dongle 서브셋 (AI 상담 · 무러보까? · Ask me? · ASCII) */
+@font-face {
+  font-family: "Dongle Label";
+  src: url("fonts/dongle-label.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -351,7 +361,7 @@ body {
 /* 탭 네비게이션 */
 .nav-tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 5px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1485,8 +1495,9 @@ body {
 
 /* 물고기 도감 */
 @media (max-width: 560px) {
-  .nav-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tab-btn { min-height: 40px; font-size: 12px; }
+  /* v45: 탭 7개(알림 추가) — 4+3 두 줄로 가운데 정렬 (마지막 줄이 어색하게 튀지 않게) */
+  .nav-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .tab-btn { flex: 1 1 calc(25% - 4px); min-width: 0; min-height: 40px; font-size: 12px; padding: 0 2px; gap: 4px; }
 }
 @media (min-width: 600px) {
   .tab-btn { font-size: 13px; }
@@ -1858,6 +1869,254 @@ body {
   border-color: rgba(255, 255, 255, 0.28);
 }
 
+
+/* =====================================================================
+   v45: 알림 · 돌봄 루틴 (밝은 바다·민트·하늘 둥근 카드 스타일)
+   ===================================================================== */
+.alarm-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 820px) {
+  .alarm-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: start; }
+  .alarm-layout .alarm-push-card { grid-column: 1 / -1; }
+}
+
+.alarm-push-card { display: flex; flex-direction: column; gap: 10px; }
+.alarm-push-row { display: flex; align-items: center; gap: 12px; }
+.alarm-push-emoji {
+  flex: 0 0 auto; width: 46px; height: 46px; border-radius: 16px;
+  background: rgba(0, 130, 154, 0.12); display: flex; align-items: center; justify-content: center;
+  font-size: 24px; line-height: 1;
+}
+.alarm-push-copy { flex: 1 1 auto; min-width: 0; }
+.alarm-push-title { font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.alarm-push-desc { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; margin-top: 2px; word-break: keep-all; }
+.alarm-wake-btn {
+  appearance: none; flex: 0 0 auto; border: none; border-radius: 999px; min-height: 42px; padding: 0 16px;
+  background: var(--accent); color: var(--accent-ink); font-family: inherit; font-size: 13.5px; font-weight: 800;
+  cursor: pointer; box-shadow: 0 6px 14px rgba(0, 94, 112, 0.22); white-space: nowrap;
+}
+.alarm-wake-btn[hidden] { display: none; }
+.alarm-wake-btn:active { transform: scale(0.96); }
+.alarm-push-actions { display: flex; }
+.alarm-push-actions[hidden] { display: none; }
+.alarm-test-btn { width: 100%; min-height: 44px; border-radius: 999px; }
+.alarm-push-note {
+  margin: 0; font-size: 12px; font-weight: 700; color: #7a4b00; background: rgba(253, 230, 138, 0.42);
+  border-radius: 12px; padding: 8px 10px; line-height: 1.4; word-break: keep-all;
+}
+.alarm-push-note[hidden] { display: none; }
+.alarm-push-card.is-ready .alarm-push-emoji { background: rgba(250, 204, 21, 0.26); }
+@media (max-width: 460px) {
+  .alarm-push-row { flex-wrap: wrap; row-gap: 8px; }
+  .alarm-push-copy { flex-basis: calc(100% - 60px); }
+  .alarm-wake-btn { width: 100%; }
+}
+
+.routine-list { display: flex; flex-direction: column; gap: 8px; }
+.routine-row {
+  display: flex; align-items: center; gap: 10px; background: var(--surface-soft);
+  border: 1px solid var(--border-subtle); border-radius: 18px; padding: 10px 10px 10px 12px; min-height: 56px;
+}
+.routine-row.done { background: rgba(0, 130, 154, 0.10); border-color: rgba(0, 130, 154, 0.26); }
+.routine-check {
+  appearance: none; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px;
+  border: 2.5px solid rgba(0, 94, 112, 0.35); background: var(--surface-strong); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.routine-check svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.routine-row.done .routine-check { background: var(--accent); border-color: var(--accent); }
+.routine-check:active { transform: scale(0.9); }
+.routine-main { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 7px; }
+.routine-emoji { font-size: 19px; flex: 0 0 auto; line-height: 1; }
+.routine-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.routine-row.done .routine-title { color: var(--ink-muted); }
+.routine-edit-btn {
+  appearance: none; border: none; background: transparent; color: var(--ink-muted);
+  width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; flex: 0 0 auto; padding: 0;
+}
+.routine-edit-btn svg { width: 15px; height: 15px; }
+.routine-meta { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; }
+.routine-done-time { font-size: 11.5px; font-weight: 700; color: var(--accent-strong); white-space: nowrap; }
+.routine-bell {
+  appearance: none; border: none; background: transparent; color: var(--ink-muted);
+  width: 38px; height: 38px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0;
+}
+.routine-bell svg { width: 19px; height: 19px; }
+.routine-bell.has-alarm { color: var(--accent-strong); background: rgba(0, 130, 154, 0.12); }
+.routine-bell:active { transform: scale(0.92); }
+.routine-add-row {
+  appearance: none; width: 100%; border: 1.5px dashed var(--accent); background: var(--surface-strong);
+  color: var(--accent-strong); border-radius: 16px; min-height: 50px; font-family: inherit; font-size: 14px;
+  font-weight: 800; cursor: pointer; padding: 8px 12px; text-align: left;
+}
+.routine-row.editing { flex-wrap: wrap; gap: 8px; }
+.routine-edit-input { flex: 1 1 140px; min-height: 40px; font-size: 14px; }
+.routine-edit-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+.routine-edit-btn2 {
+  appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink);
+  border-radius: 999px; min-height: 36px; padding: 0 12px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.routine-edit-btn2.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.routine-edit-btn2.danger { color: #e0707f; }
+
+.alarm-list { display: flex; flex-direction: column; gap: 9px; }
+.alarm-item {
+  background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 18px;
+  padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.alarm-item.off { opacity: 0.62; }
+.alarm-item-top { display: flex; align-items: center; gap: 8px; }
+.alarm-item-title { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; color: var(--ink); }
+.alarm-item-emoji { font-size: 18px; line-height: 1; }
+.alarm-item-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alarm-switch { position: relative; display: inline-flex; align-items: center; flex: 0 0 auto; cursor: pointer; }
+.alarm-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.alarm-switch-track { width: 46px; height: 27px; border-radius: 999px; background: rgba(120, 170, 185, 0.35); display: inline-flex; align-items: center; padding: 3px; transition: background 0.15s ease; }
+.alarm-switch-thumb { width: 21px; height: 21px; border-radius: 999px; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18); transition: transform 0.15s ease; }
+.alarm-switch input:checked + .alarm-switch-track { background: var(--accent); }
+.alarm-switch input:checked + .alarm-switch-track .alarm-switch-thumb { transform: translateX(19px); }
+.alarm-item-bottom { display: flex; align-items: center; gap: 8px; }
+.alarm-item-summary { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.35; word-break: keep-all; }
+.alarm-icon-btn {
+  appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink-muted);
+  width: 34px; height: 34px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0; flex: 0 0 auto;
+}
+.alarm-icon-btn svg { width: 15px; height: 15px; }
+.alarm-icon-btn.danger { color: #e0707f; }
+.alarm-add-alarm-btn {
+  appearance: none; width: 100%; margin-top: 10px; border: 1.5px dashed var(--accent); background: var(--surface-strong);
+  color: var(--accent-strong); border-radius: 16px; min-height: 48px; font-family: inherit; font-size: 14px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+}
+.alarm-empty { font-size: 13px; color: var(--ink-muted); text-align: center; line-height: 1.6; white-space: pre-line; padding: 14px 6px; }
+.alarm-empty[hidden] { display: none; }
+
+/* 알림 설정 시트 */
+.alarm-sheet { max-width: 540px; }
+.alarm-target { margin-bottom: 10px; }
+.alarm-target-label { display: block; font-size: 12px; font-weight: 800; color: var(--ink-muted); margin-bottom: 6px; }
+.alarm-target-chips { margin-bottom: 0; }
+.alarm-target-chip {
+  appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink);
+  border-radius: 999px; min-height: 34px; padding: 0 11px; font-family: inherit; font-size: 12.5px; font-weight: 800;
+  white-space: nowrap; cursor: pointer; flex: 0 0 auto;
+}
+.alarm-target-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.alarm-mode-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; background: var(--surface-soft); border-radius: 16px; padding: 4px; margin-bottom: 8px; }
+.alarm-mode-tab {
+  appearance: none; border: none; background: transparent; color: var(--ink-muted); border-radius: 12px; min-height: 40px;
+  font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; padding: 0 4px;
+}
+.alarm-mode-tab.active { background: var(--surface-strong); color: var(--accent-strong); box-shadow: 0 3px 10px rgba(6, 52, 66, 0.14); }
+.alarm-mode-desc { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
+.alarm-mode-pane[hidden] { display: none; }
+.alarm-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-bottom: 12px; }
+.alarm-weekday {
+  appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink);
+  border-radius: 999px; aspect-ratio: 1 / 1; min-height: 38px; font-family: inherit; font-size: 13.5px; font-weight: 800;
+  cursor: pointer; padding: 0;
+}
+.alarm-weekday.sun { color: #e57787; }
+.alarm-weekday.sat { color: #6aa9e8; }
+.alarm-weekday.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.alarm-times { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
+.alarm-time-row { display: flex; align-items: center; gap: 8px; }
+.alarm-time-input {
+  flex: 1 1 auto; min-width: 0; min-height: 46px; border: 1px solid var(--border-subtle); border-radius: 14px;
+  background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 18px; font-weight: 800; padding: 0 12px; outline: none;
+}
+.alarm-time-input:focus { border-color: var(--accent); }
+.alarm-time-del {
+  appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: #e0707f;
+  width: 42px; height: 42px; border-radius: 999px; font-size: 14px; font-weight: 800; cursor: pointer; flex: 0 0 auto;
+}
+.alarm-add-time-btn {
+  appearance: none; width: 100%; border: 1.5px dashed var(--accent); background: var(--surface-strong); color: var(--accent-strong);
+  border-radius: 14px; min-height: 42px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.alarm-add-time-btn[hidden] { display: none; }
+.alarm-interval-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.alarm-stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--surface-soft); border-radius: 999px; padding: 4px; }
+.alarm-step-btn { appearance: none; border: none; width: 38px; height: 38px; border-radius: 999px; background: var(--surface-strong); color: var(--accent-strong); font-size: 20px; font-weight: 800; cursor: pointer; line-height: 1; }
+.alarm-num-input {
+  width: 52px; min-height: 38px; border: none; background: transparent; text-align: center; font-family: inherit;
+  font-size: 20px; font-weight: 800; color: var(--ink); outline: none; -moz-appearance: textfield; appearance: textfield;
+}
+.alarm-num-input::-webkit-outer-spin-button,
+.alarm-num-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.alarm-unit-chips .chip { min-height: 38px; border-radius: 999px; }
+.alarm-check-toggle { display: flex; align-items: flex-start; gap: 9px; background: var(--surface-soft); border-radius: 15px; padding: 10px 12px; margin-top: 6px; cursor: pointer; }
+.alarm-check-toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.alarm-check-box { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 8px; border: 2px solid rgba(0, 94, 112, 0.35); background: var(--surface-strong); position: relative; margin-top: 1px; }
+.alarm-check-toggle input:checked + .alarm-check-box { background: var(--accent); border-color: var(--accent); }
+.alarm-check-toggle input:checked + .alarm-check-box::after { content: ""; position: absolute; left: 6px; top: 2px; width: 7px; height: 12px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.alarm-check-copy { display: flex; flex-direction: column; gap: 2px; }
+.alarm-check-title { font-size: 14px; font-weight: 800; color: var(--ink); }
+.alarm-check-desc { font-size: 11.5px; color: var(--ink-muted); line-height: 1.4; word-break: keep-all; }
+.alarm-minical { background: var(--surface-soft); border-radius: 16px; padding: 10px; margin-bottom: 8px; }
+.alarm-minical-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.alarm-minical-label { font-size: 15px; font-weight: 800; color: var(--ink); }
+.alarm-minical-arrow { min-width: 34px; min-height: 34px; padding: 0; font-size: 18px; border-radius: 999px; }
+.alarm-minical-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-bottom: 4px; }
+.alarm-minical-weekdays span { text-align: center; font-size: 11px; font-weight: 800; color: var(--ink-muted); padding: 2px 0; }
+.alarm-minical-weekdays span.sun { color: #e57787; }
+.alarm-minical-weekdays span.sat { color: #6aa9e8; }
+.alarm-minical-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.alarm-cal-cell {
+  appearance: none; border: none; background: transparent; aspect-ratio: 1 / 1; border-radius: 999px;
+  font-family: inherit; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center; position: relative;
+}
+.alarm-cal-cell.empty { cursor: default; }
+.alarm-cal-cell.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.alarm-cal-cell.selected { background: var(--accent); color: var(--accent-ink); font-weight: 800; }
+.alarm-picked-dates { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; min-height: 20px; }
+.alarm-picked-empty { font-size: 12px; color: var(--ink-muted); margin: 0; }
+.alarm-date-chip {
+  appearance: none; border: none; background: rgba(0, 130, 154, 0.16); color: var(--accent-strong); border-radius: 999px;
+  min-height: 32px; padding: 0 10px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.alarm-sheet-error { margin: 4px 0 8px; font-size: 12.5px; font-weight: 800; color: #ff8fa0; background: rgba(225, 29, 72, 0.14); border-radius: 12px; padding: 8px 10px; }
+.alarm-sheet-error[hidden] { display: none; }
+.alarm-sheet-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 10px; }
+.alarm-cancel-btn { min-height: 48px; border-radius: 14px; }
+.alarm-save-btn { min-height: 48px; border-radius: 14px; }
+
+/* =====================================================================
+   v45: AI 상담 복어 — 물에 둥실둥실 + Dongle 이름표 (AI 상담 ↔ 무러보까?)
+   ===================================================================== */
+.ai-fab img { animation: aiFloat 4.4s ease-in-out infinite; will-change: transform; }
+@keyframes aiFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+.ai-fab-label {
+  font-family: "Dongle Label", "Dongle", "Pretendard", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 58px;
+  text-align: center;
+  padding: 1px 10px 4px;
+  margin-top: -12px;
+  transition: opacity 0.26s ease, transform 0.26s ease;
+}
+.ai-fab-label.is-swapping { opacity: 0; transform: translateY(4px) scale(0.94); }
+@media (max-width: 599px) { .ai-fab-label { font-size: 19px; padding: 1px 9px 4px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ai-fab img { animation: none; }
+  .ai-fab-label { transition: none; }
+}
+@media (prefers-color-scheme: light) {
+  .alarm-sheet-error { color: #be123c; }
+  .routine-edit-btn2.danger, .alarm-icon-btn.danger, .alarm-time-del { color: #be123c; }
+  .alarm-weekday.sun, .alarm-minical-weekdays span.sun { color: #d1495b; }
+  .alarm-weekday.sat, .alarm-minical-weekdays span.sat { color: #2f7ad1; }
+}
+
 </style>
 </head>
 <body>
@@ -1953,6 +2212,10 @@ body {
       <button type="button" class="tab-btn" data-tab="report">
         <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
         <span id="tabLblReport">리포트</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="alarms">
+        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-bell"></use></svg>
+        <span id="tabLblAlarm">알림</span>
       </button>
     </nav>
 
@@ -2129,6 +2392,55 @@ body {
             </a>
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭: 알림 · 돌봄 루틴 (v45) -->
+    <section class="tab-panel" id="panel-alarms" hidden>
+      <div class="alarm-layout">
+        <div class="glass-card alarm-push-card" id="alarmPushCard">
+          <div class="alarm-push-row">
+            <div class="alarm-push-emoji" id="alarmPushEmoji" aria-hidden="true">😴</div>
+            <div class="alarm-push-copy">
+              <div class="alarm-push-title" id="alarmPushTitle">아직 알림이 잠들어 있어요 😴</div>
+              <div class="alarm-push-desc" id="alarmPushDesc">알림을 깨우면 앱을 닫아둬도 정해진 시간에 알려드려요!</div>
+            </div>
+            <button type="button" class="alarm-wake-btn" id="btnAlarmWake">알림 깨우기</button>
+          </div>
+          <div class="alarm-push-actions" id="alarmPushActions" hidden>
+            <button type="button" class="outline-btn alarm-test-btn" id="btnAlarmTest">🔔 테스트 알림 보내기</button>
+          </div>
+          <p class="alarm-push-note" id="alarmPushNote" hidden></p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <h2 class="card-title"><span aria-hidden="true">🫧</span><span id="alarmRoutinesHeading">돌봄 루틴</span></h2>
+            <span class="card-note" id="alarmToday">12월 30일 (수)</span>
+          </div>
+          <div class="search-bar">
+            <input type="search" class="search-input" id="routineSearch" placeholder="루틴 찾기 · 새로 만들기 (예: 물 갈아주기)" autocomplete="off">
+            <button type="button" class="circle-btn" id="btnRoutineAdd">+ 추가</button>
+          </div>
+          <div class="routine-list" id="routineList"></div>
+          <div class="alarm-empty" id="routineEmpty" hidden></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>
+              <span id="alarmListHeading">알림 목록</span>
+            </h2>
+            <span class="card-note" id="alarmCountNote">0개</span>
+          </div>
+          <div class="alarm-list" id="alarmList"></div>
+          <div class="alarm-empty" id="alarmListEmpty" hidden></div>
+          <button type="button" class="alarm-add-alarm-btn" id="btnAddAlarm">
+            <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            <span id="alarmAddLabel">알림 추가</span>
+          </button>
         </div>
       </div>
     </section>
@@ -2316,6 +2628,81 @@ body {
   <div class="photo-viewer ai-img-viewer" id="aiImgViewer" hidden>
     <img class="ai-img-viewer-img" id="aiImgViewerImg" alt="">
     <button type="button" class="circle-btn ai-img-viewer-close" id="btnCloseAiImgViewer">닫기</button>
+  </div>
+
+  <!-- v45: 알림 설정 바텀시트 (요일마다 · 주기마다 · 날짜콕) -->
+  <div class="sheet-backdrop" id="alarmBackdrop" hidden>
+    <div class="sheet alarm-sheet" role="dialog" aria-modal="true" aria-labelledby="alarmSheetTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="alarmSheetTitle">알림 만들기</h2>
+        <button type="button" class="circle-btn" id="btnCloseAlarmSheet" aria-label="닫기">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+
+      <div class="alarm-target" id="alarmTargetWrap">
+        <span class="alarm-target-label" id="alarmTargetLabel">어떤 돌봄 알림인가요?</span>
+        <div class="chip-scroll alarm-target-chips" id="alarmTargetChips"></div>
+      </div>
+
+      <div class="alarm-mode-tabs" role="tablist" aria-label="알림 방식">
+        <button type="button" class="alarm-mode-tab active" data-mode="weekly" role="tab" id="tabModeWeekly">요일마다</button>
+        <button type="button" class="alarm-mode-tab" data-mode="interval" role="tab" id="tabModeInterval">주기마다</button>
+        <button type="button" class="alarm-mode-tab" data-mode="dates" role="tab" id="tabModeDates">날짜콕</button>
+      </div>
+      <p class="alarm-mode-desc" id="alarmModeDesc"></p>
+
+      <div class="alarm-mode-pane" id="alarmPaneWeekly">
+        <div class="alarm-weekdays" id="alarmWeekdays"></div>
+        <div class="alarm-times" id="alarmWeeklyTimes"></div>
+        <button type="button" class="alarm-add-time-btn" id="btnAlarmAddTime">+ 시간 더 넣기</button>
+      </div>
+
+      <div class="alarm-mode-pane" id="alarmPaneInterval" hidden>
+        <div class="alarm-interval-row">
+          <div class="alarm-stepper">
+            <button type="button" class="alarm-step-btn" id="btnAlarmNumMinus" aria-label="줄이기">−</button>
+            <input type="number" class="alarm-num-input" id="alarmIntervalNum" min="1" max="99" inputmode="numeric" value="7" aria-label="주기 숫자">
+            <button type="button" class="alarm-step-btn" id="btnAlarmNumPlus" aria-label="늘리기">+</button>
+          </div>
+          <div class="chip-wrap alarm-unit-chips" id="alarmUnitChips">
+            <button type="button" class="chip active" data-unit="day">일</button>
+            <button type="button" class="chip" data-unit="week">주</button>
+            <button type="button" class="chip" data-unit="month">달</button>
+          </div>
+        </div>
+        <div class="alarm-times" id="alarmIntervalTimes"></div>
+        <label class="alarm-check-toggle">
+          <input type="checkbox" id="alarmRemindAgain">
+          <span class="alarm-check-box" aria-hidden="true"></span>
+          <span class="alarm-check-copy">
+            <span class="alarm-check-title" id="alarmRemindAgainLabel">놓치면 한 번 더</span>
+            <span class="alarm-check-desc" id="alarmRemindAgainDesc">그날 체크하지 않으면 다음 날 같은 시각에 한 번 더 알려드려요</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="alarm-mode-pane" id="alarmPaneDates" hidden>
+        <div class="alarm-minical">
+          <div class="alarm-minical-head">
+            <button type="button" class="circle-btn alarm-minical-arrow" id="btnAlarmCalPrev" aria-label="이전 달">‹</button>
+            <span class="alarm-minical-label" id="alarmCalLabel">2026년 12월</span>
+            <button type="button" class="circle-btn alarm-minical-arrow" id="btnAlarmCalNext" aria-label="다음 달">›</button>
+          </div>
+          <div class="alarm-minical-weekdays" id="alarmCalWeekdays"></div>
+          <div class="alarm-minical-grid" id="alarmCalGrid"></div>
+        </div>
+        <div class="alarm-picked-dates" id="alarmPickedDates"></div>
+        <div class="alarm-times" id="alarmDatesTimes"></div>
+      </div>
+
+      <p class="alarm-sheet-error" id="alarmSheetError" hidden></p>
+
+      <div class="alarm-sheet-actions">
+        <button type="button" class="outline-btn alarm-cancel-btn" id="btnAlarmCancel">취소</button>
+        <button type="button" class="primary-btn alarm-save-btn" id="btnAlarmSave">알림 만들기</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2522,7 +2909,7 @@ body {
       guideFound: (n) => `${n} found`,
       guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", aka: "Also known as", endemicBadge: "Korean Endemic", legalBadge: "Legal status", careNotes: "Notes for keeping", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo", termMeaning: "What it means", termAliases: "Also called", termRelated: "Related terms", termSee: "Related guide entries" },
       guideCatL: { fresh: "Freshwater", orn: "Ornamental", marine: "Saltwater", other: "Other" },
-      aiFab: "AI Chat",
+      aiFab: "AI Help",
       aiFabAria: "Open AI chat",
       aiSheetTitle: "🐠 Tank AI Chat",
       aiClear: "Clear chat",
@@ -2619,6 +3006,203 @@ body {
         "Ich treatment", "Ate well", "New fry spotted"
       ]
     }
+  };
+
+
+  // v45: AI 상담 이름표 두 번째 문구 + 알림 · 돌봄 루틴 문구
+  I18N.ko.aiFabAlt = "무러보까?";
+  I18N.en.aiFabAlt = "Ask me?";
+  I18N.ko.alarm = {
+    tabAlarm: "알림",
+    routinesHeading: "돌봄 루틴",
+    routineSearchPlaceholder: "루틴 찾기 · 새로 만들기 (예: 물 갈아주기)",
+    routineAdd: "+ 추가",
+    routineAddHint: "만들 루틴 이름을 검색칸에 적어 주세요 🫧",
+    routineAddNoMatch: (q) => `+ "${q}" 루틴으로 새로 넣기`,
+    routineExists: "이미 있는 루틴이에요!",
+    routineEmpty: "아직 루틴이 없어요.\n위 검색칸에 할 일을 적어 첫 루틴을 만들어 보세요!",
+    routineSearchEmpty: "찾는 루틴이 없어요.\n검색칸에 새 이름을 적고 + 추가를 눌러 보세요!",
+    routineDone: "돌봄 완료! 🫧",
+    routineUndone: "완료 체크를 풀었어요",
+    routineSaved: "루틴을 저장했어요 ✨",
+    routineDeleted: "루틴을 지웠어요",
+    routineAdded: "루틴을 새로 만들었어요 🐟",
+    routineEditAria: "루틴 고치기",
+    routineSave: "저장",
+    routineDelete: "삭제",
+    routineCancel: "취소",
+    routineTitleEmpty: "루틴 이름을 적어 주세요",
+    routineCheckAria: (name) => `${name} 완료 체크`,
+    routineBellAria: (name) => `${name} 알림 설정`,
+    alarmsHeading: "알림 목록",
+    alarmsCount: (n) => `${n}개`,
+    alarmsEmpty: "아직 알림이 없어요.\n돌봄 루틴 오른쪽 🔔을 누르거나 아래 [알림 추가]를 눌러 첫 알림을 만들어 보세요!",
+    alarmAdd: "알림 추가",
+    alarmOn: "알림을 켰어요 🔔",
+    alarmOff: "알림을 잠시 껐어요 😴",
+    alarmCreated: "알림을 만들었어요 🔔",
+    alarmUpdated: "알림을 고쳤어요 ✨",
+    alarmDeleted: "알림을 지웠어요",
+    alarmSwitchAria: "알림 켜기/끄기",
+    alarmEditAria: "알림 고치기",
+    alarmDeleteAria: "알림 삭제",
+    sumEveryday: "매일",
+    sumWeeklyPrefix: "매주 ",
+    sumInterval: (n, unit, time) => `${n}${unit}마다 ${time}`,
+    sumAgain: " · 놓치면 한 번 더",
+    moreDates: (n) => `외 ${n}개`,
+    sheetNew: "알림 만들기",
+    sheetEdit: "알림 고치기",
+    targetLabel: "어떤 돌봄 알림인가요?",
+    modeWeekly: "요일마다",
+    modeInterval: "주기마다",
+    modeDates: "날짜콕",
+    descWeekly: "고른 요일마다 정해진 시간에 알려드려요. 하루에 여러 번도 콕!",
+    descInterval: "마지막 완료일에서 N일·주·달 뒤에 알려드려요. 아직 안 했으면 만든 날부터 세요.",
+    descDates: "달력에서 원하는 날짜를 콕콕 찍어 그날만 알려드려요.",
+    addTime: "+ 시간 더 넣기",
+    timeMax: "시간은 5개까지 넣을 수 있어요",
+    timeAria: "알림 시간",
+    timeRemove: "시간 빼기",
+    units: { day: "일", week: "주", month: "달" },
+    remindAgain: "놓치면 한 번 더",
+    remindAgainDesc: "그날 체크하지 않으면 다음 날 같은 시각에 한 번 더 알려드려요",
+    calPrev: "이전 달",
+    calNext: "다음 달",
+    pickedDatesEmpty: "아직 고른 날짜가 없어요. 달력에서 콕콕 찍어 보세요!",
+    dateRemove: "날짜 빼기",
+    errRoutine: "먼저 돌봄 루틴을 골라 주세요 🐟",
+    errDays: "요일을 하나 이상 골라 주세요 📅",
+    errTime: "시간을 넣어 주세요 ⏰",
+    errDates: "달력에서 날짜를 하나 이상 콕 찍어 주세요 📌",
+    errNum: "주기 숫자를 1 이상으로 넣어 주세요",
+    saveNew: "알림 만들기",
+    saveEdit: "저장",
+    cancel: "취소",
+    close: "닫기",
+    pushSleepTitle: "아직 알림이 잠들어 있어요 😴",
+    pushSleepDesc: "알림을 깨우면 앱을 닫아둬도 정해진 시간에 알려드려요!",
+    pushWake: "알림 깨우기",
+    pushConnect: "알림 연결하기",
+    pushReadyTitle: "알림이 깨어났어요! 🔔",
+    pushReadyDesc: "정해진 시간에 이 기기로 알려드려요. 앱을 닫아둬도 울려요!",
+    pushGrantedTitle: "알림 권한은 켜졌어요!",
+    pushGrantedDesc: "한 번만 더 누르면 이 기기를 알림에 연결해요.",
+    pushDeniedTitle: "알림이 잠겨 있어요 🔕",
+    pushDeniedDesc: "폰 설정에서 키아보까 알림을 허용해 주세요.",
+    pushUnsupportedTitle: "이 브라우저는 알림을 지원하지 않아요",
+    pushUnsupportedDesc: "안드로이드 Chrome 이나 아이폰 홈 화면 앱에서 열어 주세요.",
+    pushIosTitle: "아이폰은 홈 화면 앱으로 열어 주세요!",
+    pushIosDesc: "공유 → 홈 화면에 추가로 연 키아보까에서만 알림이 울려요!",
+    pushIosToast: "아이폰은 공유 → 홈 화면에 추가로 열어야 알림이 울려요!",
+    pushLocalNote: "서버 푸시 설정 전이라 이 기기에 임시 저장돼요",
+    pushTest: "🔔 테스트 알림 보내기",
+    pushTestSending: "보내는 중…",
+    pushToastWoken: "알림이 깨어났어요! 🔔",
+    pushToastDenied: "알림 권한이 꺼져 있어요. 폰 설정에서 허용해 주세요.",
+    pushToastSubFail: "알림 연결에 실패했어요. 잠시 후 다시 시도해 주세요.",
+    pushToastSubscribedLocal: "알림을 깨웠어요! 서버 설정 전이라 이 기기에만 저장됐어요",
+    pushToastTestOk: "테스트 알림을 보냈어요! 잠시 뒤 울려요 🔔",
+    pushToastTestNoFunc: "서버 푸시 함수(push-tick)가 아직 없어요. 설정 안내를 봐 주세요!",
+    pushToastTestFail: (status) => `테스트 알림을 보내지 못했어요 (${status})`,
+    pushToastNetwork: "서버에 연결하지 못했어요",
+    pushToastNeedWake: "먼저 알림 깨우기를 눌러 주세요"
+  };
+  I18N.en.alarm = {
+    tabAlarm: "Alarms",
+    routinesHeading: "Care Routines",
+    routineSearchPlaceholder: "Find a routine · create new (e.g. Water change)",
+    routineAdd: "+ Add",
+    routineAddHint: "Type a routine name in the search box first 🫧",
+    routineAddNoMatch: (q) => `+ Add "${q}" as a new routine`,
+    routineExists: "That routine already exists!",
+    routineEmpty: "No routines yet.\nType a task in the search box to create your first one!",
+    routineSearchEmpty: "No matching routine.\nType a new name and press + Add!",
+    routineDone: "Care done! 🫧",
+    routineUndone: "Check cleared",
+    routineSaved: "Routine saved ✨",
+    routineDeleted: "Routine deleted",
+    routineAdded: "New routine added 🐟",
+    routineEditAria: "Edit routine",
+    routineSave: "Save",
+    routineDelete: "Delete",
+    routineCancel: "Cancel",
+    routineTitleEmpty: "Please enter a routine name",
+    routineCheckAria: (name) => `Mark ${name} done`,
+    routineBellAria: (name) => `Set alarm for ${name}`,
+    alarmsHeading: "Alarms",
+    alarmsCount: (n) => `${n}`,
+    alarmsEmpty: "No alarms yet.\nTap the 🔔 on a routine or [Add alarm] below to make your first alarm!",
+    alarmAdd: "Add alarm",
+    alarmOn: "Alarm turned on 🔔",
+    alarmOff: "Alarm paused 😴",
+    alarmCreated: "Alarm created 🔔",
+    alarmUpdated: "Alarm updated ✨",
+    alarmDeleted: "Alarm deleted",
+    alarmSwitchAria: "Toggle alarm",
+    alarmEditAria: "Edit alarm",
+    alarmDeleteAria: "Delete alarm",
+    sumEveryday: "Every day",
+    sumWeeklyPrefix: "Every ",
+    sumInterval: (n, unit, time) => `Every ${n} ${unit}${n > 1 ? "s" : ""} at ${time}`,
+    sumAgain: " · remind once more",
+    moreDates: (n) => `+${n} more`,
+    sheetNew: "New Alarm",
+    sheetEdit: "Edit Alarm",
+    targetLabel: "Which care routine?",
+    modeWeekly: "Weekdays",
+    modeInterval: "Every N",
+    modeDates: "Pick dates",
+    descWeekly: "Reminds you at the chosen times on the days you pick. Up to 5 times a day!",
+    descInterval: "Counts N days/weeks/months from the last done check. If never done, counts from creation.",
+    descDates: "Tap dates on the calendar to remind you only on those days.",
+    addTime: "+ Add time",
+    timeMax: "Up to 5 times",
+    timeAria: "Alarm time",
+    timeRemove: "Remove time",
+    units: { day: "day", week: "week", month: "month" },
+    remindAgain: "Remind once more",
+    remindAgainDesc: "If you don't check it on that day, we remind you once more next day at the same time",
+    calPrev: "Previous month",
+    calNext: "Next month",
+    pickedDatesEmpty: "No dates picked yet. Tap dates on the calendar!",
+    dateRemove: "Remove date",
+    errRoutine: "Pick a care routine first 🐟",
+    errDays: "Pick at least one day 📅",
+    errTime: "Please set a time ⏰",
+    errDates: "Tap at least one date on the calendar 📌",
+    errNum: "Enter a number of 1 or more",
+    saveNew: "Create alarm",
+    saveEdit: "Save",
+    cancel: "Cancel",
+    close: "Close",
+    pushSleepTitle: "Alarms are still asleep 😴",
+    pushSleepDesc: "Wake them up and we'll remind you on time even when the app is closed!",
+    pushWake: "Wake alarms",
+    pushConnect: "Connect this device",
+    pushReadyTitle: "Alarms are awake! 🔔",
+    pushReadyDesc: "We'll notify this device on time, even when the app is closed!",
+    pushGrantedTitle: "Notification permission is on!",
+    pushGrantedDesc: "Tap once more to connect this device to alarms.",
+    pushDeniedTitle: "Notifications are locked 🔕",
+    pushDeniedDesc: "Please allow Kiabokka notifications in your phone settings.",
+    pushUnsupportedTitle: "This browser doesn't support notifications",
+    pushUnsupportedDesc: "Open it in Android Chrome or the iPhone home-screen app.",
+    pushIosTitle: "On iPhone, open the home-screen app!",
+    pushIosDesc: "Notifications only ring in Kiabokka opened via Share → Add to Home Screen!",
+    pushIosToast: "On iPhone, share → Add to Home Screen to get alarms!",
+    pushLocalNote: "Server push isn't set up yet, so this is saved on this device only",
+    pushTest: "🔔 Send test notification",
+    pushTestSending: "Sending…",
+    pushToastWoken: "Alarms are awake! 🔔",
+    pushToastDenied: "Notification permission is off. Please allow it in phone settings.",
+    pushToastSubFail: "Couldn't connect alarms. Please try again.",
+    pushToastSubscribedLocal: "Alarms woken! Server isn't set up yet, so saved on this device only",
+    pushToastTestOk: "Test notification sent! It'll ring shortly 🔔",
+    pushToastTestNoFunc: "The push-tick server function isn't there yet. Check the setup guide!",
+    pushToastTestFail: (status) => `Couldn't send the test notification (${status})`,
+    pushToastNetwork: "Couldn't reach the server",
+    pushToastNeedWake: "Press Wake alarms first"
   };
 
   function pad(n) { return String(n).padStart(2, "0"); }
@@ -2911,6 +3495,7 @@ body {
     document.getElementById("tabLblPhotos").textContent = L.tabPhotos;
     document.getElementById("tabLblReport").textContent = L.tabReport;
     document.getElementById("tabLblGuide").textContent = L.tabGuide;
+    document.getElementById("tabLblAlarm").textContent = L.alarm.tabAlarm;
     document.getElementById("guideHeading").textContent = L.guideHeading;
     document.getElementById("guideSearch").placeholder = L.guideSearchPlaceholder;
     document.getElementById("btnGuideClear").textContent = L.guideClear;
@@ -2932,7 +3517,7 @@ body {
       if (typeof renderAiMessages === "function") renderAiMessages();
       if (typeof renderAiPhotoPreview === "function") renderAiPhotoPreview();
       if (typeof updateAiComposer === "function") updateAiComposer();
-      document.querySelectorAll(".ai-fab-label").forEach((el) => { el.textContent = L.aiFab; });
+      if (typeof renderAiFabLabels === "function") renderAiFabLabels();
       ["aiFabDesktop", "aiFabMobile"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) { el.setAttribute("aria-label", L.aiFabAria); el.setAttribute("title", L.aiFabAria); }
@@ -4537,6 +5122,7 @@ body {
     if (activeTab === "photos") renderPhotos(records);
     if (activeTab === "guide") renderGuide();
     if (activeTab === "report") renderReport(records);
+    if (activeTab === "alarms") renderAlarmPanel();
   }
 
   function switchTab(tab) {
@@ -5163,6 +5749,1270 @@ body {
     });
   }
 
+
+  // ===================================================================
+  // v45: 알림 · 돌봄 루틴 (Web Push) + AI 상담 복어 이름표
+  // ===================================================================
+  const PUSH_VAPID_PUBLIC_KEY = "BAp1edA4iRv_Q43ToFh_cPECQw7nPqVpyzOOcKYSgzdfvDAkpI8cFhspU1fLAmgth1JnbzWy-CdEt0LORa2bssU";
+  const PUSH_TICK_ENDPOINT = "https://ezpfoforxpgobosxqvza.supabase.co/functions/v1/push-tick";
+  const ROUTINES_KEY = "kb:routines";
+  const ALARMS_KEY = "kb:alarms";
+  const PUSH_SUB_KEY = "kb:push:sub";
+  const PUSH_ON_KEY = "kb:push:on";
+  const PUSH_SERVER_KEY = "kb:push:server";
+  const DEFAULT_ROUTINES = [
+    { id: "r-feed", emoji: "🐟", title: "밥 주기" },
+    { id: "r-water", emoji: "💧", title: "물 갈아주기" },
+    { id: "r-glass", emoji: "✨", title: "유리 닦기" },
+    { id: "r-filter", emoji: "🧽", title: "여과기 돌보기" },
+    { id: "r-sick", emoji: "💊", title: "아픈 애 케어" },
+    { id: "r-lumi", emoji: "🦎", title: "루미 돌봄" }
+  ];
+  const ALARM_WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
+  const ALARM_WEEKDAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const ALARM_UNIT_KO = { day: "일", week: "주", month: "달" };
+
+  let routines = [];
+  let routinesSeeded = false;
+  let alarms = [];
+  let routineSearchQuery = "";
+  let editingRoutineId = null;
+  let alarmDraft = null;
+  let editingAlarmId = null;
+  let pushSupported = false;
+  let pushPermission = "default";
+  let pushSubscribed = false;
+  let pushSubObj = null;
+  let pushBusy = false;
+  let pushServerReady = null;
+
+  function AL() { return I18N[lang].alarm; }
+  function alarmWeekdays() { return lang === "en" ? ALARM_WEEKDAYS_EN : ALARM_WEEKDAYS_KO; }
+  function alarmUnitName(u) { return lang === "en" ? (AL().units[u] || u) : (ALARM_UNIT_KO[u] || ALARM_UNIT_KO.day); }
+
+  function kstFromIso(iso) {
+    const ms = Date.parse(iso);
+    if (!Number.isFinite(ms)) return null;
+    const d = new Date(ms + 9 * 3600 * 1000);
+    return {
+      date: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`,
+      time: `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`
+    };
+  }
+
+  function formatClockTime(hm) {
+    const parts = String(hm || "").split(":").map(Number);
+    const h = parts[0] || 0, m = parts[1] || 0;
+    const hh = h % 12 === 0 ? 12 : h % 12;
+    if (lang === "en") return `${hh}:${pad(m)} ${h < 12 ? "AM" : "PM"}`;
+    return `${h < 12 ? "오전" : "오후"} ${hh}:${pad(m)}`;
+  }
+
+  function formatAlarmToday(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    if (lang === "en") {
+      const wks = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      return `${m}/${d} (${wks[dt.getDay()]})`;
+    }
+    const wk = ["일", "월", "화", "수", "목", "금", "토"][dt.getDay()];
+    return `${m}월 ${d}일 (${wk})`;
+  }
+
+  function formatDateChip(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    return lang === "en" ? `${m}/${d}` : `${m}월 ${d}일`;
+  }
+
+  function parseAlarmTime(v) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(v == null ? "" : v).trim());
+    if (!m) return null;
+    const h = Number(m[1]), mi = Number(m[2]);
+    if (h < 0 || h > 23 || mi < 0 || mi > 59) return null;
+    return `${pad(h)}:${pad(mi)}`;
+  }
+
+  function sortAlarmTimes(times) {
+    return Array.from(new Set((times || []).map(parseAlarmTime).filter(Boolean))).sort();
+  }
+
+  function guessRoutineEmoji(title) {
+    const s = String(title || "");
+    if (/밥|먹이|사료|급여|냉짱|브라인/.test(s)) return "🐟";
+    if (/물|환수|보충|수질/.test(s)) return "💧";
+    if (/여과|필터|스펀지/.test(s)) return "🧽";
+    if (/유리|닦|청소|이끼/.test(s)) return "✨";
+    if (/아픈|약|치료|격리|병/.test(s)) return "💊";
+    if (/루미|게코|도마뱀/.test(s)) return "🦎";
+    if (/수초|풀|식물/.test(s)) return "🌿";
+    if (/온도|히터|수온/.test(s)) return "🌡️";
+    return "🫧";
+  }
+
+  // ---------- 로컬 저장 ----------
+  function normalizeRoutineRow(r) {
+    const out = {
+      id: String(r.id || ""),
+      title: String(r.title || "루틴"),
+      emoji: r.emoji || "🐟",
+      category: r.category || "care",
+      sort_order: Number.isFinite(Number(r.sort_order)) ? Number(r.sort_order) : 0,
+      last_done_at: r.last_done_at || null,
+      last_done_date: r.last_done_date || null,
+      created_at: r.created_at || new Date().toISOString()
+    };
+    if (!out.last_done_date && out.last_done_at) {
+      const k = kstFromIso(out.last_done_at);
+      out.last_done_date = k ? k.date : null;
+    }
+    return out;
+  }
+
+  function normalizeAlarmRow(a) {
+    return {
+      id: String(a.id || ""),
+      routine_id: a.routine_id || null,
+      title: String(a.title || "돌봄 루틴"),
+      emoji: a.emoji || "🔔",
+      mode: a.mode === "interval" || a.mode === "dates" ? a.mode : "weekly",
+      days: Array.isArray(a.days) ? a.days.map(Number) : [],
+      times: Array.isArray(a.times) ? sortAlarmTimes(a.times) : [],
+      interval_num: a.interval_num == null || a.interval_num === "" ? null : Number(a.interval_num),
+      interval_unit: a.interval_unit || null,
+      remind_again: !!a.remind_again,
+      specific_dates: Array.isArray(a.specific_dates) ? a.specific_dates.map(String) : [],
+      tz: a.tz || "Asia/Seoul",
+      enabled: a.enabled !== false,
+      last_sent_key: a.last_sent_key || null,
+      created_at: a.created_at || new Date().toISOString(),
+      updated_at: a.updated_at || null
+    };
+  }
+
+  function loadLocalRoutines() {
+    const raw = readStorage(ROUTINES_KEY);
+    if (raw !== null) {
+      try {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr.map(normalizeRoutineRow);
+      } catch (e) {}
+    }
+    const nowIso = new Date().toISOString();
+    const seed = DEFAULT_ROUTINES.map((r, i) => normalizeRoutineRow({
+      id: r.id, title: r.title, emoji: r.emoji, category: "care", sort_order: i, last_done_at: null, created_at: nowIso
+    }));
+    writeStorage(ROUTINES_KEY, JSON.stringify(seed));
+    routinesSeeded = true;
+    return seed;
+  }
+
+  function loadLocalAlarms() {
+    const raw = readStorage(ALARMS_KEY);
+    if (raw !== null) {
+      try {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr.map(normalizeAlarmRow);
+      } catch (e) {}
+    }
+    return [];
+  }
+
+  function saveRoutinesLocal() { writeStorage(ROUTINES_KEY, JSON.stringify(routines)); }
+  function saveAlarmsLocal() { writeStorage(ALARMS_KEY, JSON.stringify(alarms)); }
+
+  // ---------- 서버 동기화 (표가 아직 없어도 앱은 절대 안 깨짐) ----------
+  async function pushRoutineRemote(r) {
+    const cfg = getSyncCfg();
+    if (!cfg) { pushServerReady = false; renderAlarmPushCard(); return false; }
+    try {
+      await sbFetch("/rest/v1/kiabokka_routines?on_conflict=id", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([{
+          id: r.id, title: r.title, emoji: r.emoji || "🐟", category: r.category || "care",
+          sort_order: r.sort_order || 0, last_done_at: r.last_done_at || null,
+          created_at: r.created_at || new Date().toISOString()
+        }])
+      });
+      pushServerReady = true;
+      writeStorage(PUSH_SERVER_KEY, "1");
+      renderAlarmPushCard();
+      return true;
+    } catch (e) {
+      pushServerReady = false;
+      renderAlarmPushCard();
+      return false;
+    }
+  }
+
+  async function deleteRoutineRemote(id) {
+    const cfg = getSyncCfg();
+    if (!cfg) return;
+    try {
+      await sbFetch(`/rest/v1/kiabokka_routines?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+    } catch (e) {}
+  }
+
+  async function pushAlarmRemote(a) {
+    const cfg = getSyncCfg();
+    if (!cfg) { pushServerReady = false; renderAlarmPushCard(); return false; }
+    try {
+      await sbFetch("/rest/v1/kiabokka_alarms?on_conflict=id", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([{
+          id: a.id, routine_id: a.routine_id || null, title: a.title, emoji: a.emoji || "🔔", mode: a.mode,
+          days: a.days || [], times: a.times || [],
+          interval_num: a.interval_num == null ? null : a.interval_num,
+          interval_unit: a.interval_unit || null, remind_again: !!a.remind_again,
+          specific_dates: a.specific_dates || [], tz: a.tz || "Asia/Seoul",
+          enabled: a.enabled !== false,
+          created_at: a.created_at || new Date().toISOString(), updated_at: new Date().toISOString()
+        }])
+      });
+      pushServerReady = true;
+      writeStorage(PUSH_SERVER_KEY, "1");
+      renderAlarmPushCard();
+      return true;
+    } catch (e) {
+      pushServerReady = false;
+      renderAlarmPushCard();
+      return false;
+    }
+  }
+
+  async function deleteAlarmRemote(id) {
+    const cfg = getSyncCfg();
+    if (!cfg) return;
+    try {
+      await sbFetch(`/rest/v1/kiabokka_alarms?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+    } catch (e) {}
+  }
+
+  async function pullAlarmData() {
+    if (!getSyncCfg()) { pushServerReady = false; renderAlarmPushCard(); return; }
+    try {
+      const [rRows, aRows] = await Promise.all([
+        sbFetch("/rest/v1/kiabokka_routines?select=*&order=sort_order.asc", { method: "GET" }),
+        sbFetch("/rest/v1/kiabokka_alarms?select=*&order=created_at.asc", { method: "GET" })
+      ]);
+      if (Array.isArray(rRows)) {
+        const cloudIds = new Set(rRows.map((r) => r && r.id).filter(Boolean));
+        const merged = rRows.filter(Boolean).map(normalizeRoutineRow);
+        // 처음 여는 기기에서 기본 루틴을 막 심어 둔 경우, 클라우드에 루틴이 이미 있으면 클라우드를 따른다
+        const localOnly = (routinesSeeded && rRows.length > 0) ? [] : routines.filter((r) => !cloudIds.has(r.id));
+        routinesSeeded = false;
+        routines = merged.concat(localOnly).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+        localOnly.forEach((r) => pushRoutineRemote(r));
+        saveRoutinesLocal();
+      }
+      if (Array.isArray(aRows)) {
+        const cloudIds = new Set(aRows.map((a) => a && a.id).filter(Boolean));
+        const merged = aRows.filter(Boolean).map(normalizeAlarmRow);
+        const localOnly = alarms.filter((a) => !cloudIds.has(a.id));
+        alarms = merged.concat(localOnly);
+        localOnly.forEach((a) => pushAlarmRemote(a));
+        saveAlarmsLocal();
+      }
+      pushServerReady = true;
+      writeStorage(PUSH_SERVER_KEY, "1");
+    } catch (e) {
+      pushServerReady = false;
+    }
+    renderAlarmPanel();
+  }
+
+  // ---------- 돌봄 루틴 ----------
+  function toggleRoutineDone(id) {
+    const r = routines.find((x) => x.id === id);
+    if (!r) return;
+    const A = AL();
+    const todayStr = todayIso();
+    if (r.last_done_date === todayStr) {
+      r.last_done_at = null;
+      r.last_done_date = null;
+      showToast(A.routineUndone);
+    } else {
+      const now = new Date();
+      const k = kstFromIso(now.toISOString());
+      r.last_done_at = now.toISOString();
+      r.last_done_date = k ? k.date : todayStr;
+      showToast(A.routineDone);
+    }
+    saveRoutinesLocal();
+    pushRoutineRemote(r);
+    renderRoutineList();
+  }
+
+  function addRoutineFromText(text) {
+    const A = AL();
+    const title = String(text || "").trim().replace(/\s+/g, " ").slice(0, 30);
+    if (!title) { showToast(A.routineAddHint); return; }
+    const dup = routines.find((r) => r.title === title);
+    if (dup) {
+      routineSearchQuery = "";
+      const inp = document.getElementById("routineSearch");
+      if (inp) inp.value = "";
+      renderRoutineList();
+      showToast(A.routineExists);
+      return;
+    }
+    const r = normalizeRoutineRow({
+      id: `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
+      title, emoji: guessRoutineEmoji(title), category: "care", sort_order: routines.length,
+      last_done_at: null, created_at: new Date().toISOString()
+    });
+    routines.push(r);
+    saveRoutinesLocal();
+    pushRoutineRemote(r);
+    routineSearchQuery = "";
+    const inp = document.getElementById("routineSearch");
+    if (inp) inp.value = "";
+    renderRoutineList();
+    showToast(A.routineAdded);
+  }
+
+  function renameRoutine(id, newTitle) {
+    const A = AL();
+    const r = routines.find((x) => x.id === id);
+    if (!r) return;
+    const title = String(newTitle || "").trim().replace(/\s+/g, " ").slice(0, 30);
+    if (!title) { showToast(A.routineTitleEmpty); return; }
+    r.title = title;
+    if (!r.emoji) r.emoji = guessRoutineEmoji(title);
+    // 이 루틴에 붙은 알림 제목·이모지도 함께 바뀐다
+    alarms.forEach((a) => {
+      if (a.routine_id === id) { a.title = title; a.emoji = r.emoji; pushAlarmRemote(a); }
+    });
+    saveRoutinesLocal();
+    saveAlarmsLocal();
+    pushRoutineRemote(r);
+    editingRoutineId = null;
+    renderAlarmPanel();
+    showToast(A.routineSaved);
+  }
+
+  function deleteRoutine(id) {
+    const A = AL();
+    routines = routines.filter((r) => r.id !== id);
+    const attached = alarms.filter((a) => a.routine_id === id);
+    alarms = alarms.filter((a) => a.routine_id !== id);
+    saveRoutinesLocal();
+    saveAlarmsLocal();
+    deleteRoutineRemote(id);
+    attached.forEach((a) => deleteAlarmRemote(a.id));
+    editingRoutineId = null;
+    renderAlarmPanel();
+    showToast(A.routineDeleted);
+  }
+
+  function renderRoutineList() {
+    const A = AL();
+    const wrap = document.getElementById("routineList");
+    const empty = document.getElementById("routineEmpty");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    const q = routineSearchQuery.trim();
+    const ql = q.toLowerCase();
+    const todayStr = todayIso();
+
+    if (!routines.length) {
+      if (empty) { empty.hidden = false; empty.textContent = A.routineEmpty; }
+      return;
+    }
+    if (empty) empty.hidden = true;
+
+    const list = routines.filter((r) => !ql || String(r.title || "").toLowerCase().includes(ql) || String(r.emoji || "").includes(q));
+
+    if (!list.length) {
+      if (q) {
+        const addRow = document.createElement("button");
+        addRow.type = "button";
+        addRow.className = "routine-add-row";
+        addRow.id = "routineAddFromSearch";
+        addRow.textContent = A.routineAddNoMatch(q);
+        addRow.addEventListener("click", () => addRoutineFromText(q));
+        wrap.appendChild(addRow);
+      } else if (empty) {
+        empty.hidden = false;
+        empty.textContent = A.routineSearchEmpty;
+      }
+      return;
+    }
+
+    list.forEach((r) => {
+      const isDoneToday = r.last_done_date === todayStr;
+      const editing = editingRoutineId === r.id;
+      const row = document.createElement("div");
+      row.className = "routine-row" + (isDoneToday ? " done" : "") + (editing ? " editing" : "");
+      row.dataset.id = r.id;
+
+      const check = document.createElement("button");
+      check.type = "button";
+      check.className = "routine-check";
+      check.setAttribute("aria-pressed", isDoneToday ? "true" : "false");
+      check.setAttribute("aria-label", A.routineCheckAria(r.title));
+      check.innerHTML = isDoneToday ? '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>' : "";
+      if (!editing) check.addEventListener("click", () => toggleRoutineDone(r.id));
+      row.appendChild(check);
+
+      if (editing) {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "routine-edit-input field-input";
+        input.value = r.title;
+        input.maxLength = 30;
+        input.setAttribute("aria-label", A.routineEditAria);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); renameRoutine(r.id, input.value); }
+          else if (e.key === "Escape") { editingRoutineId = null; renderRoutineList(); }
+        });
+        const actions = document.createElement("div");
+        actions.className = "routine-edit-actions";
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "routine-edit-btn2 primary routine-save-btn";
+        saveBtn.textContent = A.routineSave;
+        saveBtn.addEventListener("click", () => renameRoutine(r.id, input.value));
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "routine-edit-btn2 danger routine-del-btn";
+        delBtn.textContent = A.routineDelete;
+        delBtn.addEventListener("click", () => deleteRoutine(r.id));
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "routine-edit-btn2 routine-cancel-btn";
+        cancelBtn.textContent = A.routineCancel;
+        cancelBtn.addEventListener("click", () => { editingRoutineId = null; renderRoutineList(); });
+        actions.append(saveBtn, delBtn, cancelBtn);
+        row.append(input, actions);
+        wrap.appendChild(row);
+        return;
+      }
+
+      const main = document.createElement("div");
+      main.className = "routine-main";
+      const emoji = document.createElement("span");
+      emoji.className = "routine-emoji";
+      emoji.setAttribute("aria-hidden", "true");
+      emoji.textContent = r.emoji || "🐟";
+      const titleEl = document.createElement("span");
+      titleEl.className = "routine-title";
+      titleEl.textContent = r.title;
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "routine-edit-btn";
+      editBtn.setAttribute("aria-label", A.routineEditAria);
+      editBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>';
+      editBtn.addEventListener("click", () => {
+        editingRoutineId = r.id;
+        renderRoutineList();
+        const inp = wrap.querySelector(".routine-edit-input");
+        if (inp) inp.focus();
+      });
+      main.append(emoji, titleEl, editBtn);
+      row.appendChild(main);
+
+      const meta = document.createElement("div");
+      meta.className = "routine-meta";
+      if (isDoneToday && r.last_done_at) {
+        const k = kstFromIso(r.last_done_at);
+        const tm = document.createElement("span");
+        tm.className = "routine-done-time";
+        tm.textContent = "✓ " + (k ? formatClockTime(k.time) : "");
+        meta.appendChild(tm);
+      }
+      const hasAlarm = alarms.some((a) => a.routine_id === r.id);
+      const bell = document.createElement("button");
+      bell.type = "button";
+      bell.className = "routine-bell" + (hasAlarm ? " has-alarm" : "");
+      bell.setAttribute("aria-label", A.routineBellAria(r.title));
+      bell.setAttribute("aria-pressed", hasAlarm ? "true" : "false");
+      bell.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>';
+      bell.addEventListener("click", () => openAlarmSheetForRoutine(r.id));
+      meta.appendChild(bell);
+      row.appendChild(meta);
+      wrap.appendChild(row);
+    });
+  }
+
+  // ---------- 알림 목록 ----------
+  function alarmSummary(a) {
+    const A = AL();
+    const times = sortAlarmTimes(a.times);
+    if (a.mode === "weekly") {
+      const days = Array.from(new Set((a.days || []).map(Number))).sort((x, y) => x - y);
+      const names = alarmWeekdays();
+      const dayStr = days.length === 7 ? A.sumEveryday : A.sumWeeklyPrefix + days.map((d) => names[d]).join(lang === "en" ? ", " : "·");
+      return `🔔 ${dayStr} ${times.join(", ")}`.trim();
+    }
+    if (a.mode === "interval") {
+      const n = Math.max(1, parseInt(a.interval_num, 10) || 1);
+      const unit = alarmUnitName(a.interval_unit || "day");
+      return `🔁 ${A.sumInterval(n, unit, times[0] || "")}${a.remind_again ? A.sumAgain : ""}`;
+    }
+    if (a.mode === "dates") {
+      const ds = Array.from(new Set(a.specific_dates || [])).sort();
+      const shown = ds.slice(0, 3).map(formatDateChip).join(" · ");
+      const more = ds.length > 3 ? ` ${A.moreDates(ds.length - 3)}` : "";
+      return `📅 ${shown}${more} ${times[0] || ""}`.trim();
+    }
+    return "";
+  }
+
+  function renderAlarmList() {
+    const A = AL();
+    const wrap = document.getElementById("alarmList");
+    const empty = document.getElementById("alarmListEmpty");
+    const count = document.getElementById("alarmCountNote");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    if (count) count.textContent = A.alarmsCount(alarms.length);
+
+    if (!alarms.length) {
+      if (empty) { empty.hidden = false; empty.textContent = A.alarmsEmpty; }
+      return;
+    }
+    if (empty) empty.hidden = true;
+
+    const sorted = alarms.slice().sort((x, y) => String(x.created_at || "").localeCompare(String(y.created_at || "")));
+    sorted.forEach((a) => {
+      const item = document.createElement("div");
+      item.className = "alarm-item" + (a.enabled === false ? " off" : "");
+      item.dataset.id = a.id;
+
+      const top = document.createElement("div");
+      top.className = "alarm-item-top";
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "alarm-item-title";
+      const emoji = document.createElement("span");
+      emoji.className = "alarm-item-emoji";
+      emoji.setAttribute("aria-hidden", "true");
+      emoji.textContent = a.emoji || "🔔";
+      const name = document.createElement("span");
+      name.className = "alarm-item-name";
+      name.textContent = a.title;
+      titleWrap.append(emoji, name);
+
+      const sw = document.createElement("label");
+      sw.className = "alarm-switch";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.className = "alarm-switch-input";
+      cb.checked = a.enabled !== false;
+      cb.setAttribute("aria-label", A.alarmSwitchAria + " · " + a.title);
+      cb.addEventListener("change", () => {
+        a.enabled = cb.checked;
+        a.updated_at = new Date().toISOString();
+        saveAlarmsLocal();
+        pushAlarmRemote(a);
+        renderAlarmList();
+        showToast(a.enabled ? A.alarmOn : A.alarmOff);
+      });
+      const track = document.createElement("span");
+      track.className = "alarm-switch-track";
+      const thumb = document.createElement("span");
+      thumb.className = "alarm-switch-thumb";
+      track.appendChild(thumb);
+      sw.append(cb, track);
+      top.append(titleWrap, sw);
+      item.appendChild(top);
+
+      const bottom = document.createElement("div");
+      bottom.className = "alarm-item-bottom";
+      const summary = document.createElement("div");
+      summary.className = "alarm-item-summary";
+      summary.textContent = alarmSummary(a);
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "alarm-icon-btn alarm-edit-btn";
+      editBtn.setAttribute("aria-label", A.alarmEditAria);
+      editBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>';
+      editBtn.addEventListener("click", () => openAlarmSheet(a.id));
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "alarm-icon-btn danger alarm-del-btn";
+      delBtn.setAttribute("aria-label", A.alarmDeleteAria);
+      delBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>';
+      delBtn.addEventListener("click", () => deleteAlarm(a.id));
+      bottom.append(summary, editBtn, delBtn);
+      item.appendChild(bottom);
+      wrap.appendChild(item);
+    });
+  }
+
+  function deleteAlarm(id) {
+    alarms = alarms.filter((a) => a.id !== id);
+    saveAlarmsLocal();
+    deleteAlarmRemote(id);
+    renderAlarmPanel();
+    showToast(AL().alarmDeleted);
+  }
+
+  // ---------- 알림 설정 시트 ----------
+  function todayWeekday() { return new Date().getDay(); }
+
+  function openAlarmSheetForRoutine(routineId) {
+    const existing = alarms.find((a) => a.routine_id === routineId);
+    if (existing) openAlarmSheet(existing.id);
+    else openAlarmSheet(null, routineId);
+  }
+
+  function openAlarmSheet(alarmId, presetRoutineId) {
+    const a = alarmId ? alarms.find((x) => x.id === alarmId) : null;
+    editingAlarmId = a ? a.id : null;
+    let routineId = a ? a.routine_id : presetRoutineId;
+    if (!routines.some((r) => r.id === routineId)) routineId = routines[0] ? routines[0].id : null;
+    const todayStr = todayIso();
+    const [ty, tm] = todayStr.split("-").map(Number);
+    const times = a ? sortAlarmTimes(a.times) : [];
+    alarmDraft = {
+      routineId,
+      mode: a ? a.mode : "weekly",
+      days: new Set(a && a.mode === "weekly" ? (a.days || []).map(Number) : (a ? [] : [todayWeekday()])),
+      times: a ? (times.length ? times : ["09:00"]) : ["09:00"],
+      intervalNum: a && a.interval_num ? a.interval_num : 7,
+      intervalUnit: a && a.interval_unit ? a.interval_unit : "day",
+      remindAgain: !!(a && a.remind_again),
+      dates: new Set(a && a.mode === "dates" ? (a.specific_dates || []) : []),
+      calY: ty,
+      calM: tm
+    };
+    renderAlarmSheet();
+    const bd = document.getElementById("alarmBackdrop");
+    if (bd && bd.hidden) {
+      bd.hidden = false;
+      kbPushBack(() => closeAlarmSheet(true));
+    }
+  }
+
+  function closeAlarmSheet(fromPop) {
+    const bd = document.getElementById("alarmBackdrop");
+    if (!bd || bd.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    bd.hidden = true;
+    alarmDraft = null;
+    editingAlarmId = null;
+  }
+
+  function showAlarmSheetError(msg) {
+    const el = document.getElementById("alarmSheetError");
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false;
+    el.textContent = msg;
+  }
+
+  function buildTimeRow(value, idx, removable) {
+    const A = AL();
+    const row = document.createElement("div");
+    row.className = "alarm-time-row";
+    const inp = document.createElement("input");
+    inp.type = "time";
+    inp.className = "alarm-time-input";
+    inp.value = value || "09:00";
+    inp.setAttribute("aria-label", A.timeAria);
+    inp.addEventListener("input", () => { if (alarmDraft) alarmDraft.times[idx] = inp.value; });
+    inp.addEventListener("change", () => { if (alarmDraft) alarmDraft.times[idx] = inp.value; });
+    row.appendChild(inp);
+    if (removable) {
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "alarm-time-del";
+      del.setAttribute("aria-label", A.timeRemove);
+      del.textContent = "✕";
+      del.addEventListener("click", () => {
+        if (!alarmDraft) return;
+        alarmDraft.times.splice(idx, 1);
+        if (!alarmDraft.times.length) alarmDraft.times.push("09:00");
+        renderAlarmSheet();
+      });
+      row.appendChild(del);
+    }
+    return row;
+  }
+
+  function renderMiniCal() {
+    const A = AL();
+    const grid = document.getElementById("alarmCalGrid");
+    const label = document.getElementById("alarmCalLabel");
+    const wkRow = document.getElementById("alarmCalWeekdays");
+    if (!grid || !label || !alarmDraft) return;
+    const y = alarmDraft.calY, m = alarmDraft.calM;
+    label.textContent = lang === "en"
+      ? `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${y}`
+      : `${y}년 ${m}월`;
+    if (wkRow) {
+      wkRow.innerHTML = "";
+      alarmWeekdays().forEach((d, i) => {
+        const s = document.createElement("span");
+        if (i === 0) s.className = "sun";
+        if (i === 6) s.className = "sat";
+        s.textContent = lang === "en" ? d.slice(0, 1) : d;
+        wkRow.appendChild(s);
+      });
+    }
+    grid.innerHTML = "";
+    const firstDow = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+    const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const todayStr = todayIso();
+    for (let i = 0; i < firstDow; i++) {
+      const blank = document.createElement("span");
+      blank.className = "alarm-cal-cell empty";
+      grid.appendChild(blank);
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${y}-${pad(m)}-${pad(d)}`;
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "alarm-cal-cell" + (alarmDraft.dates.has(iso) ? " selected" : "") + (iso === todayStr ? " today" : "");
+      cell.dataset.date = iso;
+      cell.setAttribute("aria-pressed", alarmDraft.dates.has(iso) ? "true" : "false");
+      cell.textContent = String(d);
+      cell.addEventListener("click", () => {
+        if (!alarmDraft) return;
+        if (alarmDraft.dates.has(iso)) alarmDraft.dates.delete(iso);
+        else alarmDraft.dates.add(iso);
+        showAlarmSheetError("");
+        renderAlarmSheet();
+      });
+      grid.appendChild(cell);
+    }
+  }
+
+  function renderAlarmSheet() {
+    if (!alarmDraft) return;
+    const A = AL();
+    const d = alarmDraft;
+    document.getElementById("alarmSheetTitle").textContent = editingAlarmId ? A.sheetEdit : A.sheetNew;
+    document.getElementById("btnAlarmSave").textContent = editingAlarmId ? A.saveEdit : A.saveNew;
+    document.getElementById("btnAlarmCancel").textContent = A.cancel;
+    document.getElementById("btnCloseAlarmSheet").setAttribute("aria-label", A.close);
+    document.getElementById("alarmTargetLabel").textContent = A.targetLabel;
+    document.getElementById("btnAlarmAddTime").textContent = A.addTime;
+    document.getElementById("btnAlarmAddTime").hidden = d.mode !== "weekly" || d.times.length >= 5;
+    document.getElementById("btnAlarmCalPrev").setAttribute("aria-label", A.calPrev);
+    document.getElementById("btnAlarmCalNext").setAttribute("aria-label", A.calNext);
+    document.getElementById("alarmRemindAgainLabel").textContent = A.remindAgain;
+    document.getElementById("alarmRemindAgainDesc").textContent = A.remindAgainDesc;
+    document.getElementById("tabModeWeekly").textContent = A.modeWeekly;
+    document.getElementById("tabModeInterval").textContent = A.modeInterval;
+    document.getElementById("tabModeDates").textContent = A.modeDates;
+
+    // 돌봄 루틴 고르기 칩
+    const chips = document.getElementById("alarmTargetChips");
+    chips.innerHTML = "";
+    routines.forEach((r) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "alarm-target-chip" + (r.id === d.routineId ? " active" : "");
+      b.dataset.routineId = r.id;
+      b.textContent = `${r.emoji || "🐟"} ${r.title}`;
+      b.addEventListener("click", () => {
+        d.routineId = r.id;
+        showAlarmSheetError("");
+        renderAlarmSheet();
+      });
+      chips.appendChild(b);
+    });
+
+    // 방식 탭
+    document.querySelectorAll(".alarm-mode-tab").forEach((b) => {
+      const on = b.dataset.mode === d.mode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const desc = { weekly: A.descWeekly, interval: A.descInterval, dates: A.descDates }[d.mode] || "";
+    document.getElementById("alarmModeDesc").textContent = desc;
+    document.getElementById("alarmPaneWeekly").hidden = d.mode !== "weekly";
+    document.getElementById("alarmPaneInterval").hidden = d.mode !== "interval";
+    document.getElementById("alarmPaneDates").hidden = d.mode !== "dates";
+
+    // 요일마다: 요일 칩 + 시간 여러 개
+    const wdWrap = document.getElementById("alarmWeekdays");
+    wdWrap.innerHTML = "";
+    alarmWeekdays().forEach((name, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "alarm-weekday" + (d.days.has(i) ? " active" : "") + (i === 0 ? " sun" : i === 6 ? " sat" : "");
+      b.dataset.day = String(i);
+      b.textContent = lang === "en" ? name.slice(0, 2) : name;
+      b.setAttribute("aria-pressed", d.days.has(i) ? "true" : "false");
+      b.addEventListener("click", () => {
+        if (!alarmDraft) return;
+        if (alarmDraft.days.has(i)) alarmDraft.days.delete(i);
+        else alarmDraft.days.add(i);
+        showAlarmSheetError("");
+        renderAlarmSheet();
+      });
+      wdWrap.appendChild(b);
+    });
+    const wTimes = document.getElementById("alarmWeeklyTimes");
+    wTimes.innerHTML = "";
+    d.times.forEach((tm, idx) => wTimes.appendChild(buildTimeRow(tm, idx, d.times.length > 1)));
+
+    // 주기마다
+    document.getElementById("alarmIntervalNum").value = String(d.intervalNum);
+    document.querySelectorAll("#alarmUnitChips .chip").forEach((b) => {
+      b.classList.toggle("active", b.dataset.unit === d.intervalUnit);
+      b.textContent = alarmUnitName(b.dataset.unit);
+    });
+    const iTimes = document.getElementById("alarmIntervalTimes");
+    iTimes.innerHTML = "";
+    iTimes.appendChild(buildTimeRow(d.times[0] || "09:00", 0, false));
+    document.getElementById("alarmRemindAgain").checked = !!d.remindAgain;
+
+    // 날짜콕
+    renderMiniCal();
+    const picked = document.getElementById("alarmPickedDates");
+    picked.innerHTML = "";
+    const ds = Array.from(d.dates).sort();
+    if (!ds.length) {
+      const p = document.createElement("p");
+      p.className = "alarm-picked-empty";
+      p.textContent = A.pickedDatesEmpty;
+      picked.appendChild(p);
+    } else {
+      ds.forEach((iso) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "alarm-date-chip";
+        chip.dataset.date = iso;
+        chip.textContent = `${formatDateChip(iso)} ✕`;
+        chip.setAttribute("aria-label", A.dateRemove + " " + formatDateChip(iso));
+        chip.addEventListener("click", () => {
+          if (!alarmDraft) return;
+          alarmDraft.dates.delete(iso);
+          renderAlarmSheet();
+        });
+        picked.appendChild(chip);
+      });
+    }
+    const dTimes = document.getElementById("alarmDatesTimes");
+    dTimes.innerHTML = "";
+    dTimes.appendChild(buildTimeRow(d.times[0] || "09:00", 0, false));
+  }
+
+  function saveAlarmFromSheet() {
+    const A = AL();
+    const d = alarmDraft;
+    if (!d) return;
+    const routine = routines.find((r) => r.id === d.routineId) || null;
+    let err = "";
+    const times = sortAlarmTimes(d.mode === "weekly" ? d.times : [d.times[0]]);
+    const num = Math.max(1, Math.min(99, parseInt(d.intervalNum, 10) || 0));
+    if (!routine) err = A.errRoutine;
+    else if (d.mode === "weekly" && !d.days.size) err = A.errDays;
+    else if (d.mode === "interval" && !(num >= 1)) err = A.errNum;
+    else if (d.mode === "dates" && !d.dates.size) err = A.errDates;
+    else if (!times.length) err = A.errTime;
+    if (err) { showAlarmSheetError(err); return; }
+
+    const nowIso = new Date().toISOString();
+    const base = {
+      routine_id: routine.id,
+      title: routine.title,
+      emoji: routine.emoji || "🐟",
+      mode: d.mode,
+      days: d.mode === "weekly" ? Array.from(d.days).sort((a, b) => a - b) : [],
+      times,
+      interval_num: d.mode === "interval" ? num : null,
+      interval_unit: d.mode === "interval" ? d.intervalUnit : null,
+      remind_again: d.mode === "interval" ? !!d.remindAgain : false,
+      specific_dates: d.mode === "dates" ? Array.from(d.dates).sort() : [],
+      tz: "Asia/Seoul",
+      updated_at: nowIso
+    };
+    let alarm;
+    if (editingAlarmId) {
+      const cur = alarms.find((x) => x.id === editingAlarmId);
+      alarm = Object.assign({}, cur || {}, base, { id: editingAlarmId, enabled: cur ? cur.enabled !== false : true });
+      if (!alarm.created_at) alarm.created_at = nowIso;
+      alarms = alarms.map((x) => (x.id === alarm.id ? alarm : x));
+      showToast(A.alarmUpdated);
+    } else {
+      alarm = Object.assign({
+        id: `al-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
+        enabled: true, last_sent_key: null, created_at: nowIso
+      }, base);
+      alarms.push(alarm);
+      showToast(A.alarmCreated);
+    }
+    saveAlarmsLocal();
+    pushAlarmRemote(alarm);
+    closeAlarmSheet();
+    renderAlarmPanel();
+  }
+
+  // ---------- 푸시 권한 · 구독 ----------
+  function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    const raw = atob(base64);
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function isIosDevice() {
+    const ua = navigator.userAgent || "";
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function isStandaloneMode() {
+    try {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function syncPushSubRemote(subObj) {
+    const cfg = getSyncCfg();
+    if (!cfg || !subObj || !subObj.endpoint) { pushServerReady = false; return false; }
+    try {
+      await sbFetch("/rest/v1/kiabokka_push_subs?on_conflict=endpoint", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([{
+          endpoint: subObj.endpoint,
+          p256dh: (subObj.keys && subObj.keys.p256dh) || "",
+          auth: (subObj.keys && subObj.keys.auth) || "",
+          user_agent: String(navigator.userAgent || "").slice(0, 300),
+          tz: "Asia/Seoul",
+          active: true,
+          updated_at: new Date().toISOString()
+        }])
+      });
+      pushServerReady = true;
+      writeStorage(PUSH_SERVER_KEY, "1");
+      return true;
+    } catch (e) {
+      pushServerReady = false;
+      return false;
+    }
+  }
+
+  async function refreshExistingPushSubscription() {
+    if (!pushSupported) return;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      if (!reg || !reg.pushManager || typeof reg.pushManager.getSubscription !== "function") return;
+      const sub = await reg.pushManager.getSubscription();
+      if (sub) {
+        const json = typeof sub.toJSON === "function" ? sub.toJSON() : sub;
+        const keys = (json && json.keys) || {};
+        pushSubObj = { endpoint: sub.endpoint, keys: { p256dh: keys.p256dh || "", auth: keys.auth || "" } };
+        pushSubscribed = true;
+        writeStorage(PUSH_ON_KEY, "1");
+        writeStorage(PUSH_SUB_KEY, JSON.stringify(pushSubObj));
+        syncPushSubRemote(pushSubObj);
+      } else if (readStorage(PUSH_ON_KEY) === "1") {
+        pushSubscribed = false;
+        removeStorage(PUSH_ON_KEY);
+      }
+    } catch (e) {}
+    renderAlarmPushCard();
+  }
+
+  async function wakeAlarmPush() {
+    const A = AL();
+    if (!pushSupported) { showToast(A.pushUnsupportedDesc); return; }
+    if (isIosDevice() && !isStandaloneMode()) { showToast(A.pushIosToast); return; }
+    if (pushPermission === "denied") { showToast(A.pushToastDenied); return; }
+    if (pushBusy) return;
+    pushBusy = true;
+    renderAlarmPushCard();
+    let toastMsg = "";
+    try {
+      if (typeof Notification !== "undefined" && Notification.permission === "default" && typeof Notification.requestPermission === "function") {
+        pushPermission = await Notification.requestPermission();
+      } else if (typeof Notification !== "undefined") {
+        pushPermission = Notification.permission;
+      }
+      if (pushPermission !== "granted") {
+        toastMsg = A.pushToastDenied;
+      } else {
+        const reg = await navigator.serviceWorker.ready;
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY) });
+        }
+        const json = typeof sub.toJSON === "function" ? sub.toJSON() : sub;
+        const keys = (json && json.keys) || {};
+        pushSubObj = { endpoint: sub.endpoint, keys: { p256dh: keys.p256dh || "", auth: keys.auth || "" } };
+        pushSubscribed = true;
+        writeStorage(PUSH_ON_KEY, "1");
+        writeStorage(PUSH_SUB_KEY, JSON.stringify(pushSubObj));
+        const okRemote = await syncPushSubRemote(pushSubObj);
+        toastMsg = okRemote ? A.pushToastWoken : A.pushToastSubscribedLocal;
+      }
+    } catch (e) {
+      toastMsg = A.pushToastSubFail;
+    }
+    pushBusy = false;
+    renderAlarmPushCard();
+    if (toastMsg) showToast(toastMsg);
+  }
+
+  async function sendTestPush() {
+    const A = AL();
+    if (pushBusy) return;
+    let subObj = pushSubObj;
+    if (!subObj) {
+      try { subObj = JSON.parse(readStorage(PUSH_SUB_KEY) || "null"); } catch (e) { subObj = null; }
+    }
+    if (!subObj || !subObj.endpoint) { showToast(A.pushToastNeedWake); return; }
+    const cfg = getSyncCfg();
+    if (!cfg) { showToast(A.pushToastNetwork); return; }
+    pushBusy = true;
+    renderAlarmPushCard();
+    let toastMsg = "";
+    try {
+      const res = await fetch(PUSH_TICK_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": cfg.key, "Authorization": "Bearer " + cfg.key },
+        body: JSON.stringify({ action: "test", subscription: subObj })
+      });
+      let data = null;
+      try { data = await res.json(); } catch (e) {}
+      if (res.ok && data && data.ok) toastMsg = A.pushToastTestOk;
+      else if (res.status === 404) toastMsg = A.pushToastTestNoFunc;
+      else toastMsg = A.pushToastTestFail(res.status);
+    } catch (e) {
+      toastMsg = A.pushToastNetwork;
+    }
+    pushBusy = false;
+    renderAlarmPushCard();
+    if (toastMsg) showToast(toastMsg);
+  }
+
+  function renderAlarmPushCard() {
+    const A = AL();
+    const card = document.getElementById("alarmPushCard");
+    if (!card) return;
+    let emoji = "😴", title = A.pushSleepTitle, desc = A.pushSleepDesc, showWake = true, wakeLabel = A.pushWake, showTest = false;
+    if (!pushSupported) {
+      emoji = "🫧"; title = A.pushUnsupportedTitle; desc = A.pushUnsupportedDesc; showWake = false;
+    } else if (isIosDevice() && !isStandaloneMode()) {
+      emoji = "📲"; title = A.pushIosTitle; desc = A.pushIosDesc; wakeLabel = A.pushWake;
+    } else if (pushPermission === "denied") {
+      emoji = "🔕"; title = A.pushDeniedTitle; desc = A.pushDeniedDesc; showWake = false;
+    } else if (pushPermission === "granted" && pushSubscribed) {
+      emoji = "🔔"; title = A.pushReadyTitle; desc = A.pushReadyDesc; showWake = false; showTest = true;
+    } else if (pushPermission === "granted") {
+      emoji = "✨"; title = A.pushGrantedTitle; desc = A.pushGrantedDesc; wakeLabel = A.pushConnect;
+    }
+    document.getElementById("alarmPushEmoji").textContent = emoji;
+    document.getElementById("alarmPushTitle").textContent = title;
+    document.getElementById("alarmPushDesc").textContent = desc;
+    const wakeBtn = document.getElementById("btnAlarmWake");
+    wakeBtn.hidden = !showWake;
+    wakeBtn.textContent = wakeLabel;
+    wakeBtn.disabled = !!pushBusy;
+    document.getElementById("alarmPushActions").hidden = !showTest;
+    const testBtn = document.getElementById("btnAlarmTest");
+    testBtn.disabled = !!pushBusy;
+    testBtn.textContent = pushBusy ? A.pushTestSending : A.pushTest;
+    card.classList.toggle("is-ready", pushPermission === "granted" && pushSubscribed);
+    const note = document.getElementById("alarmPushNote");
+    if (pushServerReady === false) {
+      note.hidden = false;
+      note.textContent = "☁️ " + A.pushLocalNote;
+    } else {
+      note.hidden = true;
+    }
+  }
+
+  function applyAlarmStrings() {
+    const L = t();
+    const A = L.alarm;
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set("alarmRoutinesHeading", A.routinesHeading);
+    set("alarmListHeading", A.alarmsHeading);
+    set("alarmAddLabel", A.alarmAdd);
+    set("alarmToday", formatAlarmToday(todayIso()));
+    const rs = document.getElementById("routineSearch");
+    if (rs) rs.placeholder = A.routineSearchPlaceholder;
+    set("btnRoutineAdd", A.routineAdd);
+    if (alarmDraft) renderAlarmSheet();
+  }
+
+  function renderAlarmPanel() {
+    applyAlarmStrings();
+    renderAlarmPushCard();
+    renderRoutineList();
+    renderAlarmList();
+  }
+
+  function bindAlarmEvents() {
+    const wake = document.getElementById("btnAlarmWake");
+    if (wake) wake.addEventListener("click", wakeAlarmPush);
+    const test = document.getElementById("btnAlarmTest");
+    if (test) test.addEventListener("click", sendTestPush);
+
+    const rs = document.getElementById("routineSearch");
+    if (rs) {
+      rs.addEventListener("input", () => { routineSearchQuery = rs.value || ""; renderRoutineList(); });
+      rs.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); addRoutineFromText(rs.value); }
+      });
+    }
+    const addBtn = document.getElementById("btnRoutineAdd");
+    if (addBtn) addBtn.addEventListener("click", () => {
+      const inp = document.getElementById("routineSearch");
+      const v = inp ? inp.value : "";
+      if (String(v || "").trim()) addRoutineFromText(v);
+      else { if (inp) inp.focus(); showToast(AL().routineAddHint); }
+    });
+
+    const addAlarm = document.getElementById("btnAddAlarm");
+    if (addAlarm) addAlarm.addEventListener("click", () => {
+      if (!routines.length) { showToast(AL().errRoutine); return; }
+      openAlarmSheet(null, routines[0].id);
+    });
+
+    const closeBtn = document.getElementById("btnCloseAlarmSheet");
+    if (closeBtn) closeBtn.addEventListener("click", () => closeAlarmSheet());
+    const cancelBtn = document.getElementById("btnAlarmCancel");
+    if (cancelBtn) cancelBtn.addEventListener("click", () => closeAlarmSheet());
+    const saveBtn = document.getElementById("btnAlarmSave");
+    if (saveBtn) saveBtn.addEventListener("click", saveAlarmFromSheet);
+    const bd = document.getElementById("alarmBackdrop");
+    if (bd) bd.addEventListener("click", (e) => { if (e.target && e.target.id === "alarmBackdrop") closeAlarmSheet(); });
+
+    document.querySelectorAll(".alarm-mode-tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (!alarmDraft) return;
+        alarmDraft.mode = b.dataset.mode;
+        showAlarmSheetError("");
+        renderAlarmSheet();
+      });
+    });
+
+    const addTime = document.getElementById("btnAlarmAddTime");
+    if (addTime) addTime.addEventListener("click", () => {
+      if (!alarmDraft) return;
+      if (alarmDraft.times.length >= 5) { showToast(AL().timeMax); return; }
+      const last = parseAlarmTime(alarmDraft.times[alarmDraft.times.length - 1]) || "09:00";
+      const [h, m] = last.split(":").map(Number);
+      let nh = (h + 1) % 24;
+      let cand = `${pad(nh)}:${pad(m)}`;
+      let guard = 0;
+      while (alarmDraft.times.includes(cand) && guard < 24) { nh = (nh + 1) % 24; cand = `${pad(nh)}:${pad(m)}`; guard++; }
+      alarmDraft.times.push(cand);
+      renderAlarmSheet();
+    });
+
+    const minus = document.getElementById("btnAlarmNumMinus");
+    if (minus) minus.addEventListener("click", () => {
+      if (!alarmDraft) return;
+      alarmDraft.intervalNum = Math.max(1, (parseInt(alarmDraft.intervalNum, 10) || 1) - 1);
+      renderAlarmSheet();
+    });
+    const plus = document.getElementById("btnAlarmNumPlus");
+    if (plus) plus.addEventListener("click", () => {
+      if (!alarmDraft) return;
+      alarmDraft.intervalNum = Math.min(99, (parseInt(alarmDraft.intervalNum, 10) || 0) + 1);
+      renderAlarmSheet();
+    });
+    const numInput = document.getElementById("alarmIntervalNum");
+    if (numInput) {
+      numInput.addEventListener("input", () => { if (alarmDraft) alarmDraft.intervalNum = numInput.value; });
+      numInput.addEventListener("change", () => {
+        if (!alarmDraft) return;
+        const n = Math.max(1, Math.min(99, parseInt(numInput.value, 10) || 1));
+        alarmDraft.intervalNum = n;
+        numInput.value = String(n);
+      });
+    }
+    document.querySelectorAll("#alarmUnitChips .chip").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (!alarmDraft) return;
+        alarmDraft.intervalUnit = b.dataset.unit;
+        renderAlarmSheet();
+      });
+    });
+    const again = document.getElementById("alarmRemindAgain");
+    if (again) again.addEventListener("change", () => { if (alarmDraft) alarmDraft.remindAgain = again.checked; });
+
+    const prev = document.getElementById("btnAlarmCalPrev");
+    if (prev) prev.addEventListener("click", () => {
+      if (!alarmDraft) return;
+      alarmDraft.calM--;
+      if (alarmDraft.calM < 1) { alarmDraft.calM = 12; alarmDraft.calY--; }
+      renderAlarmSheet();
+    });
+    const next = document.getElementById("btnAlarmCalNext");
+    if (next) next.addEventListener("click", () => {
+      if (!alarmDraft) return;
+      alarmDraft.calM++;
+      if (alarmDraft.calM > 12) { alarmDraft.calM = 1; alarmDraft.calY++; }
+      renderAlarmSheet();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && alarmDraft) closeAlarmSheet();
+    });
+  }
+
+  function handleAlarmHash() {
+    if (location.hash === "#alarms" || location.hash === "#alarm") switchTab("alarms");
+  }
+
+  function initAlarmModule() {
+    routines = loadLocalRoutines();
+    alarms = loadLocalAlarms();
+    pushSupported = ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+    try {
+      pushPermission = ("Notification" in window) ? Notification.permission : "unsupported";
+    } catch (e) {
+      pushPermission = "unsupported";
+    }
+    const savedSub = readStorage(PUSH_SUB_KEY);
+    if (savedSub) {
+      try { pushSubObj = JSON.parse(savedSub); } catch (e) {}
+    }
+    pushSubscribed = readStorage(PUSH_ON_KEY) === "1" && !!pushSubObj;
+    if (readStorage(PUSH_SERVER_KEY) === "1") pushServerReady = true;
+    bindAlarmEvents();
+    renderAlarmPanel();
+    refreshExistingPushSubscription();
+    if (getSyncCfg()) pullAlarmData();
+    window.addEventListener("hashchange", handleAlarmHash);
+    if (navigator.serviceWorker && typeof navigator.serviceWorker.addEventListener === "function") {
+      navigator.serviceWorker.addEventListener("message", (ev) => {
+        if (ev && ev.data && ev.data.type === "kiabokka-open-alarms") switchTab("alarms");
+      });
+    }
+    if (location.hash === "#alarms" || location.hash === "#alarm") switchTab("alarms");
+  }
+
+  // ---------- v45: AI 상담 복어 이름표 (AI 상담 ↔ 무러보까? 자동 반복) ----------
+  let aiFabAltOn = false;
+  let aiFabSwapTimer = null;
+  function renderAiFabLabels() {
+    const L = t();
+    const txt = aiFabAltOn ? L.aiFabAlt : L.aiFab;
+    document.querySelectorAll(".ai-fab-label").forEach((el) => { el.textContent = txt; });
+  }
+  function startAiFabLabelRotation() {
+    if (aiFabSwapTimer) clearInterval(aiFabSwapTimer);
+    aiFabSwapTimer = setInterval(() => {
+      const labels = document.querySelectorAll(".ai-fab-label");
+      if (!labels.length) return;
+      labels.forEach((el) => el.classList.add("is-swapping"));
+      setTimeout(() => {
+        aiFabAltOn = !aiFabAltOn;
+        renderAiFabLabels();
+        labels.forEach((el) => el.classList.remove("is-swapping"));
+      }, 260);
+    }, 3000);
+  }
+
+
+  initAlarmModule();
+  startAiFabLabelRotation();
   renderAll();
 })();
 </script>
