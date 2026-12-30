@@ -2104,7 +2104,19 @@ body {
   function openQuickEditor() {
     quickDraft = loadQuicks();
     renderQuickEditor();
-    document.getElementById("quickBackdrop").hidden = false;
+    const qbEl = document.getElementById("quickBackdrop");
+    if (qbEl.hidden) {
+      qbEl.hidden = false;
+      kbPushBack(() => closeQuickEditor(true));
+    }
+  }
+
+  function closeQuickEditor(fromPop) {
+    const qbEl = document.getElementById("quickBackdrop");
+    if (qbEl.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    quickDraft = null;
+    qbEl.hidden = true;
   }
 
   function showToast(msg) {
@@ -2699,11 +2711,18 @@ body {
       viewerPos = idx || 0;
     }
     renderViewerItem();
-    document.getElementById("photoViewer").hidden = false;
+    const pvEl = document.getElementById("photoViewer");
+    if (pvEl.hidden) {
+      pvEl.hidden = false;
+      kbPushBack(() => closePhotoViewer(true));
+    }
   }
 
-  function closePhotoViewer() {
-    document.getElementById("photoViewer").hidden = true;
+  function closePhotoViewer(fromPop) {
+    const pvEl = document.getElementById("photoViewer");
+    if (pvEl.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    pvEl.hidden = true;
     viewerList = [];
   }
 
@@ -2830,11 +2849,18 @@ body {
     document.getElementById("formPhotoInput").value = "";
     renderPhotoPreview();
     renderSheetChips();
-    document.getElementById("sheetBackdrop").hidden = false;
+    const sbEl = document.getElementById("sheetBackdrop");
+    if (sbEl.hidden) {
+      sbEl.hidden = false;
+      kbPushBack(() => closeSheet(true));
+    }
   }
 
-  function closeSheet() {
-    document.getElementById("sheetBackdrop").hidden = true;
+  function closeSheet(fromPop) {
+    const sbEl = document.getElementById("sheetBackdrop");
+    if (sbEl.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    sbEl.hidden = true;
     editingId = null;
     formPhotos = [];
   }
@@ -2994,23 +3020,40 @@ body {
   document.getElementById("btnQuickSave").addEventListener("click", () => {
     const cleaned = quickDraft.map((q) => ({ label: q.label.trim() })).filter((q) => q.label);
     saveQuicks(cleaned);
-    quickDraft = null;
-    document.getElementById("quickBackdrop").hidden = true;
+    closeQuickEditor();
     renderQuickBar();
     showToast("원터치 버튼을 저장했어요");
   });
-  document.getElementById("btnCloseQuick").addEventListener("click", () => {
-    quickDraft = null;
-    document.getElementById("quickBackdrop").hidden = true;
-  });
+  document.getElementById("btnCloseQuick").addEventListener("click", () => closeQuickEditor());
   document.getElementById("quickBackdrop").addEventListener("click", (e) => {
-    if (e.target.id === "quickBackdrop") { quickDraft = null; document.getElementById("quickBackdrop").hidden = true; }
+    if (e.target.id === "quickBackdrop") closeQuickEditor();
   });
   document.getElementById("btnCloseSheet").addEventListener("click", closeSheet);
   document.getElementById("btnClosePhotoViewer").addEventListener("click", closePhotoViewer);
   document.getElementById("photoViewerPrev").addEventListener("click", () => { viewerPos--; renderViewerItem(); });
   document.getElementById("photoViewerNext").addEventListener("click", () => { viewerPos++; renderViewerItem(); });
   document.getElementById("photoViewer").addEventListener("click", (e) => { if (e.target.id === "photoViewer") closePhotoViewer(); });
+
+  // 뒤로 가기 버튼: 열린 창을 먼저 닫고 앱은 살려 둔다
+  let kbBackStack = [];
+  let kbPopIgnore = 0;
+  function kbPushBack(closeFn) {
+    kbBackStack.push(closeFn);
+    try { history.pushState({ kbGuard: kbBackStack.length }, ""); } catch (e) {}
+  }
+  function kbReleaseBack() {
+    if (!kbBackStack.length) return;
+    kbBackStack.pop();
+    if (history.state && history.state.kbGuard) {
+      kbPopIgnore++;
+      history.back();
+    }
+  }
+  window.addEventListener("popstate", () => {
+    if (kbPopIgnore > 0) { kbPopIgnore--; return; }
+    const fn = kbBackStack.pop();
+    if (fn) fn(true);
+  });
 
   (function bindPhotoZoom() {
     const img = document.getElementById("photoViewerImg");
@@ -3302,18 +3345,27 @@ body {
     }
   }
 
+  function closeSyncSheet(fromPop) {
+    const syEl = document.getElementById("syncBackdrop");
+    if (syEl.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    syEl.hidden = true;
+  }
+
   // Sync sheet bindings
   document.getElementById("btnSyncOpen").addEventListener("click", () => {
     document.getElementById("syncUrl").value = readStorage(SYNC_URL_KEY) || DEFAULT_SB_URL;
     document.getElementById("syncKey").value = readStorage(SYNC_KEY_KEY) || DEFAULT_SB_KEY;
     updateSyncStatusUI();
-    document.getElementById("syncBackdrop").hidden = false;
+    const syEl = document.getElementById("syncBackdrop");
+    if (syEl.hidden) {
+      syEl.hidden = false;
+      kbPushBack(() => closeSyncSheet(true));
+    }
   });
-  document.getElementById("btnCloseSync").addEventListener("click", () => {
-    document.getElementById("syncBackdrop").hidden = true;
-  });
+  document.getElementById("btnCloseSync").addEventListener("click", () => closeSyncSheet());
   document.getElementById("syncBackdrop").addEventListener("click", (e) => {
-    if (e.target.id === "syncBackdrop") document.getElementById("syncBackdrop").hidden = true;
+    if (e.target.id === "syncBackdrop") closeSyncSheet();
   });
   document.getElementById("syncForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -3323,7 +3375,7 @@ body {
     writeStorage(SYNC_URL_KEY, u);
     writeStorage(SYNC_KEY_KEY, k);
     await pullFromCloud(false);
-    document.getElementById("syncBackdrop").hidden = true;
+    closeSyncSheet();
   });
   document.getElementById("btnPushAll").addEventListener("click", () => pushAllToCloud());
   document.getElementById("btnDisconnectSync").addEventListener("click", () => {
