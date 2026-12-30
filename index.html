@@ -1,0 +1,3150 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>키아보까</title>
+<meta name="theme-color" content="#0b788e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="키아보까">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192-r3.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="data.js"></script>
+<style>
+/*
+  세 가지 시각 콘셉트:
+  1. 맑은 유리 어항의 물속 (투명한 아쿠아·청록 수조 바탕, 위로 떠오르는 기포, 유리벽 반사 카드, 수면 물결)
+  2. 어두운 수족관 아크릴 패널과 네온 정보판 (블랙 배경, 청색 LED 글자, 수족관 안내판)
+  3. 젖은 크라프트지 필드 노트 (따뜻한 베이지 종이, 잉크 도장 기록, 수초 스케치)
+
+  선택: 1번 '맑은 유리 어항의 물속'.
+  이유: 2026년 2월~12월 키아보까 월별 일지를 군더더기 없이 직관적으로 보여 주면서,
+        둥근 복어·물고기 마스코트가 수조 안에서 반겨 주어 열 때마다 기분이 좋아진다.
+  바탕색: 라이트 모드는 맑은 아쿠아(#D1F0F4 → #B2E4EC), 다크 모드는 밤의 수조등(#071D26 → #0C313F).
+  배치: 히어로(마스코트·이름·KO/EN 토글·핵심 숫자 3개) → 4개 탭(달력·어항별·검색·리포트) → 깔끔한 유리 카드.
+*/
+
+:root {
+  --bg-top: #d1f0f4;
+  --bg-mid: #e6f7f9;
+  --bg-bot: #addde7;
+  --surface: rgba(255, 255, 255, 0.90);
+  --surface-strong: #ffffff;
+  --surface-soft: rgba(226, 245, 249, 0.72);
+  --border: rgba(255, 255, 255, 0.95);
+  --border-subtle: rgba(10, 74, 92, 0.11);
+  --ink: #082e3a;
+  --ink-muted: #35606e;
+  --accent: #00829a;
+  --accent-strong: #005e70;
+  --accent-ink: #ffffff;
+  --tank-top: #0b788e;
+  --tank-mid: #096175;
+  --tank-bot: #064252;
+  --bubble-color: rgba(255, 255, 255, 0.45);
+
+  --c-water: #026aa2;
+  --c-water-bg: rgba(2, 132, 199, 0.11);
+  --c-clean: #0f766e;
+  --c-clean-bg: rgba(15, 118, 110, 0.11);
+  --c-feed: #a15200;
+  --c-feed-bg: rgba(217, 119, 6, 0.13);
+  --c-health: #be123c;
+  --c-health-bg: rgba(225, 29, 72, 0.11);
+  --c-bio: #6d28d9;
+  --c-bio-bg: rgba(124, 58, 237, 0.11);
+  --c-note: #355260;
+  --c-note-bg: rgba(53, 82, 96, 0.10);
+
+  --shadow: 0 8px 22px rgba(6, 52, 66, 0.08);
+  --radius: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-top: #061820;
+    --bg-mid: #092530;
+    --bg-bot: #05161e;
+    --surface: rgba(12, 42, 55, 0.88);
+    --surface-strong: rgba(17, 56, 72, 0.96);
+    --surface-soft: rgba(9, 34, 45, 0.82);
+    --border: rgba(130, 224, 240, 0.15);
+    --border-subtle: rgba(145, 228, 242, 0.14);
+    --ink: #eaf9fc;
+    --ink-muted: #9fd0dc;
+    --accent: #38c5d9;
+    --accent-strong: #72deec;
+    --accent-ink: #042029;
+    --tank-top: #0a5a6e;
+    --tank-mid: #074152;
+    --tank-bot: #042834;
+    --bubble-color: rgba(140, 232, 245, 0.28);
+
+    --c-water: #7dd3fc;
+    --c-water-bg: rgba(56, 189, 248, 0.17);
+    --c-clean: #5eead4;
+    --c-clean-bg: rgba(45, 212, 191, 0.16);
+    --c-feed: #fcd34d;
+    --c-feed-bg: rgba(251, 191, 36, 0.17);
+    --c-health: #fda4af;
+    --c-health-bg: rgba(251, 113, 133, 0.18);
+    --c-bio: #c4b5fd;
+    --c-bio-bg: rgba(167, 139, 250, 0.18);
+    --c-note: #cbd5e1;
+    --c-note-bg: rgba(148, 163, 184, 0.17);
+
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+body {
+  padding: max(14px, env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.glyph {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  display: inline-block;
+}
+
+/* 수조 히어로 */
+.tank-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: linear-gradient(180deg, var(--tank-top) 0%, var(--tank-mid) 56%, var(--tank-bot) 100%);
+  color: #f4fdff;
+  padding: 18px 18px 16px;
+  box-shadow: 0 14px 30px rgba(4, 44, 56, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.tank-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 78px;
+  background: linear-gradient(180deg, rgba(170, 244, 252, 0.24) 0%, rgba(170, 244, 252, 0) 100%);
+  pointer-events: none;
+}
+
+.water-wave {
+  position: absolute;
+  top: 0;
+  left: -8%;
+  width: 116%;
+  height: 36px;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.72), var(--bubble-color) 65%, transparent);
+  animation: rise linear infinite;
+}
+
+.bubble.b1 { left: 8%; width: 9px; height: 9px; animation-duration: 7.4s; animation-delay: 0s; }
+.bubble.b2 { left: 22%; width: 6px; height: 6px; animation-duration: 5.8s; animation-delay: 1.4s; }
+.bubble.b3 { left: 68%; width: 11px; height: 11px; animation-duration: 8.6s; animation-delay: 0.6s; }
+.bubble.b4 { left: 88%; width: 8px; height: 8px; animation-duration: 6.4s; animation-delay: 2.2s; }
+
+@keyframes rise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  14% { opacity: 0.85; }
+  55% { transform: translateY(-84px) translateX(6px); }
+  90% { opacity: 0.65; }
+  100% { transform: translateY(-170px) translateX(-6px); opacity: 0; }
+}
+
+.hero-top-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* 귀여운 키아보까 마스코트 (복어형 물고기) */
+.mascot-wrap {
+  width: 68px;
+  height: 60px;
+  flex: 0 0 auto;
+  cursor: pointer;
+  animation: bob 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgba(3, 35, 45, 0.25));
+}
+
+.mascot-wrap.happy {
+  animation: hop 0.48s ease;
+}
+
+/* 루미(크레스티드 게코) 마스코트 */
+.mascot-lumi {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 auto;
+  cursor: pointer;
+  animation: bob 3.6s ease-in-out infinite;
+  animation-delay: -1.4s;
+  filter: drop-shadow(0 6px 10px rgba(3, 35, 45, 0.25));
+}
+
+.mascot-lumi.happy {
+  animation: hop 0.48s ease;
+}
+
+@media (max-width: 599px) {
+  .mascot-wrap { width: 56px; height: 50px; }
+  .mascot-lumi { width: 52px; height: 52px; }
+  .brand-row { gap: 8px; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+@keyframes hop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-10px) scale(1.08) rotate(-4deg); }
+  70% { transform: translateY(2px) scale(0.96) rotate(3deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.tank-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.tank-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: rgba(230, 250, 254, 0.9);
+}
+
+/* KO / EN 언어 토글 */
+.lang-toggle {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 11px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  flex: 0 0 auto;
+  backdrop-filter: blur(8px);
+}
+
+.lang-toggle:active {
+  transform: scale(0.95);
+}
+
+.hero-stats {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat-pill {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 9px 8px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.stat-pill-label {
+  font-size: 11.5px;
+  color: rgba(224, 247, 252, 0.88);
+}
+
+.stat-pill-val {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 20px;
+  margin-top: 2px;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+/* 탭 네비게이션 */
+.nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 5px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  min-height: 44px;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+/* 사진 모아보기 */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+}
+@media (min-width: 600px) {
+  .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+}
+.photo-tile {
+  position: relative;
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: #0a5265;
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+.photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-tile-date {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 10px 6px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(to top, rgba(2,30,38,0.82), rgba(2,30,38,0));
+  text-align: left;
+  letter-spacing: 0.2px;
+}
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(3, 24, 31, 0.86);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.photo-viewer[hidden] { display: none; }
+.photo-viewer-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface, #0d3a47);
+  border: 1px solid var(--border, rgba(255,255,255,0.15));
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+.photo-viewer-stage {
+  position: relative;
+  width: 100%;
+  height: 44vh;
+  min-height: 220px;
+  background: #062b36;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-viewer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  display: block;
+}
+.photo-viewer-arrow {
+  appearance: none;
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.18));
+  background: rgba(255,255,255,0.08);
+  color: var(--ink, #eaf7fb);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  height: 40px;
+  min-width: 78px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+.photo-viewer-arrow[hidden] { display: none; }
+.photo-viewer-date {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent, #7CE0F5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.photo-viewer-badges { display: flex; flex-wrap: nowrap; gap: 4px; margin-bottom: 6px; height: 24px; overflow: hidden; }
+.photo-viewer-text {
+  margin: 4px 0 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  height: 4.65em;
+  overflow-y: auto;
+  color: var(--ink, #eaf7fb);
+  white-space: pre-line;
+  word-break: keep-all;
+}
+.photo-viewer-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* 유리 카드 */
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  min-width: 0;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-note {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* 달력 */
+.cal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 820px) {
+  .cal-layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: start;
+  }
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cal-month-label {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.cal-arrow-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.circle-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-strong);
+  color: var(--ink);
+  border-radius: 12px;
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0 11px;
+}
+
+.circle-btn:active {
+  transform: scale(0.95);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.weekdays .sat { color: var(--c-water); }
+.weekdays .sun { color: var(--c-health); }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.day-cell {
+  appearance: none;
+  border: 1px solid transparent;
+  background: var(--surface-strong);
+  color: var(--ink);
+  border-radius: 12px;
+  min-height: 50px;
+  padding: 5px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.1s ease, background 0.14s ease;
+}
+
+.day-cell:active { transform: scale(0.95); }
+.day-cell.empty { background: transparent; pointer-events: none; }
+.day-cell.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.day-cell.selected { background: var(--accent); color: var(--accent-ink); }
+.day-cell.selected .day-num { color: var(--accent-ink) !important; }
+.day-cell.selected .dot { border: 1px solid rgba(255, 255, 255, 0.7); }
+
+.day-num { font-size: 13px; font-weight: 700; line-height: 1.1; }
+.day-cell.sun .day-num { color: var(--c-health); }
+.day-cell.sat .day-num { color: var(--c-water); }
+
+.dot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5px;
+  max-width: 100%;
+  min-height: 6px;
+}
+
+.dot { width: 6px; height: 6px; border-radius: 999px; }
+.dot.water { background: var(--c-water); }
+.dot.clean { background: var(--c-clean); }
+.dot.feed { background: #d97706; }
+.dot.health { background: var(--c-health); }
+.dot.bio { background: var(--c-bio); }
+.dot.note { background: var(--ink-muted); }
+
+.legend {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.legend-item { display: inline-flex; align-items: center; gap: 4px; }
+
+/* 일지 카드 */
+.entry-list { display: flex; flex-direction: column; gap: 9px; }
+
+.entry-card {
+  background: var(--surface-strong);
+  border: 1px solid var(--border-subtle);
+  border-radius: 15px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.entry-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+
+.badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge.water { background: var(--c-water-bg); color: var(--c-water); }
+.badge.clean { background: var(--c-clean-bg); color: var(--c-clean); }
+.badge.feed { background: var(--c-feed-bg); color: var(--c-feed); }
+.badge.health { background: var(--c-health-bg); color: var(--c-health); }
+.badge.bio { background: var(--c-bio-bg); color: var(--c-bio); }
+.badge.note { background: var(--c-note-bg); color: var(--c-note); }
+.badge.tank {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--border-subtle);
+}
+
+.entry-date {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.entry-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.entry-photo {
+  display: block;
+  margin-top: 10px;
+  max-width: 100%;
+  max-height: 170px;
+  border-radius: 12px;
+  object-fit: cover;
+  cursor: zoom-in;
+  border: 1px solid var(--border-subtle);
+}
+.entry-photo.expanded { max-height: none; cursor: zoom-out; }
+
+.photo-preview {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+.photo-preview-item {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  aspect-ratio: 1 / 1;
+  background: #0a5265;
+}
+.photo-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-preview-del {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(3, 24, 31, 0.78);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.entry-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+.entry-photo-sm {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  cursor: zoom-in;
+  display: block;
+}
+.photo-viewer-nav[hidden] { display: none; }
+.photo-viewer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  height: 40px;
+}
+.photo-viewer-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted, #9fc7d2);
+}
+
+.entry-actions { display: flex; gap: 4px; flex: 0 0 auto; }
+
+.mini-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 9px;
+  min-width: 34px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.mini-btn.danger {
+  color: var(--c-health);
+  border-color: var(--c-health);
+  background: var(--c-health-bg);
+}
+
+.empty-box {
+  border: 1px dashed var(--border-subtle);
+  border-radius: 16px;
+  padding: 20px 14px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 어항별 */
+.tank-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .tank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.tank-card {
+  background: var(--surface-strong);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tank-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tank-card-name {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.tank-card-count { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+
+.tank-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tank-mini-stat {
+  background: var(--surface-soft);
+  border-radius: 11px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.tank-mini-label { font-size: 11px; color: var(--ink-muted); }
+.tank-mini-val { font-size: 14px; font-weight: 700; margin-top: 2px; color: var(--ink); }
+.tank-mini-stat.warn .tank-mini-val { color: var(--c-health); }
+
+.tank-last-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tank-card-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-soft);
+  color: var(--accent-strong);
+  border-radius: 11px;
+  min-height: 38px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 검색 */
+.search-bar { display: flex; gap: 8px; margin-bottom: 10px; }
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--surface-strong);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  padding: 0 13px;
+  outline: none;
+}
+
+.search-input:focus { border-color: var(--accent); }
+
+.chip-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.chip-scroll::-webkit-scrollbar { display: none; }
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-strong);
+  color: var(--ink);
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.chip.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* 리포트 */
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: flex; flex-direction: column; gap: 4px; }
+.bar-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+.bar-track { height: 11px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+.bar-fill.water { background: var(--c-water); }
+.bar-fill.clean { background: var(--c-clean); }
+.bar-fill.feed { background: #d97706; }
+.bar-fill.health { background: var(--c-health); }
+.bar-fill.bio { background: var(--c-bio); }
+.bar-fill.note { background: var(--ink-muted); }
+
+.export-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+
+.outline-btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--surface-strong);
+  color: var(--accent-strong);
+  border-radius: 13px;
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.prompt-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-strong);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* 플로팅 버튼 */
+.fab {
+  position: fixed;
+  right: max(16px, calc((100vw - 960px) / 2 + 16px));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 30;
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  min-height: 52px;
+  padding: 0 20px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 12px 28px rgba(0, 82, 102, 0.34);
+  cursor: pointer;
+}
+
+.fab:active { transform: scale(0.96); }
+
+/* 원터치 버튼들 */
+.quick-bar {
+  position: fixed;
+  left: max(12px, calc((100vw - 960px) / 2 + 12px));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 30;
+  max-width: calc(100vw - 150px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.quick-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 2px 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.quick-strip::-webkit-scrollbar { display: none; }
+
+.quick-btn {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 0 16px;
+  background: rgba(15, 74, 92, 0.92);
+  color: #ffe6a3;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 10px 24px rgba(0, 40, 52, 0.34);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.quick-btn:active { transform: scale(0.96); }
+
+@media (max-width: 599px) {
+  .quick-bar {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    align-items: flex-start;
+  }
+  .quick-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 6px;
+  }
+  .quick-btn {
+    min-height: 42px;
+    padding: 0 13px;
+    font-size: 13px;
+    max-width: 150px;
+  }
+  .quick-btn.edit { min-height: 42px; padding: 0 11px; }
+  body { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
+}
+.quick-btn.edit {
+  padding: 0 13px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f4a5c;
+}
+
+.quick-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+/* 바텀 시트 */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 22, 30, 0.48);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 12px calc(12px + env(safe-area-inset-bottom));
+  backdrop-filter: blur(4px);
+}
+
+.sheet-backdrop[hidden] { display: none; }
+
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sheet-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.form-sec { margin-bottom: 12px; }
+.form-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px; }
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+.field-textarea { min-height: 78px; resize: vertical; }
+
+.primary-btn {
+  appearance: none;
+  border: none;
+  border-radius: 14px;
+  min-height: 48px;
+  width: 100%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 14px);
+  background: #06303c;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 60;
+  white-space: nowrap;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.footer-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin: 2px 0 0;
+}
+
+.sync-pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 11px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #fde047;
+}
+.sync-dot.online { background: #4ade80; }
+.sync-dot.busy { background: #7dd3fc; }
+.sync-dot.err { background: #fb7185; }
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.sync-tip {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="glyph-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="glyph-droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></symbol>
+  <symbol id="glyph-chart-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="glyph-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></symbol>
+  <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="glyph-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="glyph-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+</svg>
+  <div class="wrap">
+    <!-- 수조 히어로 -->
+    <section class="tank-hero" aria-label="Kiabokka summary">
+      <svg class="water-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,26 C180,54 360,2 540,28 C720,56 900,4 1080,26 L1200,18 L1200,0 L0,0 Z" fill="#ffffff"></path>
+      </svg>
+      <div class="bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+      </div>
+
+      <div class="hero-top-bar">
+        <div class="brand-row">
+          <!-- 귀여운 키아보까 마스코트 (복어형 물고기, 탭하면 톡 튐!) -->
+          <div class="mascot-wrap" id="mascot" role="button" tabindex="0" aria-label="Kiabokka mascot">
+            <img src="fish.png" alt="복어" style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;">
+          </div>
+          <!-- 루미(크레스티드 게코) 마스코트, 물고기 옆에 나란히! -->
+          <div class="mascot-lumi" id="mascotLumi" role="button" tabindex="0" aria-label="Lumi gecko mascot">
+            <img src="lumi.png" alt="루미" width="100%" height="100%" style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;">
+          </div>
+          <div>
+            <h1 class="tank-title" id="heroTitle">키아보까</h1>
+            <p class="tank-sub" id="heroSub">2026년 2월~12월 어항 일지</p>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" class="sync-pill" id="btnSyncOpen" aria-label="Cloud Sync">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncText">연동</span>
+          </button>
+          <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">
+            KO / EN
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <div class="stat-pill-label" id="lblStatDays">기록한 날</div>
+          <div class="stat-pill-val" id="statDays">0</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label" id="lblStatEntries">전체 기록</div>
+          <div class="stat-pill-val" id="statEntries">0</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label" id="lblStatLumi">루미 밥</div>
+          <div class="stat-pill-val" id="statLumi">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭 바 -->
+    <nav class="nav-tabs" aria-label="Navigation">
+      <button type="button" class="tab-btn active" data-tab="calendar">
+        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+        <span id="tabLblCalendar">달력</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tanks">
+        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-droplet"></use></svg>
+        <span id="tabLblTanks">어항별</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="search">
+        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <span id="tabLblSearch">검색</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="photos">
+        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-photo"></use></svg>
+        <span id="tabLblPhotos">사진</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="report">
+        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
+        <span id="tabLblReport">리포트</span>
+      </button>
+    </nav>
+
+    <!-- 탭 1: 달력 / 다이어리 -->
+    <section class="tab-panel" id="panel-calendar">
+      <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+        <div class="chip-wrap" role="group" aria-label="View mode">
+          <button type="button" class="chip active" id="btnModeCal">달력 보기</button>
+          <button type="button" class="chip" id="btnModeDiary">다이어리 보기</button>
+        </div>
+      </div>
+
+      <div id="calendarViewWrap" class="cal-layout">
+        <div class="glass-card">
+          <div class="cal-nav">
+            <div class="cal-month-label" id="calMonthLabel">2026년 12월</div>
+            <div class="cal-arrow-group">
+              <button type="button" class="circle-btn" id="btnPrevMonth" aria-label="Prev">
+                <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+              </button>
+              <button type="button" class="circle-btn" id="btnToday">오늘</button>
+              <button type="button" class="circle-btn" id="btnNextMonth" aria-label="Next">
+                <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="weekdays" id="weekdaysRow"></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="legend" id="legendRow"></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <h2 class="card-title" id="selectedDateTitle">오늘 기록</h2>
+            <button type="button" class="circle-btn" id="btnAddOnSelected">+ 추가</button>
+          </div>
+          <div class="entry-list" id="dayEntryList"></div>
+        </div>
+      </div>
+
+      <div id="diaryViewWrap" class="glass-card" hidden>
+        <div class="card-head">
+          <h2 class="card-title" id="diaryMonthTitle">2026년 12월 일지</h2>
+          <div class="cal-arrow-group">
+            <button type="button" class="circle-btn" id="btnDiaryPrev" aria-label="Prev">
+              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+            </button>
+            <button type="button" class="circle-btn" id="btnDiaryNext" aria-label="Next">
+              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+            </button>
+          </div>
+        </div>
+        <div class="entry-list" id="diaryEntryList"></div>
+      </div>
+    </section>
+
+    <!-- 탭 2: 어항별 -->
+    <section class="tab-panel" id="panel-tanks" hidden>
+      <div class="glass-card">
+        <div class="card-head">
+          <h2 class="card-title">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-droplet"></use></svg>
+            <span id="tanksHeading">어항별 · 루미 상태</span>
+          </h2>
+          <span class="card-note" id="tanksNote">경과일 기준</span>
+        </div>
+        <div class="tank-grid" id="tankGrid"></div>
+      </div>
+    </section>
+
+    <!-- 탭 3: 검색 -->
+    <section class="tab-panel" id="panel-search" hidden>
+      <div class="glass-card">
+        <div class="card-head">
+          <h2 class="card-title">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+            <span id="searchHeading">전체 일지 검색</span>
+          </h2>
+          <span class="card-note" id="searchCount">0</span>
+        </div>
+
+        <div class="search-bar">
+          <input type="search" class="search-input" id="searchInput" placeholder="예: 익크, 백점병, 출산, 당근, 루미">
+          <button type="button" class="circle-btn" id="btnClearSearch">지우기</button>
+        </div>
+
+        <div class="chip-scroll" id="searchCatChips"></div>
+        <div class="chip-scroll" id="searchTankChips"></div>
+        <div class="entry-list" id="searchResultList"></div>
+      </div>
+    </section>
+
+    <!-- 탭: 사진 모아보기 -->
+    <section class="tab-panel" id="panel-photos" hidden>
+      <div class="glass-card">
+        <div class="card-head">
+          <h2 class="card-title">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-photo"></use></svg>
+            <span id="photosHeading">사진 모아보기</span>
+          </h2>
+          <span class="card-note" id="photosCount">0</span>
+        </div>
+        <div class="photo-grid" id="photoGrid"></div>
+        <div class="empty-box" id="photosEmpty" style="white-space:pre-line" hidden></div>
+      </div>
+    </section>
+
+    <!-- 탭 4: 리포트 -->
+    <section class="tab-panel" id="panel-report" hidden>
+      <div class="cal-layout">
+        <div class="glass-card">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
+              <span id="reportHeading">활동 리포트</span>
+            </h2>
+            <div class="chip-wrap">
+              <button type="button" class="chip active" id="btnScopeMonth">선택 달</button>
+              <button type="button" class="chip" id="btnScopeAll">전체</button>
+            </div>
+          </div>
+          <p class="card-note" id="reportSubtitle" style="margin:0 0 12px"></p>
+          <div class="bar-list" id="reportBars"></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+              <span id="backupHeading">백업 · 점검</span>
+            </h2>
+          </div>
+          <p class="entry-text" id="backupDesc" style="font-size:13.5px; color:var(--ink-muted); margin-bottom:10px"></p>
+          <div class="export-row">
+            <a class="outline-btn" id="btnExportCsv" download="kiabokka-diary.csv" href="#">
+              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-download"></use></svg>
+              <span id="lblCsv">CSV 받기</span>
+            </a>
+            <a class="outline-btn" id="btnExportJson" download="kiabokka-diary.json" href="#">
+              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-download"></use></svg>
+              <span id="lblJson">JSON 받기</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note" id="footerNote"></p>
+  </div>
+
+  <div class="quick-bar" id="quickBar"></div>
+
+  <button type="button" class="fab" id="fabAdd">
+    <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+    <span id="fabLabel">기록하기</span>
+  </button>
+
+  <!-- 사진 크게 보기 + 그날 기록 -->
+  <div class="photo-viewer" id="photoViewer" hidden>
+    <div class="photo-viewer-card" role="dialog" aria-modal="true" aria-labelledby="photoViewerDate">
+      <div class="photo-viewer-stage">
+        <img class="photo-viewer-img" id="photoViewerImg" alt="">
+      </div>
+      <div class="photo-viewer-nav" id="photoViewerNav" hidden>
+        <button type="button" class="photo-viewer-arrow" id="photoViewerPrev" aria-label="이전 사진">◀ 이전</button>
+        <span class="photo-viewer-count" id="photoViewerCount"></span>
+        <button type="button" class="photo-viewer-arrow" id="photoViewerNext" aria-label="다음 사진">다음 ▶</button>
+      </div>
+      <div class="photo-viewer-date" id="photoViewerDate"></div>
+      <div class="photo-viewer-badges" id="photoViewerBadges"></div>
+      <p class="photo-viewer-text" id="photoViewerText"></p>
+      <div class="photo-viewer-actions">
+        <button type="button" class="circle-btn" id="photoViewerGoDay">그날 일지 보기</button>
+        <button type="button" class="circle-btn" id="btnClosePhotoViewer">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 바텀 시트 -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="sheetTitle">새 기록</h2>
+        <button type="button" class="circle-btn" id="btnCloseSheet" aria-label="Close">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+
+      <form id="entryForm">
+        <div class="form-sec">
+          <label class="form-label" for="formDate" id="lblFormDate">날짜</label>
+          <input type="date" class="field-input" id="formDate" required>
+        </div>
+        <div class="form-sec">
+          <span class="form-label" id="lblFormTanks">어항 · 대상</span>
+          <div class="chip-wrap" id="formTankChips"></div>
+        </div>
+        <div class="form-sec">
+          <span class="form-label" id="lblFormPresets">빠른 문구</span>
+          <div class="chip-wrap" id="formPresetChips"></div>
+        </div>
+        <div class="form-sec">
+          <span class="form-label" id="lblFormCats">태그 직접 고르기 (자동 태그에 추가)</span>
+          <div class="chip-wrap" id="formCatChips"></div>
+        </div>
+        <div class="form-sec">
+          <label class="form-label" for="formText" id="lblFormText">내용</label>
+          <textarea class="field-textarea" id="formText" required></textarea>
+        </div>
+        <div class="form-sec">
+          <label class="form-label" for="formPhotoInput" id="lblFormPhoto">사진 (선택)</label>
+          <input type="file" class="field-input" id="formPhotoInput" accept="image/*" multiple>
+          <div id="formPhotoPreview" class="photo-preview" hidden></div>
+        </div>
+        <button type="submit" class="primary-btn" id="btnSubmitForm">저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 클라우드 자동 연동 설정 시트 -->
+  <div class="sheet-backdrop" id="syncBackdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="syncSheetTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="syncSheetTitle">☁️ PC · 모바일 자동 연동</h2>
+        <button type="button" class="circle-btn" id="btnCloseSync" aria-label="Close">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="sync-tip" id="syncTip">
+        무료 Supabase 프로젝트의 <b>Project URL</b>과 <b>anon key</b>를 입력하면 PC와 휴대폰의 기록이 자동으로 맞춰져요. 같은 두 줄을 양쪽 기기에 한 번씩만 넣어 주시면 끝!
+      </div>
+      <form id="syncForm">
+        <div class="form-sec">
+          <label class="form-label" for="syncUrl">Supabase Project URL</label>
+          <input type="url" class="field-input" id="syncUrl" placeholder="https://xxxx.supabase.co">
+        </div>
+        <div class="form-sec">
+          <label class="form-label" for="syncKey">Supabase anon / publishable key</label>
+          <input type="password" class="field-input" id="syncKey" placeholder="eyJ... 또는 sb_publishable_...">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <button type="submit" class="primary-btn" id="btnSaveSync">저장 · 지금 연동</button>
+          <button type="button" class="outline-btn" id="btnPushAll" style="min-height:48px;">현재 기록 전체 올리기</button>
+        </div>
+        <button type="button" class="mini-btn" id="btnDisconnectSync" style="width:100%; min-height:40px;">연동 해제 (이 기기만 사용)</button>
+      </form>
+      <p class="footer-note" id="syncStatusNote" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- 원터치 버튼 편집 시트 -->
+  <div class="sheet-backdrop" id="quickBackdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="quickSheetTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="quickSheetTitle">원터치 버튼 편집</h2>
+        <button type="button" class="circle-btn" id="btnCloseQuick" aria-label="Close">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <p class="footer-note" style="text-align:left;margin:0 0 10px;">왼쪽 아래에 둘 버튼 문구예요. 누르면 오늘 날짜로 그대로 기록돼요.</p>
+      <div class="form-sec" id="quickEditRows"></div>
+      <button type="button" class="outline-btn" id="btnQuickAddRow" style="width:100%;min-height:44px;margin-bottom:8px;">+ 버튼 추가</button>
+      <button type="button" class="primary-btn" id="btnQuickSave">저장하기</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const SEED_RECORDS = Array.isArray(window.SEED_DIARY) ? window.SEED_DIARY : [];
+  const ACTIVE_TANKS = ["전체항", "메인항", "몰리항", "치어항", "격리항", "새우항", "하프빅항", "루미"];
+  const ALL_TANK_FILTERS = ["전체", "전체항", "메인항", "몰리항", "치어항", "격리항", "새우항", "하프빅항", "루미", "복어항", "시클리드항", "거실 메인항", "수초항"];
+
+  const TANK_EN = {
+    "전체": "All",
+    "전체항": "All Tanks",
+    "거실 메인항": "Living Main",
+    "메인항": "Main Tank",
+    "몰리항": "Molly Tank",
+    "치어항": "Fry Tank",
+    "격리항": "Hospital",
+    "새우항": "Shrimp Tank",
+    "하프빅항": "Halfbeak",
+    "복어항": "Puffer Tank",
+    "시클리드항": "Cichlid",
+    "수초항": "Planted",
+    "루미": "Lumi"
+  };
+
+  const I18N = {
+    ko: {
+      appTitle: "키아보까",
+      heroSub: "2026년 2월~12월 어항 일지",
+      statDays: "기록한 날",
+      statEntries: "전체 기록",
+      statLumi: "루미 밥",
+      dayUnit: "일",
+      cntUnit: "건",
+      today: "오늘",
+      tabCalendar: "달력",
+      tabTanks: "어항별",
+      tabSearch: "검색",
+      tabPhotos: "사진",
+      tabReport: "리포트",
+      photosHeading: "사진 모아보기",
+      photosEmpty: "아직 사진이 없어요.\n기록에 사진을 붙이면 여기에 모여요!",
+      close: "닫기",
+      goDay: "그날 일지 보기",
+      weekdays: ["월", "화", "수", "목", "금", "토", "일"],
+      modeCal: "달력 보기",
+      modeDiary: "다이어리 보기",
+      emptyMonth: "이 달에는 아직 기록이 없어요.\n오른쪽 아래 버튼으로 첫 기록을 남겨 보세요!",
+      addShort: "+ 추가",
+      emptyDay: "이 날짜엔 아직 기록이 없어요.\n오른쪽 아래 버튼으로 가볍게 남겨 보세요!",
+      tanksHeading: "어항별 · 루미 상태",
+      tanksNote: "경과일 기준",
+      directPrefix: "직접 ",
+      waterLabel: "환수·보충",
+      cleanLabel: "청소·여과",
+      feedLabel: "마지막 급여",
+      lumiFeed: "마지막 밥",
+      lumiCount: "누적 기록",
+      lumiRecent: "최근 날짜",
+      viewTankAll: "기록 모두 보기",
+      searchHeading: "전체 일지 검색",
+      searchPlaceholder: "예: 익크, 백점병, 출산, 당근, 루미",
+      clear: "지우기",
+      all: "전체",
+      noResults: "조건에 맞는 기록이 없어요.",
+      moreHint: (n) => `최신 ${n}건을 표시했어요. 필터나 검색어로 더 좁혀 보세요.`,
+      reportHeading: "활동 리포트",
+      scopeMonth: "선택 달",
+      scopeAll: "전체",
+      reportMonthSub: (y, m, n) => `${y}년 ${m}월 기록 총 ${n}건`,
+      reportAllSub: (n) => `전체 기록 총 ${n}건`,
+      backupHeading: "백업 · 점검",
+      backupDesc: "기록은 미니앱에 자동 저장돼요. 필요할 때 CSV나 JSON 파일로 꺼내 두실 수 있어요.",
+      csv: "CSV 받기",
+      json: "JSON 받기",
+      promptLabel: "피클에게 이번 달 관리 점검 물어보기",
+      footer: "엑셀 2026년 2월~12월 기록 574건 + 12/22 청소 내역 포함",
+      fab: "기록하기",
+      sheetNew: "새 일지 기록",
+      sheetEdit: "일지 수정",
+      formDate: "날짜",
+      formTanks: "어항 · 대상 (여러 개 선택 가능)",
+      formPresets: "원탭 빠른 문구",
+      formCats: "태그 직접 고르기 (자동 태그에 추가)",
+      formText: "내용",
+      formPhoto: "사진 (여러 장 선택 가능)",
+      photoRemove: "빼기",
+      formPlaceholder: "예: 30% 환수, 물 맑고 밥 잘 먹음",
+      save: "일지에 저장하기",
+      cancel: "취소",
+      del: "삭제",
+      toastSaved: "새 기록을 저장했어요 🫧",
+      toastEdited: "일지를 수정했어요!",
+      toastDeleted: "기록을 삭제했어요",
+      mascotMsg: ["뽀글뽀글! 오늘도 물멍 좋은 날 🫧", "키아보까가 일지 잘 지키고 있어요!", "물고기들 밥은 챙기셨나요?"],
+      cats: {
+        water: "환수·물보충",
+        clean: "청소·여과기",
+        feed: "급여",
+        health: "치료·질병",
+        bio: "출산·합사",
+        note: "메모"
+      },
+      presets: [
+        "물보충", "30% 환수", "50% 환수", "70% 환수",
+        "여과기 세척", "스펀지 여과기 세척",
+        "냉짱 급여", "브라인쉬림프 급여", "사료 급여",
+        "익크 정량 투여", "밥 잘먹음", "치어 발견"
+      ]
+    },
+    en: {
+      appTitle: "Kiabokka",
+      heroSub: "Aquarium Log · Feb–Dec 2026",
+      statDays: "Active Days",
+      statEntries: "Entries",
+      statLumi: "Lumi Fed",
+      dayUnit: "d",
+      cntUnit: "",
+      today: "Today",
+      tabCalendar: "Calendar",
+      tabTanks: "Tanks",
+      tabSearch: "Search",
+      tabPhotos: "Photos",
+      tabReport: "Report",
+      photosHeading: "Photo Album",
+      photosEmpty: "No photos yet.\nAttach a photo to a record and it will appear here!",
+      close: "Close",
+      goDay: "View that day",
+      weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      modeCal: "Calendar",
+      modeDiary: "Diary",
+      emptyMonth: "No entries for this month yet.\nTap the button below to add one!",
+      addShort: "+ Add",
+      emptyDay: "No entries for this day yet.\nTap the button below to log one!",
+      tanksHeading: "Tanks & Lumi Status",
+      tanksNote: "Days elapsed",
+      directPrefix: "",
+      waterLabel: "Water",
+      cleanLabel: "Filter/Clean",
+      feedLabel: "Last Feed",
+      lumiFeed: "Last Meal",
+      lumiCount: "Total",
+      lumiRecent: "Last Date",
+      viewTankAll: "View records",
+      searchHeading: "Search All Logs",
+      searchPlaceholder: "e.g., ich, fry, birth, Lumi, water",
+      clear: "Clear",
+      all: "All",
+      noResults: "No matching entries found.",
+      moreHint: (n) => `Showing latest ${n} entries. Narrow down with search or filters.`,
+      reportHeading: "Activity Report",
+      scopeMonth: "Month",
+      scopeAll: "All",
+      reportMonthSub: (y, m, n) => `${y}-${String(m).padStart(2, "0")} · ${n} entries`,
+      reportAllSub: (n) => `All time · ${n} entries`,
+      backupHeading: "Backup & Check",
+      backupDesc: "Your records stay saved in this mini-app. Export CSV or JSON anytime for backup.",
+      csv: "Export CSV",
+      json: "Export JSON",
+      promptLabel: "Ask Pickle to review this month's care",
+      footer: "Includes 574 Excel entries (Feb–Dec 2026) + Dec 22 clean log",
+      fab: "New Log",
+      sheetNew: "New Entry",
+      sheetEdit: "Edit Entry",
+      formDate: "Date",
+      formTanks: "Tanks / Subject (multi-select)",
+      formPresets: "Quick actions",
+      formCats: "Tags (add manually)",
+      formText: "Note",
+      formPhoto: "Photos (multiple allowed)",
+      photoRemove: "Remove",
+      formPlaceholder: "e.g., 30% water change, fish look active",
+      save: "Save Entry",
+      cancel: "Cancel",
+      del: "Delete",
+      toastSaved: "Saved to Kiabokka 🫧",
+      toastEdited: "Entry updated!",
+      toastDeleted: "Entry deleted",
+      mascotMsg: ["Blub blub! Crystal clear today 🫧", "Kiabokka is watching your tanks!", "Have the little swimmers eaten?"],
+      cats: {
+        water: "Water",
+        clean: "Clean",
+        feed: "Feed",
+        health: "Health",
+        bio: "Bio",
+        note: "Note"
+      },
+      presets: [
+        "Top-off", "30% water change", "50% water change", "70% water change",
+        "Filter rinse", "Sponge rinse",
+        "Frozen bloodworm", "Brine shrimp", "Pellet feed",
+        "Ich treatment", "Ate well", "New fry spotted"
+      ]
+    }
+  };
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function readStorage(k) { try { return localStorage.getItem(k); } catch { return null; } }
+  function writeStorage(k, v) { try { localStorage.setItem(k, v); } catch {} }
+  function removeStorage(k) { try { localStorage.removeItem(k); } catch {} }
+
+  let lang = readStorage("kb:lang") === "en" ? "en" : "ko";
+  const today = todayIso();
+  const [initY, initM] = today.split("-").map(Number);
+  let viewYear = initY;
+  let viewMonth = initM;
+  let selectedDate = today;
+  let activeTab = "calendar";
+  let calMode = readStorage("kb:calmode") === "diary" ? "diary" : "calendar";
+  let searchCat = "all";
+  let searchTank = "전체";
+  let reportScope = "month";
+  let confirmDeleteId = null;
+  let editingId = null;
+  let formSelectedTanks = new Set(["전체항"]);
+  let formSelectedCats = new Set();
+  let formPhotos = [];
+  const CAT_KEYS = ["water", "clean", "feed", "health", "bio", "note"];
+  let toastTimer = null;
+
+  const t = () => I18N[lang];
+  const tankLabel = (name) => (lang === "en" ? (TANK_EN[name] || name) : name);
+
+  function formatDateDisplay(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    if (lang === "en") {
+      const wks = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const mons = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${mons[m - 1]} ${d}, ${y} (${wks[dt.getDay()]})`;
+    }
+    const wk = ["일", "월", "화", "수", "목", "금", "토"][dt.getDay()];
+    return `${y}.${m}.${d} (${wk})`;
+  }
+
+  function formatMonthLabel(y, m) {
+    if (lang === "en") {
+      const mons = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${mons[m - 1]} ${y}`;
+    }
+    return `${y}년 ${m}월`;
+  }
+
+  function diffDays(iso) {
+    if (!iso) return null;
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const [y, m, d] = iso.split("-").map(Number);
+    return Math.round((todayMid - new Date(y, m - 1, d)) / 86400000);
+  }
+
+  function detectTanks(text) {
+    const rules = [
+      ["전체항", ["전체항", "전체 항", "모든항", "모든 항", "all tanks"]],
+      ["거실 메인항", ["거실 메인항", "거실메인항", "거실항", "거실 항", "living main"]],
+      ["메인항", ["메인항", "main tank"]],
+      ["몰리항", ["몰리항", "molly"]],
+      ["치어항", ["치어항", "fry tank"]],
+      ["격리항", ["격리항", "격리 항", "hospital"]],
+      ["새우항", ["새우항", "shrimp"]],
+      ["하프빅항", ["하프빅항", "halfbeak"]],
+      ["복어항", ["복어항", "복어 항", "puffer"]],
+      ["시클리드항", ["시클리드항", "시클리드 항", "cichlid"]],
+      ["수초항", ["수초항", "planted"]],
+      ["루미", ["루미", "lumi"]]
+    ];
+    const low = text.toLowerCase();
+    const found = [];
+    for (const [label, kws] of rules) {
+      if (kws.some((k) => low.includes(k))) {
+        if (label === "메인항") {
+          const stripped = low.replaceAll("거실 메인항", "").replaceAll("거실메인항", "");
+          if (!stripped.includes("메인항") && !stripped.includes("main tank")) continue;
+        }
+        found.push(label);
+      }
+    }
+    return found;
+  }
+
+  function detectCats(text) {
+    const low = text.toLowerCase();
+    const cats = [];
+    if (["환수", "물보충", "물 보충", "water change", "top-off", "top off"].some((k) => low.includes(k))) cats.push("water");
+    if (["여과기", "여과재", "스펀지", "청소", "세척", "이끼", "filter", "rinse", "clean"].some((k) => low.includes(k))) cats.push("clean");
+    if (["냉짱", "브라인", "사료", "밥", "급여", "feed", "shrimp", "bloodworm", "pellet", "ate"].some((k) => low.includes(k))) cats.push("feed");
+    if (["익크", "백점", "곰팡이", "꼬리병", "마름병", "격리", "죽음", "상태", "부상", "화상", "기생충", "틱", "비늘", "전멸", "낙하", "ich", "sick", "dead", "treat"].some((k) => low.includes(k))) cats.push("health");
+    if (["출산", "치어", "데려옴", "합사", "나눔", "보냄", "새끼", "fry", "birth", "born"].some((k) => low.includes(k))) cats.push("bio");
+    if (cats.length === 0) cats.push("note");
+    return cats;
+  }
+
+  const QUICK_KEY = "kb:quickbtns";
+  const DEFAULT_QUICKS = [{ label: "루미 밥 잘먹음" }, { label: "30% 환수" }, { label: "물보충" }];
+  let quickDraft = null;
+
+  function loadQuicks() {
+    try {
+      const raw = readStorage(QUICK_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          return arr.filter((q) => q && q.label).map((q) => ({ label: String(q.label) }));
+        }
+      }
+    } catch {}
+    return DEFAULT_QUICKS.map((q) => ({ label: q.label }));
+  }
+
+  function saveQuicks(arr) {
+    writeStorage(QUICK_KEY, JSON.stringify(arr));
+  }
+
+  function renderQuickBar() {
+    const bar = document.getElementById("quickBar");
+    if (!bar) return;
+    bar.innerHTML = "";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "quick-btn edit";
+    edit.textContent = "✏️";
+    edit.setAttribute("aria-label", "원터치 버튼 편집");
+    edit.addEventListener("click", openQuickEditor);
+    bar.appendChild(edit);
+    const strip = document.createElement("div");
+    strip.className = "quick-strip";
+    for (const q of loadQuicks()) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "quick-btn";
+      b.textContent = q.label;
+      b.title = q.label;
+      b.addEventListener("click", () => logQuick(q.label));
+      strip.appendChild(b);
+    }
+    bar.appendChild(strip);
+  }
+
+  function logQuick(label) {
+    const text = label.trim();
+    if (!text) return;
+    const day = todayIso();
+    const id = `add-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    let tanks = detectTanks(text);
+    if (!tanks.length) tanks = ["전체항"];
+    const entry = { id, date: day, text, tanks, cats: detectCats(text) };
+    writeStorage(`kb:add:${id}`, JSON.stringify(entry));
+    pushOneRemote(entry, false);
+    selectedDate = day;
+    const [y, m] = day.split("-").map(Number);
+    viewYear = y; viewMonth = m;
+    renderAll();
+    showToast(`${text} · 오늘 기록에 저장했어요`);
+  }
+
+  function renderQuickEditor() {
+    const wrap = document.getElementById("quickEditRows");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    if (quickDraft.length === 0) {
+      const em = document.createElement("p");
+      em.className = "footer-note";
+      em.style.textAlign = "left";
+      em.textContent = "버튼이 없어요. 아래에서 추가해 주세요.";
+      wrap.appendChild(em);
+      return;
+    }
+    quickDraft.forEach((q, i) => {
+      const row = document.createElement("div");
+      row.className = "quick-edit-row";
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.className = "field-input";
+      inp.value = q.label;
+      inp.placeholder = "예: 30% 환수";
+      inp.addEventListener("input", () => { quickDraft[i].label = inp.value; });
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "mini-btn danger";
+      del.textContent = t().del;
+      del.addEventListener("click", () => { quickDraft.splice(i, 1); renderQuickEditor(); });
+      row.append(inp, del);
+      wrap.appendChild(row);
+    });
+  }
+
+  function openQuickEditor() {
+    quickDraft = loadQuicks();
+    renderQuickEditor();
+    document.getElementById("quickBackdrop").hidden = false;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+  }
+
+  function loadMergedRecords() {
+    const deleted = new Set();
+    const edits = new Map();
+    const added = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k) continue;
+        if (k.startsWith("kb:del:")) deleted.add(k.slice(7));
+        else if (k.startsWith("kb:edit:")) {
+          try {
+            const obj = JSON.parse(localStorage.getItem(k) || "null");
+            if (obj && obj.id) edits.set(obj.id, obj);
+          } catch {}
+        } else if (k.startsWith("kb:add:")) {
+          try {
+            const obj = JSON.parse(localStorage.getItem(k) || "null");
+            if (obj && obj.id) added.push(obj);
+          } catch {}
+        }
+      }
+    } catch {}
+
+    const merged = [];
+    for (const r of SEED_RECORDS) {
+      if (!deleted.has(r.id)) merged.push(edits.has(r.id) ? edits.get(r.id) : r);
+    }
+    for (const r of added) {
+      if (!deleted.has(r.id)) merged.push(edits.has(r.id) ? edits.get(r.id) : r);
+    }
+    merged.sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : (a.id < b.id ? 1 : -1)));
+    return merged;
+  }
+
+  function applyStaticStrings() {
+    const L = t();
+    document.documentElement.lang = lang;
+    document.title = L.appTitle;
+    document.getElementById("heroTitle").textContent = L.appTitle;
+    document.getElementById("heroSub").textContent = L.heroSub;
+    document.getElementById("langToggle").textContent = lang === "ko" ? "KO · EN" : "EN · KO";
+    document.getElementById("lblStatDays").textContent = L.statDays;
+    document.getElementById("lblStatEntries").textContent = L.statEntries;
+    document.getElementById("lblStatLumi").textContent = L.statLumi;
+    document.getElementById("tabLblCalendar").textContent = L.tabCalendar;
+    document.getElementById("tabLblTanks").textContent = L.tabTanks;
+    document.getElementById("tabLblSearch").textContent = L.tabSearch;
+    document.getElementById("tabLblPhotos").textContent = L.tabPhotos;
+    document.getElementById("tabLblReport").textContent = L.tabReport;
+    document.getElementById("photosHeading").textContent = L.photosHeading;
+    document.getElementById("photosEmpty").textContent = L.photosEmpty;
+    document.getElementById("btnClosePhotoViewer").textContent = L.close;
+    document.getElementById("photoViewerGoDay").textContent = L.goDay;
+    document.getElementById("btnToday").textContent = L.today;
+    document.getElementById("btnModeCal").textContent = L.modeCal;
+    document.getElementById("btnModeDiary").textContent = L.modeDiary;
+    document.getElementById("btnAddOnSelected").textContent = L.addShort;
+    document.getElementById("tanksHeading").textContent = L.tanksHeading;
+    document.getElementById("tanksNote").textContent = L.tanksNote;
+    document.getElementById("searchHeading").textContent = L.searchHeading;
+    document.getElementById("searchInput").placeholder = L.searchPlaceholder;
+    document.getElementById("btnClearSearch").textContent = L.clear;
+    document.getElementById("reportHeading").textContent = L.reportHeading;
+    document.getElementById("btnScopeMonth").textContent = L.scopeMonth;
+    document.getElementById("btnScopeAll").textContent = L.scopeAll;
+    document.getElementById("backupHeading").textContent = L.backupHeading;
+    document.getElementById("backupDesc").textContent = L.backupDesc;
+    document.getElementById("lblCsv").textContent = L.csv;
+    document.getElementById("lblJson").textContent = L.json;
+    
+    document.getElementById("footerNote").textContent = L.footer;
+    document.getElementById("fabLabel").textContent = L.fab;
+    document.getElementById("lblFormDate").textContent = L.formDate;
+    document.getElementById("lblFormTanks").textContent = L.formTanks;
+    document.getElementById("lblFormPresets").textContent = L.formPresets;
+    document.getElementById("lblFormCats").textContent = L.formCats;
+    document.getElementById("lblFormPhoto").textContent = L.formPhoto;
+    document.getElementById("lblFormText").textContent = L.formText;
+    document.getElementById("formText").placeholder = L.formPlaceholder;
+    document.getElementById("btnSubmitForm").textContent = L.save;
+
+    const wkRow = document.getElementById("weekdaysRow");
+    wkRow.innerHTML = L.weekdays.map((d, i) => `<span class="${i === 5 ? "sat" : i === 6 ? "sun" : ""}">${d}</span>`).join("");
+
+    const lg = document.getElementById("legendRow");
+    lg.innerHTML = ["water", "clean", "feed", "health", "bio"]
+      .map((c) => `<span class="legend-item"><span class="dot ${c}"></span>${L.cats[c]}</span>`)
+      .join("");
+  }
+
+  function parsePhotos(rec) {
+    const raw = rec && rec.photo;
+    if (!raw) return [];
+    const str = String(raw).trim();
+    if (!str) return [];
+    if (str.charAt(0) === "[") {
+      try {
+        const arr = JSON.parse(str);
+        if (Array.isArray(arr)) return arr.filter((x) => typeof x === "string" && x);
+      } catch (e) {}
+    }
+    return [str];
+  }
+
+  function serializePhotos(arr) {
+    const clean = (arr || []).filter(Boolean);
+    if (!clean.length) return null;
+    if (clean.length === 1) return clean[0];
+    return JSON.stringify(clean);
+  }
+
+  function renderEntryCard(rec, showDate) {
+    const L = t();
+    const card = document.createElement("article");
+    card.className = "entry-card";
+
+    const top = document.createElement("div");
+    top.className = "entry-top";
+
+    const badges = document.createElement("div");
+    badges.className = "badge-row";
+
+    if (showDate) {
+      const ds = document.createElement("span");
+      ds.className = "entry-date";
+      ds.textContent = formatDateDisplay(rec.date);
+      badges.appendChild(ds);
+    }
+
+    for (const c of (rec.cats || ["note"])) {
+      const b = document.createElement("span");
+      b.className = `badge ${c}`;
+      b.textContent = L.cats[c] || L.cats.note;
+      badges.appendChild(b);
+    }
+    for (const tk of (rec.tanks || [])) {
+      const tb = document.createElement("span");
+      tb.className = "badge tank";
+      tb.textContent = tankLabel(tk);
+      badges.appendChild(tb);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "entry-actions";
+
+    if (confirmDeleteId === rec.id) {
+      const cBtn = document.createElement("button");
+      cBtn.type = "button";
+      cBtn.className = "mini-btn";
+      cBtn.textContent = L.cancel;
+      cBtn.addEventListener("click", () => { confirmDeleteId = null; renderAll(); });
+
+      const dBtn = document.createElement("button");
+      dBtn.type = "button";
+      dBtn.className = "mini-btn danger";
+      dBtn.textContent = L.del;
+      dBtn.addEventListener("click", () => {
+        if (rec.id.startsWith("add-")) {
+          removeStorage(`kb:add:${rec.id}`);
+          removeStorage(`kb:edit:${rec.id}`);
+        } else {
+          writeStorage(`kb:del:${rec.id}`, "1");
+          removeStorage(`kb:edit:${rec.id}`);
+        }
+        confirmDeleteId = null;
+        if (typeof pushOneRemote === "function") pushOneRemote(rec, true);
+        renderAll();
+        showToast(L.toastDeleted);
+      });
+      actions.append(cBtn, dBtn);
+    } else {
+      const eBtn = document.createElement("button");
+      eBtn.type = "button";
+      eBtn.className = "mini-btn";
+      eBtn.setAttribute("aria-label", "Edit");
+      eBtn.innerHTML = `<svg class="glyph" style="width:14px;height:14px" aria-hidden="true"><use href="#glyph-pencil"></use></svg>`;
+      eBtn.addEventListener("click", () => openSheet(rec));
+
+      const xBtn = document.createElement("button");
+      xBtn.type = "button";
+      xBtn.className = "mini-btn";
+      xBtn.setAttribute("aria-label", "Delete");
+      xBtn.innerHTML = `<svg class="glyph" style="width:14px;height:14px" aria-hidden="true"><use href="#glyph-trash"></use></svg>`;
+      xBtn.addEventListener("click", () => { confirmDeleteId = rec.id; renderAll(); });
+      actions.append(eBtn, xBtn);
+    }
+
+    top.append(badges, actions);
+    const p = document.createElement("p");
+    p.className = "entry-text";
+    p.textContent = rec.text;
+    card.append(top, p);
+    const photoList = parsePhotos(rec);
+    if (photoList.length === 1) {
+      const img = document.createElement("img");
+      img.className = "entry-photo";
+      img.src = photoList[0];
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("click", () => openPhotoViewer(rec, 0));
+      card.appendChild(img);
+    } else if (photoList.length > 1) {
+      const grid = document.createElement("div");
+      grid.className = "entry-photo-grid";
+      photoList.forEach((src, idx) => {
+        const img = document.createElement("img");
+        img.className = "entry-photo-sm";
+        img.src = src;
+        img.alt = "";
+        img.loading = "lazy";
+        img.addEventListener("click", () => openPhotoViewer(rec, idx));
+        grid.appendChild(img);
+      });
+      card.appendChild(grid);
+    }
+    return card;
+  }
+
+  function renderHero(records) {
+    const L = t();
+    const days = new Set(records.map((r) => r.date)).size;
+    document.getElementById("statDays").textContent = `${days}${L.dayUnit}`;
+    document.getElementById("statEntries").textContent = `${records.length}${L.cntUnit}`;
+
+    const lastLumi = records.find((r) => (r.tanks || []).includes("루미") || r.text.includes("루미") || r.text.toLowerCase().includes("lumi"));
+    if (lastLumi) {
+      const d = diffDays(lastLumi.date);
+      document.getElementById("statLumi").textContent = d === 0 ? L.today : (d > 0 ? `D+${d}` : `D${d}`);
+    } else {
+      document.getElementById("statLumi").textContent = "-";
+    }
+  }
+
+  function renderCalendar(records) {
+    const L = t();
+    document.getElementById("calMonthLabel").textContent = formatMonthLabel(viewYear, viewMonth);
+    const grid = document.getElementById("calGrid");
+    grid.innerHTML = "";
+
+    const byDate = new Map();
+    const prefix = `${viewYear}-${pad(viewMonth)}-`;
+    for (const r of records) {
+      if (!r.date.startsWith(prefix)) continue;
+      if (!byDate.has(r.date)) byDate.set(r.date, new Set());
+      for (const c of (r.cats || ["note"])) byDate.get(r.date).add(c);
+    }
+
+    const startOffset = (new Date(viewYear, viewMonth - 1, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
+
+    for (let i = 0; i < startOffset; i++) {
+      const blank = document.createElement("div");
+      blank.className = "day-cell empty";
+      grid.appendChild(blank);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${viewYear}-${pad(viewMonth)}-${pad(d)}`;
+      const dow = new Date(viewYear, viewMonth - 1, d).getDay();
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day-cell";
+      if (dow === 0) btn.classList.add("sun");
+      if (dow === 6) btn.classList.add("sat");
+      if (iso === today) btn.classList.add("today");
+      if (iso === selectedDate) btn.classList.add("selected");
+
+      const num = document.createElement("span");
+      num.className = "day-num";
+      num.textContent = String(d);
+
+      const dotRow = document.createElement("span");
+      dotRow.className = "dot-row";
+      const cats = byDate.get(iso);
+      if (cats) {
+        for (const c of ["water", "clean", "feed", "health", "bio", "note"]) {
+          if (cats.has(c)) {
+            const dot = document.createElement("span");
+            dot.className = `dot ${c}`;
+            dotRow.appendChild(dot);
+          }
+        }
+      }
+      btn.append(num, dotRow);
+      btn.addEventListener("click", () => { selectedDate = iso; confirmDeleteId = null; renderCalendar(records); });
+      grid.appendChild(btn);
+    }
+
+    document.getElementById("selectedDateTitle").textContent = formatDateDisplay(selectedDate);
+    const listEl = document.getElementById("dayEntryList");
+    listEl.innerHTML = "";
+    const dayRecs = records.filter((r) => r.date === selectedDate);
+    if (dayRecs.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-box";
+      empty.innerHTML = `
+        <div style="display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;opacity:0.95;" aria-hidden="true">
+          <img src="fish.png" alt="" style="width:46px;height:46px;object-fit:contain;display:block;">
+          <img src="lumi.png" alt="" style="width:46px;height:46px;object-fit:contain;display:block;">
+        </div>
+        <div style="white-space:pre-line">${L.emptyDay}</div>
+      `;
+      listEl.appendChild(empty);
+    } else {
+      for (const r of dayRecs) listEl.appendChild(renderEntryCard(r, false));
+    }
+  }
+
+  function renderTanks(records) {
+    const L = t();
+    const grid = document.getElementById("tankGrid");
+    grid.innerHTML = "";
+
+    for (const tank of ACTIVE_TANKS) {
+      const recs = records.filter((r) => {
+        const ts = r.tanks || [];
+        return tank === "전체항" ? ts.includes("전체항") : (ts.includes(tank) || (tank !== "루미" && ts.includes("전체항")));
+      });
+      const directRecs = records.filter((r) => (r.tanks || []).includes(tank));
+      const lastWater = recs.find((r) => (r.cats || []).includes("water"));
+      const lastClean = recs.find((r) => (r.cats || []).includes("clean"));
+      const lastFeed = recs.find((r) => (r.cats || []).includes("feed"));
+      const lastRec = directRecs[0] || recs[0] || null;
+
+      const card = document.createElement("article");
+      card.className = "tank-card";
+
+      const head = document.createElement("div");
+      head.className = "tank-card-head";
+      head.innerHTML = `<h3 class="tank-card-name">${tankLabel(tank)}</h3><span class="tank-card-count">${L.directPrefix}${directRecs.length}${L.cntUnit}</span>`;
+      card.appendChild(head);
+
+      const mini = document.createElement("div");
+      mini.className = "tank-mini-grid";
+
+      const makeMini = (label, rec, warnDays) => {
+        const box = document.createElement("div");
+        box.className = "tank-mini-stat";
+        let val = "-";
+        if (rec) {
+          const d = diffDays(rec.date);
+          val = d === 0 ? L.today : (d > 0 ? `D+${d}` : `D${d}`);
+          if (warnDays && d >= warnDays) box.classList.add("warn");
+        }
+        box.innerHTML = `<div class="tank-mini-label">${label}</div><div class="tank-mini-val">${val}</div>`;
+        return box;
+      };
+
+      if (tank === "루미") {
+        mini.appendChild(makeMini(L.lumiFeed, lastFeed, 10));
+        const lumiCount = directRecs.filter((r) => (r.cats || []).includes("feed")).length;
+        mini.innerHTML += `<div class="tank-mini-stat"><div class="tank-mini-label">${L.lumiCount}</div><div class="tank-mini-val">${lumiCount}</div></div>`;
+        mini.innerHTML += `<div class="tank-mini-stat"><div class="tank-mini-label">${L.lumiRecent}</div><div class="tank-mini-val">${lastFeed ? lastFeed.date.slice(5).replace("-", "/") : "-"}</div></div>`;
+      } else {
+        mini.append(
+          makeMini(L.waterLabel, lastWater, 14),
+          makeMini(L.cleanLabel, lastClean, 30),
+          makeMini(L.feedLabel, lastFeed, null)
+        );
+      }
+      card.appendChild(mini);
+
+      if (lastRec) {
+        const lastP = document.createElement("p");
+        lastP.className = "tank-last-note";
+        lastP.textContent = `${lastRec.date.slice(5).replace("-", "/")} · ${lastRec.text}`;
+        card.appendChild(lastP);
+      }
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tank-card-btn";
+      btn.textContent = `${tankLabel(tank)} · ${L.viewTankAll}`;
+      btn.addEventListener("click", () => {
+        searchTank = tank;
+        searchCat = "all";
+        switchTab("search");
+      });
+      card.appendChild(btn);
+      grid.appendChild(card);
+    }
+  }
+
+  function renderSearch(records) {
+    const L = t();
+    const catWrap = document.getElementById("searchCatChips");
+    catWrap.innerHTML = "";
+    for (const key of ["all", "health", "water", "clean", "feed", "bio"]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `chip ${searchCat === key ? "active" : ""}`;
+      b.textContent = key === "all" ? L.all : L.cats[key];
+      b.addEventListener("click", () => { searchCat = key; renderSearch(records); });
+      catWrap.appendChild(b);
+    }
+
+    const tWrap = document.getElementById("searchTankChips");
+    tWrap.innerHTML = "";
+    for (const tk of ALL_TANK_FILTERS) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `chip ${searchTank === tk ? "active" : ""}`;
+      b.textContent = tankLabel(tk);
+      b.addEventListener("click", () => { searchTank = tk; renderSearch(records); });
+      tWrap.appendChild(b);
+    }
+
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const filtered = records.filter((r) => {
+      if (searchCat !== "all" && !(r.cats || []).includes(searchCat)) return false;
+      if (searchTank !== "전체" && !(r.tanks || []).includes(searchTank)) return false;
+      if (q && !r.text.toLowerCase().includes(q) && !r.date.includes(q)) return false;
+      return true;
+    });
+
+    document.getElementById("searchCount").textContent = `${filtered.length}${L.cntUnit}`;
+    const listEl = document.getElementById("searchResultList");
+    listEl.innerHTML = "";
+
+    const slice = filtered.slice(0, 80);
+    if (slice.length === 0) {
+      listEl.innerHTML = `<div class="empty-box">${L.noResults}</div>`;
+      return;
+    }
+    for (const r of slice) listEl.appendChild(renderEntryCard(r, true));
+    if (filtered.length > slice.length) {
+      const more = document.createElement("p");
+      more.className = "footer-note";
+      more.textContent = L.moreHint(slice.length);
+      listEl.appendChild(more);
+    }
+  }
+
+  function renderReport(records) {
+    const L = t();
+    const prefix = `${viewYear}-${pad(viewMonth)}-`;
+    const target = reportScope === "month" ? records.filter((r) => r.date.startsWith(prefix)) : records;
+    document.getElementById("reportSubtitle").textContent =
+      reportScope === "month" ? L.reportMonthSub(viewYear, viewMonth, target.length) : L.reportAllSub(target.length);
+
+    const counts = { water: 0, clean: 0, feed: 0, health: 0, bio: 0, note: 0 };
+    for (const r of target) {
+      for (const c of (r.cats || ["note"])) if (counts[c] !== undefined) counts[c]++;
+    }
+    const maxVal = Math.max(1, ...Object.values(counts));
+    const barsEl = document.getElementById("reportBars");
+    barsEl.innerHTML = "";
+    for (const c of ["water", "feed", "health", "bio", "clean", "note"]) {
+      const pct = Math.round((counts[c] / maxVal) * 100);
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      row.innerHTML = `
+        <div class="bar-meta"><span>${L.cats[c]}</span><span>${counts[c]}${L.cntUnit}</span></div>
+        <div class="bar-track"><div class="bar-fill ${c}" style="width:${pct}%"></div></div>
+      `;
+      barsEl.appendChild(row);
+    }
+
+    const csvRows = [["date", "tanks", "categories", "note"]];
+    for (const r of records) {
+      csvRows.push([r.date, (r.tanks || []).join(" / "), (r.cats || []).join(" / "), r.text]
+        .map((v) => `"${String(v).replaceAll('"', '""')}"`));
+    }
+    const csvBlob = new Blob(["\ufeff" + csvRows.map((x) => x.join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const jsonBlob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json;charset=utf-8" });
+    const csvA = document.getElementById("btnExportCsv");
+    const jsonA = document.getElementById("btnExportJson");
+    if (csvA.dataset.url) URL.revokeObjectURL(csvA.dataset.url);
+    if (jsonA.dataset.url) URL.revokeObjectURL(jsonA.dataset.url);
+    csvA.href = csvA.dataset.url = URL.createObjectURL(csvBlob);
+    jsonA.href = jsonA.dataset.url = URL.createObjectURL(jsonBlob);
+  }
+
+  function renderDiaryView(records) {
+    const L = t();
+    const prefix = `${viewYear}-${pad(viewMonth)}-`;
+    document.getElementById("diaryMonthTitle").textContent = formatMonthLabel(viewYear, viewMonth);
+    const listEl = document.getElementById("diaryEntryList");
+    listEl.innerHTML = "";
+
+    const monthRecs = records.filter((r) => r.date.startsWith(prefix));
+    if (monthRecs.length === 0) {
+      listEl.innerHTML = `<div class="empty-box" style="white-space:pre-line">${L.emptyMonth}</div>`;
+      return;
+    }
+
+    const groups = new Map();
+    for (const r of monthRecs) {
+      if (!groups.has(r.date)) groups.set(r.date, []);
+      groups.get(r.date).push(r);
+    }
+
+    for (const [dateIso, items] of groups.entries()) {
+      const hdr = document.createElement("div");
+      hdr.style.cssText = "font-family:'Jua','Pretendard',sans-serif; font-size:17px; color:var(--accent-strong); margin-top:8px; padding-bottom:2px; border-bottom:1px solid var(--border-subtle);";
+      hdr.textContent = formatDateDisplay(dateIso);
+      listEl.appendChild(hdr);
+      for (const r of items) listEl.appendChild(renderEntryCard(r, false));
+    }
+  }
+
+  let viewerList = [];
+  let viewerPos = 0;
+
+  function renderViewerItem() {
+    if (!viewerList.length) { closePhotoViewer(); return; }
+    if (viewerPos < 0) viewerPos = viewerList.length - 1;
+    if (viewerPos >= viewerList.length) viewerPos = 0;
+    const L = t();
+    const item = viewerList[viewerPos];
+    const rec = item.rec;
+    const photos = parsePhotos(rec);
+    document.getElementById("photoViewerImg").src = photos[item.idx] || photos[0] || "";
+    document.getElementById("photoViewerImg").alt = rec.text || "";
+    const nav = document.getElementById("photoViewerNav");
+    const multi = viewerList.length > 1;
+    nav.hidden = !multi;
+    document.getElementById("photoViewerPrev").hidden = !multi;
+    document.getElementById("photoViewerNext").hidden = !multi;
+    document.getElementById("photoViewerCount").textContent = multi ? `${viewerPos + 1} / ${viewerList.length}` : "";
+    document.getElementById("photoViewerDate").textContent = formatDateDisplay(rec.date);
+    const badges = document.getElementById("photoViewerBadges");
+    badges.innerHTML = "";
+    for (const cat of (rec.cats || ["note"])) {
+      const b = document.createElement("span");
+      b.className = `badge ${cat}`;
+      b.textContent = L.cats[cat] || L.cats.note;
+      badges.appendChild(b);
+    }
+    for (const tk of (rec.tanks || [])) {
+      const tb = document.createElement("span");
+      tb.className = "badge tank";
+      tb.textContent = tankLabel(tk);
+      badges.appendChild(tb);
+    }
+    document.getElementById("photoViewerText").textContent = rec.text || "";
+    document.getElementById("photoViewerGoDay").onclick = () => {
+      closePhotoViewer();
+      const [y, m] = rec.date.split("-").map(Number);
+      viewYear = y; viewMonth = m;
+      selectedDate = rec.date;
+      calMode = "calendar";
+      writeStorage("kb:calmode", calMode);
+      switchTab("calendar");
+    };
+  }
+
+  function openPhotoViewer(rec, idx, list) {
+    if (Array.isArray(list) && list.length) {
+      viewerList = list;
+      viewerPos = Math.max(0, list.findIndex((it) => it.rec.id === rec.id && it.idx === (idx || 0)));
+    } else {
+      viewerList = parsePhotos(rec).map((src, i) => ({ rec, idx: i }));
+      viewerPos = idx || 0;
+    }
+    renderViewerItem();
+    document.getElementById("photoViewer").hidden = false;
+  }
+
+  function closePhotoViewer() {
+    document.getElementById("photoViewer").hidden = true;
+    viewerList = [];
+  }
+
+  function renderPhotos(records) {
+    const grid = document.getElementById("photoGrid");
+    const empty = document.getElementById("photosEmpty");
+    const count = document.getElementById("photosCount");
+    const L = t();
+    const tiles = [];
+    const sorted = records.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    for (const rec of sorted) {
+      parsePhotos(rec).forEach((src, idx) => tiles.push({ rec, src, idx }));
+    }
+    count.textContent = `${tiles.length}${L.cntUnit}`;
+    grid.innerHTML = "";
+    if (tiles.length === 0) {
+      empty.hidden = false;
+      grid.hidden = true;
+      return;
+    }
+    empty.hidden = true;
+    grid.hidden = false;
+    for (const tile of tiles) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "photo-tile";
+      btn.setAttribute("aria-label", formatDateDisplay(tile.rec.date));
+      const img = document.createElement("img");
+      img.src = tile.src;
+      img.alt = "";
+      img.loading = "lazy";
+      const lab = document.createElement("span");
+      lab.className = "photo-tile-date";
+      lab.textContent = tile.rec.date.slice(5).replace("-", ".");
+      btn.append(img, lab);
+      btn.addEventListener("click", () => openPhotoViewer(tile.rec, tile.idx, tiles));
+      grid.appendChild(btn);
+    }
+  }
+
+  function renderAll() {
+    applyStaticStrings();
+    const records = loadMergedRecords();
+    renderHero(records);
+    document.getElementById("btnModeCal").classList.toggle("active", calMode === "calendar");
+    document.getElementById("btnModeDiary").classList.toggle("active", calMode === "diary");
+    document.getElementById("calendarViewWrap").hidden = calMode !== "calendar";
+    document.getElementById("diaryViewWrap").hidden = calMode !== "diary";
+    if (calMode === "calendar") renderCalendar(records);
+    else renderDiaryView(records);
+    if (activeTab === "tanks") renderTanks(records);
+    if (activeTab === "search") renderSearch(records);
+    if (activeTab === "photos") renderPhotos(records);
+    if (activeTab === "report") renderReport(records);
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== `panel-${tab}`; });
+    renderAll();
+  }
+
+  function renderSheetChips() {
+    const L = t();
+    const tWrap = document.getElementById("formTankChips");
+    tWrap.innerHTML = "";
+    for (const tk of ACTIVE_TANKS) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `chip ${formSelectedTanks.has(tk) ? "active" : ""}`;
+      b.textContent = tankLabel(tk);
+      b.addEventListener("click", () => {
+        if (formSelectedTanks.has(tk)) formSelectedTanks.delete(tk);
+        else formSelectedTanks.add(tk);
+        renderSheetChips();
+      });
+      tWrap.appendChild(b);
+    }
+
+    const cWrap = document.getElementById("formCatChips");
+    cWrap.innerHTML = "";
+    for (const ck of CAT_KEYS) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `chip ${formSelectedCats.has(ck) ? "active" : ""}`;
+      b.textContent = L.cats[ck];
+      b.addEventListener("click", () => {
+        if (formSelectedCats.has(ck)) formSelectedCats.delete(ck);
+        else formSelectedCats.add(ck);
+        renderSheetChips();
+      });
+      cWrap.appendChild(b);
+    }
+
+    const pWrap = document.getElementById("formPresetChips");
+    pWrap.innerHTML = "";
+    for (const label of L.presets) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        const ta = document.getElementById("formText");
+        const prefix = formSelectedTanks.size > 0
+          ? Array.from(formSelectedTanks).map(tankLabel).join(", ") + " "
+          : "";
+        ta.value = ta.value.trim() ? `${ta.value.trim()}\n${prefix}${label}` : `${prefix}${label}`;
+        ta.focus();
+      });
+      pWrap.appendChild(b);
+    }
+  }
+
+  function openSheet(recordToEdit) {
+    const L = t();
+    editingId = recordToEdit ? recordToEdit.id : null;
+    document.getElementById("sheetTitle").textContent = editingId ? L.sheetEdit : L.sheetNew;
+    document.getElementById("formDate").value = recordToEdit ? recordToEdit.date : selectedDate;
+    document.getElementById("formText").value = recordToEdit ? recordToEdit.text : "";
+    formSelectedTanks = new Set(recordToEdit ? (recordToEdit.tanks || []) : ["전체항"]);
+    formSelectedCats = new Set(recordToEdit ? (recordToEdit.cats || []) : []);
+    formPhotos = recordToEdit ? parsePhotos(recordToEdit) : [];
+    document.getElementById("formPhotoInput").value = "";
+    renderPhotoPreview();
+    renderSheetChips();
+    document.getElementById("sheetBackdrop").hidden = false;
+  }
+
+  function closeSheet() {
+    document.getElementById("sheetBackdrop").hidden = true;
+    editingId = null;
+    formPhotos = [];
+  }
+
+  function renderPhotoPreview() {
+    const box = document.getElementById("formPhotoPreview");
+    if (!box) return;
+    box.innerHTML = "";
+    if (!formPhotos.length) { box.hidden = true; return; }
+    box.hidden = false;
+    formPhotos.forEach((data, idx) => {
+      const item = document.createElement("div");
+      item.className = "photo-preview-item";
+      const img = document.createElement("img");
+      img.className = "photo-preview-img";
+      img.src = data;
+      img.alt = "";
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "photo-preview-del";
+      del.setAttribute("aria-label", t().photoRemove);
+      del.textContent = "✕";
+      del.addEventListener("click", () => {
+        formPhotos.splice(idx, 1);
+        renderPhotoPreview();
+      });
+      item.append(img, del);
+      box.appendChild(item);
+    });
+  }
+
+  function resizeImageToDataUrl(file, maxSide, quality) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.naturalWidth, h = img.naturalHeight;
+          const scale = Math.min ? Math.min(1, maxSide / Math.max(w, h)) : 1;
+          w = Math.round(w * scale); h = Math.round(h * scale);
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = fr.result;
+      };
+      fr.onerror = reject;
+      fr.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById("formPhotoInput").addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    for (const file of files) {
+      try {
+        const dataUrl = await resizeImageToDataUrl(file, 900, 0.68);
+        formPhotos.push(dataUrl);
+      } catch (err) {
+        showToast("사진을 읽지 못했어요");
+      }
+    }
+    document.getElementById("formPhotoInput").value = "";
+    renderPhotoPreview();
+  });
+
+  // 마스코트 탭 인터랙션
+  const mascot = document.getElementById("mascot");
+  let mascotIdx = 0;
+  function pokeMascot() {
+    mascot.classList.remove("happy");
+    void mascot.offsetWidth;
+    mascot.classList.add("happy");
+    const msgs = t().mascotMsg;
+    showToast(msgs[mascotIdx % msgs.length]);
+    mascotIdx++;
+  }
+  mascot.addEventListener("click", pokeMascot);
+  mascot.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pokeMascot(); } });
+  const mascotLumi = document.getElementById("mascotLumi");
+  if (mascotLumi) {
+    const pokeLumi = () => {
+      mascotLumi.classList.remove("happy");
+      void mascotLumi.offsetWidth;
+      mascotLumi.classList.add("happy");
+      showToast(lang === "en" ? "Lumi says hi! 🦎" : "루미도 반가워요 🦎");
+    };
+    mascotLumi.addEventListener("click", pokeLumi);
+    mascotLumi.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pokeLumi(); } });
+  }
+
+  // 언어 전환
+  document.getElementById("langToggle").addEventListener("click", () => {
+    lang = lang === "ko" ? "en" : "ko";
+    writeStorage("kb:lang", lang);
+    renderAll();
+    if (!document.getElementById("sheetBackdrop").hidden) renderSheetChips();
+    showToast(lang === "en" ? "Switched to English" : "한국어로 바꿨어요");
+  });
+
+  document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.getElementById("btnPrevMonth").addEventListener("click", () => { viewMonth--; if (viewMonth < 1) { viewMonth = 12; viewYear--; } renderAll(); });
+  document.getElementById("btnNextMonth").addEventListener("click", () => { viewMonth++; if (viewMonth > 12) { viewMonth = 1; viewYear++; } renderAll(); });
+  document.getElementById("btnDiaryPrev").addEventListener("click", () => { viewMonth--; if (viewMonth < 1) { viewMonth = 12; viewYear--; } renderAll(); });
+  document.getElementById("btnDiaryNext").addEventListener("click", () => { viewMonth++; if (viewMonth > 12) { viewMonth = 1; viewYear++; } renderAll(); });
+  document.getElementById("btnModeCal").addEventListener("click", () => { calMode = "calendar"; writeStorage("kb:calmode", "calendar"); renderAll(); });
+  document.getElementById("btnModeDiary").addEventListener("click", () => { calMode = "diary"; writeStorage("kb:calmode", "diary"); renderAll(); });
+  document.getElementById("btnToday").addEventListener("click", () => {
+    const [y, m] = today.split("-").map(Number);
+    viewYear = y; viewMonth = m; selectedDate = today; renderAll();
+  });
+  document.getElementById("btnAddOnSelected").addEventListener("click", () => openSheet(null));
+  document.getElementById("fabAdd").addEventListener("click", () => openSheet(null));
+  document.getElementById("btnQuickAddRow").addEventListener("click", () => {
+    if (quickDraft.length >= 6) { showToast("버튼은 6개까지 넣을 수 있어요"); return; }
+    quickDraft.push({ label: "" });
+    renderQuickEditor();
+    const inputs = document.querySelectorAll("#quickEditRows .field-input");
+    if (inputs.length) inputs[inputs.length - 1].focus();
+  });
+  document.getElementById("btnQuickSave").addEventListener("click", () => {
+    const cleaned = quickDraft.map((q) => ({ label: q.label.trim() })).filter((q) => q.label);
+    saveQuicks(cleaned);
+    quickDraft = null;
+    document.getElementById("quickBackdrop").hidden = true;
+    renderQuickBar();
+    showToast("원터치 버튼을 저장했어요");
+  });
+  document.getElementById("btnCloseQuick").addEventListener("click", () => {
+    quickDraft = null;
+    document.getElementById("quickBackdrop").hidden = true;
+  });
+  document.getElementById("quickBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "quickBackdrop") { quickDraft = null; document.getElementById("quickBackdrop").hidden = true; }
+  });
+  document.getElementById("btnCloseSheet").addEventListener("click", closeSheet);
+  document.getElementById("btnClosePhotoViewer").addEventListener("click", closePhotoViewer);
+  document.getElementById("photoViewerPrev").addEventListener("click", () => { viewerPos--; renderViewerItem(); });
+  document.getElementById("photoViewerNext").addEventListener("click", () => { viewerPos++; renderViewerItem(); });
+  document.getElementById("photoViewer").addEventListener("click", (e) => { if (e.target.id === "photoViewer") closePhotoViewer(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("photoViewer").hidden) closePhotoViewer(); });
+  (function () {
+    const pv = document.getElementById("photoViewer");
+    let sx = 0, sy = 0, tracking = false;
+    pv.addEventListener("touchstart", (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+    }, { passive: true });
+    pv.addEventListener("touchend", (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) viewerPos++; else viewerPos--;
+        renderViewerItem();
+      }
+    }, { passive: true });
+  })();
+  document.getElementById("sheetBackdrop").addEventListener("click", (e) => { if (e.target.id === "sheetBackdrop") closeSheet(); });
+
+  document.getElementById("entryForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const L = t();
+    const date = document.getElementById("formDate").value || today;
+    const text = document.getElementById("formText").value.trim();
+    if (!text) return;
+    const tanks = Array.from(new Set([...formSelectedTanks, ...detectTanks(text)]));
+    let autoCats = detectCats(text);
+    if (formSelectedCats.size > 0) autoCats = autoCats.filter((c) => c !== "note");
+    const cats = Array.from(new Set([...formSelectedCats, ...autoCats]));
+    const photo = serializePhotos(formPhotos);
+
+    if (editingId) {
+      const updated = { id: editingId, date, text, tanks, cats, photo };
+      if (editingId.startsWith("add-")) writeStorage(`kb:add:${editingId}`, JSON.stringify(updated));
+      else writeStorage(`kb:edit:${editingId}`, JSON.stringify(updated));
+      pushOneRemote(updated, false);
+      showToast(L.toastEdited);
+    } else {
+      const id = `add-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+      const newEntry = { id, date, text, tanks, cats, photo };
+      writeStorage(`kb:add:${id}`, JSON.stringify(newEntry));
+      pushOneRemote(newEntry, false);
+      selectedDate = date;
+      const [y, m] = date.split("-").map(Number);
+      viewYear = y; viewMonth = m;
+      showToast(L.toastSaved);
+    }
+    closeSheet();
+    renderAll();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", () => renderSearch(loadMergedRecords()));
+  document.getElementById("btnClearSearch").addEventListener("click", () => {
+    document.getElementById("searchInput").value = "";
+    searchCat = "all"; searchTank = "전체";
+    renderSearch(loadMergedRecords());
+  });
+
+  document.getElementById("btnScopeMonth").addEventListener("click", () => {
+    reportScope = "month";
+    document.getElementById("btnScopeMonth").classList.add("active");
+    document.getElementById("btnScopeAll").classList.remove("active");
+    renderReport(loadMergedRecords());
+  });
+  document.getElementById("btnScopeAll").addEventListener("click", () => {
+    reportScope = "all";
+    document.getElementById("btnScopeAll").classList.add("active");
+    document.getElementById("btnScopeMonth").classList.remove("active");
+    renderReport(loadMergedRecords());
+  });
+
+  // ===== Supabase 클라우드 자동 연동 =====
+  const DEFAULT_SB_URL = "https://ezpfoforxpgobosxqvza.supabase.co";
+  const DEFAULT_SB_KEY = "sb_publishable_e0g9qQhDMbWrZQDFIYsYkA_2UomEKh8";
+  const SYNC_URL_KEY = "kb:sync:url";
+  const SYNC_KEY_KEY = "kb:sync:key";
+  const SYNC_LAST_KEY = "kb:sync:last";
+
+  function getSyncCfg() {
+    const url = (readStorage(SYNC_URL_KEY) || DEFAULT_SB_URL).trim().replace(/\/+$/, "");
+    const key = (readStorage(SYNC_KEY_KEY) || DEFAULT_SB_KEY).trim();
+    return url && key ? { url, key } : null;
+  }
+
+  function setSyncBadge(state, label) {
+    const dot = document.getElementById("syncDot");
+    const txt = document.getElementById("syncText");
+    if (!dot || !txt) return;
+    dot.className = "sync-dot" + (state ? " " + state : "");
+    txt.textContent = label;
+  }
+
+  function updateSyncStatusUI() {
+    const cfg = getSyncCfg();
+    const note = document.getElementById("syncStatusNote");
+    if (!cfg) {
+      setSyncBadge("", lang === "en" ? "Local" : "기기저장");
+      if (note) note.textContent = lang === "en" ? "Not connected yet (saved on this device only)." : "아직 연동 전이에요 (현재 이 기기에만 저장 중)";
+      return;
+    }
+    const last = readStorage(SYNC_LAST_KEY);
+    setSyncBadge("online", lang === "en" ? "Synced" : "연동됨");
+    if (note) note.textContent = last ? ((lang === "en" ? "Last sync: " : "마지막 동기화: ") + last) : "";
+  }
+
+  async function sbFetch(path, opts) {
+    const cfg = getSyncCfg();
+    if (!cfg) throw new Error("not_configured");
+    const headers = Object.assign({
+      apikey: cfg.key,
+      Authorization: "Bearer " + cfg.key,
+      "Content-Type": "application/json"
+    }, (opts && opts.headers) || {});
+    const res = await fetch(cfg.url + path, Object.assign({}, opts, { headers }));
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
+  }
+
+  async function pushOneRemote(rec, isDeleted) {
+    if (!getSyncCfg()) return;
+    try {
+      setSyncBadge("busy", lang === "en" ? "Syncing" : "저장중");
+      await sbFetch("/rest/v1/kiabokka_records?on_conflict=id", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([Object.assign({
+          id: rec.id,
+          date: rec.date,
+          text: rec.text || "",
+          tanks: rec.tanks || [],
+          cats: rec.cats || ["note"],
+          deleted: !!isDeleted,
+          updated_at: new Date().toISOString()
+        }, { photo: rec.photo || null })])
+      });
+      writeStorage(SYNC_LAST_KEY, new Date().toLocaleString());
+      setSyncBadge("online", lang === "en" ? "Synced" : "연동됨");
+    } catch (err) {
+      setSyncBadge("err", lang === "en" ? "Retry" : "오류");
+    }
+  }
+
+  async function pushAllToCloud() {
+    if (!getSyncCfg()) {
+      showToast(lang === "en" ? "Save URL and Key first!" : "먼저 URL과 키를 저장해 주세요!");
+      return;
+    }
+    try {
+      setSyncBadge("busy", lang === "en" ? "Uploading" : "업로드중");
+      const all = loadMergedRecords();
+      const chunkSize = 100;
+      for (let i = 0; i < all.length; i += chunkSize) {
+        const chunk = all.slice(i, i + chunkSize).map((r) => Object.assign({
+          id: r.id,
+          date: r.date,
+          text: r.text || "",
+          tanks: r.tanks || [],
+          cats: r.cats || ["note"],
+          deleted: false,
+          updated_at: new Date().toISOString()
+        }, { photo: r.photo || null }));
+        await sbFetch("/rest/v1/kiabokka_records?on_conflict=id", {
+          method: "POST",
+          headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify(chunk)
+        });
+      }
+      writeStorage(SYNC_LAST_KEY, new Date().toLocaleString());
+      updateSyncStatusUI();
+      showToast(lang === "en" ? `Uploaded ${all.length} entries!` : `${all.length}건을 클라우드에 올렸어요 ☁️`);
+    } catch (err) {
+      setSyncBadge("err", lang === "en" ? "Error" : "오류");
+      showToast(lang === "en" ? "Upload failed. Check URL/Key & SQL table." : "업로드 실패! URL·키·테이블을 확인해 주세요.");
+    }
+  }
+
+  async function pullFromCloud(silent) {
+    if (!getSyncCfg()) return;
+    try {
+      setSyncBadge("busy", lang === "en" ? "Syncing" : "동기화중");
+      let rows;
+      try {
+        rows = await sbFetch("/rest/v1/kiabokka_records?select=id,date,text,tanks,cats,deleted,photo&order=date.desc", { method: "GET" });
+      } catch (e1) {
+        rows = await sbFetch("/rest/v1/kiabokka_records?select=id,date,text,tanks,cats,deleted&order=date.desc", { method: "GET" });
+      }
+      if (Array.isArray(rows)) {
+        for (const r of rows) {
+          if (!r || !r.id) continue;
+          if (r.deleted) {
+            removeStorage(`kb:add:${r.id}`);
+            removeStorage(`kb:edit:${r.id}`);
+            writeStorage(`kb:del:${r.id}`, "1");
+          } else {
+            removeStorage(`kb:del:${r.id}`);
+            const entry = {
+              id: r.id,
+              date: r.date,
+              text: r.text || "",
+              tanks: Array.isArray(r.tanks) ? r.tanks : [],
+              cats: Array.isArray(r.cats) ? r.cats : ["note"],
+              photo: r.photo || null
+            };
+            if (r.id.startsWith("add-")) writeStorage(`kb:add:${r.id}`, JSON.stringify(entry));
+            else writeStorage(`kb:edit:${r.id}`, JSON.stringify(entry));
+          }
+        }
+      }
+      writeStorage(SYNC_LAST_KEY, new Date().toLocaleString());
+      updateSyncStatusUI();
+      renderAll();
+      if (!silent) showToast(lang === "en" ? "Cloud sync complete!" : "최신 기록으로 동기화했어요 ☁️");
+    } catch (err) {
+      setSyncBadge("err", lang === "en" ? "Offline" : "연결실패");
+      if (!silent) showToast(lang === "en" ? "Sync failed. Check URL/Key." : "동기화 실패! URL과 키를 확인해 주세요.");
+    }
+  }
+
+  // Sync sheet bindings
+  document.getElementById("btnSyncOpen").addEventListener("click", () => {
+    document.getElementById("syncUrl").value = readStorage(SYNC_URL_KEY) || DEFAULT_SB_URL;
+    document.getElementById("syncKey").value = readStorage(SYNC_KEY_KEY) || DEFAULT_SB_KEY;
+    updateSyncStatusUI();
+    document.getElementById("syncBackdrop").hidden = false;
+  });
+  document.getElementById("btnCloseSync").addEventListener("click", () => {
+    document.getElementById("syncBackdrop").hidden = true;
+  });
+  document.getElementById("syncBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "syncBackdrop") document.getElementById("syncBackdrop").hidden = true;
+  });
+  document.getElementById("syncForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const u = document.getElementById("syncUrl").value.trim().replace(/\/+$/, "");
+    const k = document.getElementById("syncKey").value.trim();
+    if (!u || !k) return;
+    writeStorage(SYNC_URL_KEY, u);
+    writeStorage(SYNC_KEY_KEY, k);
+    await pullFromCloud(false);
+    document.getElementById("syncBackdrop").hidden = true;
+  });
+  document.getElementById("btnPushAll").addEventListener("click", () => pushAllToCloud());
+  document.getElementById("btnDisconnectSync").addEventListener("click", () => {
+    removeStorage(SYNC_URL_KEY);
+    removeStorage(SYNC_KEY_KEY);
+    removeStorage(SYNC_LAST_KEY);
+    updateSyncStatusUI();
+    showToast(lang === "en" ? "Disconnected cloud sync" : "연동을 해제했어요");
+  });
+
+  // Auto-sync on focus & initial load
+  window.addEventListener("focus", () => { if (getSyncCfg()) pullFromCloud(true); });
+  updateSyncStatusUI();
+  renderQuickBar();
+  if (getSyncCfg()) pullFromCloud(true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
