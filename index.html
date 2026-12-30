@@ -1342,7 +1342,6 @@ body {
           </div>
           <div>
             <h1 class="tank-title" id="heroTitle">키아보까</h1>
-            <p class="tank-sub" id="heroSub">2026년 2월~12월 어항 일지</p>
           </div>
         </div>
 
@@ -1703,7 +1702,6 @@ body {
   const I18N = {
     ko: {
       appTitle: "키아보까",
-      heroSub: "2026년 2월~12월 어항 일지",
       statDays: "기록한 날",
       statEntries: "전체 기록",
       statLumi: "루미 밥",
@@ -1787,7 +1785,6 @@ body {
     },
     en: {
       appTitle: "Kiabokka",
-      heroSub: "Aquarium Log · Feb–Dec 2026",
       statDays: "Active Days",
       statEntries: "Entries",
       statLumi: "Lumi Fed",
@@ -2120,7 +2117,6 @@ body {
     document.documentElement.lang = lang;
     document.title = L.appTitle;
     document.getElementById("heroTitle").textContent = L.appTitle;
-    document.getElementById("heroSub").textContent = L.heroSub;
     document.getElementById("langToggle").textContent = lang === "ko" ? "KO · EN" : "EN · KO";
     document.getElementById("lblStatDays").textContent = L.statDays;
     document.getElementById("lblStatEntries").textContent = L.statEntries;
