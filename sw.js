@@ -1,15 +1,18 @@
-const CACHE_NAME = "kiabokka-pwa-v50";
+const CACHE_NAME = "kiabokka-pwa-v51";
+// v51: 수초 도감 105종(plants-data.js) 추가. 수초 사진(images/plants/)은 스프라이트처럼 런타임 캐시(cache-first).
 // v50: '우리 어항'(담은 물고기) Supabase 실시간 연동은 앱 index.html 안에서만 동작(새 정적 자산 없음) → ASSETS 그대로.
 //      AI 상담↔무러보까? 이름표 정중앙 정렬(CSS)도 index.html 안. 캐시 이름만 v50으로 올림.
 // v48: 어종 스프라이트 261장은 절대 ASSETS(프리캐시)에 넣지 않습니다.
 // 기본 어항에 들어 있는 2장(guppy·greenpuffer)만 프리캐시하고, 나머지는 아래 fetch 핸들러가
 // 첫 요청 때 런타임 캐시에 저장(cache-first)합니다. → 설치 시 다운로드 가볍게 유지
 const SPRITE_PATH = "/images/tank-sprites/";
+const PLANT_IMG_PATH = "/images/plants/";
 const ASSETS = [
   "./",
   "./index.html",
   "./data.js",
   "./guide-data.js",
+  "./plants-data.js",
   "./terms-data.js",
   "./manifest.webmanifest",
   "./lumi.png",
@@ -53,8 +56,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("index.html") ||
     url.pathname === "/";
 
-  // v48: 어종 스프라이트 — 캐시 우선(cache-first) + 첫 요청 시 런타임 캐시 저장
-  if (url.origin === self.location.origin && url.pathname.indexOf(SPRITE_PATH) !== -1) {
+  // v48: 어종 스프라이트 / v51: 수초 사진 — 캐시 우선(cache-first) + 첫 요청 시 런타임 캐시 저장
+  if (url.origin === self.location.origin && (url.pathname.indexOf(SPRITE_PATH) !== -1 || url.pathname.indexOf(PLANT_IMG_PATH) !== -1)) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(req, { ignoreSearch: true }).then((cached) => {
