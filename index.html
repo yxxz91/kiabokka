@@ -2017,7 +2017,14 @@ body {
       if (raw) {
         const arr = JSON.parse(raw);
         if (Array.isArray(arr)) {
-          return arr.filter((q) => q && q.label).map((q) => ({ label: String(q.label) }));
+          const list = arr.filter((q) => q && q.label).map((q) => ({ label: String(q.label) }));
+          const labels = list.map((q) => q.label).join("|");
+          if (labels === "루미 밥 잘먹음|30% 환수|물보충") {
+            const migrated = DEFAULT_QUICKS.map((q) => ({ label: q.label }));
+            saveQuicks(migrated);
+            return migrated;
+          }
+          return list;
         }
       }
     } catch {}
