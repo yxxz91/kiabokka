@@ -1647,6 +1647,31 @@ body {
   padding: 4px 2px 8px;
   -webkit-overflow-scrolling: touch;
 }
+.ai-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.ai-row.user { justify-content: flex-end; }
+.ai-row.assistant { justify-content: flex-start; }
+/* v41: 말풍선 옆 아바타 — AI는 안경 쓴 복어, 내 말은 루미 */
+.ai-avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  border: 1px solid var(--border-subtle);
+  padding: 2px;
+  margin-top: 1px;
+  box-shadow: 0 2px 6px rgba(6, 52, 66, 0.10);
+}
+.ai-row .ai-msg {
+  max-width: calc(100% - 42px);
+}
 .ai-msg {
   max-width: 88%;
   padding: 9px 12px;
@@ -4044,17 +4069,30 @@ body {
     wrap.innerHTML = (L.aiSuggest || []).map((s) => `<button type="button" class="chip" data-aisuggest="${guideEsc(s)}">${guideEsc(s)}</button>`).join("");
   }
 
+  function aiRowHtml(cls, text, extraClass, idAttr) {
+    const isUser = cls === "user";
+    const avatar = isUser
+      ? `<img class="ai-avatar ai-avatar-user" src="lumi.png" alt="" aria-hidden="true">`
+      : `<img class="ai-avatar ai-avatar-ai" src="ai-puffer-icon.png" alt="" aria-hidden="true">`;
+    const attrs = (extraClass ? " " + extraClass : "") + (idAttr ? ` id="${idAttr}"` : "");
+    return `<div class="ai-row ${isUser ? "user" : "assistant"}">`
+      + (isUser ? "" : avatar)
+      + `<div class="ai-msg ${cls}${attrs}">${guideEsc(text)}</div>`
+      + (isUser ? avatar : "")
+      + `</div>`;
+  }
+
   function renderAiMessages() {
     const L = t();
     const wrap = document.getElementById("aiMessages");
     if (!wrap) return;
     let html = "";
-    if (!aiMessages.length) html += `<div class="ai-msg assistant">${guideEsc(L.aiWelcome)}</div>`;
+    if (!aiMessages.length) html += aiRowHtml("assistant", L.aiWelcome);
     for (const m of aiMessages) {
       const cls = m.role === "user" ? "user" : (m.error ? "error" : "assistant");
-      html += `<div class="ai-msg ${cls}">${guideEsc(m.text)}</div>`;
+      html += aiRowHtml(cls, m.text);
     }
-    if (aiBusy) html += `<div class="ai-msg assistant thinking" id="aiThinking">${guideEsc(L.aiSending)}</div>`;
+    if (aiBusy) html += aiRowHtml("assistant", L.aiSending, "thinking", "aiThinking");
     wrap.innerHTML = html;
     wrap.scrollTop = wrap.scrollHeight;
   }
