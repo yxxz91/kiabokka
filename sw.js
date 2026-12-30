@@ -1,4 +1,6 @@
-const CACHE_NAME = "kiabokka-pwa-v49";
+const CACHE_NAME = "kiabokka-pwa-v50";
+// v50: '우리 어항'(담은 물고기) Supabase 실시간 연동은 앱 index.html 안에서만 동작(새 정적 자산 없음) → ASSETS 그대로.
+//      AI 상담↔무러보까? 이름표 정중앙 정렬(CSS)도 index.html 안. 캐시 이름만 v50으로 올림.
 // v48: 어종 스프라이트 261장은 절대 ASSETS(프리캐시)에 넣지 않습니다.
 // 기본 어항에 들어 있는 2장(guppy·greenpuffer)만 프리캐시하고, 나머지는 아래 fetch 핸들러가
 // 첫 요청 때 런타임 캐시에 저장(cache-first)합니다. → 설치 시 다운로드 가볍게 유지

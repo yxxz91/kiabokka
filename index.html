@@ -2100,18 +2100,17 @@ body {
 }
 .ai-fab { width: auto; min-width: 78px; }
 .ai-fab-label {
-  display: inline-grid;
-  grid-template-columns: auto;
-  grid-template-rows: auto;
-  align-items: center;
-  justify-items: center;
+  /* v50: 정중앙 정렬 — grid place-items:center + 비대칭 상·하 패딩으로 Dongle 글리프를 알약 한가운데에 */
+  display: grid;
+  place-items: center;
   font-family: "Dongle Label", "Dongle", "Pretendard", sans-serif;
   font-size: 27px;
   font-weight: 700;
   line-height: 1;
   min-width: 68px;
   text-align: center;
-  padding: 0 13px 5px;
+  /* Dongle 글리프가 줄 상자 안에서 위로 치우쳐 보여(베이스라인 62.6% 지점) 위 4px·아래 1px로 맞춤 (기존 0/5와 합 5px 동일 → 알약 크기 그대로) */
+  padding: 4px 13px 1px;
   margin-top: -14px;
   white-space: nowrap;
   overflow: visible;
@@ -2124,12 +2123,12 @@ body {
   transition: opacity 0.7s cubic-bezier(.4, 0, .2, 1), transform 0.7s cubic-bezier(.4, 0, .2, 1);
   will-change: opacity, transform;
 }
-.ai-fab-label .ai-fab-lbl-a { opacity: 1; transform: translateY(0); }
-.ai-fab-label .ai-fab-lbl-b { opacity: 0; transform: translateY(5px); }
+.ai-fab-label .ai-fab-lbl-a { opacity: 1; transform: translateY(0); position: relative; top: -1.4px; }
+.ai-fab-label .ai-fab-lbl-b { opacity: 0; transform: translateY(5px); position: relative; top: 1.6px; }
 .ai-fab-label.show-b .ai-fab-lbl-a { opacity: 0; transform: translateY(-5px); }
 .ai-fab-label.show-b .ai-fab-lbl-b { opacity: 1; transform: translateY(0); }
 @media (max-width: 599px) {
-  .ai-fab-label { font-size: 24px; min-width: 62px; padding: 0 11px 5px; margin-top: -13px; }
+  .ai-fab-label { font-size: 24px; min-width: 62px; padding: 4px 11px 1px; margin-top: -13px; }
 }
 @media (prefers-color-scheme: light) {
   .alarm-sheet-error { color: #be123c; }
@@ -5870,6 +5869,7 @@ body {
     if (idx !== -1) {
       myTank.splice(idx, 1);
       tankSave();
+      scheduleMyTankPush(); // v50: 빼기 즉시 클라우드로
       if (tankTipId === id) tankCloseTip(false);
       tankRenderTank();
       tankSyncButtons();
@@ -5882,6 +5882,7 @@ body {
     }
     myTank.push(id);
     tankSave();
+    scheduleMyTankPush(); // v50: 담기 즉시 클라우드로
     tankRenderTank();
     tankSyncButtons();
     if (!silent) showToast(L.added(myTank.length));
@@ -6390,6 +6391,106 @@ body {
     tankApplyStrings();
     tankRenderTank();
     tankApplyCollapsed();
+    // v50: 첫 로드 pull (클라우드 행이 있으면 우선 적용, 없으면 이 기기 목록으로 첫 upsert)
+    pullMyTankFromCloud(true);
+    // 다른 기기에서 바꾼 어항이 앱으로 돌아올 때 바로 반영되게 (탭 복귀 + 60초 안전 체크)
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) pullMyTankFromCloud(true);
+    });
+    if (!tankCloudTimer) {
+      tankCloudTimer = setInterval(() => { if (!document.hidden) pullMyTankFromCloud(true); }, TANK_CLOUD_POLL_MS);
+    }
+  }
+
+  // ===================================================================
+  // v50: '우리 어항'(담은 물고기 목록) 실시간 클라우드 동기화
+  //   - 표: public.kiabokka_my_tank (id = 'default' 단일 행, fish_ids text[])
+  //   - localStorage(kiabokka_my_tank_v1) 는 늘 즉시 반영, Supabase 는 best-effort 양방향
+  //   - 표가 없거나(404 · PGRST205 · 42P01) 오프라인이어도 앱은 조용히 로컬 모드로 계속 동작
+  // ===================================================================
+  const TANK_CLOUD_TABLE = "kiabokka_my_tank";
+  const TANK_CLOUD_ID = "default";
+  const TANK_CLOUD_POLL_MS = 60000;
+  let tankCloudMissing = false;  // 표 미존재 확인 → 다시 시도하지 않고 로컬 모드 유지(새로고침 시 재시도)
+  let tankCloudBusy = false;     // pull 중복 방지
+  let tankEditSeq = 0;           // 로컬 편집 횟수 — 응답이 오는 사이에 편집했으면 클라우드로 덮어쓰지 않음
+  let tankPushPending = false;   // push 실패분이 남아 있으면 다음 pull 때 먼저 올림
+  let tankPushChain = Promise.resolve();
+  let tankCloudTimer = null;
+
+  function tankCloudIsMissingErr(err) {
+    if (!err) return false;
+    const code = err.code ? String(err.code) : "";
+    if (code === "PGRST205" || code === "42P01") return true;
+    if (err.status === 404) return true;
+    return /HTTP 404/.test(String(err.message || ""));
+  }
+
+  async function pushMyTankToCloud() {
+    if (tankCloudMissing) return false;
+    if (!getSyncCfg()) return false;
+    const payload = {
+      id: TANK_CLOUD_ID,
+      fish_ids: tankNormalize(myTank),
+      updated_at: new Date().toISOString()
+    };
+    try {
+      await sbFetch(`/rest/v1/${TANK_CLOUD_TABLE}?on_conflict=id`, {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([payload])
+      });
+      tankPushPending = false;
+      return true;
+    } catch (err) {
+      if (tankCloudIsMissingErr(err)) tankCloudMissing = true;
+      else tankPushPending = true; // 오프라인·일시 오류 → 다음 pull 때 먼저 다시 올림
+      return false;
+    }
+  }
+
+  // 담기/빼기 직후 호출 — 순서대로 하나씩 올려 마지막 상태가 클라우드에 남게 한다
+  function scheduleMyTankPush() {
+    tankEditSeq++;
+    tankPushPending = true;
+    tankPushChain = tankPushChain.then(() => pushMyTankToCloud(), () => pushMyTankToCloud());
+    return tankPushChain;
+  }
+
+  async function pullMyTankFromCloud(silent) {
+    if (tankCloudMissing) return false;
+    if (!getSyncCfg()) return false;
+    if (tankCloudBusy) return false;
+    tankCloudBusy = true;
+    try {
+      // 지난번에 못 올린 로컬 변경이 있으면 그걸 먼저 올리고 마친다(묵은 클라우드로 덮어쓰기 방지)
+      if (tankPushPending) {
+        return await pushMyTankToCloud();
+      }
+      const seq0 = tankEditSeq;
+      const rows = await sbFetch(`/rest/v1/${TANK_CLOUD_TABLE}?id=eq.${encodeURIComponent(TANK_CLOUD_ID)}&select=id,fish_ids,updated_at`, { method: "GET" });
+      if (tankEditSeq !== seq0) return true; // 그사이 이 기기에서 담기/빼기 → 로컬 우선(그 변경이 push됨)
+      if (Array.isArray(rows) && rows.length > 0) {
+        // 클라우드 행이 있으면 클라우드 우선 → 정규화(있는 id만·중복 제거·최대 15마리) 후 로컬에 반영
+        const cloud = tankNormalize(rows[0] && rows[0].fish_ids);
+        if (JSON.stringify(cloud) !== JSON.stringify(myTank)) {
+          myTank = cloud;
+          tankSave();
+          if (tankTipId && !tankHas(tankTipId)) tankCloseTip(false);
+          tankRenderTank();
+          tankSyncButtons();
+        }
+      } else {
+        // 아직 행이 없음(첫 연동) → 이 기기의 어항 목록을 그대로 클라우드에 초기 upsert
+        await pushMyTankToCloud();
+      }
+      return true;
+    } catch (err) {
+      if (tankCloudIsMissingErr(err)) tankCloudMissing = true; // 표가 아직 없음 → 조용히 localStorage 모드
+      return false;
+    } finally {
+      tankCloudBusy = false;
+    }
   }
 
   function renderAll() {
@@ -6878,7 +6979,20 @@ body {
       "Content-Type": "application/json"
     }, (opts && opts.headers) || {});
     const res = await fetch(cfg.url + path, Object.assign({}, opts, { headers }));
-    if (!res.ok) throw new Error("HTTP " + res.status);
+    if (!res.ok) {
+      const err = new Error("HTTP " + res.status);
+      err.status = res.status;
+      // v50: 표 미존재(PGRST205 · 42P01) 구분용 — 오류 본문의 code를 붙여 둔다
+      try {
+        const bodyText = await res.text();
+        if (bodyText) {
+          const body = JSON.parse(bodyText);
+          if (body && body.code) err.code = body.code;
+          if (body && body.message) err.detail = body.message;
+        }
+      } catch (e) {}
+      throw err;
+    }
     const text = await res.text();
     return text ? JSON.parse(text) : null;
   }
@@ -7025,7 +7139,7 @@ body {
   });
 
   // Auto-sync on focus & initial load
-  window.addEventListener("focus", () => { if (getSyncCfg()) pullFromCloud(true); });
+  window.addEventListener("focus", () => { if (getSyncCfg()) { pullFromCloud(true); pullMyTankFromCloud(true); } });
   updateSyncStatusUI();
   renderQuickBar();
   if (getSyncCfg()) pullFromCloud(true);
