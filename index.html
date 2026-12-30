@@ -11,6 +11,7 @@
 <link rel="icon" href="icon-192-r3.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="data.js"></script>
+<script src="guide-data.js"></script>
 <style>
 /*
   세 가지 시각 콘셉트:
@@ -332,7 +333,7 @@ body {
 /* 탭 네비게이션 */
 .nav-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 5px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1335,6 +1336,63 @@ body {
   margin-bottom: 12px;
 }
 
+/* 물고기 도감 */
+@media (max-width: 560px) {
+  .nav-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tab-btn { min-height: 40px; font-size: 12px; }
+}
+@media (min-width: 600px) {
+  .tab-btn { font-size: 13px; }
+}
+.guide-disclaimer { margin: 0 0 8px; font-size: 11.5px; line-height: 1.45; }
+.guide-quick { align-items: center; }
+.guide-quick-label { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); flex: 0 0 auto; padding-right: 2px; white-space: nowrap; }
+.guide-quick-chip { min-height: 32px; padding: 0 10px; font-size: 12px; }
+.guide-group { margin-top: 14px; }
+.guide-group:first-child { margin-top: 2px; }
+.guide-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 8px; }
+.guide-group-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 16px; font-weight: 400; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.guide-group-count { font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+.guide-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 460px) { .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 820px) { .guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1120px) { .guide-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.guide-item {
+  appearance: none; text-align: left; width: 100%; min-width: 0; display: flex; align-items: flex-start; gap: 9px;
+  padding: 11px 12px; border-radius: 14px; border: 1px solid var(--border-subtle); background: var(--surface-strong);
+  color: var(--ink); font-family: inherit; cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.guide-item:hover { border-color: var(--accent); }
+.guide-item:active { transform: scale(0.985); }
+.guide-item-emoji { font-size: 20px; line-height: 1.2; flex: 0 0 auto; width: 26px; text-align: center; }
+.guide-item-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.guide-item-name { font-size: 14.5px; font-weight: 800; line-height: 1.25; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; word-break: keep-all; }
+.guide-item-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
+.guide-item-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1px; }
+.guide-tag { font-size: 10.5px; font-weight: 700; color: var(--accent-strong); background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+.guide-star { font-size: 10px; font-weight: 800; color: #7a4e00; background: #ffe9a8; border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+.guide-sheet { max-width: 620px; }
+.guide-sheet .sheet-head { gap: 6px; align-items: center; }
+.guide-detail-title { flex: 1; min-width: 0; margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 20px; font-weight: 400; line-height: 1.25; color: var(--ink); display: flex; align-items: center; gap: 7px; word-break: keep-all; }
+.guide-detail-head-emoji { font-size: 24px; line-height: 1; flex: 0 0 auto; }
+.guide-d-badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; }
+.guide-d-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--surface-soft); color: var(--ink-muted); border: 1px solid var(--border-subtle); white-space: nowrap; }
+.guide-d-badge.accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.guide-d-badge.star { background: #ffe9a8; color: #7a4e00; border-color: transparent; }
+.guide-profile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.guide-profile-cell { background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 9px 10px; min-width: 0; }
+.guide-profile-label { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+.guide-profile-val { font-size: 13.5px; font-weight: 800; margin-top: 2px; line-height: 1.35; word-break: keep-all; }
+.guide-section { margin: 0 0 14px; }
+.guide-section-title { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; color: var(--accent-strong); display: flex; align-items: center; gap: 5px; }
+.guide-section-title::before { content: ""; width: 4px; height: 12px; border-radius: 2px; background: var(--accent); display: inline-block; }
+.guide-section-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); word-break: keep-all; white-space: pre-line; }
+.guide-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.guide-steps li { font-size: 13.5px; line-height: 1.55; color: var(--ink); background: var(--surface-soft); border-radius: 10px; padding: 8px 10px; word-break: keep-all; }
+.guide-chip-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-chip-link { appearance: none; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); font-family: inherit; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 6px 11px; cursor: pointer; min-height: 34px; }
+.guide-tip-box { margin: 0 0 14px; background: var(--surface-soft); border: 1px dashed var(--accent); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+
 </style>
 </head>
 <body>
@@ -1352,6 +1410,7 @@ body {
   <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
   <symbol id="glyph-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></symbol>
   <symbol id="glyph-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
 </svg>
   <div class="wrap">
     <!-- 수조 히어로 -->
@@ -1425,6 +1484,10 @@ body {
       <button type="button" class="tab-btn" data-tab="photos">
         <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-photo"></use></svg>
         <span id="tabLblPhotos">사진</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="guide">
+        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-book"></use></svg>
+        <span id="tabLblGuide">도감</span>
       </button>
       <button type="button" class="tab-btn" data-tab="report">
         <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
@@ -1542,6 +1605,29 @@ body {
         </div>
         <div class="photo-grid" id="photoGrid"></div>
         <div class="empty-box" id="photosEmpty" style="white-space:pre-line" hidden></div>
+      </div>
+    </section>
+
+    <!-- 탭: 물고기 도감 -->
+    <section class="tab-panel" id="panel-guide" hidden>
+      <div class="glass-card">
+        <div class="card-head">
+          <h2 class="card-title">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg>
+            <span id="guideHeading">물고기 도감</span>
+          </h2>
+          <span class="card-note" id="guideCountNote"></span>
+        </div>
+
+        <div class="search-bar">
+          <input type="search" class="search-input" id="guideSearch" placeholder="어종·증상·약품·먹이 검색 (예: 구피, 백점, 익크, 냉짱)" autocomplete="off">
+          <button type="button" class="circle-btn" id="btnGuideClear">지우기</button>
+        </div>
+
+        <div class="chip-scroll" id="guideCatChips"></div>
+        <div class="chip-scroll guide-quick" id="guideQuickChips"></div>
+        <p class="card-note guide-disclaimer" id="guideDisclaimer"></p>
+        <div class="guide-results" id="guideResults"></div>
       </div>
     </section>
 
@@ -1710,6 +1796,20 @@ body {
     </div>
   </div>
 
+  <!-- 도감 상세 시트 -->
+  <div class="sheet-backdrop" id="guideBackdrop" hidden>
+    <div class="sheet guide-sheet" role="dialog" aria-modal="true" aria-labelledby="guideDetailTitle">
+      <div class="sheet-head">
+        <button type="button" class="circle-btn" id="guideDetailBack" aria-label="뒤로" hidden>←</button>
+        <h2 class="guide-detail-title" id="guideDetailTitle"></h2>
+        <button type="button" class="circle-btn" id="btnCloseGuideDetail" aria-label="Close">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div id="guideDetailBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1750,6 +1850,30 @@ body {
       tabSearch: "검색",
       tabPhotos: "사진",
       tabReport: "리포트",
+      tabGuide: "도감",
+      guideHeading: "물고기 도감",
+      guideSearchPlaceholder: "어종·증상·약품·먹이 검색 (예: 구피, 백점, 익크, 냉짱)",
+      guideClear: "지우기",
+      guideAll: "전체",
+      guideMy: "★ 내 어항",
+      guideFresh: "담수어",
+      guideOrn: "관상어",
+      guideMarine: "해수어",
+      guideOther: "기타",
+      guideDisease: "질병·치료",
+      guideMed: "약품",
+      guideBasic: "기본 상식",
+      guideQuick: "빠른 검색",
+      guideEmpty: "검색 결과가 없어요.\n다른 낱말이나 필터로 찾아보세요.",
+      guideDisclaimer: "참고용 기본 상식이에요. 약품 용량·사용법은 제품 라벨과 수의사·전문가 지침을 따라요.",
+      guideSecSpecies: "어종",
+      guideSecDisease: "질병·치료",
+      guideSecMed: "약품",
+      guideSecBasic: "기본 상식",
+      guideCount: (s, d, m, b) => `${s}어종 · ${d}질병 · ${m}약품 · ${b}상식`,
+      guideFound: (n) => `${n}건`,
+      guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항" },
+      guideCatL: { fresh: "담수어", orn: "관상어", marine: "해수어", other: "기타" },
       photosHeading: "사진 모아보기",
       photosEmpty: "아직 사진이 없어요.\n기록에 사진을 붙이면 여기에 모여요!",
       close: "닫기",
@@ -1833,6 +1957,30 @@ body {
       tabSearch: "Search",
       tabPhotos: "Photos",
       tabReport: "Report",
+      tabGuide: "Guide",
+      guideHeading: "Fish Guide",
+      guideSearchPlaceholder: "Search fish, symptoms, meds, food (e.g. guppy, ich, brine)",
+      guideClear: "Clear",
+      guideAll: "All",
+      guideMy: "★ My Fish",
+      guideFresh: "Freshwater",
+      guideOrn: "Ornamental",
+      guideMarine: "Saltwater",
+      guideOther: "Other",
+      guideDisease: "Diseases",
+      guideMed: "Meds",
+      guideBasic: "Basics",
+      guideQuick: "Quick search",
+      guideEmpty: "No results.\nTry another keyword or filter.",
+      guideDisclaimer: "Reference guide only. Follow product labels and expert/vet guidance for any medication dosage.",
+      guideSecSpecies: "Fish",
+      guideSecDisease: "Diseases & Treatment",
+      guideSecMed: "Medications",
+      guideSecBasic: "Basics",
+      guideCount: (s, d, m, b) => `${s} species · ${d} diseases · ${m} meds · ${b} basics`,
+      guideFound: (n) => `${n} found`,
+      guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish" },
+      guideCatL: { fresh: "Freshwater", orn: "Ornamental", marine: "Saltwater", other: "Other" },
       photosHeading: "Photo Album",
       photosEmpty: "No photos yet.\nAttach a photo to a record and it will appear here!",
       close: "Close",
@@ -2182,6 +2330,12 @@ body {
     document.getElementById("tabLblSearch").textContent = L.tabSearch;
     document.getElementById("tabLblPhotos").textContent = L.tabPhotos;
     document.getElementById("tabLblReport").textContent = L.tabReport;
+    document.getElementById("tabLblGuide").textContent = L.tabGuide;
+    document.getElementById("guideHeading").textContent = L.guideHeading;
+    document.getElementById("guideSearch").placeholder = L.guideSearchPlaceholder;
+    document.getElementById("btnGuideClear").textContent = L.guideClear;
+    document.getElementById("btnCloseGuideDetail").setAttribute("aria-label", L.close);
+    if (typeof buildGuideChips === "function") buildGuideChips();
     document.getElementById("photosHeading").textContent = L.photosHeading;
     document.getElementById("photosEmpty").textContent = L.photosEmpty;
     document.getElementById("btnClosePhotoViewer").textContent = L.close;
@@ -2770,6 +2924,363 @@ body {
     }
   }
 
+  // ===== 물고기 도감 (Fish & Care Encyclopedia) =====
+  const GUIDE = (window.GUIDE_DATA && typeof window.GUIDE_DATA === "object")
+    ? window.GUIDE_DATA
+    : { species: [], diseases: [], meds: [], basics: [] };
+  const GUIDE_CAT_EMOJI = { fresh: "🐟", orn: "🎏", marine: "🐠", other: "🦎" };
+  const GUIDE_TYPE_EMOJI = { disease: "🩺", med: "💊", basic: "📘" };
+  const GUIDE_TYPE_ORDER = ["species", "disease", "med", "basic"];
+  const GUIDE_FILTERS = ["all", "my", "fresh", "orn", "marine", "other", "disease", "med", "basic"];
+  const GUIDE_QUICK = ["백점", "익크", "냉짱", "합사", "초보", "소금욕", "해수", "치어"];
+  let guideFilter = "all";
+  let guideQuery = "";
+  let guideDetailStack = [];
+
+  function guideEsc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+  function guideText(v) {
+    if (v == null) return "";
+    if (Array.isArray(v)) return v.map(guideText).join(" ");
+    if (typeof v === "object") return Object.keys(v).map((k) => guideText(v[k])).join(" ");
+    return String(v);
+  }
+  function buildGuideIndex() {
+    const idx = [];
+    for (const sp of GUIDE.species || []) {
+      idx.push({
+        type: "species", ref: sp, my: !!sp.my, cat: sp.cat,
+        hay: guideText([sp.name, sp.en, sp.sci, sp.aka, sp.tags, sp.level, sp.temp, sp.ph, sp.tank, sp.size, sp.feed, sp.food, sp.temper, sp.care, sp.tip, sp.my ? "내 어항 내어항 my" : ""]).toLowerCase(),
+        nameHay: guideText([sp.name, sp.en, sp.sci, sp.aka]).toLowerCase()
+      });
+    }
+    for (const d of GUIDE.diseases || []) {
+      idx.push({
+        type: "disease", ref: d,
+        hay: guideText([d.name, d.en, d.aka, d.symptoms, d.cause, d.contagious, d.steps, d.prevention, d.tags]).toLowerCase(),
+        nameHay: guideText([d.name, d.en, d.aka]).toLowerCase()
+      });
+    }
+    for (const m of GUIDE.meds || []) {
+      idx.push({
+        type: "med", ref: m,
+        hay: guideText([m.name, m.aka, m.kind, m.active, m.targets, m.usage, m.caution, m.tags]).toLowerCase(),
+        nameHay: guideText([m.name, m.aka]).toLowerCase()
+      });
+    }
+    for (const b of GUIDE.basics || []) {
+      idx.push({
+        type: "basic", ref: b,
+        hay: guideText([b.name, b.summary, b.points, b.tags]).toLowerCase(),
+        nameHay: guideText([b.name, b.tags]).toLowerCase()
+      });
+    }
+    return idx;
+  }
+  const GUIDE_INDEX = buildGuideIndex();
+
+  function guideFilterLabel(f, L) {
+    switch (f) {
+      case "all": return L.guideAll;
+      case "my": return L.guideMy;
+      case "fresh": return L.guideFresh;
+      case "orn": return L.guideOrn;
+      case "marine": return L.guideMarine;
+      case "other": return L.guideOther;
+      case "disease": return L.guideDisease;
+      case "med": return L.guideMed;
+      default: return L.guideBasic;
+    }
+  }
+  function buildGuideChips() {
+    const L = t();
+    const cat = document.getElementById("guideCatChips");
+    if (cat) {
+      cat.innerHTML = GUIDE_FILTERS.map((f) => `<button type="button" class="chip${guideFilter === f ? " active" : ""}" data-gfilter="${f}">${guideEsc(guideFilterLabel(f, L))}</button>`).join("");
+    }
+    const quick = document.getElementById("guideQuickChips");
+    if (quick) {
+      quick.innerHTML = `<span class="guide-quick-label">${guideEsc(L.guideQuick)}</span>`
+        + GUIDE_QUICK.map((k) => `<button type="button" class="chip guide-quick-chip" data-gquick="${guideEsc(k)}">${guideEsc(k)}</button>`).join("");
+    }
+    const dis = document.getElementById("guideDisclaimer");
+    if (dis) dis.textContent = L.guideDisclaimer;
+  }
+  function updateGuideChips() {
+    document.querySelectorAll("#guideCatChips .chip").forEach((b) => b.classList.toggle("active", b.dataset.gfilter === guideFilter));
+  }
+
+  function guideMatches(item) {
+    const f = guideFilter;
+    if (f === "my") { if (item.type !== "species" || !item.my) return false; }
+    else if (f === "fresh" || f === "orn" || f === "marine" || f === "other") {
+      if (item.type !== "species" || item.cat !== f) return false;
+    }
+    else if (f === "disease" || f === "med" || f === "basic") {
+      const want = f === "disease" ? "disease" : f === "med" ? "med" : "basic";
+      if (item.type !== want) return false;
+    }
+    const q = guideQuery.trim().toLowerCase();
+    if (!q) return true;
+    const tokens = q.split(/\s+/).filter(Boolean);
+    return tokens.every((tk) => item.hay.indexOf(tk) !== -1);
+  }
+  function guideScore(item) {
+    const q = guideQuery.trim().toLowerCase();
+    if (!q) return item.my ? 2 : 0;
+    let sc = item.my ? 2 : 0;
+    for (const tk of q.split(/\s+/).filter(Boolean)) {
+      if (item.nameHay.indexOf(tk) !== -1) sc += 20;
+    }
+    return sc;
+  }
+
+  function guideCardHtml(item, L) {
+    const r = item.ref;
+    if (item.type === "species") {
+      const catL = L.guideCatL[r.cat] || L.guideOther;
+      const subs = [r.en, r.size].filter(Boolean).join(" · ");
+      const tags = [catL, r.level, r.temp].filter(Boolean).slice(0, 3);
+      return `<button type="button" class="guide-item" data-gtype="species" data-gid="${guideEsc(r.id)}">`
+        + `<span class="guide-item-emoji" aria-hidden="true">${GUIDE_CAT_EMOJI[r.cat] || "🐟"}</span>`
+        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}${r.my ? `<span class="guide-star">★ ${guideEsc(L.guideL.myBadge)}</span>` : ""}</span>`
+        + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
+        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
+    }
+    if (item.type === "disease") {
+      const tags = ["🩺", ...(r.tags || [])].slice(0, 3);
+      return `<button type="button" class="guide-item" data-gtype="disease" data-gid="${guideEsc(r.id)}">`
+        + `<span class="guide-item-emoji" aria-hidden="true">🩺</span>`
+        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
+        + `<span class="guide-item-sub">${guideEsc(r.symptoms)}</span>`
+        + `<span class="guide-item-tags">${tags.slice(1).map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
+    }
+    if (item.type === "med") {
+      const tags = [r.kind, ...(r.targets || [])].filter(Boolean).slice(0, 3);
+      return `<button type="button" class="guide-item" data-gtype="med" data-gid="${guideEsc(r.id)}">`
+        + `<span class="guide-item-emoji" aria-hidden="true">💊</span>`
+        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
+        + `<span class="guide-item-sub">${guideEsc(r.kind)}</span>`
+        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
+    }
+    const tags = (r.tags || []).slice(0, 3);
+    return `<button type="button" class="guide-item" data-gtype="basic" data-gid="${guideEsc(r.id)}">`
+      + `<span class="guide-item-emoji" aria-hidden="true">${r.icon || "📘"}</span>`
+      + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
+      + `<span class="guide-item-sub">${guideEsc(r.summary)}</span>`
+      + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
+  }
+
+  function renderGuide() {
+    const L = t();
+    const wrap = document.getElementById("guideResults");
+    const note = document.getElementById("guideCountNote");
+    if (!wrap) return;
+    updateGuideChips();
+    const matched = GUIDE_INDEX.filter(guideMatches);
+    const scored = matched.map((it) => ({ it, sc: guideScore(it) }));
+    const q = guideQuery.trim();
+    if (q) {
+      scored.sort((a, b) => b.sc - a.sc || GUIDE_TYPE_ORDER.indexOf(a.it.type) - GUIDE_TYPE_ORDER.indexOf(b.it.type));
+    } else {
+      scored.sort((a, b) => b.sc - a.sc);
+    }
+    if (note) {
+      note.textContent = q
+        ? L.guideFound(scored.length)
+        : L.guideCount((GUIDE.species || []).length, (GUIDE.diseases || []).length, (GUIDE.meds || []).length, (GUIDE.basics || []).length);
+    }
+    if (!scored.length) {
+      wrap.innerHTML = `<div class="empty-box" style="white-space:pre-line">${guideEsc(L.guideEmpty)}</div>`;
+      return;
+    }
+    const groups = { species: [], disease: [], med: [], basic: [] };
+    for (const x of scored) groups[x.it.type].push(x.it);
+    let html = "";
+    for (const tp of GUIDE_TYPE_ORDER) {
+      const arr = groups[tp];
+      if (!arr.length) continue;
+      const title = tp === "species" ? L.guideSecSpecies : tp === "disease" ? L.guideSecDisease : tp === "med" ? L.guideSecMed : L.guideSecBasic;
+      const emoji = tp === "species" ? "🐟" : GUIDE_TYPE_EMOJI[tp];
+      html += `<section class="guide-group" data-group="${tp}">`
+        + `<div class="guide-group-head"><h3 class="guide-group-title"><span aria-hidden="true">${emoji}</span>${guideEsc(title)}</h3>`
+        + `<span class="guide-group-count">${arr.length}${lang === "en" ? "" : "개"}</span></div>`
+        + `<div class="guide-grid">${arr.map((it) => guideCardHtml(it, L)).join("")}</div></section>`;
+    }
+    wrap.innerHTML = html;
+  }
+
+  function guideFind(type, id) {
+    const list = type === "species" ? GUIDE.species : type === "disease" ? GUIDE.diseases : type === "med" ? GUIDE.meds : GUIDE.basics;
+    return (list || []).find((x) => x.id === id) || null;
+  }
+  function guideFindDiseaseByName(name) {
+    const n = String(name || "").trim();
+    if (!n) return null;
+    const stripped = n.replace(/\(.*?\)/g, "").trim();
+    const parts = stripped.split(/[\s·,/]+/).filter((p) => p.length >= 2);
+    return (GUIDE.diseases || []).find((d) => {
+      if (n === d.name || stripped === d.name) return true;
+      if (n.indexOf(d.name) !== -1 || d.name.indexOf(stripped) !== -1) return true;
+      if ((d.aka || []).some((a) => a && (n.indexOf(a) !== -1 || d.name.indexOf(a) !== -1))) return true;
+      return parts.some((p) => d.name.indexOf(p) !== -1);
+    }) || null;
+  }
+
+  function openGuideDetail(type, id, fromJump) {
+    const item = guideFind(type, id);
+    if (!item) return;
+    if (!fromJump || !guideDetailStack.length) guideDetailStack = [{ type, id }];
+    else guideDetailStack.push({ type, id });
+    const bd = document.getElementById("guideBackdrop");
+    if (bd.hidden) {
+      bd.hidden = false;
+      kbPushBack(() => closeGuideDetail(true));
+    }
+    renderGuideDetail();
+    const sheet = bd.querySelector(".guide-sheet");
+    if (sheet) sheet.scrollTop = 0;
+  }
+  function closeGuideDetail(fromPop) {
+    const bd = document.getElementById("guideBackdrop");
+    if (!bd || bd.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    bd.hidden = true;
+    guideDetailStack = [];
+  }
+
+  function renderGuideDetail() {
+    const L = t();
+    const cur = guideDetailStack[guideDetailStack.length - 1];
+    if (!cur) return;
+    const item = guideFind(cur.type, cur.id);
+    if (!item) return;
+    const r = item;
+    const titleEl = document.getElementById("guideDetailTitle");
+    const body = document.getElementById("guideDetailBody");
+    const backBtn = document.getElementById("guideDetailBack");
+    if (backBtn) {
+      backBtn.hidden = guideDetailStack.length <= 1;
+      backBtn.textContent = "←";
+      backBtn.setAttribute("aria-label", L.guideL.back);
+    }
+    const sec = (title, inner) => `<div class="guide-section"><div class="guide-section-title">${guideEsc(title)}</div>${inner}</div>`;
+    const p = (text) => `<p class="guide-section-text">${guideEsc(text)}</p>`;
+    let emoji = "📘";
+    let html = "";
+
+    if (cur.type === "species") {
+      emoji = GUIDE_CAT_EMOJI[r.cat] || "🐟";
+      const catL = L.guideCatL[r.cat] || L.guideOther;
+      html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(catL)}</span>`
+        + (r.my ? `<span class="guide-d-badge star">★ ${guideEsc(L.guideL.myBadge)}</span>` : "")
+        + `<span class="guide-d-badge">${guideEsc(L.guideL.level)} · ${guideEsc(r.level)}</span>`
+        + (r.sci ? `<span class="guide-d-badge">${guideEsc(r.sci)}</span>` : "")
+        + `</div>`;
+      html += `<div class="guide-profile">`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(r.temp)}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(r.ph)}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.tank)}</div><div class="guide-profile-val">${guideEsc(r.tank)}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size)}</div></div>`
+        + `</div>`;
+      html += sec(L.guideL.feed, p(r.feed));
+      html += sec(L.guideL.food, `<div class="guide-chip-links">${(r.food || []).map((f) => `<span class="guide-d-badge">${guideEsc(f)}</span>`).join("")}</div>`);
+      html += sec(L.guideL.temper, p(r.temper));
+      html += sec(L.guideL.care, p(r.care));
+      if (r.tip) html += `<div class="guide-tip-box"><b>💡 ${guideEsc(L.guideL.tip)}</b><br>${guideEsc(r.tip)}</div>`;
+      const dis = (r.dis || []).map((id) => guideFind("disease", id)).filter(Boolean);
+      if (dis.length) {
+        html += sec(L.guideL.dis, `<div class="guide-chip-links">`
+          + dis.map((d) => `<button type="button" class="guide-chip-link" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(d.name)}</button>`).join("")
+          + `</div>`);
+      }
+    } else if (cur.type === "disease") {
+      emoji = "🩺";
+      html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecDisease)}</span>`
+        + (r.en ? `<span class="guide-d-badge">${guideEsc(r.en)}</span>` : "")
+        + `</div>`;
+      html += sec(L.guideL.symptoms, p(r.symptoms));
+      html += sec(L.guideL.cause, p(r.cause));
+      html += sec(L.guideL.contagious, p(r.contagious));
+      html += sec(L.guideL.steps, `<ol class="guide-steps">${(r.steps || []).map((s) => `<li>${guideEsc(s)}</li>`).join("")}</ol>`);
+      html += sec(L.guideL.prevention, p(r.prevention));
+      const meds = (r.meds || []).map((id) => guideFind("med", id)).filter(Boolean);
+      if (meds.length) {
+        html += sec(L.guideL.meds, `<div class="guide-chip-links">`
+          + meds.map((m) => `<button type="button" class="guide-chip-link" data-gjump="med" data-gjid="${guideEsc(m.id)}">💊 ${guideEsc(m.name)}</button>`).join("")
+          + `</div>`);
+      }
+    } else if (cur.type === "med") {
+      emoji = "💊";
+      html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecMed)}</span>`
+        + (r.kind ? `<span class="guide-d-badge">${guideEsc(r.kind)}</span>` : "")
+        + `</div>`;
+      html += sec(L.guideL.active, p(r.active));
+      if ((r.targets || []).length) {
+        const tHtml = r.targets.map((tg) => {
+          const d = guideFindDiseaseByName(tg);
+          if (d) return `<button type="button" class="guide-chip-link" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(tg)}</button>`;
+          return `<span class="guide-d-badge">${guideEsc(tg)}</span>`;
+        }).join("");
+        html += sec(L.guideL.targets, `<div class="guide-chip-links">${tHtml}</div>`);
+      }
+      html += sec(L.guideL.usage, p(r.usage));
+      if (r.caution) html += `<div class="guide-tip-box"><b>⚠️ ${guideEsc(L.guideL.caution)}</b><br>${guideEsc(r.caution)}</div>`;
+    } else {
+      emoji = r.icon || "📘";
+      html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecBasic)}</span></div>`;
+      html += `<p class="guide-section-text" style="margin-bottom:10px">${guideEsc(r.summary)}</p>`;
+      html += `<div class="guide-steps">${(r.points || []).map((pt) => `<div class="guide-steps-item" style="font-size:13.5px;line-height:1.55;color:var(--ink);background:var(--surface-soft);border-radius:10px;padding:8px 10px;word-break:keep-all">${guideEsc(pt)}</div>`).join("")}</div>`;
+    }
+    if (titleEl) titleEl.innerHTML = `<span class="guide-detail-head-emoji" aria-hidden="true">${emoji}</span><span>${guideEsc(r.name)}</span>`;
+    if (body) body.innerHTML = html;
+  }
+
+  (function bindGuide() {
+    const input = document.getElementById("guideSearch");
+    if (input) input.addEventListener("input", () => { guideQuery = input.value || ""; renderGuide(); });
+    const clear = document.getElementById("btnGuideClear");
+    if (clear) clear.addEventListener("click", () => { guideQuery = ""; if (input) input.value = ""; renderGuide(); });
+    const cat = document.getElementById("guideCatChips");
+    if (cat) cat.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-gfilter]") : null;
+      if (!b) return;
+      guideFilter = b.dataset.gfilter;
+      renderGuide();
+    });
+    const quick = document.getElementById("guideQuickChips");
+    if (quick) quick.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-gquick]") : null;
+      if (!b) return;
+      guideQuery = b.dataset.gquick;
+      guideFilter = "all";
+      if (input) input.value = guideQuery;
+      renderGuide();
+    });
+    const results = document.getElementById("guideResults");
+    if (results) results.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest(".guide-item") : null;
+      if (!b) return;
+      openGuideDetail(b.dataset.gtype, b.dataset.gid);
+    });
+    const backBtn = document.getElementById("guideDetailBack");
+    if (backBtn) backBtn.addEventListener("click", () => {
+      if (guideDetailStack.length > 1) { guideDetailStack.pop(); renderGuideDetail(); }
+      else closeGuideDetail();
+    });
+    const closeBtn = document.getElementById("btnCloseGuideDetail");
+    if (closeBtn) closeBtn.addEventListener("click", () => closeGuideDetail());
+    const bd = document.getElementById("guideBackdrop");
+    if (bd) bd.addEventListener("click", (e) => { if (e.target && e.target.id === "guideBackdrop") closeGuideDetail(); });
+    const body = document.getElementById("guideDetailBody");
+    if (body) body.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-gjump]") : null;
+      if (!b) return;
+      openGuideDetail(b.dataset.gjump, b.dataset.gjid, true);
+    });
+  })();
+
   function renderAll() {
     applyStaticStrings();
     const records = loadMergedRecords();
@@ -2783,6 +3294,7 @@ body {
     if (activeTab === "tanks") renderTanks(records);
     if (activeTab === "search") renderSearch(records);
     if (activeTab === "photos") renderPhotos(records);
+    if (activeTab === "guide") renderGuide();
     if (activeTab === "report") renderReport(records);
   }
 
