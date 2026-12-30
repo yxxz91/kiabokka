@@ -1424,6 +1424,154 @@ body {
 .guide-dis-row b { color: var(--ink-muted); font-weight: 800; margin-right: 4px; }
 .guide-dis-meds { margin-top: 7px; }
 
+/* AI 상담 (v38) */
+.ai-open-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: linear-gradient(135deg, rgba(0, 130, 154, 0.12), rgba(56, 189, 248, 0.10));
+  color: var(--ink);
+  font-family: inherit;
+  border-radius: 14px;
+  padding: 10px 12px;
+  min-height: 52px;
+  cursor: pointer;
+  margin: 0 0 12px;
+}
+.ai-open-btn:active { transform: scale(0.985); }
+.ai-open-emoji { font-size: 22px; line-height: 1.2; flex: 0 0 auto; }
+.ai-open-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.ai-open-title { font-size: 14.5px; font-weight: 800; line-height: 1.25; }
+.ai-open-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; }
+.ai-open-arrow { font-size: 18px; color: var(--accent-strong); flex: 0 0 auto; }
+.ai-sheet {
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  height: min(86vh, 720px);
+  height: min(86dvh, 720px);
+  overflow: hidden;
+  padding: 16px 14px 14px;
+}
+.ai-sheet .sheet-head { margin-bottom: 8px; flex: 0 0 auto; gap: 6px; }
+.ai-sheet .sheet-title { font-size: 20px; }
+.ai-head-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.ai-clear-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  min-height: 30px;
+  white-space: nowrap;
+}
+.ai-notice {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 7px 10px;
+  flex: 0 0 auto;
+  word-break: keep-all;
+}
+.ai-messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 2px 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.ai-msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.ai-msg.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-bottom-right-radius: 5px;
+}
+.ai-msg.assistant {
+  align-self: flex-start;
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--border-subtle);
+  border-bottom-left-radius: 5px;
+}
+.ai-msg.error {
+  align-self: flex-start;
+  background: rgba(225, 29, 72, 0.10);
+  color: var(--ink);
+  border: 1px dashed #be123c;
+  border-bottom-left-radius: 5px;
+}
+.ai-msg.thinking { color: var(--ink-muted); font-style: italic; }
+.ai-suggest {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 8px;
+  flex: 0 0 auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ai-suggest::-webkit-scrollbar { display: none; }
+.ai-suggest .chip { flex: 0 0 auto; white-space: nowrap; }
+.ai-input-row { display: flex; gap: 8px; align-items: flex-end; flex: 0 0 auto; }
+.ai-input {
+  flex: 1 1 auto;
+  min-height: 44px;
+  max-height: 110px;
+  resize: none;
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 10px 12px;
+}
+.ai-send-btn {
+  appearance: none;
+  border: none;
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.ai-send-btn:disabled { opacity: 0.55; cursor: default; }
+.ai-footer {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  flex: 0 0 auto;
+  word-break: keep-all;
+}
+
 </style>
 </head>
 <body>
@@ -1650,6 +1798,15 @@ body {
           <span class="card-note" id="guideCountNote"></span>
         </div>
 
+        <button type="button" class="ai-open-btn" id="btnAiOpen">
+          <span class="ai-open-emoji" aria-hidden="true">🤖</span>
+          <span class="ai-open-main">
+            <span class="ai-open-title" id="aiOpenTitle">AI에게 물어보기</span>
+            <span class="ai-open-sub" id="aiOpenSub">내 어항 기록과 도감을 바탕으로 상담해요</span>
+          </span>
+          <span class="ai-open-arrow" aria-hidden="true">›</span>
+        </button>
+
         <div class="search-bar">
           <input type="search" class="search-input" id="guideSearch" placeholder="어종·증상·약품·먹이 검색 (예: 구피, 백점, 익크, 냉짱)" autocomplete="off">
           <button type="button" class="circle-btn" id="btnGuideClear">지우기</button>
@@ -1840,6 +1997,29 @@ body {
     </div>
   </div>
 
+  <!-- AI 상담 시트 (v38) -->
+  <div class="sheet-backdrop" id="aiBackdrop" hidden>
+    <div class="sheet ai-sheet" role="dialog" aria-modal="true" aria-labelledby="aiSheetTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="aiSheetTitle">🐠 AI 어항 상담</h2>
+        <div class="ai-head-actions">
+          <button type="button" class="ai-clear-btn" id="btnAiClear">대화 지우기</button>
+          <button type="button" class="circle-btn" id="btnCloseAi" aria-label="Close">
+            <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+          </button>
+        </div>
+      </div>
+      <p class="ai-notice" id="aiNotice">질문과 내 어항 기록·도감 내용이 AI(Google Gemini)로 전송돼요.</p>
+      <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
+      <div class="ai-suggest" id="aiSuggest"></div>
+      <div class="ai-input-row">
+        <textarea class="field-textarea ai-input" id="aiInput" rows="1" placeholder="예: 구피가 백점병인데 어떻게 해?" maxlength="500"></textarea>
+        <button type="button" class="ai-send-btn" id="btnAiSend">전송</button>
+      </div>
+      <p class="ai-footer" id="aiFooter">AI 조언은 참고용이에요. 약품은 꼭 제품 라벨과 전문가 지침을 확인하세요.</p>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1904,6 +2084,22 @@ body {
       guideFound: (n) => `${n}건`,
       guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진" },
       guideCatL: { fresh: "담수어", orn: "관상어", marine: "해수어", other: "기타" },
+      aiOpenTitle: "AI에게 물어보기",
+      aiOpenSub: "내 어항 기록과 도감을 바탕으로 상담해요",
+      aiSheetTitle: "🐠 AI 어항 상담",
+      aiClear: "대화 지우기",
+      aiNotice: "질문과 내 어항 기록·도감 내용이 AI(Google Gemini)로 전송돼요.",
+      aiPlaceholder: "예: 구피가 백점병인데 어떻게 해?",
+      aiSend: "전송",
+      aiSending: "생각 중…",
+      aiFooter: "AI 조언은 참고용이에요. 약품은 꼭 제품 라벨과 전문가 지침을 확인하세요.",
+      aiSuggest: ["백점병 생겼어요", "환수는 얼마나 자주?", "합사해도 될까요?"],
+      aiWelcome: "안녕하세요! 키아보까 AI 상담이에요. 어항 기록과 도감을 참고해서 답해 드릴게요. 궁금한 것을 물어보세요 🐠",
+      aiErrorGeneric: "답변을 받지 못했어요. 잠시 후 다시 시도해 주세요.",
+      aiErrorNotReady: "AI 상담 기능이 아직 준비되지 않았어요. 잠시 후 다시 시도해 주세요.",
+      aiErrorNetwork: "AI 서버에 연결하지 못했어요. 인터넷 연결을 확인하고 잠시 후 다시 시도해 주세요.",
+      aiErrorTimeout: "답변이 너무 늦어지고 있어요. 잠시 후 다시 시도해 주세요.",
+      aiErrorQuota: "오늘 무료 AI 사용량을 다 썼어요. 내일 다시 이용해 주세요.",
       photosHeading: "사진 모아보기",
       photosEmpty: "아직 사진이 없어요.\n기록에 사진을 붙이면 여기에 모여요!",
       close: "닫기",
@@ -2010,6 +2206,22 @@ body {
       guideFound: (n) => `${n} found`,
       guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo" },
       guideCatL: { fresh: "Freshwater", orn: "Ornamental", marine: "Saltwater", other: "Other" },
+      aiOpenTitle: "Ask AI",
+      aiOpenSub: "Chat based on my tank logs and the guide",
+      aiSheetTitle: "🐠 Tank AI Chat",
+      aiClear: "Clear chat",
+      aiNotice: "Your question, tank logs and guide excerpts are sent to AI (Google Gemini).",
+      aiPlaceholder: "e.g., My guppy has white spots — what should I do?",
+      aiSend: "Send",
+      aiSending: "Thinking…",
+      aiFooter: "AI advice is for reference only. Always follow product labels and expert guidance for medications.",
+      aiSuggest: ["White spot disease", "How often to change water?", "Can I keep them together?"],
+      aiWelcome: "Hi! I'm the Kiabokka AI helper. I'll answer using your tank logs and the guide. Ask me anything 🐠",
+      aiErrorGeneric: "Couldn't get an answer. Please try again in a moment.",
+      aiErrorNotReady: "The AI chat isn't ready yet. Please try again a little later.",
+      aiErrorNetwork: "Couldn't reach the AI server. Check your connection and try again.",
+      aiErrorTimeout: "The answer is taking too long. Please try again in a moment.",
+      aiErrorQuota: "Today's free AI usage is used up. Please try again tomorrow.",
       photosHeading: "Photo Album",
       photosEmpty: "No photos yet.\nAttach a photo to a record and it will appear here!",
       close: "Close",
@@ -2364,6 +2576,20 @@ body {
     document.getElementById("btnGuideClear").textContent = L.guideClear;
     document.getElementById("btnCloseGuideDetail").setAttribute("aria-label", L.close);
     if (typeof buildGuideChips === "function") buildGuideChips();
+    const aiTitleEl = document.getElementById("aiOpenTitle");
+    if (aiTitleEl) {
+      aiTitleEl.textContent = L.aiOpenTitle;
+      document.getElementById("aiOpenSub").textContent = L.aiOpenSub;
+      document.getElementById("aiSheetTitle").textContent = L.aiSheetTitle;
+      document.getElementById("btnAiClear").textContent = L.aiClear;
+      document.getElementById("aiNotice").textContent = L.aiNotice;
+      document.getElementById("aiInput").placeholder = L.aiPlaceholder;
+      document.getElementById("aiFooter").textContent = L.aiFooter;
+      document.getElementById("btnCloseAi").setAttribute("aria-label", L.close);
+      if (typeof buildAiSuggest === "function") buildAiSuggest();
+      if (typeof renderAiMessages === "function") renderAiMessages();
+      if (typeof updateAiComposer === "function") updateAiComposer();
+    }
     document.getElementById("photosHeading").textContent = L.photosHeading;
     document.getElementById("photosEmpty").textContent = L.photosEmpty;
     document.getElementById("btnClosePhotoViewer").textContent = L.close;
@@ -3435,6 +3661,279 @@ body {
         if (Math.abs(dx) > 40) setGalleryIndex(guideGalleryIdx + (dx < 0 ? 1 : -1));
       }, { passive: true });
     }
+  })();
+
+  // ===== AI 어항 상담 (v38) — Supabase Edge Function 'ask' → Gemini =====
+  const AI_ENDPOINT = "https://ezpfoforxpgobosxqvza.supabase.co/functions/v1/ask";
+  // 공개(publishable) 키예요. 비밀 키가 아니고, 앱의 클라우드 연동에도 이미 쓰이는 값이에요. Gemini 키는 함수 서버에만 있어요.
+  const AI_PUBLISHABLE_KEY = "sb_publishable_e0g9qQhDMbWrZQDFIYsYkA_2UomEKh8";
+  const AI_CAT_KO = { water: "환수·물보충", clean: "청소·여과", feed: "급여", health: "치료·질병", bio: "출산·합사", note: "메모" };
+  const AI_HISTORY_TURNS = 8;
+  const AI_RECENT_LOGS = 25;
+  const AI_MAX_CONTEXT = 14000;
+  let aiMessages = [];   // { role: "user"|"assistant", text, error? }
+  let aiBusy = false;
+
+  function aiClip(v, n) {
+    const s = String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+    return s.length > n ? s.slice(0, n) + "…" : s;
+  }
+  function aiDaysAgo(iso) {
+    const d = diffDays(iso);
+    if (d == null) return "";
+    return d === 0 ? "오늘" : (d > 0 ? `${d}일 전` : `${-d}일 뒤`);
+  }
+  function aiGuideKeywordSets(item) {
+    const r = item.ref || {};
+    const nameKws = [];
+    const tagKws = [];
+    const add = (arr, v) => {
+      const s = String(v == null ? "" : v).trim().toLowerCase();
+      if (s.length >= 2) arr.push(s);
+    };
+    const rawName = String(r.name || "");
+    add(nameKws, rawName);
+    add(nameKws, rawName.replace(/\(.*?\)/g, "").trim());
+    const paren = rawName.match(/\(([^)]+)\)/);
+    if (paren) paren[1].split(/[·,\/]/).forEach((x) => add(nameKws, x));
+    rawName.replace(/\(.*?\)/g, "").split(/[·,\/]/).forEach((part) => {
+      const p = part.trim();
+      add(nameKws, p);
+      if (p.indexOf(" ") !== -1) p.split(/\s+/).forEach((w) => add(tagKws, w));
+    });
+    add(nameKws, r.en);
+    add(nameKws, r.sci);
+    (r.aka || []).forEach((x) => add(nameKws, x));
+    (r.tags || []).forEach((x) => add(tagKws, x));
+    return { nameKws: Array.from(new Set(nameKws)), tagKws: Array.from(new Set(tagKws)) };
+  }
+  const AI_GUIDE_KEYWORDS = GUIDE_INDEX.map((it) => ({ it, kws: aiGuideKeywordSets(it) }));
+  const AI_TYPE_RANK = { basic: 0, disease: 1, med: 2, species: 3 };
+
+  function aiPickGuide(question) {
+    const q = String(question || "").toLowerCase();
+    const qTokens = q.split(/[\s,.;:!?~()[\]{}"'`\/]+/).filter((x) => x.length >= 2);
+    const scored = [];
+    for (const entry of AI_GUIDE_KEYWORDS) {
+      let sc = 0;
+      for (const kw of entry.kws.nameKws) if (q.indexOf(kw) !== -1) sc += 8 + Math.min(kw.length, 6);
+      for (const kw of entry.kws.tagKws) if (q.indexOf(kw) !== -1) sc += 2;
+      for (const tk of qTokens) {
+        if (entry.it.nameHay.indexOf(tk) !== -1) sc += 2;
+        else if (entry.it.hay.indexOf(tk) !== -1) sc += 1;
+        else if (tk.length >= 3 && entry.it.nameHay.indexOf(tk.slice(0, 2)) !== -1) sc += 1;
+      }
+      if (sc > 0) scored.push({ it: entry.it, sc });
+    }
+    scored.sort((a, b) => b.sc - a.sc || AI_TYPE_RANK[a.it.type] - AI_TYPE_RANK[b.it.type]);
+    return scored.slice(0, 4).map((x) => x.it);
+  }
+
+  function aiGuideItemText(item) {
+    const r = item.ref;
+    if (item.type === "species") {
+      const avoid = (r.avoid || []).map((a) => `${a.name}(${a.reason})`).join(" / ");
+      return `[어종] ${r.name}${r.en ? ` (${r.en})` : ""} · 수온 ${r.temp} · pH ${r.ph} · 수조 ${r.tank} · 크기 ${r.size}`
+        + ` · 성격·합사 ${aiClip(r.temper, 220)} · 관리 ${aiClip(r.care, 220)}`
+        + ` · 합사 가능 ${(r.tankMates || []).join(", ") || "-"}`
+        + (avoid ? ` · 주의 ${aiClip(avoid, 220)}` : "")
+        + (r.tip ? ` · 팁 ${aiClip(r.tip, 160)}` : "");
+    }
+    if (item.type === "disease") {
+      const meds = (r.meds || []).map((id) => guideFind("med", id)).filter(Boolean).map((m) => m.name).join(", ");
+      return `[질병] ${r.name}${r.en ? ` (${r.en})` : ""} · 증상 ${aiClip(r.symptoms, 240)} · 원인 ${aiClip(r.cause, 180)}`
+        + ` · 전염·격리 ${aiClip(r.contagious, 180)} · 치료 ${aiClip((r.steps || []).join(" "), 520)}`
+        + ` · 예방 ${aiClip(r.prevention, 160)}` + (meds ? ` · 관련 약품 ${meds}` : "");
+    }
+    if (item.type === "med") {
+      return `[약품] ${r.name}${r.kind ? ` (${r.kind})` : ""} · 성분 ${aiClip(r.active, 180)} · 대상 ${(r.targets || []).join(", ")}`
+        + ` · 사용 요령 ${aiClip(r.usage, 320)} · 주의 ${aiClip(r.caution, 220)}`;
+    }
+    return `[상식] ${r.name} · ${aiClip(r.summary, 220)} · ${aiClip((r.points || []).join(" "), 520)}`;
+  }
+
+  function buildAiContext(question, records) {
+    const parts = [];
+    parts.push(`[오늘 날짜] ${todayIso()} (한국 시간)`);
+
+    // 어항 현황
+    const tankLines = [];
+    for (const tank of ACTIVE_TANKS) {
+      if (tank === "전체항") continue;
+      const direct = records.filter((r) => (r.tanks || []).includes(tank));
+      if (tank === "루미") {
+        const lastFeed = direct.find((r) => (r.cats || []).includes("feed"));
+        tankLines.push(`- 루미(크레스티드 게코): 누적 기록 ${direct.length}건 · 마지막 밥 ${lastFeed ? `${lastFeed.date} (${aiDaysAgo(lastFeed.date)})` : "기록 없음"} · 최근 ${lastFeed ? aiClip(lastFeed.text, 80) : "-"}`);
+        continue;
+      }
+      const recs = records.filter((r) => {
+        const ts = r.tanks || [];
+        return ts.includes(tank) || ts.includes("전체항");
+      });
+      const lastWater = recs.find((r) => (r.cats || []).includes("water"));
+      const lastClean = recs.find((r) => (r.cats || []).includes("clean"));
+      const lastFeed = recs.find((r) => (r.cats || []).includes("feed"));
+      tankLines.push(`- ${tank}: 직접 기록 ${direct.length}건`
+        + ` · 마지막 환수/물보충 ${lastWater ? `${lastWater.date} (${aiDaysAgo(lastWater.date)})` : "기록 없음"}`
+        + ` · 마지막 청소/여과 ${lastClean ? `${lastClean.date} (${aiDaysAgo(lastClean.date)})` : "기록 없음"}`
+        + ` · 마지막 급여 ${lastFeed ? `${lastFeed.date} (${aiDaysAgo(lastFeed.date)})` : "기록 없음"}`);
+    }
+    parts.push("[내 어항 현황 — 앱 기록 기준]\n" + tankLines.join("\n"));
+
+    // 최근 일지
+    const recent = records.slice(0, AI_RECENT_LOGS).map((r) => {
+      const tanks = (r.tanks || []).join(",") || "-";
+      const cats = (r.cats || []).map((c) => AI_CAT_KO[c] || c).join(",");
+      return `${r.date} [${tanks}] (${cats}) ${aiClip(r.text, 130)}`;
+    });
+    if (recent.length) parts.push(`[최근 일지 ${recent.length}건 — 최신순]\n` + recent.join("\n"));
+
+    // 질문과 관련된 도감 항목
+    const picked = aiPickGuide(question);
+    if (picked.length) {
+      parts.push("[질문 관련 도감 자료]\n" + picked.map((it) => aiGuideItemText(it)).join("\n"));
+    }
+
+    let ctx = parts.join("\n\n");
+    if (ctx.length > AI_MAX_CONTEXT) ctx = ctx.slice(0, AI_MAX_CONTEXT);
+    return ctx;
+  }
+
+  function buildAiSuggest() {
+    const L = t();
+    const wrap = document.getElementById("aiSuggest");
+    if (!wrap) return;
+    wrap.innerHTML = (L.aiSuggest || []).map((s) => `<button type="button" class="chip" data-aisuggest="${guideEsc(s)}">${guideEsc(s)}</button>`).join("");
+  }
+
+  function renderAiMessages() {
+    const L = t();
+    const wrap = document.getElementById("aiMessages");
+    if (!wrap) return;
+    let html = "";
+    if (!aiMessages.length) html += `<div class="ai-msg assistant">${guideEsc(L.aiWelcome)}</div>`;
+    for (const m of aiMessages) {
+      const cls = m.role === "user" ? "user" : (m.error ? "error" : "assistant");
+      html += `<div class="ai-msg ${cls}">${guideEsc(m.text)}</div>`;
+    }
+    if (aiBusy) html += `<div class="ai-msg assistant thinking" id="aiThinking">${guideEsc(L.aiSending)}</div>`;
+    wrap.innerHTML = html;
+    wrap.scrollTop = wrap.scrollHeight;
+  }
+
+  function updateAiComposer() {
+    const L = t();
+    const btn = document.getElementById("btnAiSend");
+    const input = document.getElementById("aiInput");
+    if (btn) { btn.disabled = aiBusy; btn.textContent = aiBusy ? L.aiSending : L.aiSend; }
+    if (input) input.disabled = aiBusy;
+  }
+
+  function openAiSheet() {
+    const bd = document.getElementById("aiBackdrop");
+    if (!bd || !bd.hidden) return;
+    bd.hidden = false;
+    kbPushBack(() => closeAiSheet(true));
+    buildAiSuggest();
+    renderAiMessages();
+    updateAiComposer();
+  }
+  function closeAiSheet(fromPop) {
+    const bd = document.getElementById("aiBackdrop");
+    if (!bd || bd.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    bd.hidden = true;
+  }
+
+  async function sendAiQuestion(textArg) {
+    const L = t();
+    const input = document.getElementById("aiInput");
+    const question = String(textArg != null ? textArg : (input ? input.value : "")).trim();
+    if (!question || aiBusy) return;
+    aiMessages.push({ role: "user", text: question });
+    if (input) { input.value = ""; input.style.height = "auto"; }
+    aiBusy = true;
+    updateAiComposer();
+    renderAiMessages();
+
+    let errorText = "";
+    try {
+      const records = loadMergedRecords();
+      const context = buildAiContext(question, records);
+      const history = aiMessages
+        .filter((m) => !m.error)
+        .slice(0, -1)
+        .slice(-AI_HISTORY_TURNS)
+        .map((m) => ({ role: m.role, text: m.text }));
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 40000);
+      let res = null;
+      try {
+        res = await fetch(AI_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "apikey": AI_PUBLISHABLE_KEY },
+          body: JSON.stringify({ question, context, history }),
+          signal: ctrl.signal
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+      let data = null;
+      try { data = await res.json(); } catch (e) { data = null; }
+      if (data && data.ok && typeof data.answer === "string" && data.answer.trim()) {
+        aiMessages.push({ role: "assistant", text: data.answer.trim() });
+      } else if (data && typeof data.error === "string" && data.error) {
+        errorText = data.error;
+      } else if (res.status === 404) {
+        errorText = L.aiErrorNotReady;
+      } else if (res.status === 401 || res.status === 403) {
+        errorText = L.aiErrorNotReady;
+      } else if (res.status === 429) {
+        errorText = L.aiErrorQuota;
+      } else {
+        errorText = L.aiErrorGeneric;
+      }
+    } catch (err) {
+      const name = err && err.name ? err.name : "";
+      errorText = (name === "AbortError" || name === "TimeoutError") ? L.aiErrorTimeout : L.aiErrorNetwork;
+    }
+    aiBusy = false;
+    if (errorText) aiMessages.push({ role: "assistant", text: errorText, error: true });
+    updateAiComposer();
+    renderAiMessages();
+  }
+
+  (function bindAi() {
+    const openBtn = document.getElementById("btnAiOpen");
+    if (openBtn) openBtn.addEventListener("click", openAiSheet);
+    const closeBtn = document.getElementById("btnCloseAi");
+    if (closeBtn) closeBtn.addEventListener("click", () => closeAiSheet());
+    const bd = document.getElementById("aiBackdrop");
+    if (bd) bd.addEventListener("click", (e) => { if (e.target && e.target.id === "aiBackdrop") closeAiSheet(); });
+    const sendBtn = document.getElementById("btnAiSend");
+    if (sendBtn) sendBtn.addEventListener("click", () => sendAiQuestion());
+    const input = document.getElementById("aiInput");
+    if (input) {
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendAiQuestion(); }
+      });
+      input.addEventListener("input", () => {
+        input.style.height = "auto";
+        input.style.height = Math.min(input.scrollHeight || 44, 110) + "px";
+      });
+    }
+    const sug = document.getElementById("aiSuggest");
+    if (sug) sug.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-aisuggest]") : null;
+      if (!b || aiBusy) return;
+      sendAiQuestion(b.dataset.aisuggest);
+    });
+    const clearBtn = document.getElementById("btnAiClear");
+    if (clearBtn) clearBtn.addEventListener("click", () => {
+      if (aiBusy) return;
+      aiMessages = [];
+      renderAiMessages();
+    });
   })();
 
   function renderAll() {
