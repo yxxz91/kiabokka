@@ -1187,6 +1187,11 @@ body {
 @media (max-width: 599px) {
   #panel-calendar, #panel-tanks { padding-bottom: 8px; }
 }
+/* v61: 알림 탭도 PC 플로팅 AI 복어·기록하기 버튼에 맨 아래 '돌봄 항목 관리' 줄이 가리지 않게 같은 여백 */
+#panel-alarms { padding-bottom: 96px; }
+@media (max-width: 599px) {
+  #panel-alarms { padding-bottom: 8px; }
+}
 /* v56: 검색 탱크 칩 편집 · 사진만 보기 · 사진 격자 감싸기 */
 .search-tank-row { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
 .search-tank-row #searchTankChips { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
