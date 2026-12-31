@@ -1941,11 +1941,45 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 /* =====================================================================
    v45: 알림 · 돌봄 루틴 (밝은 바다·민트·하늘 둥근 카드 스타일)
    ===================================================================== */
-.alarm-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-@media (min-width: 820px) {
-  .alarm-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: start; }
-  .alarm-layout .alarm-push-card { grid-column: 1 / -1; }
+/* v61: 알림 탭을 '내 알림' 단일 카드로 통합 — 좁은 폭에서도 한 덩어리로 보이게 가운데 정렬 */
+.alarm-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 860px; margin: 0 auto; }
+.alarm-main-head { flex-wrap: wrap; row-gap: 8px; }
+.alarm-count-pill {
+  font-size: 12px; font-weight: 800; color: var(--accent-strong); background: rgba(0, 130, 154, 0.14);
+  border-radius: 999px; padding: 2px 9px; line-height: 1.4; white-space: nowrap;
 }
+.alarm-add-top-btn {
+  appearance: none; border: none; border-radius: 999px; min-height: 40px; padding: 0 14px;
+  background: var(--accent); color: var(--accent-ink); font-family: inherit; font-size: 13.5px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; flex: 0 0 auto;
+  box-shadow: 0 6px 14px rgba(0, 94, 112, 0.22);
+}
+.alarm-add-top-btn:active { transform: scale(0.96); }
+.alarm-state-pill {
+  font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; line-height: 1.35; white-space: nowrap; flex: 0 0 auto;
+}
+.alarm-item.on .alarm-state-pill { background: rgba(0, 130, 154, 0.16); color: var(--accent-strong); }
+.alarm-item.off .alarm-state-pill { background: rgba(120, 150, 160, 0.16); color: var(--ink-muted); }
+.alarm-list-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 6px 8px; }
+.alarm-empty-emoji { font-size: 32px; line-height: 1; }
+.alarm-empty-text { margin: 0; }
+.alarm-add-empty-btn {
+  appearance: none; width: 100%; max-width: 320px; border: 1.5px dashed var(--accent); background: var(--surface-strong);
+  color: var(--accent-strong); border-radius: 16px; min-height: 46px; font-family: inherit; font-size: 14px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+}
+.routine-manage { margin-top: 14px; border-top: 1px dashed var(--border-subtle); padding-top: 10px; }
+.routine-manage-summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 40px; user-select: none;
+}
+.routine-manage-summary::-webkit-details-marker { display: none; }
+.routine-manage-title { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: var(--ink); }
+.routine-manage-meta { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.routine-manage-count { font-size: 12px; font-weight: 800; color: var(--accent-strong); }
+.routine-manage-chev { font-size: 12px; color: var(--ink-muted); transition: transform 0.15s ease; }
+.routine-manage[open] .routine-manage-chev { transform: rotate(180deg); }
+.routine-manage-body { padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 
 .alarm-push-card { display: flex; flex-direction: column; gap: 10px; }
 .alarm-push-row { display: flex; align-items: center; gap: 12px; }
@@ -2034,11 +2068,12 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 18px;
   padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
 }
+.alarm-item.on { border-color: rgba(0, 130, 154, 0.30); background: rgba(0, 130, 154, 0.05); }
 .alarm-item.off { opacity: 0.62; }
 .alarm-item-top { display: flex; align-items: center; gap: 8px; }
 .alarm-item-title { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; color: var(--ink); }
 .alarm-item-emoji { font-size: 18px; line-height: 1; }
-.alarm-item-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alarm-item-name { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .alarm-switch { position: relative; display: inline-flex; align-items: center; flex: 0 0 auto; cursor: pointer; }
 .alarm-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
 .alarm-switch-track { width: 46px; height: 27px; border-radius: 999px; background: rgba(120, 170, 185, 0.35); display: inline-flex; align-items: center; padding: 3px; transition: background 0.15s ease; }
@@ -2061,6 +2096,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 }
 .alarm-empty { font-size: 13px; color: var(--ink-muted); text-align: center; line-height: 1.6; white-space: pre-line; padding: 14px 6px; }
 .alarm-empty[hidden] { display: none; }
+.alarm-list-empty[hidden] { display: none; }
 
 /* 알림 설정 시트 */
 .alarm-sheet { max-width: 540px; }
@@ -2074,6 +2110,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   white-space: nowrap; cursor: pointer; flex: 0 0 auto;
 }
 .alarm-target-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.alarm-target-custom-chip { border-style: dashed; border-color: var(--accent); color: var(--accent-strong); background: var(--surface-strong); }
+.alarm-routine-creator { display: flex; gap: 6px; margin-top: 8px; }
+.alarm-routine-creator[hidden] { display: none; }
+.alarm-routine-creator-input { flex: 1 1 auto; min-width: 0; min-height: 40px; font-size: 13.5px; }
+.alarm-routine-creator-save { flex: 0 0 auto; min-height: 40px; border-radius: 12px; padding: 0 14px; font-size: 13px; }
 .alarm-mode-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; background: var(--surface-soft); border-radius: 16px; padding: 4px; margin-bottom: 8px; }
 .alarm-mode-tab {
   appearance: none; border: none; background: transparent; color: var(--ink-muted); border-radius: 12px; min-height: 40px;
@@ -3237,7 +3278,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       </div>
     </section>
 
-    <!-- 탭: 알림 · 돌봄 루틴 (v45) -->
+    <!-- 탭: 알림 · 돌봄 루틴 (v45 → v61 통합: '내 알림' 단일 카드 + 접는 '돌봄 항목 관리') -->
     <section class="tab-panel" id="panel-alarms" hidden>
       <div class="alarm-layout">
         <div class="glass-card alarm-push-card" id="alarmPushCard">
@@ -3255,33 +3296,46 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
           <p class="alarm-push-note" id="alarmPushNote" hidden></p>
         </div>
 
-        <div class="glass-card">
-          <div class="card-head">
-            <h2 class="card-title"><span aria-hidden="true">🫧</span><span id="alarmRoutinesHeading">돌봄 루틴</span></h2>
-            <span class="card-note" id="alarmToday">12월 30일 (수)</span>
-          </div>
-          <div class="search-bar">
-            <input type="search" class="search-input" id="routineSearch" placeholder="루틴 찾기 · 새로 만들기 (예: 물 갈아주기)" autocomplete="off">
-            <button type="button" class="circle-btn" id="btnRoutineAdd">+ 추가</button>
-          </div>
-          <div class="routine-list" id="routineList"></div>
-          <div class="alarm-empty" id="routineEmpty" hidden></div>
-        </div>
-
-        <div class="glass-card">
-          <div class="card-head">
+        <div class="glass-card alarm-main-card" id="alarmMainCard">
+          <div class="card-head alarm-main-head">
             <h2 class="card-title">
               <svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>
-              <span id="alarmListHeading">알림 목록</span>
+              <span id="alarmListHeading">내 알림</span>
+              <span class="alarm-count-pill" id="alarmCountNote">0개</span>
             </h2>
-            <span class="card-note" id="alarmCountNote">0개</span>
+            <button type="button" class="alarm-add-top-btn" id="btnAddAlarm">
+              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+              <span id="alarmAddLabel">알림 추가</span>
+            </button>
           </div>
           <div class="alarm-list" id="alarmList"></div>
-          <div class="alarm-empty" id="alarmListEmpty" hidden></div>
-          <button type="button" class="alarm-add-alarm-btn" id="btnAddAlarm">
-            <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-            <span id="alarmAddLabel">알림 추가</span>
-          </button>
+          <div class="alarm-empty alarm-list-empty" id="alarmListEmpty" hidden>
+            <div class="alarm-empty-emoji" aria-hidden="true">🔔</div>
+            <p class="alarm-empty-text" id="alarmListEmptyText"></p>
+            <button type="button" class="alarm-add-empty-btn" id="btnAddAlarmEmpty">
+              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+              <span id="alarmAddEmptyLabel">알림 추가</span>
+            </button>
+          </div>
+
+          <details class="routine-manage" id="routineManageBox">
+            <summary class="routine-manage-summary" id="routineManageSummary">
+              <span class="routine-manage-title"><span aria-hidden="true">🫧</span><span id="alarmRoutinesHeading">돌봄 항목 관리</span></span>
+              <span class="routine-manage-meta">
+                <span class="card-note" id="alarmToday">12월 31일 (목)</span>
+                <span class="routine-manage-count" id="routineCountNote">0개</span>
+                <span class="routine-manage-chev" aria-hidden="true">▾</span>
+              </span>
+            </summary>
+            <div class="routine-manage-body">
+              <div class="search-bar">
+                <input type="search" class="search-input" id="routineSearch" placeholder="돌봄 항목 찾기 · 새로 만들기 (예: 물 갈아주기)" autocomplete="off">
+                <button type="button" class="circle-btn" id="btnRoutineAdd">+ 추가</button>
+              </div>
+              <div class="routine-list" id="routineList"></div>
+              <div class="alarm-empty" id="routineEmpty" hidden></div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -3642,6 +3696,10 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       <div class="alarm-target" id="alarmTargetWrap">
         <span class="alarm-target-label" id="alarmTargetLabel">어떤 돌봄 알림인가요?</span>
         <div class="alarm-target-chips" id="alarmTargetChips"></div>
+        <div class="alarm-routine-creator" id="alarmRoutineCreator" hidden>
+          <input type="text" class="field-input alarm-routine-creator-input" id="alarmNewRoutineInput" maxlength="30" placeholder="새 돌봄 항목 이름 (예: 수초 물갈이)" autocomplete="off" aria-label="새 돌봄 항목 이름">
+          <button type="button" class="primary-btn alarm-routine-creator-save" id="btnAlarmRoutineCreate">만들기</button>
+        </div>
       </div>
 
       <div class="alarm-mode-tabs" role="tablist" aria-label="알림 방식">
@@ -4085,8 +4143,9 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   I18N.en.aiFabAlt = "Ask me?";
   I18N.ko.alarm = {
     tabAlarm: "알림",
-    routinesHeading: "돌봄 루틴",
-    routineSearchPlaceholder: "루틴 찾기 · 새로 만들기 (예: 물 갈아주기)",
+    routinesHeading: "돌봄 항목 관리",
+    routinesCount: (n) => `${n}개`,
+    routineSearchPlaceholder: "돌봄 항목 찾기 · 새로 만들기 (예: 물 갈아주기)",
     routineAdd: "+ 추가",
     routineAddHint: "만들 루틴 이름을 검색칸에 적어 주세요 🫧",
     routineAddNoMatch: (q) => `+ "${q}" 루틴으로 새로 넣기`,
@@ -4105,10 +4164,16 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     routineTitleEmpty: "루틴 이름을 적어 주세요",
     routineCheckAria: (name) => `${name} 완료 체크`,
     routineBellAria: (name) => `${name} 알림 설정`,
-    alarmsHeading: "알림 목록",
+    alarmsHeading: "내 알림",
     alarmsCount: (n) => `${n}개`,
-    alarmsEmpty: "아직 알림이 없어요.\n돌봄 루틴 오른쪽 🔔을 누르거나 아래 [알림 추가]를 눌러 첫 알림을 만들어 보세요!",
+    alarmsEmpty: "아직 알림이 없어요.\n아래 [+ 알림 추가]를 눌러 첫 알림을 만들어 보세요!",
     alarmAdd: "알림 추가",
+    alarmStateOn: "켜짐",
+    alarmStateOff: "꺼짐",
+    customRoutineChip: "+ 직접 만들기",
+    newRoutinePlaceholder: "새 돌봄 항목 이름 (예: 수초 물갈이)",
+    newRoutineAria: "새 돌봄 항목 이름",
+    newRoutineSave: "만들기",
     alarmOn: "알림을 켰어요 🔔",
     alarmOff: "알림을 잠시 껐어요 😴",
     alarmCreated: "알림을 만들었어요 🔔",
@@ -4181,8 +4246,9 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   };
   I18N.en.alarm = {
     tabAlarm: "Alarms",
-    routinesHeading: "Care Routines",
-    routineSearchPlaceholder: "Find a routine · create new (e.g. Water change)",
+    routinesHeading: "Care items",
+    routinesCount: (n) => `${n}`,
+    routineSearchPlaceholder: "Find a care item · create new (e.g. Water change)",
     routineAdd: "+ Add",
     routineAddHint: "Type a routine name in the search box first 🫧",
     routineAddNoMatch: (q) => `+ Add "${q}" as a new routine`,
@@ -4201,10 +4267,16 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     routineTitleEmpty: "Please enter a routine name",
     routineCheckAria: (name) => `Mark ${name} done`,
     routineBellAria: (name) => `Set alarm for ${name}`,
-    alarmsHeading: "Alarms",
+    alarmsHeading: "My Alarms",
     alarmsCount: (n) => `${n}`,
-    alarmsEmpty: "No alarms yet.\nTap the 🔔 on a routine or [Add alarm] below to make your first alarm!",
+    alarmsEmpty: "No alarms yet.\nTap [+ Add alarm] to create your first one!",
     alarmAdd: "Add alarm",
+    alarmStateOn: "On",
+    alarmStateOff: "Off",
+    customRoutineChip: "+ Create custom",
+    newRoutinePlaceholder: "New care item name (e.g. Plant water change)",
+    newRoutineAria: "New care item name",
+    newRoutineSave: "Create",
     alarmOn: "Alarm turned on 🔔",
     alarmOff: "Alarm paused 😴",
     alarmCreated: "Alarm created 🔔",
@@ -9202,6 +9274,44 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     showToast(A.routineAdded);
   }
 
+  // v61: '알림 만들기' 시트 안 '+ 직접 만들기'로 새 돌봄 항목(루틴)을 카탈로그에 추가하고 바로 선택
+  function createRoutineFromSheet() {
+    const A = AL();
+    const inp = document.getElementById("alarmNewRoutineInput");
+    const title = String((inp && inp.value) || "").trim().replace(/\s+/g, " ").slice(0, 30);
+    if (!title) { if (inp) inp.focus(); showToast(A.routineAddHint); return; }
+    const dup = routines.find((r) => r.title === title);
+    if (dup) {
+      if (alarmDraft) {
+        alarmDraft.routineId = dup.id;
+        alarmDraft.creatingRoutine = false;
+        alarmDraft.newRoutineName = "";
+      }
+      if (inp) inp.value = "";
+      renderAlarmSheet();
+      showToast(A.routineExists);
+      return;
+    }
+    const r = normalizeRoutineRow({
+      id: `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
+      title, emoji: guessRoutineEmoji(title), category: "care", sort_order: routines.length,
+      last_done_at: null, created_at: new Date().toISOString()
+    });
+    routines.push(r);
+    saveRoutinesLocal();
+    pushRoutineRemote(r);
+    if (alarmDraft) {
+      alarmDraft.routineId = r.id;
+      alarmDraft.creatingRoutine = false;
+      alarmDraft.newRoutineName = "";
+    }
+    if (inp) inp.value = "";
+    updateRoutineCountNote();
+    renderRoutineList();
+    renderAlarmSheet();
+    showToast(A.routineAdded);
+  }
+
   function renameRoutine(id, newTitle) {
     const A = AL();
     const r = routines.find((x) => x.id === id);
@@ -9236,10 +9346,16 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     showToast(A.routineDeleted);
   }
 
+  function updateRoutineCountNote() {
+    const el = document.getElementById("routineCountNote");
+    if (el) el.textContent = AL().routinesCount(routines.length);
+  }
+
   function renderRoutineList() {
     const A = AL();
     const wrap = document.getElementById("routineList");
     const empty = document.getElementById("routineEmpty");
+    updateRoutineCountNote();
     if (!wrap) return;
     wrap.innerHTML = "";
     const q = routineSearchQuery.trim();
@@ -9394,21 +9510,30 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const A = AL();
     const wrap = document.getElementById("alarmList");
     const empty = document.getElementById("alarmListEmpty");
+    const emptyText = document.getElementById("alarmListEmptyText");
     const count = document.getElementById("alarmCountNote");
     if (!wrap) return;
     wrap.innerHTML = "";
     if (count) count.textContent = A.alarmsCount(alarms.length);
 
     if (!alarms.length) {
-      if (empty) { empty.hidden = false; empty.textContent = A.alarmsEmpty; }
+      if (emptyText) emptyText.textContent = A.alarmsEmpty;
+      if (empty) empty.hidden = false;
       return;
     }
     if (empty) empty.hidden = true;
 
-    const sorted = alarms.slice().sort((x, y) => String(x.created_at || "").localeCompare(String(y.created_at || "")));
+    // v61: 켜진 알림을 맨 위로 — 같은 상태면 만든 순서대로
+    const sorted = alarms.slice().sort((x, y) => {
+      const xo = x.enabled === false ? 1 : 0;
+      const yo = y.enabled === false ? 1 : 0;
+      if (xo !== yo) return xo - yo;
+      return String(x.created_at || "").localeCompare(String(y.created_at || ""));
+    });
     sorted.forEach((a) => {
+      const isOn = a.enabled !== false;
       const item = document.createElement("div");
-      item.className = "alarm-item" + (a.enabled === false ? " off" : "");
+      item.className = "alarm-item " + (isOn ? "on" : "off");
       item.dataset.id = a.id;
 
       const top = document.createElement("div");
@@ -9422,7 +9547,10 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       const name = document.createElement("span");
       name.className = "alarm-item-name";
       name.textContent = a.title;
-      titleWrap.append(emoji, name);
+      const statePill = document.createElement("span");
+      statePill.className = "alarm-state-pill";
+      statePill.textContent = isOn ? A.alarmStateOn : A.alarmStateOff;
+      titleWrap.append(emoji, name, statePill);
 
       const sw = document.createElement("label");
       sw.className = "alarm-switch";
@@ -9483,7 +9611,9 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   function todayWeekday() { return new Date().getDay(); }
 
   function openAlarmSheetForRoutine(routineId) {
-    const existing = alarms.find((a) => a.routine_id === routineId);
+    // 같은 돌봄 항목에 알림이 여러 개면 켜져 있는 것을 먼저 연다 (없으면 가장 최근 것)
+    const attached = alarms.filter((a) => a.routine_id === routineId);
+    const existing = attached.find((a) => a.enabled !== false) || attached.slice().reverse()[0];
     if (existing) openAlarmSheet(existing.id);
     else openAlarmSheet(null, routineId);
   }
@@ -9506,8 +9636,12 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       remindAgain: !!(a && a.remind_again),
       dates: new Set(a && a.mode === "dates" ? (a.specific_dates || []) : []),
       calY: ty,
-      calM: tm
+      calM: tm,
+      creatingRoutine: false,
+      newRoutineName: ""
     };
+    const newRoutineInput = document.getElementById("alarmNewRoutineInput");
+    if (newRoutineInput) newRoutineInput.value = "";
     renderAlarmSheet();
     const bd = document.getElementById("alarmBackdrop");
     if (bd && bd.hidden) {
@@ -9629,6 +9763,16 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     document.getElementById("tabModeInterval").textContent = A.modeInterval;
     document.getElementById("tabModeDates").textContent = A.modeDates;
 
+    // v61: 칩 아래 '+ 직접 만들기' 입력줄
+    const creator = document.getElementById("alarmRoutineCreator");
+    if (creator) creator.hidden = !d.creatingRoutine;
+    const creatorInput = document.getElementById("alarmNewRoutineInput");
+    if (creatorInput) {
+      creatorInput.placeholder = A.newRoutinePlaceholder;
+      creatorInput.setAttribute("aria-label", A.newRoutineAria);
+    }
+    document.getElementById("btnAlarmRoutineCreate").textContent = A.newRoutineSave;
+
     // 돌봄 루틴 고르기 칩
     const chips = document.getElementById("alarmTargetChips");
     chips.innerHTML = "";
@@ -9645,6 +9789,21 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       });
       chips.appendChild(b);
     });
+    const customChip = document.createElement("button");
+    customChip.type = "button";
+    customChip.id = "alarmTargetCustomChip";
+    customChip.className = "alarm-target-chip alarm-target-custom-chip" + (d.creatingRoutine ? " active" : "");
+    customChip.textContent = A.customRoutineChip;
+    customChip.addEventListener("click", () => {
+      if (!alarmDraft) return;
+      alarmDraft.creatingRoutine = !alarmDraft.creatingRoutine;
+      renderAlarmSheet();
+      if (alarmDraft && alarmDraft.creatingRoutine) {
+        const inp = document.getElementById("alarmNewRoutineInput");
+        if (inp) { inp.value = alarmDraft.newRoutineName || ""; inp.focus(); }
+      }
+    });
+    chips.appendChild(customChip);
 
     // 방식 탭
     document.querySelectorAll(".alarm-mode-tab").forEach((b) => {
@@ -9961,10 +10120,12 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     set("alarmRoutinesHeading", A.routinesHeading);
     set("alarmListHeading", A.alarmsHeading);
     set("alarmAddLabel", A.alarmAdd);
+    set("alarmAddEmptyLabel", A.alarmAdd);
     set("alarmToday", formatAlarmToday(todayIso()));
     const rs = document.getElementById("routineSearch");
     if (rs) rs.placeholder = A.routineSearchPlaceholder;
     set("btnRoutineAdd", A.routineAdd);
+    updateRoutineCountNote();
     if (alarmDraft) renderAlarmSheet();
   }
 
@@ -9996,11 +10157,21 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       else { if (inp) inp.focus(); showToast(AL().routineAddHint); }
     });
 
+    const openNewAlarm = () => openAlarmSheet(null, routines[0] ? routines[0].id : null);
     const addAlarm = document.getElementById("btnAddAlarm");
-    if (addAlarm) addAlarm.addEventListener("click", () => {
-      if (!routines.length) { showToast(AL().errRoutine); return; }
-      openAlarmSheet(null, routines[0].id);
-    });
+    if (addAlarm) addAlarm.addEventListener("click", openNewAlarm);
+    const addAlarmEmpty = document.getElementById("btnAddAlarmEmpty");
+    if (addAlarmEmpty) addAlarmEmpty.addEventListener("click", openNewAlarm);
+
+    const newRoutineInput = document.getElementById("alarmNewRoutineInput");
+    if (newRoutineInput) {
+      newRoutineInput.addEventListener("input", () => { if (alarmDraft) alarmDraft.newRoutineName = newRoutineInput.value; });
+      newRoutineInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); createRoutineFromSheet(); }
+      });
+    }
+    const createRoutineBtn = document.getElementById("btnAlarmRoutineCreate");
+    if (createRoutineBtn) createRoutineBtn.addEventListener("click", createRoutineFromSheet);
 
     const closeBtn = document.getElementById("btnCloseAlarmSheet");
     if (closeBtn) closeBtn.addEventListener("click", () => closeAlarmSheet());
