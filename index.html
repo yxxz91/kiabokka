@@ -1628,7 +1628,9 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 .guide-tip-box { margin: 0 0 14px; background: var(--surface-soft); border: 1px dashed var(--accent); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
 .guide-tag-status { color: #8a4b00; border-color: #e0b25c; background: #fff6e0; }
 .guide-tag-ai { color: #7a4e00; border-color: #e0b25c; background: #ffe9a8; }
+.guide-tag-hot { color: #b4232f; border-color: #f0a9a0; background: #fff0ee; }
 .guide-d-badge.status { color: #8a4b00; border-color: #e0b25c; background: #fff6e0; }
+.guide-d-badge.popular { color: #b4232f; border-color: #f0a9a0; background: #fff0ee; }
 .guide-legal-box { border-style: solid; border-color: #d9902f; background: #fff6e0; }
 .guide-item-thumb { position: relative; flex: 0 0 auto; width: 58px; height: 58px; border-radius: 12px; overflow: hidden; background: var(--surface-soft); display: block; }
 .guide-item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -4140,12 +4142,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       guideFish: "물고기",
       guideDecor: "꾸미기 재료",
       guideInfo: "정보",
-      guideFishAll: "전체 물고기",
+      guideFishAll: "전체",
       guideFresh: "담수어",
       guideNative: "국내 담수어",
-      guideOrn: "관상어",
+      guidePopular: "인기 TOP 30",
       guideMarine: "해수어",
-      guideOther: "기타",
       guideDisease: "질병·치료",
       guideMed: "약품",
       guideBasic: "기본 상식",
@@ -4171,7 +4172,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       guideCount: (s, pl, other) => `${s}어종 · ${pl}수초 · ${other}자료`,
       guideFound: (n) => `${n}건`,
       guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", aka: "다른 이름", endemicBadge: "한국 고유종", legalBadge: "법적 지위", careNotes: "국내종 사육 유의사항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진", termMeaning: "무슨 뜻이에요?", termAliases: "다른 말", termRelated: "함께 보면 좋은 용어", termSee: "관련 도감 항목", aiRef: "AI 참고", aiRefFull: "AI 참고 이미지", aiRefNote: "실제 생김새와 다를 수 있어요", light: "광량", co2: "CO₂", growth: "성장 속도", zone: "심는 위치", origin: "서식지 / 원산지", planting: "심는 법 · 번식", issues: "자주 생기는 문제", goodFish: "어울리는 어종 추천", avoidFish: "주의 어종 (수초를 뜯거나 파헤쳐요)", plantNote: "수초 도감은 참고용이에요. 수질·조명·수온에 따라 자람이 달라질 수 있어요.", tags: "태그" },
-      guideCatL: { fresh: "담수어", orn: "관상어", marine: "해수어", other: "기타", plant: "수초" },
+      guideCatL: { fresh: "담수어", marine: "해수어", plant: "수초" },
       aiFab: "AI 상담",
       aiFabAria: "AI 상담 열기",
       aiSheetTitle: "🐠 AI 어항 상담",
@@ -4313,12 +4314,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       guideFish: "Fish",
       guideDecor: "Decor",
       guideInfo: "Info",
-      guideFishAll: "All fish",
+      guideFishAll: "All",
       guideFresh: "Freshwater",
       guideNative: "Korean Native",
-      guideOrn: "Ornamental",
-      guideMarine: "Saltwater",
-      guideOther: "Other",
+      guidePopular: "Popular Top 30",
+      guideMarine: "Marine",
       guideDisease: "Diseases",
       guideMed: "Meds",
       guideBasic: "Basics",
@@ -4344,7 +4344,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       guideCount: (s, pl, other) => `${s} fish · ${pl} plants · ${other} more`,
       guideFound: (n) => `${n} found`,
       guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", aka: "Also known as", endemicBadge: "Korean Endemic", legalBadge: "Legal status", careNotes: "Notes for keeping", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo", termMeaning: "What it means", termAliases: "Also called", termRelated: "Related terms", termSee: "Related guide entries", aiRef: "AI ref", aiRefFull: "AI reference", aiRefNote: "may differ from the real fish", light: "Light", co2: "CO₂", growth: "Growth", zone: "Planting zone", origin: "Habitat / Origin", planting: "Planting & propagation", issues: "Common problems", goodFish: "Recommended tank mates", avoidFish: "Avoid (nippers / diggers)", plantNote: "Plant guide is for reference only — growth varies with light, CO₂ and water.", tags: "Tags" },
-      guideCatL: { fresh: "Freshwater", orn: "Ornamental", marine: "Saltwater", other: "Other", plant: "Plants" },
+      guideCatL: { fresh: "Freshwater", marine: "Saltwater", plant: "Plants" },
       aiFab: "AI Help",
       aiFabAria: "Open AI chat",
       aiSheetTitle: "🐠 Tank AI Chat",
@@ -6005,21 +6005,21 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   const HARD_ALL = [].concat(Array.isArray(HARD.rocks) ? HARD.rocks : [], Array.isArray(HARD.woods) ? HARD.woods : [], Array.isArray(HARD.substrates) ? HARD.substrates : []);
   const HARD_BY_ID = {};
   HARD_ALL.forEach((h) => { HARD_BY_ID[h.id] = h; });
-  const GUIDE_CAT_EMOJI = { fresh: "🐟", orn: "🎏", marine: "🐠", other: "🦎", plant: "🌿" };
+  const GUIDE_CAT_EMOJI = { fresh: "🐟", marine: "🐠", plant: "🌿" };
   const GUIDE_TYPE_EMOJI = { plant: "🌿", rock: "🪨", wood: "🪵", substrate: "🏖️", disease: "🩺", med: "💊", basic: "📘", term: "📖" };
   const PLANT_SUB_FILTERS = ["all", "fore", "mid", "back", "epiphyte", "moss", "float", "native", "noco2"];
   const PLANT_SUB_LABELS = { all: "전체", fore: "전경", mid: "중경", back: "후경", epiphyte: "활착", moss: "모스", float: "부상", native: "국내 자생", noco2: "무CO₂" };
   const TERM_CAT_EMOJI = { basic: "📘", water: "💧", feed: "🍤", equip: "🛠️", health: "🩺", breed: "🐣" };
   const GUIDE_TYPE_ORDER = ["species", "plant", "rock", "wood", "substrate", "disease", "med", "basic", "term"];
   // v56: 도감 필터 2단 — 상위 5개 묶음(전체 / 물고기 / 수초 / 꾸미기 재료 / 정보) + 골랐을 때 펼쳐지는 세부 칩
-  const GUIDE_FILTERS = ["all", "fish", "fresh", "native", "orn", "marine", "other", "plant", "disease", "med", "basic", "term", "rock", "wood", "substrate"];
+  const GUIDE_FILTERS = ["all", "fish", "popular", "fresh", "native", "marine", "plant", "disease", "med", "basic", "term", "rock", "wood", "substrate"];
   const GUIDE_TOP_GROUPS = ["all", "fish", "plant", "decor", "info"];
   const GUIDE_SUB_FILTERS = {
-    fish: ["fish", "fresh", "native", "orn", "marine", "other"],
+    fish: ["fish", "popular", "fresh", "native", "marine"],
     decor: ["rock", "wood", "substrate"],
     info: ["disease", "med", "basic", "term"]
   };
-  const GUIDE_GROUP_OF = { all: "all", fish: "fish", fresh: "fish", native: "fish", orn: "fish", marine: "fish", other: "fish", plant: "plant", rock: "decor", wood: "decor", substrate: "decor", disease: "info", med: "info", basic: "info", term: "info" };
+  const GUIDE_GROUP_OF = { all: "all", fish: "fish", popular: "fish", fresh: "fish", native: "fish", marine: "fish", plant: "plant", rock: "decor", wood: "decor", substrate: "decor", disease: "info", med: "info", basic: "info", term: "info" };
   let guideGroupLast = { fish: "fish", decor: "rock", info: "disease" };
   const GUIDE_NATIVE_LABEL = { ko: "국내 담수어", en: "Korean Native" };
   let guideFilter = "all";
@@ -6175,9 +6175,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       case "fish": return L.guideFishAll || "전체 물고기";
       case "fresh": return L.guideFresh;
       case "native": return L.guideNative || GUIDE_NATIVE_LABEL[lang] || GUIDE_NATIVE_LABEL.ko;
-      case "orn": return L.guideOrn;
+      case "popular": return L.guidePopular || "인기 TOP 30";
       case "marine": return L.guideMarine;
-      case "other": return L.guideOther;
       case "plant": return L.guidePlant || "수초";
       case "rock": return L.guideRock || "돌";
       case "wood": return L.guideWood || "유목";
@@ -6246,8 +6245,9 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   function guideMatches(item) {
     const f = guideFilter;
     if (f === "fish") { if (item.type !== "species") return false; }
+    else if (f === "popular") { if (item.type !== "species" || !item.ref.popular) return false; }
     else if (f === "native") { if (item.type !== "species" || !item.ref.domestic) return false; }
-    else if (f === "fresh" || f === "orn" || f === "marine" || f === "other") {
+    else if (f === "fresh" || f === "marine") {
       if (item.type !== "species" || item.cat !== f) return false;
     }
     else if (f === "plant") {
@@ -6316,7 +6316,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         + `<span class="guide-item-tags">${tags.map((tg, i) => `<span class="guide-tag${i === 0 ? " guide-tag-water " + hardWaterClass(tg) : ""}">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
     }
     if (item.type === "species") {
-      const catL = L.guideCatL[r.cat] || L.guideOther;
+      const catL = L.guideCatL[r.cat] || (L.guideCatL && L.guideCatL.fresh) || "";
       const domL = r.domestic ? (L.guideNative || GUIDE_NATIVE_LABEL[lang]) : "";
       const subs = [r.en, r.size].filter(Boolean).join(" · ");
       const tags = [domL || catL, r.level, r.temp].filter(Boolean).slice(0, 3);
@@ -6326,12 +6326,13 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
         : `<span class="guide-item-emoji" aria-hidden="true">${GUIDE_CAT_EMOJI[r.cat] || "🐟"}</span>`;
       const pCountTag = pCnt > 1 ? `<span class="guide-tag">${lang === "en" ? `${pCnt} photos` : `사진 ${pCnt}장`}</span>` : "";
+      const hotTag = r.popular ? `<span class="guide-tag guide-tag-hot">🔥 TOP ${Number(r.popularRank) || ""}</span>` : "";
       return `<div class="guide-card-wrap">`
         + `<button type="button" class="guide-item" data-gtype="species" data-gid="${guideEsc(r.id)}">`
         + thumbHtml
         + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
         + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
-        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${pCountTag}${stTags}</span></span></button>`
+        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${pCountTag}${hotTag}${stTags}</span></span></button>`
         + guideTankBtnHtml(r.id, L)
         + `</div>`;
     }
@@ -6379,6 +6380,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const q = guideQuery.trim();
     if (q) {
       scored.sort((a, b) => b.sc - a.sc || GUIDE_TYPE_ORDER.indexOf(a.it.type) - GUIDE_TYPE_ORDER.indexOf(b.it.type));
+    } else if (guideFilter === "popular") {
+      scored.sort((a, b) => (Number(a.it.ref.popularRank) || 999) - (Number(b.it.ref.popularRank) || 999));
     } else {
       scored.sort((a, b) => b.sc - a.sc);
     }
@@ -6417,13 +6420,18 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const n = String(name || "").trim();
     if (!n) return null;
     const stripped = n.replace(/\(.*?\)/g, "").trim();
+    const list = GUIDE.diseases || [];
+    // v65: 질병 별칭(aka)을 질병 이름과 비교하던 버그로 모든 대상이 벨벳병으로 가던 문제 수정 — 이름이 긴 질병부터 정확히 맞춘다
+    let d = list.find((x) => n === x.name || stripped === x.name);
+    if (d) return d;
+    const byLen = list.slice().sort((a, b) => b.name.length - a.name.length);
+    d = byLen.find((x) => n.indexOf(x.name) !== -1 || stripped.indexOf(x.name) !== -1 || (stripped.length >= 2 && x.name.indexOf(stripped) !== -1));
+    if (d) return d;
+    d = list.find((x) => (x.aka || []).some((a) => a && n.indexOf(a) !== -1));
+    if (d) return d;
     const parts = stripped.split(/[\s·,/]+/).filter((p) => p.length >= 2);
-    return (GUIDE.diseases || []).find((d) => {
-      if (n === d.name || stripped === d.name) return true;
-      if (n.indexOf(d.name) !== -1 || d.name.indexOf(stripped) !== -1) return true;
-      if ((d.aka || []).some((a) => a && (n.indexOf(a) !== -1 || d.name.indexOf(a) !== -1))) return true;
-      return parts.some((p) => d.name.indexOf(p) !== -1);
-    }) || null;
+    d = byLen.find((x) => parts.some((p) => x.name.indexOf(p) !== -1));
+    return d || null;
   }
 
   function openGuideDetail(type, id, fromJump) {
@@ -6541,8 +6549,9 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       if (r.tags && r.tags.length) html += sec(L.guideL.tags || "태그", `<div class="guide-chip-links">${r.tags.map((a) => `<span class="guide-d-badge">#${guideEsc(a)}</span>`).join("")}</div>`);
     } else if (cur.type === "species") {
       emoji = GUIDE_CAT_EMOJI[r.cat] || "🐟";
-      const catL = L.guideCatL[r.cat] || L.guideOther;
+      const catL = L.guideCatL[r.cat] || (L.guideCatL && L.guideCatL.fresh) || "";
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(catL)}</span>`
+        + (r.popular ? `<span class="guide-d-badge popular">${lang === "en" ? `🔥 Popular #${r.popularRank}` : `🔥 인기 TOP ${r.popularRank}위`}</span>` : "")
         + (r.domestic ? `<span class="guide-d-badge">🇰🇷 ${guideEsc(L.guideNative || GUIDE_NATIVE_LABEL[lang])}</span>` : "")
         + (r.endemic ? `<span class="guide-d-badge">${guideEsc(L.guideL.endemicBadge)}</span>` : "")
         + `<span class="guide-d-badge">${guideEsc(L.guideL.level)} · ${guideEsc(r.level)}</span>`
