@@ -2679,6 +2679,9 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 .compat-recs { display: flex; flex-wrap: wrap; gap: 6px; }
 .compat-rec-btn { appearance: none; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); border-radius: 999px; padding: 7px 12px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; min-height: 36px; }
 .compat-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin: 6px 0 0; word-break: keep-all; }
+.compat-ai-wrap { display: flex; margin: 2px 0 10px; }
+.compat-ai-btn { appearance: none; width: 100%; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); border-radius: 14px; padding: 11px 14px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; min-height: 44px; }
+.compat-ai-btn:active { transform: scale(0.99); }
 
 /* 📏 어항 용량 · 환수량 계산기 */
 .calc-sec { margin-bottom: 10px; }
@@ -11319,7 +11322,13 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       badgeTemp: "🔴 수온 불일치",
       badgePh: "🟡 pH 차이 주의",
       badgeMate: "🟢 궁합 좋아요",
-      badgeNeutral: "🟡 주의 · 추천 합사 아님",
+      badgeGoodRule: "🟢 대체로 괜찮아요",
+      badgeCaution: "🟡 조건부 주의",
+      badgeSizeWarn: "🟡 체급 차이 주의",
+      badgeTemperWarn: "🟡 성격 주의",
+      badgeTempNarrow: "🟡 수온 겹침 좁음",
+      badgePhBad: "🔴 pH 불일치",
+      badgePredator: "🔴 체급·포식 주의",
       badgePlantGood: "🟢 어울리는 수초",
       badgePlantNibble: "🟡 수초를 뜯거나 파헤쳐요",
       badgePlantNeutral: "⚪ 특별한 주의 없음",
@@ -11331,7 +11340,21 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       linePhCommon: (lo, hi) => `공통 pH ${lo}~${hi}`,
       linePhBad: (a, ap, b, bp) => `pH 차이 — ${a} ${ap} / ${b} ${bp} (겹치는 구간 없음)`,
       lineMate: "도감에 합사 추천 어종으로 등록된 조합이에요.",
-      lineNeutral: "도감에 합사 추천 어종으로 등록되지 않은 조합이에요 — 성격·체급을 한 번 더 확인해 주세요.",
+      lineGoodRule: "수온·pH가 잘 맞고 성격도 무난해 합사할 수 있어요.",
+      lineTrait: (calm, sa, sb) => `성격·체급: ${calm} · 성체 크기 ${sa} / ${sb}`,
+      calmPeace: "둘 다 온순한 편",
+      calmNone: "공격 성향 없음",
+      lineTempNarrow: (lo, hi) => `수온 겹침이 좁아요 — 공통 ${lo}~${hi}℃ 구간에 수온을 꼭 맞춰 주세요.`,
+      linePhNarrow: (lo, hi) => `pH 겹침이 좁아요 — 공통 pH ${lo}~${hi} 구간을 지켜 주세요.`,
+      lineSizeWarn: (bigName, bigSize, smallName, smallSize, ratio) => `체급 차이 — ${bigName} ${bigSize}cm / ${smallName} ${smallSize}cm (약 ${ratio}배) · 작은 쪽이 위협받을 수 있어요.`,
+      lineTemperNote: (name, phrase) => `성격 주의 — ${name}: ${phrase}`,
+      temperPhraseHard: "공격적·포식성",
+      temperPhraseWarn: "영역·지느러미 뜯기 등 주의",
+      linePredator: (bigName, bigSize, smallName, smallSize) => `체급·포식 위험 — ${bigName} ${bigSize}cm가 ${smallName} ${smallSize}cm를 먹이로 볼 수 있어요.`,
+      lineCautionNote: "아래 주의점을 맞추면 합사할 수 있어요.",
+      aiAskBtn: "💬 이 조합 AI에게 물어보기",
+      aiAskQuestion: (names) => `${names.length === 2 ? names[0] + "와 " + names[1] : names.join(", ")} 같이 합사해도 될까요? 주의할 점도 알려 줘.`,
+      aiAskAria: (names) => `${names.join(", ")} 조합을 AI에게 물어보기`,
       linePlantNibble: (p, f) => `${p}은(는) ${f}에게 뜯기거나 파헤쳐질 수 있어요.`,
       linePlantGood: (p, f) => `${p}과(와) 잘 어울리는 어종이에요.`,
       calcPresetsLabel: "빠른 규격",
@@ -11408,7 +11431,13 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       badgeTemp: "🔴 Temperature mismatch",
       badgePh: "🟡 pH differs",
       badgeMate: "🟢 Good match",
-      badgeNeutral: "🟡 Caution · not a listed mate",
+      badgeGoodRule: "🟢 Generally compatible",
+      badgeCaution: "🟡 Conditional caution",
+      badgeSizeWarn: "🟡 Size difference",
+      badgeTemperWarn: "🟡 Temperament caution",
+      badgeTempNarrow: "🟡 Narrow temperature overlap",
+      badgePhBad: "🔴 pH mismatch",
+      badgePredator: "🔴 Size / predation risk",
       badgePlantGood: "🟢 Good plant mate",
       badgePlantNibble: "🟡 May nibble / uproot",
       badgePlantNeutral: "⚪ No specific caution",
@@ -11420,7 +11449,21 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       linePhCommon: (lo, hi) => `Shared pH ${lo}~${hi}`,
       linePhBad: (a, ap, b, bp) => `pH differs — ${a} ${ap} / ${b} ${bp} (no overlap)`,
       lineMate: "Listed as compatible tank mates in the guide.",
-      lineNeutral: "Not listed as compatible tank mates in the guide — double-check temperament and size.",
+      lineGoodRule: "Temperature and pH match well and temperament looks fine — they can live together.",
+      lineTrait: (calm, sa, sb) => `Temperament & size: ${calm} · adult ${sa} / ${sb}`,
+      calmPeace: "both peaceful",
+      calmNone: "no aggression shown",
+      lineTempNarrow: (lo, hi) => `Narrow temperature overlap — keep the water at ${lo}~${hi}℃.`,
+      linePhNarrow: (lo, hi) => `Narrow pH overlap — keep pH within ${lo}~${hi}.`,
+      lineSizeWarn: (bigName, bigSize, smallName, smallSize, ratio) => `Size difference — ${bigName} ${bigSize}cm / ${smallName} ${smallSize}cm (about ${ratio}×) · the smaller one may be bullied.`,
+      lineTemperNote: (name, phrase) => `Temperament caution — ${name}: ${phrase}`,
+      temperPhraseHard: "aggressive / predatory",
+      temperPhraseWarn: "territorial or may nip fins",
+      linePredator: (bigName, bigSize, smallName, smallSize) => `Size / predation risk — ${bigName} ${bigSize}cm may see ${smallName} ${smallSize}cm as food.`,
+      lineCautionNote: "They can work together if you cover the cautions below.",
+      aiAskBtn: "💬 Ask AI about this mix",
+      aiAskQuestion: (names) => `Can ${names.length === 2 ? names[0] + " and " + names[1] : names.join(", ")} live together? Please tell me what to watch out for.`,
+      aiAskAria: (names) => `Ask AI about ${names.join(", ")}`,
       linePlantNibble: (p, f) => `${f} may nibble or uproot ${p}.`,
       linePlantGood: (p, f) => `${f} is a good match for ${p}.`,
       calcPresetsLabel: "Quick sizes",
@@ -11494,6 +11537,42 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     if (sp.cat === "other") return "other";
     return "fresh";
   }
+  // v64: 합사 규칙 판정 도우미 — 성체 크기(cm)·성격 분류·포식 성향
+  function compatSizeMax(sp) {
+    const s = String((sp && sp.size) || "").replace(/\([^)]*\)/g, "");
+    let best = 0;
+    const re = /(\d+(?:\.\d+)?)(?:\s*(?:~|～|-|–|—)\s*(\d+(?:\.\d+)?))?\s*cm/g;
+    let m;
+    while ((m = re.exec(s))) {
+      const hi = m[2] ? parseFloat(m[2]) : parseFloat(m[1]);
+      if (isFinite(hi) && hi > best) best = hi;
+    }
+    return best;
+  }
+  const COMPAT_HARD_RE = /공격적|사나|호전|포식성|포식하|먹이로|잡아먹|영역성이 (강|매우)|잘 물어요|물어뜯|육식·/;
+  const COMPAT_WARN_RE = /영역|지느러미|뜯어먹|야행|치어|예민할 수|예민하고|다툼이 잦|싸움을 해|수컷끼리|쫓아 물|유영이 느려|느린 유영/;
+  function compatTemperClass(sp) {
+    const t = String((sp && sp.temper) || "");
+    const peace = /온순/.test(t);
+    if (COMPAT_HARD_RE.test(t)) return peace ? "peace" : "hard";
+    if (COMPAT_WARN_RE.test(t)) return "warn";
+    if (peace) return "peace";
+    return "plain";
+  }
+  function compatIsPredator(sp) {
+    const tags = Array.isArray(sp && sp.tags) ? sp.tags : [];
+    if (tags.some((x) => /포식성|포식|어식성/.test(String(x)))) return true;
+    return compatTemperClass(sp) === "hard";
+  }
+  function compatTemperExcerpt(sp) {
+    const t = String((sp && sp.temper) || "").trim();
+    let cut = t.length;
+    const a = t.indexOf(".");
+    if (a > 0) cut = Math.min(cut, a + 1);
+    let s = t.slice(0, cut).trim();
+    if (s.length > 46) s = s.slice(0, 45).trim() + "…";
+    return s;
+  }
   function compatAvoidReason(a, b) {
     const list = Array.isArray(a.avoid) ? a.avoid : [];
     const hit = list.find((x) => x && (x.name === b.name || x.name === b.id || x.id === b.id));
@@ -11507,7 +11586,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const lines = [];
     const wa = compatWater(a), wb = compatWater(b);
     let level = "good";
-    let kind = null; // other | mixed | avoid | temp | ph | neutral
+    let kind = null; // other | mixed | avoid | temp | ph | predator | size | temper | tempNarrow | phNarrow | mate | rule
     const isOther = wa === "other" || wb === "other";
     if (isOther) {
       level = "bad"; kind = "other";
@@ -11527,37 +11606,111 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       }
       // 피해야 할 조합이면 수온·pH 공통 구간 문구는 생략(사유와 서로 엇갈려 보이지 않게)
       if (!hasAvoid) {
-      const ta = compatRange(a.temp, "temp"), tb = compatRange(b.temp, "temp");
-      if (ta && tb) {
-        const lo = Math.max(ta[0], tb[0]), hi = Math.min(ta[1], tb[1]);
-        if (lo <= hi + 1e-9) lines.push({ kind: "info", text: T.lineTempCommon(toolNum(lo), toolNum(hi)) });
-        else {
-          level = "bad"; if (!kind) kind = "temp";
-          lines.push({ kind: "bad", text: T.lineTempBad(a.name, a.temp, b.name, b.temp) });
+        const ta = compatRange(a.temp, "temp"), tb = compatRange(b.temp, "temp");
+        let tLo = null, tHi = null, tWidth = null;
+        if (ta && tb) {
+          const lo = Math.max(ta[0], tb[0]), hi = Math.min(ta[1], tb[1]);
+          if (lo <= hi + 1e-9) {
+            tLo = lo; tHi = hi; tWidth = hi - lo;
+            lines.push({ kind: "info", text: T.lineTempCommon(toolNum(lo), toolNum(hi)) });
+          } else {
+            level = "bad"; if (!kind) kind = "temp";
+            lines.push({ kind: "bad", text: T.lineTempBad(a.name, a.temp, b.name, b.temp) });
+          }
         }
-      }
-      const pa = compatRange(a.ph, "ph"), pb = compatRange(b.ph, "ph");
-      if (pa && pb) {
-        const lo = Math.max(pa[0], pb[0]), hi = Math.min(pa[1], pb[1]);
-        if (lo <= hi + 1e-9) lines.push({ kind: "info", text: T.linePhCommon(toolNum(lo), toolNum(hi)) });
-        else {
-          if (level !== "bad") level = "caution";
-          if (!kind) kind = "ph";
-          lines.push({ kind: "warn", text: T.linePhBad(a.name, a.ph, b.name, b.ph) });
+        const pa = compatRange(a.ph, "ph"), pb = compatRange(b.ph, "ph");
+        let pLo = null, pHi = null, pWidth = null;
+        if (pa && pb) {
+          const lo = Math.max(pa[0], pb[0]), hi = Math.min(pa[1], pb[1]);
+          if (lo <= hi + 1e-9) {
+            pLo = lo; pHi = hi; pWidth = hi - lo;
+            lines.push({ kind: "info", text: T.linePhCommon(toolNum(lo), toolNum(hi)) });
+          } else {
+            if (level !== "bad") { level = "bad"; if (!kind) kind = "ph"; }
+            lines.push({ kind: "bad", text: T.linePhBad(a.name, a.ph, b.name, b.ph) });
+          }
         }
-      }
-      if (level !== "bad") {
-        const mate = compatIsMate(a, b) || compatIsMate(b, a);
-        if (mate) lines.push({ kind: "good", text: T.lineMate });
-        else { level = "caution"; if (!kind) kind = "neutral"; lines.push({ kind: "warn", text: T.lineNeutral }); }
-      }
+        if (level !== "bad") {
+          const sa = compatSizeMax(a), sb = compatSizeMax(b);
+          const hiSize = Math.max(sa, sb), loSize = Math.min(sa, sb);
+          const ratio = (loSize > 0 && hiSize > 0) ? hiSize / loSize : 1;
+          const big = sa >= sb ? a : b, small = sa >= sb ? b : a;
+          const aCls = compatTemperClass(a), bCls = compatTemperClass(b);
+          const bigCls = compatTemperClass(big), smallCls = compatTemperClass(small);
+          const bigPred = bigCls === "hard" || compatIsPredator(big);
+          // 1) 명백한 포식·체급: 15cm 이상 포식/공격종 vs 3cm 이하 초소형어
+          if (hiSize >= 15 && loSize > 0 && loSize <= 3 && bigPred) {
+            level = "bad"; kind = "predator";
+            lines.push({ kind: "bad", text: T.linePredator(big.name, toolNum(hiSize), small.name, toolNum(loSize)) });
+          } else {
+            const reasons = [];
+            if (ratio >= 2.5 && (bigPred || bigCls === "warn" || smallCls === "warn")) reasons.push("size");
+            if (aCls === "hard" || bCls === "hard") reasons.push("temper");
+            else if (aCls === "warn" || bCls === "warn") reasons.push("temper");
+            if (tWidth !== null && tWidth < 2) reasons.push("tempNarrow");
+            if (pWidth !== null && pWidth < 0.3) reasons.push("phNarrow");
+            const mate = compatIsMate(a, b) || compatIsMate(b, a);
+            if (mate) {
+              // 도감에 합사 추천으로 등록된 조합 → good
+              kind = "mate";
+              lines.push({ kind: "good", text: T.lineMate });
+            } else if (reasons.length) {
+              level = "caution"; kind = reasons[0];
+              if (reasons.indexOf("size") !== -1) {
+                lines.push({ kind: "warn", text: T.lineSizeWarn(big.name, toolNum(hiSize), small.name, toolNum(loSize), toolNum(Math.round(ratio * 10) / 10)) });
+              }
+              if (reasons.indexOf("temper") !== -1) {
+                const note = (sp, cls) => {
+                  const phrase = lang === "en" ? (cls === "hard" ? T.temperPhraseHard : T.temperPhraseWarn) : compatTemperExcerpt(sp);
+                  lines.push({ kind: "warn", text: T.lineTemperNote(sp.name, phrase) });
+                };
+                if (aCls === "hard") note(a, "hard");
+                if (bCls === "hard") note(b, "hard");
+                if (aCls === "warn") note(a, "warn");
+                if (bCls === "warn") note(b, "warn");
+              }
+              if (reasons.indexOf("tempNarrow") !== -1) lines.push({ kind: "warn", text: T.lineTempNarrow(toolNum(tLo), toolNum(tHi)) });
+              if (reasons.indexOf("phNarrow") !== -1) lines.push({ kind: "warn", text: T.linePhNarrow(toolNum(pLo), toolNum(pHi)) });
+              lines.push({ kind: "info", text: T.lineCautionNote });
+            } else {
+              // 규칙 기반 good: 수온·pH 공통 구간 충분 + 공격 성향 없음 + 체급 무리 없음
+              kind = "rule";
+              lines.push({ kind: "good", text: T.lineGoodRule });
+              const calm = (aCls === "peace" && bCls === "peace") ? T.calmPeace : T.calmNone;
+              lines.push({ kind: "good", text: T.lineTrait(calm, toolNum(sa) + "cm", toolNum(sb) + "cm") });
+            }
+          }
+        }
       }
     }
     let badge;
-    if (level === "bad") badge = kind === "other" ? T.badgeOtherMix : kind === "mixed" ? T.badgeMixed : kind === "avoid" ? T.badgeAvoid : T.badgeTemp;
-    else if (level === "caution") badge = kind === "ph" ? T.badgePh : T.badgeNeutral;
-    else badge = T.badgeMate;
+    if (level === "bad") badge = kind === "other" ? T.badgeOtherMix : kind === "mixed" ? T.badgeMixed : kind === "avoid" ? T.badgeAvoid : kind === "predator" ? T.badgePredator : kind === "ph" ? T.badgePhBad : T.badgeTemp;
+    else if (level === "caution") badge = kind === "phNarrow" ? T.badgePh : kind === "tempNarrow" ? T.badgeTempNarrow : kind === "size" ? T.badgeSizeWarn : kind === "temper" ? T.badgeTemperWarn : T.badgeCaution;
+    else badge = kind === "mate" ? T.badgeMate : T.badgeGoodRule;
     return { aType: "species", aId: a.id, aName: a.name, bType: "species", bId: b.id, bName: b.name, level, badge, lines };
+  }
+  function compatAskQuestion() {
+    const T = toolsTxt();
+    const items = compatItems.map((it) => ({ type: it.type, id: it.id, ref: guideFind(it.type, it.id) })).filter((x) => x.ref);
+    if (items.length < 2) return "";
+    const names = items.map((x) => x.ref.name);
+    const q = typeof T.aiAskQuestion === "function" ? T.aiAskQuestion(names) : "";
+    return String(q || "").slice(0, 490);
+  }
+  function compatAskAi() {
+    const q = compatAskQuestion();
+    if (!q) return;
+    openAiSheet();
+    const input = document.getElementById("aiInput");
+    if (input) {
+      input.value = q;
+      try { input.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+      try { input.focus(); input.setSelectionRange(q.length, q.length); } catch (e) {}
+    }
+    const sheet = document.querySelector("#aiBackdrop .ai-sheet");
+    if (sheet) sheet.scrollTop = sheet.scrollHeight;
+    const msgs = document.getElementById("aiMessages");
+    if (msgs) msgs.scrollTop = msgs.scrollHeight;
   }
   function compatPlantPair(plant, fish, T) {
     const avoid = (plant.avoidFish || []).indexOf(fish.id) !== -1;
@@ -11667,6 +11820,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       html += `<div class="compat-verdict ${verdict}" id="compatVerdict" data-verdict="${verdict}"><div class="compat-verdict-badge" id="compatVerdictBadge">${guideEsc(badge)}</div><div class="compat-verdict-sub">${guideEsc(sub)}</div></div>`;
     }
     if (nibble.length) html += `<div class="compat-tip plant" id="compatPlantTip">🌿 ${guideEsc(T.plantTipTitle)}<br>${guideEsc(nibble.join(" · "))}</div>`;
+    if (items.length >= 2) {
+      const askNames = items.map((x) => x.ref.name);
+      const askAria = typeof T.aiAskAria === "function" ? T.aiAskAria(askNames) : askNames.join(", ");
+      html += `<div class="compat-ai-wrap"><button type="button" class="compat-ai-btn" id="btnCompatAskAi" data-compat-ask-ai="1" aria-label="${guideEsc(askAria)}">${guideEsc(T.aiAskBtn || "💬 이 조합 AI에게 물어보기")}</button></div>`;
+    }
     if (items.length === 1) {
       html += compatSingleProfile(items[0]);
       html += `<p class="compat-note">${guideEsc(T.oneMore)}</p>`;
@@ -11946,6 +12104,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       if (ad) { const p = ad.dataset.compatAdd.split(":"); compatAdd(p[0], p.slice(1).join(":")); return; }
       const dt = e.target && e.target.closest ? e.target.closest("[data-compat-detail]") : null;
       if (dt) { const p = dt.dataset.compatDetail.split(":"); openGuideDetail(p[0], p.slice(1).join(":")); return; }
+      const askAi = e.target && e.target.closest ? e.target.closest("[data-compat-ask-ai]") : null;
+      if (askAi) { compatAskAi(); return; }
     });
     const closeC = document.getElementById("btnCloseCompat");
     if (closeC) closeC.addEventListener("click", () => closeCompat());

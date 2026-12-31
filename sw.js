@@ -1,4 +1,5 @@
-const CACHE_NAME = "kiabokka-pwa-v63";
+const CACHE_NAME = "kiabokka-pwa-v64";
+// v64: 합사 체크기 전 조합 규칙 판정(good/caution/bad + 근거) + [이 조합 AI에게 물어보기] 프리필 버튼 · 도감 대표 사진 전수 감사(죽은 표본·손/그물·불일치 30종 AI 참고 이미지 교체, 6종 live 사진 스왑). 새 정적 프리캐시 자산 없음 → ASSETS 그대로, 캐시 이름만 v64로 올림.
 // v63: 엄마·아빠용 가족 코드 링크(?family=<code>) — 알림 클릭(notificationclick)이 가족 쿼리(?family=<code>&openLog=1&...)를 보존한다.
 //      앱이 알려 준 가족 코드를 SW 메타 캐시(KB_META_CACHE)에 기억해 두고, 서버 푸시(./#alarms)처럼 family 가 없는 url 에도 붙여 연다.
 //      가족 모드 창과 개인 모드 창이 섞이지 않게, 열려 있는 창 중 family 가 같은 창만 포커스/메시지 대상으로 삼는다.
