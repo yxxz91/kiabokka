@@ -4605,6 +4605,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     // 다시 그려져 DOM에서 빠진 옛 항목은 정리
     for (let i = hsItems.length - 1; i >= 0; i--) { if (!hsItems[i].el.isConnected) hsItems.splice(i, 1); }
     document.querySelectorAll(HS_SELECTOR).forEach((el) => { if (el.dataset.hsReady !== "1") hscrollSetup(el); });
+    hscrollLabels();
     hscrollUpdateAll();
   }
 
