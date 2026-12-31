@@ -15,6 +15,7 @@
 <script src="data.js"></script>
 <script src="guide-data.js"></script>
 <script src="plants-data.js"></script>
+<script src="hardscape-data.js"></script>
 <script src="terms-data.js"></script>
 <style>
 /*
@@ -2566,6 +2567,150 @@ body {
   .calc-row2 { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+/* ===== v53: 돌·유목·바닥재 도감 + 🎨 어항 레이아웃 꾸미기 ===== */
+.guide-tool-btn.guide-tool-wide { grid-column: 1 / -1; }
+@media (min-width: 720px) {
+  .guide-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guide-tool-btn.guide-tool-wide { grid-column: auto; }
+}
+.guide-tag-water { font-weight: 800; }
+.guide-tag-w-alk { background: rgba(198, 47, 61, 0.14); color: var(--c-bad); }
+.guide-tag-w-neu { background: rgba(28, 138, 95, 0.14); color: var(--c-good); }
+.guide-tag-w-acid { background: rgba(168, 107, 0, 0.16); color: var(--c-warn); }
+.guide-d-badge.water-alk { background: rgba(198, 47, 61, 0.14); color: var(--c-bad); border-color: rgba(198, 47, 61, 0.4); }
+.guide-d-badge.water-neu { background: rgba(28, 138, 95, 0.14); color: var(--c-good); border-color: rgba(28, 138, 95, 0.4); }
+.guide-d-badge.water-acid { background: rgba(168, 107, 0, 0.16); color: var(--c-warn); border-color: rgba(168, 107, 0, 0.4); }
+.layout-add-btn {
+  appearance: none; width: 100%; min-height: 46px; margin: 10px 0 4px;
+  border: none; border-radius: 14px; background: var(--accent); color: var(--accent-ink);
+  font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.layout-add-btn:active { transform: scale(0.99); }
+
+.layout-sheet { max-width: 860px; max-height: 92vh; padding-bottom: 22px; }
+.layout-body { display: flex; flex-direction: column; gap: 10px; }
+.layout-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.layout-label { font-size: 12px; font-weight: 800; color: var(--ink-muted); flex: 0 0 auto; }
+.layout-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.layout-chip {
+  appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink);
+  border-radius: 999px; min-height: 34px; padding: 0 11px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.layout-chip.active { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.layout-stage-wrap { width: 100%; display: flex; justify-content: center; }
+.layout-stage {
+  position: relative; width: 100%; max-width: 620px; margin: 0 auto; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border-subtle); background: #bde3ef; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.layout-bg { position: absolute; inset: 0; }
+.layout-bg.bg-sky { background: linear-gradient(180deg, #dff3fb 0%, #a9d9ec 55%, #7cc0dd 100%); }
+.layout-bg.bg-black { background: linear-gradient(180deg, #182024 0%, #0b1013 100%); }
+.layout-bg.bg-deepblue { background: linear-gradient(180deg, #0d3f66 0%, #062a47 60%, #03192c 100%); }
+.layout-bg.bg-gradient { background: linear-gradient(160deg, #7fd3c8 0%, #2f8fb0 45%, #123d63 100%); }
+.layout-terrain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+.layout-items { position: absolute; inset: 0; z-index: 20; }
+.layout-item { position: absolute; cursor: grab; touch-action: none; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.22)); }
+.layout-item.selected { outline: 2px dashed rgba(255, 255, 255, 0.92); outline-offset: 2px; border-radius: 8px; }
+.layout-item svg, .layout-item img { display: block; width: 100%; height: auto; pointer-events: none; }
+.plant-svg-fallback { display: none; }
+.plant-svg-fallback svg { display: block; width: 100%; height: auto; }
+.layout-fish-layer { position: absolute; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.layout-fish { position: absolute; left: 0; width: 12%; animation: layoutSwim 14s linear infinite; }
+.layout-fish img { width: 100%; height: auto; display: block; }
+.layout-fish-empty { position: absolute; left: 0; right: 0; bottom: 30%; text-align: center; font-size: 11.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+@keyframes layoutSwim {
+  0% { transform: translateX(-15%) scaleX(1); }
+  49% { transform: translateX(860%) scaleX(1); }
+  50% { transform: translateX(860%) scaleX(-1); }
+  100% { transform: translateX(-15%) scaleX(-1); }
+}
+@media (prefers-reduced-motion: reduce) { .layout-fish { animation-duration: 30s; } }
+.layout-empty { position: absolute; inset: auto 0 12%; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.95); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); pointer-events: none; z-index: 4; }
+.layout-empty[hidden] { display: none; }
+.layout-editbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 14px;
+  background: var(--surface-soft); border: 1px solid var(--border-subtle);
+}
+.layout-editbar[hidden] { display: none; }
+.layout-edit-name { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-right: 2px; }
+.layout-edit-btn {
+  appearance: none; min-height: 38px; min-width: 40px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink);
+  font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.layout-edit-btn.danger { color: var(--c-bad); }
+.layout-edit-size { font-size: 12px; font-weight: 800; color: var(--ink-muted); min-width: 42px; text-align: center; }
+.layout-sec { border: 1px solid var(--border-subtle); border-radius: 16px; padding: 10px; background: var(--surface-soft); display: flex; flex-direction: column; gap: 8px; }
+.layout-sec-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+.layout-sec-head .layout-sub-cur { font-weight: 700; color: var(--ink-muted); font-size: 11.5px; }
+.layout-terrain-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.layout-range { flex: 1 1 120px; display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+.layout-range input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.layout-tabs { display: flex; gap: 6px; }
+.layout-tab {
+  appearance: none; flex: 1; min-height: 38px; border-radius: 10px; border: 1px solid var(--border-subtle);
+  background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.layout-tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.layout-palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 6px; max-height: 190px; overflow-y: auto; }
+.layout-pal-item {
+  appearance: none; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-strong);
+  padding: 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink); font-family: inherit;
+}
+.layout-pal-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; display: block; }
+.layout-pal-item .layout-pal-svg { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+.layout-pal-item .layout-pal-svg svg { width: 88%; height: 88%; }
+.layout-pal-name { font-size: 10.5px; font-weight: 700; line-height: 1.2; text-align: center; word-break: keep-all; }
+.layout-pal-empty { grid-column: 1 / -1; font-size: 12px; color: var(--ink-muted); padding: 8px; text-align: center; }
+.layout-impact {
+  border-radius: 14px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; font-weight: 700; word-break: keep-all;
+  background: var(--surface-soft); border: 1px solid var(--border-subtle); color: var(--ink); display: flex; flex-direction: column; gap: 4px;
+}
+.layout-impact[data-impact-level="alk"] { border-color: rgba(198, 47, 61, 0.45); }
+.layout-impact[data-impact-level="acid"] { border-color: rgba(168, 107, 0, 0.5); }
+.layout-impact[data-impact-level="mix"] { border-color: rgba(120, 90, 160, 0.5); }
+.layout-impact[data-impact-level="neu"] { border-color: rgba(28, 138, 95, 0.45); }
+.layout-impact-line.impact-co2 { color: var(--c-warn); }
+.layout-impact-line.impact-vol { color: var(--ink-muted); font-weight: 600; }
+.layout-impact-calc {
+  appearance: none; align-self: flex-start; margin-top: 2px; border: 1px solid var(--accent); background: var(--surface-strong);
+  color: var(--accent-strong); border-radius: 999px; min-height: 32px; padding: 0 11px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.layout-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.layout-action-btn {
+  appearance: none; flex: 1 1 160px; min-height: 44px; border-radius: 13px; border: 1px solid var(--border-subtle);
+  background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.layout-action-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.layout-save-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.layout-save-row input {
+  flex: 1 1 140px; min-height: 40px; border: 1px solid var(--border-subtle); border-radius: 11px;
+  background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; padding: 0 10px;
+}
+.layout-save-row button {
+  appearance: none; min-height: 40px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.layout-save-row button.secondary { background: var(--surface-strong); color: var(--ink-muted); border-color: var(--border-subtle); }
+.layout-slots { display: flex; flex-direction: column; gap: 6px; }
+.layout-slot { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 11px; background: var(--surface-strong); border: 1px solid var(--border-subtle); font-size: 12px; }
+.layout-slot-name { flex: 1 1 auto; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.layout-slot-date { font-size: 10.5px; color: var(--ink-muted); font-weight: 600; }
+.layout-slot button {
+  appearance: none; min-height: 32px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--border-subtle);
+  background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.layout-slot button.danger { color: var(--c-bad); }
+.layout-slot-empty { font-size: 11.5px; color: var(--ink-muted); }
+@media (max-width: 480px) {
+  .layout-sheet { padding: 14px 12px calc(18px + env(safe-area-inset-bottom)); border-radius: 20px; max-height: 94vh; }
+  .layout-sheet .sheet-title { font-size: 17px; }
+  .layout-palette { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); max-height: 160px; }
+  .layout-chip { min-height: 32px; font-size: 11.5px; padding: 0 9px; }
+  .layout-edit-btn { min-height: 36px; padding: 0 8px; font-size: 12px; }
+}
+
 </style>
 </head>
 <body>
@@ -2865,6 +3010,13 @@ body {
             <span class="guide-tool-text">
               <span class="guide-tool-name" id="lblToolCalc">용량 · 환수량 계산기</span>
               <span class="guide-tool-sub" id="lblToolCalcSub">L · 환수 · 히터 · 여과기</span>
+            </span>
+          </button>
+          <button type="button" class="guide-tool-btn guide-tool-wide" id="btnOpenLayout" title="🎨 레이아웃 꾸미기">
+            <span class="guide-tool-emoji" aria-hidden="true">🎨</span>
+            <span class="guide-tool-text">
+              <span class="guide-tool-name" id="lblToolLayout">레이아웃 꾸미기</span>
+              <span class="guide-tool-sub" id="lblToolLayoutSub">돌·유목·수초 배치</span>
             </span>
           </button>
         </div>
@@ -3175,6 +3327,97 @@ body {
     </div>
   </div>
 
+  <!-- v53: 🎨 어항 레이아웃 꾸미기 (아쿠아스케이프) 시트 -->
+  <div class="sheet-backdrop" id="layoutBackdrop" hidden>
+    <div class="sheet guide-sheet layout-sheet" role="dialog" aria-modal="true" aria-labelledby="layoutTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="layoutTitle">🎨 어항 레이아웃 꾸미기</h2>
+        <button type="button" class="circle-btn" id="btnCloseLayout" aria-label="닫기">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="layout-body">
+        <div class="layout-row">
+          <span class="layout-label" id="lblLayoutTank">어항 규격</span>
+          <div class="layout-chips" id="layoutTankPresets"></div>
+        </div>
+        <div class="layout-row">
+          <span class="layout-label" id="lblLayoutBg">배경</span>
+          <div class="layout-chips" id="layoutBgChips"></div>
+        </div>
+
+        <div class="layout-stage-wrap">
+          <div class="layout-stage" id="layoutStage">
+            <div class="layout-bg bg-sky" id="layoutBg"></div>
+            <svg class="layout-terrain" id="layoutTerrain" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="layout-items" id="layoutItems"></div>
+            <div class="layout-fish-layer" id="layoutFishLayer" hidden></div>
+            <div class="layout-empty" id="layoutEmpty">🎨 아래에서 돌·유목·수초를 눌러 추가하고, 손가락으로 끌어 옮겨 보세요</div>
+          </div>
+        </div>
+
+        <div class="layout-editbar" id="layoutEditBar" hidden>
+          <span class="layout-edit-name" id="layoutSelName"></span>
+          <button type="button" class="layout-edit-btn" data-layout-act="sizeDown" aria-label="작게">−</button>
+          <span class="layout-edit-size" id="layoutSizeVal">100%</span>
+          <button type="button" class="layout-edit-btn" data-layout-act="sizeUp" aria-label="크게">+</button>
+          <button type="button" class="layout-edit-btn" data-layout-act="flip" id="btnLayoutFlip">↔ <span id="lblActFlip">반전</span></button>
+          <button type="button" class="layout-edit-btn" data-layout-act="rotate" id="btnLayoutRotate">↻ <span id="layoutRotVal">0°</span></button>
+          <button type="button" class="layout-edit-btn" data-layout-act="layer" id="btnLayoutLayer"><span id="layoutLayerVal">중경</span></button>
+          <button type="button" class="layout-edit-btn danger" data-layout-act="delete" id="btnLayoutDelete">🗑 <span id="lblActDelete">삭제</span></button>
+        </div>
+
+        <div class="layout-sec">
+          <div class="layout-sec-head"><span id="lblLayoutSubstrate">🏖️ 바닥재</span><span class="layout-sub-cur" id="layoutSubstrateName">없음</span></div>
+          <div class="layout-chips" id="layoutSubstrateChips"></div>
+          <div class="layout-sec-head"><span id="lblLayoutTerrain">바닥 높이 (좌·중·우)</span></div>
+          <div class="layout-terrain-row">
+            <label class="layout-range"><span id="lblLayoutHl">좌</span><input type="range" id="layoutHL" min="0" max="28" step="1" value="8"></label>
+            <label class="layout-range"><span id="lblLayoutHm">중</span><input type="range" id="layoutHM" min="0" max="28" step="1" value="8"></label>
+            <label class="layout-range"><span id="lblLayoutHr">우</span><input type="range" id="layoutHR" min="0" max="28" step="1" value="8"></label>
+          </div>
+          <div class="layout-chips" id="layoutTerrainPresets"></div>
+        </div>
+
+        <div class="layout-sec">
+          <div class="layout-sec-head"><span id="lblLayoutPalette">🧩 소품 고르기 — 누르면 어항에 추가</span></div>
+          <div class="layout-tabs" id="layoutPaletteTabs">
+            <button type="button" class="layout-tab active" data-lpal="rock">🪨 돌</button>
+            <button type="button" class="layout-tab" data-lpal="wood">🪵 유목</button>
+            <button type="button" class="layout-tab" data-lpal="plant">🌿 수초</button>
+          </div>
+          <div class="search-bar">
+            <input type="search" class="search-input" id="layoutPaletteSearch" placeholder="돌·유목·수초 검색 (예: 청룡석, 아누비아스)" autocomplete="off">
+          </div>
+          <div class="layout-chips" id="layoutPlantSubChips" hidden></div>
+          <div class="layout-palette" id="layoutPalette"></div>
+        </div>
+
+        <div class="layout-impact" id="layoutImpact" data-impact-level="neu"></div>
+
+        <div class="layout-actions">
+          <button type="button" class="layout-action-btn" id="btnLayoutFish" aria-pressed="false">🐟 우리 어항 물고기 미리보기</button>
+          <button type="button" class="layout-action-btn" id="btnLayoutPng">⬇️ PNG로 저장</button>
+        </div>
+
+        <div class="layout-sec">
+          <div class="layout-sec-head"><span id="lblLayoutTemplates">✨ 추천 템플릿 — 한 번에 불러오기</span></div>
+          <div class="layout-chips" id="layoutTemplates"></div>
+        </div>
+
+        <div class="layout-sec">
+          <div class="layout-sec-head"><span id="lblLayoutSave">💾 내 레이아웃 저장 (최대 5개)</span></div>
+          <div class="layout-save-row">
+            <input type="text" id="layoutSlotName" placeholder="레이아웃 이름 (예: 거실 수초항)" maxlength="24" autocomplete="off">
+            <button type="button" id="btnLayoutSave">저장</button>
+            <button type="button" class="secondary" id="btnLayoutReset">초기화</button>
+          </div>
+          <div class="layout-slots" id="layoutSlots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 도감 상세 시트 -->
   <div class="sheet-backdrop" id="guideBackdrop" hidden>
     <div class="sheet guide-sheet" role="dialog" aria-modal="true" aria-labelledby="guideDetailTitle">
@@ -3351,7 +3594,13 @@ body {
       guideBasic: "기본 상식",
       guideTerm: "용어",
       guidePlant: "수초",
+      guideRock: "돌",
+      guideWood: "유목",
+      guideSubstrate: "바닥재",
       guideSecPlant: "수초",
+      guideSecRock: "돌 · 수석",
+      guideSecWood: "유목 · 드리프트우드",
+      guideSecSubstrate: "바닥재",
       guidePlantSub: { all: "전체", fore: "전경", mid: "중경", back: "후경", epiphyte: "활착", moss: "모스", float: "부상", native: "국내 자생", noco2: "무CO₂" },
       guidePlantZone: { fore: "전경(카펫)", mid: "중경·로제트", back: "후경(줄기·긴잎)", epiphyte: "활착(유목·돌)", moss: "모스(이끼류)", float: "부상(수면)" },
       guideSecTerm: "초보자 용어사전",
@@ -3363,7 +3612,7 @@ body {
       guideSecDisease: "질병·치료",
       guideSecMed: "약품",
       guideSecBasic: "기본 상식",
-      guideCount: (s, d, m, b, tm, pl) => `${s}어종 · ${pl}수초 · ${d}질병 · ${m}약품 · ${b}상식 · ${tm}용어`,
+      guideCount: (s, d, m, b, tm, pl, hs) => `${s}어종 · ${pl}수초 · ${d}질병 · ${m}약품 · ${b}상식 · ${tm}용어` + (hs ? ` · ${hs}돌·유목·바닥재` : ""),
       guideFound: (n) => `${n}건`,
       guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", aka: "다른 이름", endemicBadge: "한국 고유종", legalBadge: "법적 지위", careNotes: "국내종 사육 유의사항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진", termMeaning: "무슨 뜻이에요?", termAliases: "다른 말", termRelated: "함께 보면 좋은 용어", termSee: "관련 도감 항목", aiRef: "AI 참고", aiRefFull: "AI 참고 이미지", aiRefNote: "실제 생김새와 다를 수 있어요", light: "광량", co2: "CO₂", growth: "성장 속도", zone: "심는 위치", origin: "서식지 / 원산지", planting: "심는 법 · 번식", issues: "자주 생기는 문제", goodFish: "어울리는 어종 추천", avoidFish: "주의 어종 (수초를 뜯거나 파헤쳐요)", plantNote: "수초 도감은 참고용이에요. 수질·조명·수온에 따라 자람이 달라질 수 있어요.", tags: "태그" },
       guideCatL: { fresh: "담수어", orn: "관상어", marine: "해수어", other: "기타", plant: "수초" },
@@ -3492,7 +3741,13 @@ body {
       guideBasic: "Basics",
       guideTerm: "Terms",
       guidePlant: "Plants",
+      guideRock: "Rocks",
+      guideWood: "Driftwood",
+      guideSubstrate: "Substrate",
       guideSecPlant: "Aquatic Plants",
+      guideSecRock: "Rocks & Stones",
+      guideSecWood: "Driftwood",
+      guideSecSubstrate: "Substrate",
       guidePlantSub: { all: "All", fore: "Foreground", mid: "Midground", back: "Background", epiphyte: "Epiphyte", moss: "Moss", float: "Floating", native: "Korean Native", noco2: "No CO₂" },
       guidePlantZone: { fore: "Foreground carpet", mid: "Midground rosette", back: "Background stem/ribbon", epiphyte: "Epiphyte (wood/rock)", moss: "Moss", float: "Floating" },
       guideSecTerm: "Beginner Glossary",
@@ -3504,7 +3759,7 @@ body {
       guideSecDisease: "Diseases & Treatment",
       guideSecMed: "Medications",
       guideSecBasic: "Basics",
-      guideCount: (s, d, m, b, tm, pl) => `${s} fish · ${pl} plants · ${d} diseases · ${m} meds · ${b} basics · ${tm} terms`,
+      guideCount: (s, d, m, b, tm, pl, hs) => `${s} fish · ${pl} plants · ${d} diseases · ${m} meds · ${b} basics · ${tm} terms` + (hs ? ` · ${hs} hardscape` : ""),
       guideFound: (n) => `${n} found`,
       guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", aka: "Also known as", endemicBadge: "Korean Endemic", legalBadge: "Legal status", careNotes: "Notes for keeping", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo", termMeaning: "What it means", termAliases: "Also called", termRelated: "Related terms", termSee: "Related guide entries", aiRef: "AI ref", aiRefFull: "AI reference", aiRefNote: "may differ from the real fish", light: "Light", co2: "CO₂", growth: "Growth", zone: "Planting zone", origin: "Habitat / Origin", planting: "Planting & propagation", issues: "Common problems", goodFish: "Recommended tank mates", avoidFish: "Avoid (nippers / diggers)", plantNote: "Plant guide is for reference only — growth varies with light, CO₂ and water.", tags: "Tags" },
       guideCatL: { fresh: "Freshwater", orn: "Ornamental", marine: "Saltwater", other: "Other", plant: "Plants" },
@@ -4749,13 +5004,17 @@ body {
     ? window.GUIDE_TERMS
     : { cats: [], terms: [] };
   const PLANTS = (window.PLANTS_DATA && Array.isArray(window.PLANTS_DATA.plants)) ? window.PLANTS_DATA.plants : [];
+  const HARD = (window.HARDSCAPE_DATA && typeof window.HARDSCAPE_DATA === "object") ? window.HARDSCAPE_DATA : { rocks: [], woods: [], substrates: [] };
+  const HARD_ALL = [].concat(Array.isArray(HARD.rocks) ? HARD.rocks : [], Array.isArray(HARD.woods) ? HARD.woods : [], Array.isArray(HARD.substrates) ? HARD.substrates : []);
+  const HARD_BY_ID = {};
+  HARD_ALL.forEach((h) => { HARD_BY_ID[h.id] = h; });
   const GUIDE_CAT_EMOJI = { fresh: "🐟", orn: "🎏", marine: "🐠", other: "🦎", plant: "🌿" };
-  const GUIDE_TYPE_EMOJI = { plant: "🌿", disease: "🩺", med: "💊", basic: "📘", term: "📖" };
+  const GUIDE_TYPE_EMOJI = { plant: "🌿", rock: "🪨", wood: "🪵", substrate: "🏖️", disease: "🩺", med: "💊", basic: "📘", term: "📖" };
   const PLANT_SUB_FILTERS = ["all", "fore", "mid", "back", "epiphyte", "moss", "float", "native", "noco2"];
   const PLANT_SUB_LABELS = { all: "전체", fore: "전경", mid: "중경", back: "후경", epiphyte: "활착", moss: "모스", float: "부상", native: "국내 자생", noco2: "무CO₂" };
   const TERM_CAT_EMOJI = { basic: "📘", water: "💧", feed: "🍤", equip: "🛠️", health: "🩺", breed: "🐣" };
-  const GUIDE_TYPE_ORDER = ["species", "plant", "disease", "med", "basic", "term"];
-  const GUIDE_FILTERS = ["all", "my", "fresh", "native", "orn", "marine", "other", "plant", "disease", "med", "basic", "term"];
+  const GUIDE_TYPE_ORDER = ["species", "plant", "rock", "wood", "substrate", "disease", "med", "basic", "term"];
+  const GUIDE_FILTERS = ["all", "my", "fresh", "native", "orn", "marine", "other", "plant", "disease", "med", "basic", "term", "rock", "wood", "substrate"];
   const GUIDE_NATIVE_LABEL = { ko: "국내 담수어", en: "Korean Native" };
   const GUIDE_QUICK = ["백점", "익크", "냉짱", "합사", "초보", "소금욕", "해수", "치어"];
   let guideFilter = "all";
@@ -4857,6 +5116,14 @@ body {
         nameHay: guideText([pl.name, pl.en, pl.sci, pl.aka]).toLowerCase()
       });
     }
+    for (const h of HARD_ALL) {
+      const kindWord = h.kind === "rock" ? "돌 수석 rock rocks stone" : h.kind === "wood" ? "유목 wood woods driftwood" : "바닥재 substrate substrates sand soil";
+      idx.push({
+        type: h.kind, ref: h, cat: h.kind,
+        hay: guideText([h.name, h.en, h.aka, h.tags, h.color, h.texture, h.waterEffect, h.phImpact, h.ghImpact, h.bestFor, h.caution, h.sizeTip, h.tannin, h.sinkTime, h.grain, h.planted, h.corySafe, h.washTip, h.depthTip, kindWord, (I18N.ko.guideSecRock || ""), (I18N.en.guideSecRock || ""), (I18N.ko.guideSecWood || ""), (I18N.en.guideSecWood || ""), (I18N.ko.guideSecSubstrate || ""), (I18N.en.guideSecSubstrate || "")]).toLowerCase(),
+        nameHay: guideText([h.name, h.en, h.aka]).toLowerCase()
+      });
+    }
     for (const d of GUIDE.diseases || []) {
       idx.push({
         type: "disease", ref: d,
@@ -4900,6 +5167,9 @@ body {
       case "marine": return L.guideMarine;
       case "other": return L.guideOther;
       case "plant": return L.guidePlant || "수초";
+      case "rock": return L.guideRock || "돌";
+      case "wood": return L.guideWood || "유목";
+      case "substrate": return L.guideSubstrate || "바닥재";
       case "disease": return L.guideDisease;
       case "med": return L.guideMed;
       case "term": return L.guideTerm;
@@ -4954,6 +5224,9 @@ body {
       else if (guidePlantSub === "noco2") { if (item.ref.co2 !== "없어도 됨") return false; }
       else if (guidePlantSub !== "all") { if (item.ref.zone !== guidePlantSub) return false; }
     }
+    else if (f === "rock" || f === "wood" || f === "substrate") {
+      if (item.type !== f) return false;
+    }
     else if (f === "disease" || f === "med" || f === "basic" || f === "term") {
       if (item.type !== f) return false;
     }
@@ -4995,6 +5268,21 @@ body {
         + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
         + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
         + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${domTag}${aiTag}</span></span></button>`;
+    }
+    if (item.type === "rock" || item.type === "wood" || item.type === "substrate") {
+      const HT = layoutTxt();
+      const extra = item.type === "rock" ? r.texture : item.type === "wood" ? (HT.tannin + " " + r.tannin) : r.planted;
+      const subs = [r.en, item.type === "substrate" ? r.grain : item.type === "wood" ? (HT.tannin + " " + r.tannin) : r.color].filter(Boolean).join(" · ");
+      const tags = [r.waterEffect, extra].filter(Boolean).slice(0, 2);
+      const aiTag = r.aiGenerated ? `<span class="guide-tag guide-tag-ai">${guideEsc(L.guideL.aiRefFull || "AI 참고 이미지")}</span>` : "";
+      const thumbHtml = r.image
+        ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
+        : `<span class="guide-item-emoji" aria-hidden="true">${GUIDE_TYPE_EMOJI[item.type] || "🪨"}</span>`;
+      return `<button type="button" class="guide-item guide-item-hard" data-gtype="${item.type}" data-gid="${guideEsc(r.id)}">`
+        + thumbHtml
+        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
+        + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
+        + `<span class="guide-item-tags">${tags.map((tg, i) => `<span class="guide-tag${i === 0 ? " guide-tag-water " + hardWaterClass(tg) : ""}">${guideEsc(tg)}</span>`).join("")}${aiTag}</span></span></button>`;
     }
     if (item.type === "species") {
       const catL = L.guideCatL[r.cat] || L.guideOther;
@@ -5067,20 +5355,20 @@ body {
     if (note) {
       note.textContent = q
         ? L.guideFound(scored.length)
-        : L.guideCount((GUIDE.species || []).length, (GUIDE.diseases || []).length, (GUIDE.meds || []).length, (GUIDE.basics || []).length, (GUIDE_TERMS.terms || []).length, PLANTS.length);
+        : L.guideCount((GUIDE.species || []).length, (GUIDE.diseases || []).length, (GUIDE.meds || []).length, (GUIDE.basics || []).length, (GUIDE_TERMS.terms || []).length, PLANTS.length, HARD_ALL.length);
     }
     if (!scored.length) {
       wrap.innerHTML = `<div class="empty-box" style="white-space:pre-line">${guideEsc(L.guideEmpty)}</div>`;
       return;
     }
-    const groups = { species: [], plant: [], disease: [], med: [], basic: [], term: [] };
+    const groups = { species: [], plant: [], rock: [], wood: [], substrate: [], disease: [], med: [], basic: [], term: [] };
     for (const x of scored) groups[x.it.type].push(x.it);
     let html = "";
     for (const tp of GUIDE_TYPE_ORDER) {
       const arr = groups[tp];
       if (!arr.length) continue;
-      const title = tp === "species" ? L.guideSecSpecies : tp === "plant" ? (L.guideSecPlant || "수초") : tp === "disease" ? L.guideSecDisease : tp === "med" ? L.guideSecMed : tp === "basic" ? L.guideSecBasic : L.guideSecTerm;
-      const emoji = tp === "species" ? "🐟" : tp === "plant" ? "🌿" : GUIDE_TYPE_EMOJI[tp];
+      const title = tp === "species" ? L.guideSecSpecies : tp === "plant" ? (L.guideSecPlant || "수초") : tp === "rock" ? (L.guideSecRock || "돌") : tp === "wood" ? (L.guideSecWood || "유목") : tp === "substrate" ? (L.guideSecSubstrate || "바닥재") : tp === "disease" ? L.guideSecDisease : tp === "med" ? L.guideSecMed : tp === "basic" ? L.guideSecBasic : L.guideSecTerm;
+      const emoji = tp === "species" ? "🐟" : tp === "plant" ? "🌿" : tp === "rock" ? "🪨" : tp === "wood" ? "🪵" : tp === "substrate" ? "🏖️" : GUIDE_TYPE_EMOJI[tp];
       html += `<section class="guide-group" data-group="${tp}">`
         + `<div class="guide-group-head"><h3 class="guide-group-title"><span aria-hidden="true">${emoji}</span>${guideEsc(title)}</h3>`
         + `<span class="guide-group-count">${arr.length}${lang === "en" ? "" : "개"}</span></div>`
@@ -5090,6 +5378,7 @@ body {
   }
 
   function guideFind(type, id) {
+    if (type === "rock" || type === "wood" || type === "substrate") { const h = HARD_BY_ID[id]; return h && h.kind === type ? h : null; }
     const list = type === "species" ? GUIDE.species : type === "plant" ? PLANTS : type === "disease" ? GUIDE.diseases : type === "med" ? GUIDE.meds : type === "term" ? GUIDE_TERMS.terms : GUIDE.basics;
     return (list || []).find((x) => x.id === id) || null;
   }
@@ -5185,6 +5474,40 @@ body {
       }
       if (r.tags && r.tags.length) html += sec(L.guideL.tags || "태그", `<div class="guide-chip-links">${r.tags.map((a) => `<span class="guide-d-badge">#${guideEsc(a)}</span>`).join("")}</div>`);
       html += `<div class="guide-tip-box">🌿 ${guideEsc(L.guideL.plantNote || "")}</div>`;
+    } else if (cur.type === "rock" || cur.type === "wood" || cur.type === "substrate") {
+      const HT = layoutTxt();
+      emoji = GUIDE_TYPE_EMOJI[cur.type] || "🪨";
+      const kindLabel = cur.type === "rock" ? HT.kindRock : cur.type === "wood" ? HT.kindWood : HT.kindSubstrate;
+      const cell = (label, val) => `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(label)}</div><div class="guide-profile-val">${guideEsc(val || "—")}</div></div>`;
+      const wide = (label, val) => `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(label)}</div><div class="guide-profile-val">${guideEsc(val || "—")}</div></div>`;
+      html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(kindLabel)}</span>`
+        + `<span class="guide-d-badge water-${hardWaterClass(r.waterEffect)}" id="guideWaterBadge">💧 ${guideEsc(r.waterEffect)}</span>`
+        + (r.aiGenerated ? `<span class="guide-d-badge ai">${guideEsc(L.guideL.aiRefFull || "AI 참고 이미지")}</span>` : "")
+        + `</div>`;
+      guideGalleryPhotos = (r.photos || []).slice();
+      if (guideGalleryIdx >= guideGalleryPhotos.length) guideGalleryIdx = 0;
+      html += guideGalleryHtml(guideGalleryPhotos, guideGalleryIdx);
+      html += `<div class="guide-profile">`
+        + cell(HT.ph, r.phImpact) + cell(HT.gh, r.ghImpact) + cell(HT.waterEffect, r.waterEffect);
+      if (cur.type === "rock") {
+        html += cell(HT.color, r.color) + cell(HT.texture, r.texture) + wide(HT.sizeTip, r.sizeTip);
+      } else if (cur.type === "wood") {
+        html += cell(HT.tannin, r.tannin) + cell(HT.color, r.color) + cell(HT.texture, r.texture) + wide(HT.sinkTime, r.sinkTime);
+      } else {
+        html += cell(HT.grain, r.grain) + cell(HT.planted, r.planted) + cell(HT.corySafe, r.corySafe) + wide(HT.washTip, r.washTip) + wide(HT.depthTip, r.depthTip);
+      }
+      html += `</div>`;
+      html += `<button type="button" class="layout-add-btn" id="btnLayoutPlace" data-layout-add="${cur.type}:${guideEsc(r.id)}">🎨 ${guideEsc(HT.addToLayout)}</button>`;
+      html += sec(HT.bestFor, p(r.bestFor));
+      if (cur.type === "rock") html += sec(HT.sizeTip, p(r.sizeTip));
+      if (cur.type === "wood") html += sec(HT.sinkTime, p(r.sinkTime));
+      if (cur.type === "substrate") {
+        html += sec(HT.washTip, `<div class="guide-tip-box">${guideEsc(r.washTip)}</div>`);
+        html += sec(HT.depthTip, p(r.depthTip));
+      }
+      if (r.caution) html += sec(L.guideL.caution, `<div class="guide-tip-box">⚠️ ${guideEsc(r.caution)}</div>`);
+      if ((r.aka || []).length) html += sec(L.guideL.aka, `<div class="guide-chip-links">${r.aka.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
+      if (r.tags && r.tags.length) html += sec(L.guideL.tags || "태그", `<div class="guide-chip-links">${r.tags.map((a) => `<span class="guide-d-badge">#${guideEsc(a)}</span>`).join("")}</div>`);
     } else if (cur.type === "species") {
       emoji = GUIDE_CAT_EMOJI[r.cat] || "🐟";
       const catL = L.guideCatL[r.cat] || L.guideOther;
@@ -5385,6 +5708,8 @@ body {
     if (body) body.addEventListener("click", (e) => {
       const tb = e.target && e.target.closest ? e.target.closest("[data-tank-toggle]") : null;
       if (tb) { tankToggle(tb.dataset.tankToggle); renderGuideDetail(); return; }
+      const la = e.target && e.target.closest ? e.target.closest("[data-layout-add]") : null;
+      if (la) { const lp = la.dataset.layoutAdd.split(":"); openLayoutWithItem(lp[0], lp.slice(1).join(":")); return; }
       const th = e.target && e.target.closest ? e.target.closest("[data-gal-idx]") : null;
       if (th) { setGalleryIndex(Number(th.dataset.galIdx)); return; }
       const st = e.target && e.target.closest ? e.target.closest("[data-gal-step]") : null;
@@ -8773,6 +9098,8 @@ body {
       toolCompatSub: "같이 키워도 될까?",
       toolCalcName: "용량 · 환수량 계산기",
       toolCalcSub: "L · 환수 · 히터 · 여과기",
+      toolLayoutName: "레이아웃 꾸미기",
+      toolLayoutSub: "돌·유목·수초 배치",
       compatTitle: "🤝 합사 체크기",
       calcTitle: "📏 어항 용량 · 환수량 계산기",
       close: "닫기",
@@ -8860,6 +9187,8 @@ body {
       toolCompatSub: "Can they live together?",
       toolCalcName: "Volume & Change Calc",
       toolCalcSub: "L · change · heater · filter",
+      toolLayoutName: "Layout Designer",
+      toolLayoutSub: "Rocks · wood · plants",
       compatTitle: "🤝 Tank Mate Checker",
       calcTitle: "📏 Tank Volume & Water Change Calculator",
       close: "Close",
@@ -9400,6 +9729,8 @@ body {
     txt("lblToolCompatSub", T.toolCompatSub);
     txt("lblToolCalc", T.toolCalcName);
     txt("lblToolCalcSub", T.toolCalcSub);
+    txt("lblToolLayout", T.toolLayoutName);
+    txt("lblToolLayoutSub", T.toolLayoutSub);
     txt("compatTitle", T.compatTitle);
     txt("compatIntro", T.compatIntro);
     txt("btnCompatLoadTank", T.loadTank);
@@ -9418,6 +9749,7 @@ body {
     if (pbox) pbox.innerHTML = CALC_PRESETS.map((p) => `<button type="button" class="calc-preset" data-cpreset="${p.id}">${guideEsc(lang === "en" ? p.en : p.ko)}</button>`).join("");
     compatRender();
     calcRender();
+    if (typeof layoutApplyLang === "function") layoutApplyLang();
   }
   function initToolsModule() {
     compatLoad();
@@ -9469,9 +9801,949 @@ body {
     try { toolsApplyLang(); } catch (e) {}
   }
 
+
+  // ===== v53: 돌·유목·바닥재 도감 + 🎨 어항 레이아웃 꾸미기 (아쿠아스케이프) =====
+  const LAYOUT_KEY = "kiabokka_layout_v1";
+  const LAYOUT_MAX_SLOTS = 5;
+  const LAYOUT_TANKS = [
+    { id: "cube30", w: 30, d: 30, h: 30, ko: "큐브 30", en: "Cube 30" },
+    { id: "jar1", w: 35, d: 22, h: 26, ko: "1자", en: "1-ja" },
+    { id: "jaban45", w: 45, d: 30, h: 30, ko: "자반(45)", en: "Jaban 45" },
+    { id: "jar2", w: 60, d: 30, h: 36, ko: "2자(표준)", en: "2-ja" },
+    { id: "jar3", w: 90, d: 45, h: 45, ko: "3자", en: "3-ja" }
+  ];
+  const LAYOUT_BGS = [
+    { id: "sky", ko: "맑은 하늘", en: "Clear sky" },
+    { id: "black", ko: "블랙", en: "Black" },
+    { id: "deepblue", ko: "딥블루", en: "Deep blue" },
+    { id: "gradient", ko: "그라데이션", en: "Gradient" }
+  ];
+  const LAYOUT_TERRAIN_PRESETS = [
+    { id: "flat", v: [8, 8, 8], ko: "평평", en: "Flat" },
+    { id: "slope", v: [20, 10, 4], ko: "경사(왼쪽 높게)", en: "Slope (left high)" },
+    { id: "hills", v: [20, 8, 20], ko: "양쪽 언덕", en: "Two hills" },
+    { id: "island", v: [8, 22, 8], ko: "가운데 섬", en: "Center island" }
+  ];
+  const LAYOUT_TEMPLATES = [
+    { id: "triangle", ko: "삼각 구도 (유목+음성수초)", en: "Triangle (wood + low-tech)",
+      tank: "jar2", bg: "deepblue", substrateId: "soil-general", terrain: { l: 20, m: 9, r: 5 },
+      items: [
+        { kind: "plant", id: "rotala-green", x: 15, y: 52, scale: 1.15, layer: 2 },
+        { kind: "plant", id: "val-nana", x: 13, y: 62, scale: 1.0, layer: 2 },
+        { kind: "wood", id: "spiderwood", x: 27, y: 64, scale: 1.45, rot: -8, layer: 1 },
+        { kind: "plant", id: "javamoss", x: 25, y: 71, scale: 0.75, layer: 0 },
+        { kind: "plant", id: "anubias-nana", x: 34, y: 80, scale: 0.8, layer: 0 },
+        { kind: "plant", id: "buce-brownieghost", x: 22, y: 84, scale: 0.65, layer: 0 },
+        { kind: "rock", id: "lava-black", x: 58, y: 84, scale: 0.7, layer: 1 },
+        { kind: "plant", id: "cryptwendtibrown", x: 52, y: 82, scale: 0.85, layer: 1 },
+        { kind: "plant", id: "javafern", x: 70, y: 78, scale: 0.9, layer: 1 },
+        { kind: "plant", id: "montecarlo", x: 60, y: 90, scale: 0.8, layer: 0 },
+        { kind: "plant", id: "javamoss", x: 76, y: 88, scale: 0.6, layer: 0 }
+      ] },
+    { id: "iwagumi", ko: "이와구미 (청룡석+카펫)", en: "Iwagumi (Seiryu + carpet)",
+      tank: "jar2", bg: "gradient", substrateId: "soil-nutrient", terrain: { l: 22, m: 14, r: 20 },
+      items: [
+        { kind: "plant", id: "hairgrass", x: 14, y: 76, scale: 0.95, layer: 2 },
+        { kind: "plant", id: "hairgrass", x: 86, y: 74, scale: 0.9, layer: 2 },
+        { kind: "rock", id: "seiryu", x: 30, y: 70, scale: 1.15, rot: -6, layer: 1 },
+        { kind: "rock", id: "seiryu", x: 52, y: 60, scale: 1.65, rot: 4, layer: 1 },
+        { kind: "rock", id: "seiryu", x: 69, y: 74, scale: 0.95, rot: 12, layer: 1 },
+        { kind: "rock", id: "seiryu", x: 43, y: 82, scale: 0.6, layer: 0 },
+        { kind: "rock", id: "seiryu", x: 61, y: 84, scale: 0.55, rot: -10, layer: 0 },
+        { kind: "plant", id: "anubias-petite", x: 50, y: 72, scale: 0.5, layer: 0 },
+        { kind: "plant", id: "buce-kedagang", x: 34, y: 78, scale: 0.5, layer: 0 },
+        { kind: "plant", id: "montecarlo", x: 24, y: 86, scale: 0.95, layer: 0 },
+        { kind: "plant", id: "montecarlo", x: 50, y: 88, scale: 1.0, layer: 0 },
+        { kind: "plant", id: "cubapearl", x: 74, y: 86, scale: 0.95, layer: 0 }
+      ] },
+    { id: "valley", ko: "자연 계곡 (모래+강돌+국내수초)", en: "Nature valley (sand + river stones + native plants)",
+      tank: "jar2", bg: "sky", substrateId: "silica-sand", terrain: { l: 16, m: 7, r: 18 },
+      items: [
+        { kind: "plant", id: "vallisneria-natans", x: 15, y: 62, scale: 1.2, layer: 2 },
+        { kind: "plant", id: "ceratophyllum", x: 82, y: 56, scale: 1.1, layer: 2 },
+        { kind: "plant", id: "hydrilla", x: 30, y: 58, scale: 1.05, layer: 2 },
+        { kind: "plant", id: "potamogeton", x: 68, y: 60, scale: 1.05, layer: 2 },
+        { kind: "rock", id: "river-stone", x: 24, y: 78, scale: 1.4, layer: 1 },
+        { kind: "rock", id: "river-stone", x: 40, y: 84, scale: 0.85, rot: 15, layer: 0 },
+        { kind: "rock", id: "river-stone", x: 72, y: 78, scale: 1.15, rot: -12, layer: 1 },
+        { kind: "rock", id: "egg-stone", x: 56, y: 88, scale: 0.55, layer: 0 },
+        { kind: "plant", id: "ottelia", x: 52, y: 80, scale: 0.95, layer: 1 },
+        { kind: "plant", id: "nymphoides", x: 46, y: 16, scale: 0.9, layer: 2 },
+        { kind: "plant", id: "salvinia-natans", x: 76, y: 12, scale: 0.85, layer: 2 },
+        { kind: "plant", id: "duckweed", x: 20, y: 10, scale: 0.8, layer: 2 }
+      ] }
+  ];
+  const LAYOUT_PLANT_SUBS = ["all", "fore", "mid", "back", "epiphyte", "moss", "float", "native", "noco2"];
+
+  const LAYOUT_TXT = {
+    ko: {
+      title: "🎨 어항 레이아웃 꾸미기", close: "닫기",
+      tankLabel: "어항 규격", bgLabel: "배경",
+      substrateLabel: "🏖️ 바닥재", terrainLabel: "바닥 높이 (좌·중·우)",
+      left: "좌", mid: "중", right: "우",
+      subNone: "바닥재 없음",
+      paletteLabel: "🧩 소품 고르기 — 누르면 어항에 추가",
+      palSearch: "돌·유목·수초 검색 (예: 청룡석, 아누비아스)",
+      palEmpty: "검색 결과가 없어요.",
+      tplLabel: "✨ 추천 템플릿 — 한 번에 불러오기",
+      tplLoaded: (n) => `✨ '${n}' 템플릿을 불러왔어요`,
+      saveLabel: "💾 내 레이아웃 저장 (최대 5개)", slotPlaceholder: "레이아웃 이름 (예: 거실 수초항)",
+      save: "저장", reset: "초기화", resetDone: "레이아웃을 비웠어요", load: "불러오기", del: "삭제",
+      slotEmpty: "저장한 레이아웃이 없어요. 이름을 넣고 저장을 눌러 보세요.",
+      slotsFull: "레이아웃은 최대 5개까지 저장할 수 있어요",
+      defaultSlotName: (n) => `레이아웃 ${n}`, slotSaved: (n) => `'${n}' 저장했어요`, slotLoaded: (n) => `'${n}' 불러왔어요`,
+      fishOff: "🐟 우리 어항 물고기 미리보기", fishOn: "🐟 우리 어항 물고기 ON",
+      fishEmpty: "우리 어항이 비어 있어요 — 도감에서 물고기를 먼저 담아 주세요",
+      png: "⬇️ PNG로 저장", pngSaved: "레이아웃 PNG를 저장했어요", pngFail: "PNG 저장은 휴대폰·PC 브라우저에서 돼요",
+      placed: (n) => `🎨 ${n}을(를) 레이아웃에 놓았어요 — 끌어서 옮겨 보세요`,
+      addToLayout: "어항 레이아웃에 놓기",
+      kindRock: "돌", kindWood: "유목", kindSubstrate: "바닥재",
+      waterEffect: "수질 영향", ph: "pH 영향", gh: "경도(GH) 영향", color: "색·무늬", texture: "질감",
+      bestFor: "어울리는 생물·수초", sizeTip: "크기 팁", tannin: "타닌", sinkTime: "가라앉는 시간·불리기",
+      grain: "입자 크기", planted: "수초 적합", corySafe: "코리·바닥어", washTip: "세척 방법", depthTip: "권장 두께",
+      layers: ["전경", "중경", "후경"], actFlip: "반전", actDelete: "삭제",
+      impactNeu: "💧 수질 예상: 중성 유지 — 수질을 크게 바꾸는 돌·바닥재가 없어요.",
+      impactAlk: (n) => `💧 수질 예상: 경도·pH가 올라갈 수 있어요 (${n} 포함) — 연수·산성수를 좋아하는 어종은 주의!`,
+      impactAcid: (n) => `💧 수질 예상: 약산성·타닌 쪽 (${n} 포함) — 환수로 농도를 조절하세요.`,
+      impactMix: "💧 수질 예상: 약산성 요소와 알칼리 요소가 섞여 있어요 — 서로 상쇄되지만 환수로 중성 유지를 확인하세요.",
+      impactTannin: "🍂 타닌이 우러나 물이 살짝 노래질 수 있어요(블랙워터 연출에는 장점).",
+      impactCo2Must: (n) => `🌿 CO₂ 주입이 필요한 수초 포함 (${n})`,
+      impactCo2Rec: "🌿 CO₂ 주입을 권장하는 수초가 있어요.",
+      impactVol: (tank, l, c) => `📏 ${tank} 약 ${l}L · 30% 환수 ${c}L`,
+      toCalc: "📏 용량 계산기에서 자세히"
+    },
+    en: {
+      title: "🎨 Aquarium Layout Designer", close: "Close",
+      tankLabel: "Tank size", bgLabel: "Background",
+      substrateLabel: "🏖️ Substrate", terrainLabel: "Substrate height (L·C·R)",
+      left: "L", mid: "C", right: "R",
+      subNone: "No substrate",
+      paletteLabel: "🧩 Pick items — tap to add",
+      palSearch: "Search rocks, wood, plants (e.g. Seiryu, Anubias)",
+      palEmpty: "No matches.",
+      tplLabel: "✨ Templates — load in one tap",
+      tplLoaded: (n) => `✨ Loaded template '${n}'`,
+      saveLabel: "💾 Save my layouts (up to 5)", slotPlaceholder: "Layout name (e.g. Living room plant tank)",
+      save: "Save", reset: "Reset", resetDone: "Layout cleared", load: "Load", del: "Delete",
+      slotEmpty: "No saved layouts yet. Enter a name and tap Save.",
+      slotsFull: "You can save up to 5 layouts",
+      defaultSlotName: (n) => `Layout ${n}`, slotSaved: (n) => `Saved '${n}'`, slotLoaded: (n) => `Loaded '${n}'`,
+      fishOff: "🐟 Preview my tank fish", fishOn: "🐟 My tank fish ON",
+      fishEmpty: "Your tank is empty — add fish from the guide first",
+      png: "⬇️ Save as PNG", pngSaved: "Layout PNG saved", pngFail: "PNG export works in a phone/PC browser",
+      placed: (n) => `🎨 Placed ${n} — drag to move it`,
+      addToLayout: "Place in tank layout",
+      kindRock: "Rock", kindWood: "Driftwood", kindSubstrate: "Substrate",
+      waterEffect: "Water effect", ph: "pH impact", gh: "GH impact", color: "Colour", texture: "Texture",
+      bestFor: "Good for", sizeTip: "Size tip", tannin: "Tannin", sinkTime: "Sinking / soaking",
+      grain: "Grain size", planted: "For plants", corySafe: "Cory / bottom fish", washTip: "Washing", depthTip: "Depth",
+      layers: ["Front", "Mid", "Back"], actFlip: "Flip", actDelete: "Delete",
+      impactNeu: "💧 Water effect: stays neutral — nothing here shifts water chemistry much.",
+      impactAlk: (n) => `💧 Water effect: hardness & pH may rise (includes ${n}) — caution for soft/acidic-water fish!`,
+      impactAcid: (n) => `💧 Water effect: slightly acidic / tannin (includes ${n}) — control with water changes.`,
+      impactMix: "💧 Water effect: acidic and alkaline items mix — they partly offset, keep neutral with water changes.",
+      impactTannin: "🍂 Tannins may tint the water slightly (a plus for blackwater looks).",
+      impactCo2Must: (n) => `🌿 Includes plants that need CO₂ injection (${n})`,
+      impactCo2Rec: "🌿 Some plants recommend CO₂ injection.",
+      impactVol: (tank, l, c) => `📏 ${tank} about ${l}L · 30% water change ${c}L`,
+      toCalc: "📏 Open volume calculator"
+    }
+  };
+  function layoutTxt() { return LAYOUT_TXT[lang] || LAYOUT_TXT.ko; }
+  function hardWaterClass(effect) {
+    const s = String(effect || "");
+    if (s.indexOf("알칼리") !== -1) return "alk";
+    if (s.indexOf("산성") !== -1) return "acid";
+    return "neu";
+  }
+  function layoutClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function layoutHash(str) {
+    let h = 2166136261;
+    const s = String(str || "");
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function layoutRng(seed) {
+    let a = (seed || 1) >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function layoutPlantById(id) {
+    for (let i = 0; i < PLANTS.length; i++) if (PLANTS[i].id === id) return PLANTS[i];
+    return null;
+  }
+
+  // ---------- 돌·유목 SVG 벡터 ----------
+  function hardSvgInner(item) {
+    const p = item.svgPreset || { c1: "#8a8a8a", c2: "#c0c0c0", c3: "#555555", shape: "angular", seed: 1 };
+    const rnd = layoutRng(p.seed || layoutHash(item.id));
+    const shape = p.shape || "angular";
+    const c1 = p.c1, c2 = p.c2, c3 = p.c3;
+    let s = "";
+    const poly = (pts, fill, op) => `<polygon points="${pts.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ")}" fill="${fill}"${op != null ? ` opacity="${op}"` : ""}/>`;
+    const ringPts = (cx, cy, rx, ry, n, jag) => {
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2;
+        const r = 1 - jag * rnd();
+        pts.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]);
+      }
+      return pts;
+    };
+    if (shape === "angular") {
+      s += poly(ringPts(50, 56, 40, 32, 8, 0.35), c1);
+      s += poly(ringPts(46, 50, 26, 20, 6, 0.3), c2, 0.45);
+      s += poly(ringPts(54, 68, 34, 18, 7, 0.25), c3, 0.35);
+      s += `<path d="M22,48 L46,36 L58,58 M52,30 L66,46 L82,58" fill="none" stroke="${c2}" stroke-width="1.6" opacity="0.55" stroke-linecap="round"/>`;
+    } else if (shape === "layered") {
+      for (let i = 0; i < 3; i++) {
+        const w = 40 - i * 7, y = 42 + i * 13;
+        s += poly([[50 - w - rnd() * 4, y + 10], [50 - w * 0.8, y - 6], [50 + w * 0.7, y - 8], [50 + w, y + 4], [50 + w * 0.8, y + 12], [50 - w * 0.7, y + 13]], i === 1 ? c2 : c1, i === 2 ? 0.85 : 1 - i * 0.08);
+      }
+      s += `<path d="M16,44 L84,40 M20,57 L82,55 M28,70 L74,68" fill="none" stroke="${c3}" stroke-width="1.5" opacity="0.6"/>`;
+    } else if (shape === "porous") {
+      s += poly(ringPts(50, 55, 38, 31, 10, 0.28), c1);
+      s += poly(ringPts(46, 48, 22, 16, 7, 0.3), c2, 0.4);
+      for (let i = 0; i < 7; i++) {
+        const hx = 26 + rnd() * 48, hy = 36 + rnd() * 38, hr = 2 + rnd() * 4.5;
+        s += `<ellipse cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="${hr.toFixed(1)}" ry="${(hr * 0.8).toFixed(1)}" fill="${c3}" opacity="0.7"/>`;
+      }
+    } else if (shape === "round") {
+      s += `<ellipse cx="50" cy="60" rx="40" ry="28" fill="${c1}"/>`;
+      s += `<ellipse cx="44" cy="50" rx="24" ry="13" fill="${c2}" opacity="0.45"/>`;
+      s += `<ellipse cx="52" cy="74" rx="34" ry="12" fill="${c3}" opacity="0.35"/>`;
+    } else if (shape === "slab") {
+      s += poly([[10, 42], [34, 26], [76, 24], [92, 40], [88, 62], [56, 76], [20, 70], [8, 56]], c1);
+      s += poly([[16, 46], [38, 32], [72, 30], [86, 42], [78, 50], [40, 46]], c2, 0.4);
+      s += poly([[20, 64], [60, 66], [86, 56], [84, 62], [56, 74], [22, 69]], c3, 0.4);
+      s += `<path d="M14,50 L46,52 L84,46" fill="none" stroke="${c3}" stroke-width="1.4" opacity="0.5"/>`;
+    } else if (shape === "stump") {
+      s += `<path d="M14,74 C18,54 28,40 42,34 C50,30 58,34 64,28 C72,22 82,26 86,36 C90,48 84,62 78,70 C70,82 30,86 14,74 Z" fill="${c1}"/>`;
+      s += `<path d="M30,58 C36,44 48,38 58,36 C64,34 72,34 76,40" fill="none" stroke="${c2}" stroke-width="5" opacity="0.55" stroke-linecap="round"/>`;
+      s += `<ellipse cx="32" cy="48" rx="8" ry="5" fill="${c3}" opacity="0.6"/><ellipse cx="64" cy="60" rx="9" ry="5" fill="${c3}" opacity="0.5"/>`;
+      s += `<path d="M22,76 C30,66 44,70 52,80" fill="none" stroke="${c3}" stroke-width="4" opacity="0.5" stroke-linecap="round"/>`;
+    } else if (shape === "branch") {
+      s += `<path d="M10,84 C30,70 44,58 56,44 C62,38 68,28 76,20" fill="none" stroke="${c1}" stroke-width="9" stroke-linecap="round"/>`;
+      s += `<path d="M34,66 C46,64 58,62 70,52" fill="none" stroke="${c1}" stroke-width="6" stroke-linecap="round"/>`;
+      s += `<path d="M50,50 C44,42 40,34 36,24" fill="none" stroke="${c1}" stroke-width="5" stroke-linecap="round"/>`;
+      s += `<path d="M64,36 C70,40 78,42 86,40" fill="none" stroke="${c1}" stroke-width="4" stroke-linecap="round"/>`;
+      s += `<path d="M28,74 C42,62 52,52 62,40" fill="none" stroke="${c2}" stroke-width="2.5" opacity="0.6" stroke-linecap="round"/>`;
+      s += `<path d="M56,40 C60,32 66,26 72,22" fill="none" stroke="${c2}" stroke-width="1.8" opacity="0.6" stroke-linecap="round"/>`;
+    } else if (shape === "root") {
+      s += `<path d="M50,88 C48,66 52,50 46,34 C42,24 36,18 28,14" fill="none" stroke="${c1}" stroke-width="7" stroke-linecap="round"/>`;
+      s += `<path d="M48,70 C38,60 28,54 18,52" fill="none" stroke="${c1}" stroke-width="5" stroke-linecap="round"/>`;
+      s += `<path d="M50,62 C62,54 72,46 84,42" fill="none" stroke="${c1}" stroke-width="5" stroke-linecap="round"/>`;
+      s += `<path d="M46,44 C54,34 64,28 74,20" fill="none" stroke="${c1}" stroke-width="4" stroke-linecap="round"/>`;
+      s += `<path d="M46,34 C42,26 34,22 26,22" fill="none" stroke="${c1}" stroke-width="3.5" stroke-linecap="round"/>`;
+      s += `<path d="M50,80 C40,74 30,72 22,74" fill="none" stroke="${c2}" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>`;
+      s += `<path d="M50,74 C62,68 72,66 82,68" fill="none" stroke="${c2}" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>`;
+    } else if (shape === "tube") {
+      s += `<rect x="24" y="10" width="52" height="80" rx="10" fill="${c1}"/>`;
+      s += `<rect x="24" y="10" width="18" height="80" rx="10" fill="${c2}" opacity="0.45"/>`;
+      s += `<rect x="66" y="10" width="10" height="80" fill="${c3}" opacity="0.35"/>`;
+      for (let i = 0; i < 5; i++) s += `<ellipse cx="${41 + (i % 2) * 16}" cy="${22 + i * 14}" rx="5" ry="6.5" fill="${c3}" opacity="0.75"/>`;
+      s += `<rect x="24" y="30" width="52" height="3" fill="${c3}" opacity="0.4"/><rect x="24" y="68" width="52" height="3" fill="${c3}" opacity="0.4"/>`;
+    } else {
+      s += `<ellipse cx="50" cy="55" rx="36" ry="30" fill="${c1}"/>`;
+    }
+    return s;
+  }
+  function hardSvg(item) {
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${hardSvgInner(item)}</svg>`;
+  }
+
+  // ---------- 수초 SVG 실루엣 (plant-sprites PNG 없을 때 자동 폴백) ----------
+  const PLANT_GREENS = [
+    ["#2f7d4a", "#4aa465", "#1e5a34"], ["#3a8a3a", "#63b05a", "#245c26"],
+    ["#2c6e63", "#4f9e8e", "#1b4a42"], ["#6f8f2f", "#9ab853", "#4a6020"],
+    ["#8a5a2a", "#b98048", "#5c3a1a"]
+  ];
+  function plantSvgInner(pl) {
+    const seed = layoutHash(pl.id || "p");
+    const rnd = layoutRng(seed);
+    const pal = PLANT_GREENS[seed % PLANT_GREENS.length];
+    const c1 = pal[0], c2 = pal[1], c3 = pal[2];
+    const zone = pl.zone || "mid";
+    let s = "";
+    if (zone === "fore") {
+      for (let i = 0; i < 16; i++) {
+        const x = 8 + i * 5.6 + rnd() * 2, h = 16 + rnd() * 20;
+        const col = i % 3 === 0 ? c2 : (i % 3 === 1 ? c1 : c3);
+        s += `<path d="M${x.toFixed(1)},94 C${(x + (i - 8) * 0.4).toFixed(1)},${(94 - h * 0.6).toFixed(1)} ${(x + (i - 8) * 0.8).toFixed(1)},${(94 - h).toFixed(1)} ${(x + (i - 8) * 1.1).toFixed(1)},${(94 - h).toFixed(1)}" fill="none" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+      }
+      s += `<ellipse cx="50" cy="95" rx="42" ry="5" fill="${c3}" opacity="0.5"/>`;
+    } else if (zone === "mid") {
+      const n = 8;
+      for (let i = 0; i < n; i++) {
+        const a = -70 + i * (140 / (n - 1)), rad = a * Math.PI / 180, len = 42 + rnd() * 22;
+        const bx = 50, by = 90, tx = bx + Math.sin(rad) * len, ty = by - Math.cos(rad) * len;
+        const col = i % 2 ? c1 : c2;
+        s += `<path d="M${bx},${by} Q${(bx + Math.sin(rad) * len * 0.55 - Math.sin(rad) * 8).toFixed(1)},${(by - Math.cos(rad) * len * 0.6).toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} Q${(bx + Math.sin(rad) * len * 0.55 + Math.sin(rad) * 8).toFixed(1)},${(by - Math.cos(rad) * len * 0.55).toFixed(1)} ${bx},${by} Z" fill="${col}" opacity="${0.78 + (i % 2) * 0.15}"/>`;
+      }
+      s += `<ellipse cx="50" cy="91" rx="22" ry="7" fill="${c3}"/>`;
+    } else if (zone === "back") {
+      for (let k = 0; k < 5; k++) {
+        const x0 = 20 + k * 15 + rnd() * 4, top = 8 + rnd() * 16, col = k % 2 ? c1 : c3;
+        s += `<path d="M${x0.toFixed(1)},96 C${(x0 - 3).toFixed(1)},70 ${(x0 + 4).toFixed(1)},40 ${(x0 + rnd() * 4 - 2).toFixed(1)},${top.toFixed(1)}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;
+        for (let j = 0; j < 6; j++) {
+          const ly = 90 - j * 13 - rnd() * 4, side = j % 2 ? 1 : -1, lx = x0 + side * (4 + rnd() * 3);
+          s += `<ellipse cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" rx="4.2" ry="2.4" fill="${j % 3 === 0 ? c2 : c1}" transform="rotate(${(side * 28).toFixed(0)} ${lx.toFixed(1)} ${ly.toFixed(1)})"/>`;
+        }
+      }
+    } else if (zone === "epiphyte") {
+      for (let i = 0; i < 9; i++) {
+        const a = -80 + i * 20, rad = a * Math.PI / 180, len = 26 + rnd() * 16;
+        const tx = 50 + Math.sin(rad) * len, ty = 82 - Math.cos(rad) * len;
+        s += `<ellipse cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="6.5" ry="${(len * 0.42).toFixed(1)}" fill="${i % 2 ? c1 : c2}" transform="rotate(${a.toFixed(0)} ${tx.toFixed(1)} ${ty.toFixed(1)})" opacity="0.92"/>`;
+      }
+      s += `<ellipse cx="50" cy="88" rx="26" ry="9" fill="#5b6a72"/>`;
+    } else if (zone === "moss") {
+      for (let i = 0; i < 26; i++) {
+        const x = 14 + rnd() * 72, y = 84 - rnd() * 36 * Math.sin(((x - 14) / 72) * Math.PI);
+        s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3 + rnd() * 4.2).toFixed(1)}" fill="${i % 3 === 0 ? c2 : (i % 3 === 1 ? c1 : c3)}" opacity="${(0.75 + rnd() * 0.2).toFixed(2)}"/>`;
+      }
+    } else if (zone === "float") {
+      for (let i = 0; i < 5; i++) {
+        const x = 14 + i * 18 + rnd() * 6, y = 12 + rnd() * 10;
+        s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="4.5" fill="${i % 2 ? c2 : c1}"/>`;
+        s += `<path d="M${x.toFixed(1)},${(y + 4).toFixed(1)} C${(x - 2).toFixed(1)},${(y + 26).toFixed(1)} ${(x + 3).toFixed(1)},${(y + 44).toFixed(1)} ${(x - 1).toFixed(1)},${(y + 62).toFixed(1)}" fill="none" stroke="${c3}" stroke-width="1.6" opacity="0.75" stroke-linecap="round"/>`;
+      }
+    } else {
+      s += `<ellipse cx="50" cy="55" rx="26" ry="34" fill="${c1}"/>`;
+    }
+    return s;
+  }
+  function plantSvg(pl) {
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${plantSvgInner(pl)}</svg>`;
+  }
+  function plantItemInner(pl) {
+    // images/plant-sprites/{id}.png 가 있으면 그 PNG를 먼저 쓰고, 없으면 SVG 실루엣으로 자동 폴백
+    const src = "images/plant-sprites/" + encodeURIComponent(pl.id) + ".png";
+    return `<img class="plant-sprite-img" src="${src}" alt="" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="plant-svg-fallback" style="display:none">${plantSvg(pl)}</span>`;
+  }
+
+  // ---------- 레이아웃 상태·저장 ----------
+  function layoutDefaultState() {
+    return { tank: "jar2", bg: "sky", substrateId: null, terrain: { l: 8, m: 8, r: 8 }, items: [], fish: false };
+  }
+  let layoutState = layoutDefaultState();
+  let layoutSlots = [];
+  let layoutSelUid = null;
+  let layoutPalTab = "rock";
+  let layoutPalQuery = "";
+  let layoutPlantSub = "all";
+  let layoutUidSeq = 1;
+  let layoutDrag = null;
+
+  function layoutNewUid() { layoutUidSeq += 1; return "li" + layoutUidSeq; }
+  function layoutSanitizeItem(it) {
+    if (!it || !it.kind || !it.id) return null;
+    if (it.kind === "plant") { if (!layoutPlantById(it.id)) return null; }
+    else if (it.kind === "rock" || it.kind === "wood" || it.kind === "substrate") {
+      const h = HARD_BY_ID[it.id];
+      if (!h || h.kind !== it.kind) return null;
+    } else return null;
+    const ly = Number(it.layer);
+    return {
+      uid: layoutNewUid(), kind: it.kind, id: it.id,
+      x: layoutClamp(Number(it.x) || 50, 3, 97), y: layoutClamp(Number(it.y) || 70, 3, 97),
+      scale: layoutClamp(Number(it.scale) || 1, 0.4, 2.2), rot: Number(it.rot) || 0,
+      flip: !!it.flip, layer: ly === 0 || ly === 1 || ly === 2 ? ly : 1
+    };
+  }
+  function layoutStateFromCur(cur) {
+    const st = layoutDefaultState();
+    if (!cur || typeof cur !== "object") return st;
+    if (LAYOUT_TANKS.some((t) => t.id === cur.tank)) st.tank = cur.tank;
+    if (LAYOUT_BGS.some((b) => b.id === cur.bg)) st.bg = cur.bg;
+    if (cur.substrateId && HARD_BY_ID[cur.substrateId] && HARD_BY_ID[cur.substrateId].kind === "substrate") st.substrateId = cur.substrateId;
+    if (cur.terrain && typeof cur.terrain === "object") {
+      st.terrain = {
+        l: layoutClamp(Number(cur.terrain.l) || 0, 0, 28),
+        m: layoutClamp(Number(cur.terrain.m) || 0, 0, 28),
+        r: layoutClamp(Number(cur.terrain.r) || 0, 0, 28)
+      };
+    }
+    if (Array.isArray(cur.items)) cur.items.forEach((it) => { const c = layoutSanitizeItem(it); if (c && st.items.length < 60) st.items.push(c); });
+    st.fish = !!cur.fish;
+    return st;
+  }
+  function layoutSnapshot(state) { return JSON.parse(JSON.stringify(state)); }
+  function layoutSave() {
+    try { writeStorage(LAYOUT_KEY, JSON.stringify({ current: layoutState, slots: layoutSlots })); } catch (e) {}
+  }
+  function layoutLoad() {
+    layoutSlots = [];
+    layoutState = layoutDefaultState();
+    try {
+      const raw = readStorage(LAYOUT_KEY);
+      if (!raw) return;
+      const obj = JSON.parse(raw);
+      if (obj && obj.current) layoutState = layoutStateFromCur(obj.current);
+      if (obj && Array.isArray(obj.slots)) {
+        obj.slots.slice(0, LAYOUT_MAX_SLOTS).forEach((sl) => {
+          if (!sl || !sl.data) return;
+          layoutSlots.push({ name: String(sl.name || "레이아웃").slice(0, 24), at: String(sl.at || ""), data: sl.data });
+        });
+      }
+    } catch (e) {}
+  }
+
+  // ---------- 수질 영향 자동 계산 ----------
+  function layoutImpactCalc() {
+    const st = layoutState;
+    const acid = [], alk = [];
+    const addEffect = (name, eff) => {
+      const c = hardWaterClass(eff);
+      if (c === "acid") acid.push(name); else if (c === "alk") alk.push(name);
+    };
+    if (st.substrateId && HARD_BY_ID[st.substrateId]) addEffect(HARD_BY_ID[st.substrateId].name, HARD_BY_ID[st.substrateId].waterEffect);
+    let tannin = false;
+    const co2Must = [], co2Rec = [];
+    st.items.forEach((it) => {
+      if (it.kind === "rock" || it.kind === "wood") {
+        const h = HARD_BY_ID[it.id];
+        if (!h) return;
+        addEffect(h.name, h.waterEffect);
+        if (it.kind === "wood" && h.tannin && h.tannin !== "약") tannin = true;
+      } else if (it.kind === "plant") {
+        const pl = layoutPlantById(it.id);
+        if (!pl) return;
+        if (pl.co2 === "필수") { if (co2Must.indexOf(pl.name) === -1) co2Must.push(pl.name); }
+        else if (pl.co2 === "권장") { if (co2Rec.indexOf(pl.name) === -1) co2Rec.push(pl.name); }
+      }
+    });
+    const uniq = (a) => a.filter((x, i) => a.indexOf(x) === i);
+    const A = uniq(acid), K = uniq(alk);
+    let level = "neu";
+    if (K.length && A.length) level = "mix"; else if (K.length) level = "alk"; else if (A.length) level = "acid";
+    const tank = LAYOUT_TANKS.find((t) => t.id === st.tank) || LAYOUT_TANKS[3];
+    const volL = Math.round(tank.w * tank.d * tank.h / 1000 * 0.9 * 10) / 10;
+    const ch30 = Math.round(volL * 0.3 * 10) / 10;
+    return { level, acid: A, alk: K, tannin, co2Must, co2Rec, tank, volume: volL, change30: ch30, itemCount: st.items.length };
+  }
+
+  // ---------- 추가·편집 ----------
+  function layoutAddItem(kind, id, opts) {
+    const o = opts || {};
+    if (kind === "substrate") { layoutSetSubstrate(id); return null; }
+    let baseY = 76, baseX = 50, layer = 1, scale = 1;
+    if (kind === "plant") {
+      const pl = layoutPlantById(id);
+      if (!pl) return null;
+      if (pl.zone === "fore") { baseY = 84; scale = 0.9; layer = 0; }
+      else if (pl.zone === "mid") { baseY = 78; scale = 1.0; }
+      else if (pl.zone === "back") { baseY = 62; scale = 1.1; layer = 2; }
+      else if (pl.zone === "epiphyte") { baseY = 66; scale = 0.7; }
+      else if (pl.zone === "moss") { baseY = 72; scale = 0.7; }
+      else if (pl.zone === "float") { baseY = 16; scale = 1.0; layer = 2; }
+    } else if (kind === "rock") { baseY = 80; scale = 1.0; }
+    else if (kind === "wood") { baseY = 72; scale = 1.0; }
+    else return null;
+    const n = layoutState.items.length;
+    const it = {
+      uid: layoutNewUid(), kind, id,
+      x: o.x != null ? o.x : layoutClamp(baseX + ((n % 5) - 2) * 7, 15, 85),
+      y: o.y != null ? o.y : baseY,
+      scale: o.scale != null ? o.scale : scale,
+      rot: o.rot != null ? o.rot : 0, flip: !!o.flip,
+      layer: o.layer != null ? o.layer : layer
+    };
+    layoutState.items.push(it);
+    layoutSelUid = it.uid;
+    layoutSave();
+    layoutRenderAll();
+    return it;
+  }
+  function layoutSetSubstrate(id) {
+    layoutState.substrateId = (id && HARD_BY_ID[id] && HARD_BY_ID[id].kind === "substrate") ? id : null;
+    layoutSave();
+    layoutRenderAll();
+  }
+  function layoutApplyTemplate(id) {
+    const tpl = LAYOUT_TEMPLATES.find((x) => x.id === id);
+    if (!tpl) return;
+    const st = layoutDefaultState();
+    st.tank = tpl.tank; st.bg = tpl.bg; st.substrateId = tpl.substrateId;
+    st.terrain = { l: tpl.terrain.l, m: tpl.terrain.m, r: tpl.terrain.r };
+    tpl.items.forEach((x) => { const c = layoutSanitizeItem(x); if (c) st.items.push(c); });
+    layoutState = st;
+    layoutSelUid = null;
+    layoutSave();
+    layoutRenderAll();
+    showToast(layoutTxt().tplLoaded(lang === "en" ? tpl.en : tpl.ko));
+  }
+  function layoutEditAction(act) {
+    const it = layoutState.items.find((x) => x.uid === layoutSelUid);
+    if (!it) return;
+    if (act === "sizeDown") it.scale = Math.round(layoutClamp(it.scale - 0.1, 0.4, 2.2) * 10) / 10;
+    else if (act === "sizeUp") it.scale = Math.round(layoutClamp(it.scale + 0.1, 0.4, 2.2) * 10) / 10;
+    else if (act === "flip") it.flip = !it.flip;
+    else if (act === "rotate") it.rot = (it.rot + 15) % 360;
+    else if (act === "layer") it.layer = (it.layer + 1) % 3;
+    else if (act === "delete") {
+      layoutState.items = layoutState.items.filter((x) => x.uid !== layoutSelUid);
+      layoutSelUid = null;
+    }
+    layoutSave();
+    layoutRenderAll();
+  }
+
+  // ---------- 렌더 ----------
+  function layoutRenderStage() {
+    const st = layoutState;
+    const tank = LAYOUT_TANKS.find((t) => t.id === st.tank) || LAYOUT_TANKS[3];
+    const stage = document.getElementById("layoutStage");
+    if (stage && stage.style) stage.style.aspectRatio = tank.w + " / " + tank.h;
+    const bg = document.getElementById("layoutBg");
+    if (bg) bg.className = "layout-bg bg-" + st.bg;
+    const terrain = document.getElementById("layoutTerrain");
+    if (terrain) {
+      const sub = st.substrateId ? HARD_BY_ID[st.substrateId] : null;
+      if (!sub) terrain.innerHTML = "";
+      else {
+        const sp = sub.svgPreset || { c1: "#6b5c48", c2: "#9a866a", c3: "#3e3224", pattern: "sand", seed: 1 };
+        const hl = st.terrain.l, hm = st.terrain.m, hr = st.terrain.r;
+        const yL = 100 - hl, yM = 100 - hm, yR = 100 - hr;
+        const d = `M0,100 L0,${yL.toFixed(1)} Q25,${(100 - hl * 0.72 - hm * 0.28).toFixed(1)} 50,${yM.toFixed(1)} Q75,${(100 - hm * 0.72 - hr * 0.28).toFixed(1)} 100,${yR.toFixed(1)} L100,100 Z`;
+        const rnd = layoutRng(sp.seed || 1);
+        const pat = sp.pattern || "sand";
+        const dotN = pat === "soil" ? 26 : pat === "pebble" ? 16 : pat === "none" ? 0 : 30;
+        let dots = "";
+        for (let i = 0; i < dotN; i++) {
+          const dx = rnd() * 100;
+          const topY = dx <= 50 ? yL + (yM - yL) * (dx / 50) : yM + (yR - yM) * ((dx - 50) / 50);
+          const dy = Math.min(99.5, topY + 1 + rnd() * Math.max(1, 100 - topY - 2));
+          const r = pat === "pebble" ? 1.2 + rnd() * 1.6 : pat === "soil" ? 0.7 + rnd() * 0.8 : 0.4 + rnd() * 0.6;
+          dots += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${r.toFixed(2)}" fill="${i % 2 ? sp.c2 : sp.c3}" opacity="${(0.35 + rnd() * 0.35).toFixed(2)}"/>`;
+        }
+        terrain.setAttribute("viewBox", "0 0 100 100");
+        terrain.setAttribute("preserveAspectRatio", "none");
+        terrain.innerHTML = `<defs><linearGradient id="layoutSubGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sp.c2}"/><stop offset="0.35" stop-color="${sp.c1}"/><stop offset="1" stop-color="${sp.c3}"/></linearGradient></defs><path d="${d}" fill="url(#layoutSubGrad)"/>${dots}`;
+      }
+    }
+    const box = document.getElementById("layoutItems");
+    if (box) {
+      const sorted = st.items.map((it, idx) => ({ it, idx })).sort((a, b) => (b.it.layer - a.it.layer) || (a.idx - b.idx));
+      box.innerHTML = sorted.map(({ it, idx }) => {
+        const z = (3 - it.layer) * 100 + (idx % 100);
+        const widthPct = (it.kind === "rock" ? 22 : it.kind === "wood" ? 30 : 17) * it.scale;
+        let inner = "";
+        if (it.kind === "plant") { const pl = layoutPlantById(it.id); inner = pl ? plantItemInner(pl) : ""; }
+        else { const h = HARD_BY_ID[it.id]; inner = h ? hardSvg(h) : ""; }
+        const sel = it.uid === layoutSelUid ? " selected" : "";
+        return `<div class="layout-item k-${it.kind}${sel}" data-layout-uid="${it.uid}" data-lkind="${it.kind}" data-lid="${guideEsc(it.id)}" style="left:${it.x.toFixed(1)}%;top:${it.y.toFixed(1)}%;width:${widthPct.toFixed(1)}%;z-index:${z};transform:translate(-50%,-50%) rotate(${it.rot}deg) scaleX(${it.flip ? -1 : 1})">${inner}</div>`;
+      }).join("");
+    }
+    const empty = document.getElementById("layoutEmpty");
+    if (empty) empty.hidden = st.items.length > 0 || !!st.substrateId;
+    const setR = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(Math.round(v)); };
+    setR("layoutHL", st.terrain.l); setR("layoutHM", st.terrain.m); setR("layoutHR", st.terrain.r);
+    const subName = document.getElementById("layoutSubstrateName");
+    if (subName) subName.textContent = st.substrateId && HARD_BY_ID[st.substrateId] ? HARD_BY_ID[st.substrateId].name : layoutTxt().subNone;
+    layoutRenderFish();
+  }
+  function layoutRenderFish() {
+    const layer = document.getElementById("layoutFishLayer");
+    if (!layer) return;
+    const on = !!layoutState.fish;
+    layer.hidden = !on;
+    if (!on) { layer.innerHTML = ""; return; }
+    const ids = (typeof myTank !== "undefined" && Array.isArray(myTank)) ? myTank : [];
+    const T = layoutTxt();
+    const html = ids.map((id, i) => {
+      const sp = guideFind("species", id);
+      if (!sp) return "";
+      const top = 18 + ((i * 37) % 60);
+      const dur = 11 + ((i * 5) % 9);
+      const delay = -((i * 3.3) % 12);
+      const w = 10 + ((i * 3) % 5);
+      return `<span class="layout-fish" data-lfish="${guideEsc(id)}" style="top:${top}%;width:${w}%;animation-duration:${dur}s;animation-delay:${delay}s"><img src="images/tank-sprites/${guideEsc(id)}.png" alt="" draggable="false"></span>`;
+    }).join("");
+    layer.innerHTML = html || `<span class="layout-fish-empty">${guideEsc(T.fishEmpty)}</span>`;
+  }
+  function layoutRenderEditBar() {
+    const bar = document.getElementById("layoutEditBar");
+    if (!bar) return;
+    const it = layoutState.items.find((x) => x.uid === layoutSelUid);
+    if (!it) { bar.hidden = true; return; }
+    bar.hidden = false;
+    const T = layoutTxt();
+    const item = it.kind === "plant" ? layoutPlantById(it.id) : HARD_BY_ID[it.id];
+    const nm = document.getElementById("layoutSelName"); if (nm) nm.textContent = item ? item.name : "";
+    const sv = document.getElementById("layoutSizeVal"); if (sv) sv.textContent = Math.round(it.scale * 100) + "%";
+    const rv = document.getElementById("layoutRotVal"); if (rv) rv.textContent = it.rot + "°";
+    const lv = document.getElementById("layoutLayerVal"); if (lv) lv.textContent = T.layers[it.layer] || "";
+    const fb = document.getElementById("btnLayoutFlip"); if (fb) fb.setAttribute("aria-pressed", it.flip ? "true" : "false");
+  }
+  function layoutRenderImpact() {
+    const box = document.getElementById("layoutImpact");
+    if (!box) return;
+    const T = layoutTxt();
+    const r = layoutImpactCalc();
+    box.setAttribute("data-impact-level", r.level);
+    const lvlText = r.level === "alk" ? T.impactAlk(r.alk.join("·")) : r.level === "acid" ? T.impactAcid(r.acid.join("·")) : r.level === "mix" ? T.impactMix : T.impactNeu;
+    let html = `<div class="layout-impact-line" id="layoutImpactMain">${guideEsc(lvlText)}</div>`;
+    if (r.tannin) html += `<div class="layout-impact-line impact-tannin" id="layoutImpactTannin">${guideEsc(T.impactTannin)}</div>`;
+    if (r.co2Must.length) html += `<div class="layout-impact-line impact-co2" id="layoutImpactCo2">${guideEsc(T.impactCo2Must(r.co2Must.join("·")))}</div>`;
+    else if (r.co2Rec.length) html += `<div class="layout-impact-line impact-co2" id="layoutImpactCo2">${guideEsc(T.impactCo2Rec)}</div>`;
+    html += `<div class="layout-impact-line impact-vol" id="layoutImpactVol">${guideEsc(T.impactVol(lang === "en" ? r.tank.en : r.tank.ko, r.volume, r.change30))}</div>`;
+    html += `<button type="button" class="layout-impact-calc" id="btnLayoutToCalc">${guideEsc(T.toCalc)}</button>`;
+    box.innerHTML = html;
+  }
+  function layoutRenderControls() {
+    const T = layoutTxt();
+    const tankBox = document.getElementById("layoutTankPresets");
+    if (tankBox) tankBox.innerHTML = LAYOUT_TANKS.map((tk) => `<button type="button" class="layout-chip${layoutState.tank === tk.id ? " active" : ""}" data-ltank="${tk.id}">${guideEsc(lang === "en" ? tk.en : tk.ko)}</button>`).join("");
+    const bgBox = document.getElementById("layoutBgChips");
+    if (bgBox) bgBox.innerHTML = LAYOUT_BGS.map((b) => `<button type="button" class="layout-chip${layoutState.bg === b.id ? " active" : ""}" data-lbg="${b.id}">${guideEsc(lang === "en" ? b.en : b.ko)}</button>`).join("");
+    const subBox = document.getElementById("layoutSubstrateChips");
+    if (subBox) subBox.innerHTML = `<button type="button" class="layout-chip${!layoutState.substrateId ? " active" : ""}" data-lsub="">${guideEsc(T.subNone)}</button>` + HARD.substrates.map((s) => `<button type="button" class="layout-chip${layoutState.substrateId === s.id ? " active" : ""}" data-lsub="${guideEsc(s.id)}">${guideEsc(s.name)}</button>`).join("");
+    const tBox = document.getElementById("layoutTerrainPresets");
+    if (tBox) tBox.innerHTML = LAYOUT_TERRAIN_PRESETS.map((p) => {
+      const on = p.v[0] === layoutState.terrain.l && p.v[1] === layoutState.terrain.m && p.v[2] === layoutState.terrain.r;
+      return `<button type="button" class="layout-chip${on ? " active" : ""}" data-lterrain="${p.id}">${guideEsc(lang === "en" ? p.en : p.ko)}</button>`;
+    }).join("");
+    const tplBox = document.getElementById("layoutTemplates");
+    if (tplBox) tplBox.innerHTML = LAYOUT_TEMPLATES.map((x) => `<button type="button" class="layout-chip" data-ltpl="${x.id}">${guideEsc(lang === "en" ? x.en : x.ko)}</button>`).join("");
+    const slotsBox = document.getElementById("layoutSlots");
+    if (slotsBox) {
+      slotsBox.innerHTML = layoutSlots.length
+        ? layoutSlots.map((sl, i) => `<div class="layout-slot" data-slot-idx="${i}"><span class="layout-slot-name">${guideEsc(sl.name)} <span class="layout-slot-date">${guideEsc(String(sl.at || "").slice(0, 10))}</span></span><button type="button" data-slot-load="${i}">${guideEsc(T.load)}</button><button type="button" class="danger" data-slot-del="${i}">${guideEsc(T.del)}</button></div>`).join("")
+        : `<div class="layout-slot-empty">${guideEsc(T.slotEmpty)}</div>`;
+    }
+    const fishBtn = document.getElementById("btnLayoutFish");
+    if (fishBtn) {
+      fishBtn.setAttribute("aria-pressed", layoutState.fish ? "true" : "false");
+      fishBtn.textContent = layoutState.fish ? T.fishOn : T.fishOff;
+    }
+  }
+  function layoutRenderPalette() {
+    const box = document.getElementById("layoutPalette");
+    if (!box) return;
+    const T = layoutTxt();
+    document.querySelectorAll("#layoutPaletteTabs .layout-tab").forEach((b) => b.classList.toggle("active", b.dataset.lpal === layoutPalTab));
+    const subBox = document.getElementById("layoutPlantSubChips");
+    if (subBox) {
+      subBox.hidden = layoutPalTab !== "plant";
+      subBox.innerHTML = LAYOUT_PLANT_SUBS.map((k) => `<button type="button" class="layout-chip${layoutPlantSub === k ? " active" : ""}" data-lpal-psub="${k}">${guideEsc(plantSubLabel(k, t()))}</button>`).join("");
+    }
+    const q = layoutPalQuery.trim().toLowerCase();
+    let html = "";
+    if (layoutPalTab === "plant") {
+      const list = PLANTS.filter((p) => {
+        if (layoutPlantSub === "native" && !p.domestic) return false;
+        if (layoutPlantSub === "noco2" && p.co2 !== "없어도 됨") return false;
+        if (["fore", "mid", "back", "epiphyte", "moss", "float"].indexOf(layoutPlantSub) !== -1 && p.zone !== layoutPlantSub) return false;
+        if (!q) return true;
+        return guideText([p.name, p.en, p.sci, p.aka, p.tags]).toLowerCase().indexOf(q) !== -1;
+      });
+      html = list.length
+        ? list.map((p) => `<button type="button" class="layout-pal-item" data-lpal-add="plant:${guideEsc(p.id)}" title="${guideEsc(p.name)}"><span class="layout-pal-svg">${plantSvg(p)}</span><span class="layout-pal-name">${guideEsc(p.name)}</span></button>`).join("")
+        : `<div class="layout-pal-empty">${guideEsc(T.palEmpty)}</div>`;
+    } else {
+      const list = (layoutPalTab === "rock" ? HARD.rocks : HARD.woods).filter((h) => !q || guideText([h.name, h.en, h.aka, h.tags, h.waterEffect]).toLowerCase().indexOf(q) !== -1);
+      html = list.length
+        ? list.map((h) => `<button type="button" class="layout-pal-item" data-lpal-add="${layoutPalTab}:${guideEsc(h.id)}" title="${guideEsc(h.name)}"><img src="${guideEsc(h.image)}" alt="" loading="lazy" decoding="async"><span class="layout-pal-name">${guideEsc(h.name)}</span></button>`).join("")
+        : `<div class="layout-pal-empty">${guideEsc(T.palEmpty)}</div>`;
+    }
+    box.innerHTML = html;
+  }
+  function layoutRenderAll() {
+    layoutRenderControls();
+    layoutRenderPalette();
+    layoutRenderStage();
+    layoutRenderEditBar();
+    layoutRenderImpact();
+  }
+
+  // ---------- 저장 슬롯 ----------
+  function layoutSaveSlot() {
+    const T = layoutTxt();
+    if (layoutSlots.length >= LAYOUT_MAX_SLOTS) { showToast(T.slotsFull); return; }
+    const nameEl = document.getElementById("layoutSlotName");
+    const nm = ((nameEl && nameEl.value) ? nameEl.value.trim() : "") || T.defaultSlotName(layoutSlots.length + 1);
+    layoutSlots.push({ name: nm.slice(0, 24), at: new Date().toISOString(), data: layoutSnapshot(layoutState) });
+    if (nameEl) nameEl.value = "";
+    layoutSave();
+    layoutRenderControls();
+    showToast(T.slotSaved(nm.slice(0, 24)));
+  }
+  function layoutLoadSlot(i) {
+    const sl = layoutSlots[i];
+    if (!sl || !sl.data) return;
+    layoutState = layoutStateFromCur(sl.data);
+    layoutSelUid = null;
+    layoutSave();
+    layoutRenderAll();
+    showToast(layoutTxt().slotLoaded(sl.name));
+  }
+  function layoutDeleteSlot(i) {
+    if (i < 0 || i >= layoutSlots.length) return;
+    layoutSlots.splice(i, 1);
+    layoutSave();
+    layoutRenderControls();
+  }
+
+  // ---------- PNG 내보내기 ----------
+  function layoutBuildSvg() {
+    const st = layoutState;
+    const tank = LAYOUT_TANKS.find((t) => t.id === st.tank) || LAYOUT_TANKS[3];
+    const W = 1000, H = Math.round(1000 * tank.h / tank.w);
+    const bgDefs = { sky: ["#dff3fb", "#a9d9ec", "#7cc0dd"], black: ["#182024", "#0b1013", "#070a0c"], deepblue: ["#0d3f66", "#062a47", "#03192c"], gradient: ["#7fd3c8", "#2f8fb0", "#123d63"] }[st.bg] || ["#dff3fb", "#a9d9ec", "#7cc0dd"];
+    let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+    s += `<defs><linearGradient id="lbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bgDefs[0]}"/><stop offset="0.55" stop-color="${bgDefs[1]}"/><stop offset="1" stop-color="${bgDefs[2]}"/></linearGradient></defs>`;
+    s += `<rect width="${W}" height="${H}" fill="url(#lbg)"/>`;
+    const sub = st.substrateId ? HARD_BY_ID[st.substrateId] : null;
+    if (sub) {
+      const sp = sub.svgPreset || { c1: "#6b5c48", c2: "#9a866a", c3: "#3e3224", seed: 1 };
+      const hl = st.terrain.l, hm = st.terrain.m, hr = st.terrain.r;
+      const yL = H * (100 - hl) / 100, yM = H * (100 - hm) / 100, yR = H * (100 - hr) / 100;
+      const d = `M0,${H} L0,${yL.toFixed(1)} Q${(W * 0.25).toFixed(1)},${(H * (100 - hl * 0.72 - hm * 0.28) / 100).toFixed(1)} ${W / 2},${yM.toFixed(1)} Q${(W * 0.75).toFixed(1)},${(H * (100 - hm * 0.72 - hr * 0.28) / 100).toFixed(1)} ${W},${yR.toFixed(1)} L${W},${H} Z`;
+      s += `<defs><linearGradient id="lsub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sp.c2}"/><stop offset="0.35" stop-color="${sp.c1}"/><stop offset="1" stop-color="${sp.c3}"/></linearGradient></defs>`;
+      s += `<path d="${d}" fill="url(#lsub)"/>`;
+    }
+    const sorted = st.items.map((it, idx) => ({ it, idx })).sort((a, b) => (b.it.layer - a.it.layer) || (a.idx - b.idx));
+    sorted.forEach(({ it }) => {
+      const cx = it.x / 100 * W, cy = it.y / 100 * H;
+      const baseW = (it.kind === "rock" ? 22 : it.kind === "wood" ? 30 : 17) * it.scale / 100 * W;
+      const sc = baseW / 100;
+      let inner = "";
+      if (it.kind === "plant") { const pl = layoutPlantById(it.id); inner = pl ? plantSvgInner(pl) : ""; }
+      else { const h = HARD_BY_ID[it.id]; inner = h ? hardSvgInner(h) : ""; }
+      s += `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${it.rot || 0}) scale(${(it.flip ? -sc : sc).toFixed(4)},${sc.toFixed(4)}) translate(-50,-50)">${inner}</g>`;
+    });
+    s += `</svg>`;
+    return s;
+  }
+  function layoutExportPng() {
+    try {
+      const svg = layoutBuildSvg();
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          const tank = LAYOUT_TANKS.find((t) => t.id === layoutState.tank) || LAYOUT_TANKS[3];
+          canvas.width = 1200; canvas.height = Math.round(1200 * tank.h / tank.w);
+          const ctx = canvas.getContext ? canvas.getContext("2d") : null;
+          if (!ctx) { showToast(layoutTxt().pngFail); URL.revokeObjectURL(url); return; }
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          if (!canvas.toBlob) { showToast(layoutTxt().pngFail); return; }
+          canvas.toBlob((b) => {
+            if (!b) { showToast(layoutTxt().pngFail); return; }
+            const a = document.createElement("a");
+            const dt = new Date();
+            const stamp = dt.getFullYear() + String(dt.getMonth() + 1).padStart(2, "0") + String(dt.getDate()).padStart(2, "0");
+            a.href = URL.createObjectURL(b);
+            a.download = "kiabokka-layout-" + stamp + ".png";
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+            showToast(layoutTxt().pngSaved);
+          }, "image/png");
+        } catch (err) { showToast(layoutTxt().pngFail); }
+      };
+      img.onerror = () => { showToast(layoutTxt().pngFail); try { URL.revokeObjectURL(url); } catch (e) {} };
+      img.src = url;
+    } catch (err) { showToast(layoutTxt().pngFail); }
+  }
+
+  // ---------- 열기·닫기 ----------
+  function openLayoutSheet() {
+    const bd = document.getElementById("layoutBackdrop");
+    if (!bd) return;
+    if (bd.hidden) {
+      bd.hidden = false;
+      kbPushBack(() => closeLayoutSheet(true));
+    }
+    layoutRenderAll();
+    const sheet = bd.querySelector(".layout-sheet");
+    if (sheet) sheet.scrollTop = 0;
+  }
+  function closeLayoutSheet(fromPop) {
+    const bd = document.getElementById("layoutBackdrop");
+    if (!bd || bd.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    bd.hidden = true;
+    layoutDrag = null;
+  }
+  function openLayoutWithItem(kind, id) {
+    const gd = document.getElementById("guideBackdrop");
+    if (gd && !gd.hidden) closeGuideDetail();
+    openLayoutSheet();
+    const it = layoutAddItem(kind, id);
+    const T = layoutTxt();
+    if (it) {
+      const item = kind === "plant" ? layoutPlantById(id) : HARD_BY_ID[id];
+      showToast(T.placed(item ? item.name : ""));
+    }
+  }
+
+  // ---------- 드래그·터치 이동 ----------
+  function layoutItemPointerDown(e) {
+    const el = e.target && e.target.closest ? e.target.closest(".layout-item") : null;
+    if (!el) return;
+    const uid = el.dataset.layoutUid;
+    const it = layoutState.items.find((x) => x.uid === uid);
+    if (!it) return;
+    layoutSelUid = uid;
+    layoutRenderStage();
+    layoutRenderEditBar();
+    const stage = document.getElementById("layoutStage");
+    const rect = stage ? stage.getBoundingClientRect() : { width: 0, height: 0 };
+    layoutDrag = {
+      uid, startX: Number(e.clientX) || 0, startY: Number(e.clientY) || 0,
+      origX: it.x, origY: it.y, w: rect.width || 300, h: rect.height || 180, moved: false
+    };
+    if (e.cancelable) e.preventDefault();
+  }
+  function layoutPointerMove(e) {
+    if (!layoutDrag) return;
+    const dx = ((Number(e.clientX) - layoutDrag.startX) / layoutDrag.w) * 100;
+    const dy = ((Number(e.clientY) - layoutDrag.startY) / layoutDrag.h) * 100;
+    if (!layoutDrag.moved && Math.abs(dx) + Math.abs(dy) < 0.8) return;
+    layoutDrag.moved = true;
+    const it = layoutState.items.find((x) => x.uid === layoutDrag.uid);
+    if (!it) return;
+    it.x = Math.round(layoutClamp(layoutDrag.origX + dx, 3, 97) * 10) / 10;
+    it.y = Math.round(layoutClamp(layoutDrag.origY + dy, 3, 97) * 10) / 10;
+    const el = document.querySelector('#layoutItems .layout-item[data-layout-uid="' + it.uid + '"]');
+    if (el) { el.style.left = it.x.toFixed(1) + "%"; el.style.top = it.y.toFixed(1) + "%"; }
+  }
+  function layoutPointerUp() {
+    if (!layoutDrag) return;
+    const moved = layoutDrag.moved;
+    layoutDrag = null;
+    if (moved) { layoutSave(); layoutRenderStage(); layoutRenderEditBar(); }
+  }
+
+  // ---------- 이벤트 ----------
+  function layoutBackdropClick(e) {
+    const t = e.target;
+    const closest = (sel) => (t && t.closest ? t.closest(sel) : null);
+    const tankBtn = closest("[data-ltank]");
+    if (tankBtn) { layoutState.tank = tankBtn.dataset.ltank; layoutSave(); layoutRenderAll(); return; }
+    const bgBtn = closest("[data-lbg]");
+    if (bgBtn) { layoutState.bg = bgBtn.dataset.lbg; layoutSave(); layoutRenderAll(); return; }
+    const subBtn = closest("[data-lsub]");
+    if (subBtn) { layoutSetSubstrate(subBtn.dataset.lsub || null); return; }
+    const trBtn = closest("[data-lterrain]");
+    if (trBtn) {
+      const p = LAYOUT_TERRAIN_PRESETS.find((x) => x.id === trBtn.dataset.lterrain);
+      if (p) { layoutState.terrain = { l: p.v[0], m: p.v[1], r: p.v[2] }; layoutSave(); layoutRenderAll(); }
+      return;
+    }
+    const tplBtn = closest("[data-ltpl]");
+    if (tplBtn) { layoutApplyTemplate(tplBtn.dataset.ltpl); return; }
+    const tabBtn = closest("[data-lpal]");
+    if (tabBtn) { layoutPalTab = tabBtn.dataset.lpal; layoutRenderPalette(); return; }
+    const psub = closest("[data-lpal-psub]");
+    if (psub) { layoutPlantSub = psub.dataset.lpalPsub; layoutRenderPalette(); return; }
+    const addBtn = closest("[data-lpal-add]");
+    if (addBtn) {
+      const p = addBtn.dataset.lpalAdd.split(":");
+      layoutAddItem(p[0], p.slice(1).join(":"));
+      return;
+    }
+    const slLoad = closest("[data-slot-load]");
+    if (slLoad) { layoutLoadSlot(Number(slLoad.dataset.slotLoad)); return; }
+    const slDel = closest("[data-slot-del]");
+    if (slDel) { layoutDeleteSlot(Number(slDel.dataset.slotDel)); return; }
+    if (t && t.id === "btnLayoutFish") {
+      layoutState.fish = !layoutState.fish;
+      layoutSave();
+      layoutRenderControls();
+      layoutRenderFish();
+      return;
+    }
+    if (t && t.id === "btnLayoutToCalc") {
+      const tank = LAYOUT_TANKS.find((x) => x.id === layoutState.tank) || LAYOUT_TANKS[3];
+      try {
+        calcState.w = tank.w; calcState.d = tank.d; calcState.h = tank.h;
+        calcSave(); calcSyncInputs(); calcRender(); openCalc();
+      } catch (err) {}
+      return;
+    }
+  }
+  function layoutApplyLang() {
+    const T = layoutTxt();
+    const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
+    txt("layoutTitle", T.title);
+    txt("lblLayoutTank", T.tankLabel);
+    txt("lblLayoutBg", T.bgLabel);
+    txt("lblLayoutSubstrate", T.substrateLabel);
+    txt("lblLayoutTerrain", T.terrainLabel);
+    txt("lblLayoutHl", T.left); txt("lblLayoutHm", T.mid); txt("lblLayoutHr", T.right);
+    txt("lblLayoutPalette", T.paletteLabel);
+    txt("lblLayoutTemplates", T.tplLabel);
+    txt("lblLayoutSave", T.saveLabel);
+    txt("btnLayoutSave", T.save);
+    txt("btnLayoutReset", T.reset);
+    txt("btnLayoutPng", T.png);
+    txt("lblActFlip", T.actFlip);
+    txt("lblActDelete", T.actDelete);
+    const sn = document.getElementById("layoutSlotName"); if (sn) sn.placeholder = T.slotPlaceholder;
+    const ps = document.getElementById("layoutPaletteSearch"); if (ps) ps.placeholder = T.palSearch;
+    const closeB = document.getElementById("btnCloseLayout"); if (closeB) closeB.setAttribute("aria-label", T.close);
+    layoutRenderAll();
+  }
+  function initLayoutModule() {
+    layoutLoad();
+    const ob = document.getElementById("btnOpenLayout");
+    if (ob) ob.addEventListener("click", openLayoutSheet);
+    const cb = document.getElementById("btnCloseLayout");
+    if (cb) cb.addEventListener("click", () => closeLayoutSheet());
+    const bd = document.getElementById("layoutBackdrop");
+    if (bd) {
+      bd.addEventListener("click", (e) => { if (e.target && e.target.id === "layoutBackdrop") { closeLayoutSheet(); return; } layoutBackdropClick(e); });
+      bd.addEventListener("input", (e) => {
+        const t = e.target;
+        if (!t) return;
+        if (t.id === "layoutHL" || t.id === "layoutHM" || t.id === "layoutHR") {
+          const v = layoutClamp(Number(t.value) || 0, 0, 28);
+          if (t.id === "layoutHL") layoutState.terrain.l = v; else if (t.id === "layoutHM") layoutState.terrain.m = v; else layoutState.terrain.r = v;
+          layoutSave(); layoutRenderStage(); layoutRenderControls();
+        } else if (t.id === "layoutPaletteSearch") {
+          layoutPalQuery = t.value || "";
+          layoutRenderPalette();
+        }
+      });
+    }
+    const itemsBox = document.getElementById("layoutItems");
+    if (itemsBox) itemsBox.addEventListener("pointerdown", layoutItemPointerDown);
+    window.addEventListener("pointermove", layoutPointerMove);
+    window.addEventListener("pointerup", layoutPointerUp);
+    window.addEventListener("pointercancel", layoutPointerUp);
+    const bar = document.getElementById("layoutEditBar");
+    if (bar) bar.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-layout-act]") : null;
+      if (!b) return;
+      layoutEditAction(b.dataset.layoutAct);
+    });
+    const png = document.getElementById("btnLayoutPng"); if (png) png.addEventListener("click", layoutExportPng);
+    const rst = document.getElementById("btnLayoutReset");
+    if (rst) rst.addEventListener("click", () => {
+      layoutState = layoutDefaultState(); layoutSelUid = null;
+      layoutSave(); layoutRenderAll(); showToast(layoutTxt().resetDone);
+    });
+    const saveB = document.getElementById("btnLayoutSave"); if (saveB) saveB.addEventListener("click", layoutSaveSlot);
+    window.__kiabokkaLayout = { state: () => layoutState, svg: layoutBuildSvg, impact: layoutImpactCalc };
+    try { layoutApplyLang(); } catch (e) {}
+    layoutRenderAll();
+  }
+
+
   initAlarmModule();
   initTankModule();
   initToolsModule();
+  initLayoutModule();
   startAiFabLabelRotation();
   renderAll();
 })();
