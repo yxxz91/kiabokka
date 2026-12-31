@@ -1188,7 +1188,8 @@ body {
   #panel-calendar, #panel-tanks { padding-bottom: 8px; }
 }
 /* v61: 알림 탭도 PC 플로팅 AI 복어·기록하기 버튼에 맨 아래 '돌봄 항목 관리' 줄이 가리지 않게 같은 여백 */
-#panel-alarms { padding-bottom: 96px; }
+/* v63: PC 복어(그림+이름표 약 118px)가 '돌봄 항목 관리 6개' 끝줄 위로 겹치던 것 → 알림 탭만 96px → 148px 로 살짝 늘림 */
+#panel-alarms { padding-bottom: 148px; }
 @media (max-width: 599px) {
   #panel-alarms { padding-bottom: 8px; }
 }
@@ -2909,6 +2910,35 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   .layout-edit-btn { min-height: 36px; padding: 0 8px; font-size: 12px; }
 }
 
+/* v63: 엄마·아빠용 가족 코드 링크(?family=<code>) UI */
+.family-pill { border-color: rgba(255, 255, 255, 0.55); }
+.family-pill-dot { width: 8px; height: 8px; border-radius: 999px; background: #a7f3d0; }
+.family-pill[data-state="pending"] .family-pill-dot { background: #fde047; }
+.family-pill[data-state="shared"] .family-pill-dot { background: #4ade80; }
+.family-tank-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 10px; }
+.family-tank-add-btn { appearance: none; border: 1px dashed rgba(11, 120, 142, 0.45); background: rgba(255, 255, 255, 0.75); color: #0b5d70; border-radius: 999px; min-height: 34px; padding: 0 14px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.family-tank-add-btn:hover { background: #ffffff; }
+.family-tank-hint { font-size: 12px; color: var(--ink-muted); }
+.family-tank-editor { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; padding: 8px 10px; border-radius: 14px; background: var(--surface-soft); }
+.family-tank-input { flex: 1 1 150px; min-width: 0; min-height: 38px; border: 1px solid rgba(10, 74, 92, 0.16); border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 14px; background: #fff; color: var(--ink); }
+.family-tank-save-btn { appearance: none; border: none; background: #0b788e; color: #fff; border-radius: 12px; min-height: 38px; padding: 0 14px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.family-tank-cancel-btn { appearance: none; border: 1px solid rgba(10, 74, 92, 0.16); background: #fff; color: var(--ink); border-radius: 12px; min-height: 38px; padding: 0 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.family-tank-tools { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.family-tank-mini-btn { appearance: none; border: 1px solid rgba(10, 74, 92, 0.14); background: #fff; color: var(--ink); border-radius: 999px; min-height: 28px; padding: 0 8px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.family-tank-mini-btn.danger { color: #b42318; }
+.family-status-box { background: var(--surface-soft); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; display: grid; gap: 6px; }
+.family-status-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.family-status-label { font-weight: 800; color: var(--ink-muted); min-width: 62px; }
+.family-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: #fff; border-radius: 8px; padding: 2px 8px; letter-spacing: 0.03em; }
+.family-status-text { font-size: 13px; color: var(--ink); flex: 1 1 200px; line-height: 1.45; }
+.family-help { font-size: 12.5px; line-height: 1.55; color: var(--ink-muted); margin: 0 0 10px; }
+.family-link-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.family-link-input { flex: 1 1 auto; min-width: 0; min-height: 38px; border: 1px solid rgba(10, 74, 92, 0.16); border-radius: 12px; padding: 0 10px; font-family: inherit; font-size: 12px; background: #fff; color: var(--ink); }
+@media (max-width: 599px) {
+  .top-actions .family-pill { min-height: 32px; padding: 0 7px; font-size: 11px; gap: 4px; }
+  .family-tank-mini-btn { min-height: 30px; }
+}
+
 </style>
 </head>
 <body>
@@ -2958,6 +2988,10 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         </div>
 
         <div class="top-actions">
+          <button type="button" class="sync-pill family-pill" id="familyBadge" hidden aria-label="가족 공유">
+            <span class="family-pill-dot" id="familyDot" aria-hidden="true"></span>
+            <span id="familyBadgeText">가족 모드</span>
+          </button>
           <button type="button" class="sync-pill" id="btnSyncOpen" aria-label="Cloud Sync">
             <span class="sync-dot" id="syncDot"></span>
             <span id="syncText">연동</span>
@@ -3145,6 +3179,15 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
             <span id="tanksHeading">어항별 · 루미 상태</span>
           </h2>
           <span class="card-note" id="tanksNote">경과일 기준</span>
+        </div>
+        <div class="family-tank-bar" id="familyTankBar" hidden>
+          <button type="button" class="family-tank-add-btn" id="btnFamilyTankAdd">＋ 어항 추가</button>
+          <span class="family-tank-hint" id="familyTankHint">댁에 있는 어항을 추가해 보세요</span>
+        </div>
+        <div class="family-tank-editor" id="familyTankEditor" hidden>
+          <input type="text" class="family-tank-input" id="familyTankNameInput" maxlength="14" placeholder="새 어항 이름 (예: 구피항)" autocomplete="off" aria-label="새 어항 이름">
+          <button type="button" class="family-tank-save-btn" id="btnFamilyTankSave">추가</button>
+          <button type="button" class="family-tank-cancel-btn" id="btnFamilyTankCancel">취소</button>
         </div>
         <div class="tank-grid" id="tankGrid"></div>
       </div>
@@ -3484,6 +3527,29 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     </div>
   </div>
 
+  <!-- v63: 👨‍👩‍👧 가족 공유 안내 시트 -->
+  <div class="sheet-backdrop" id="familyBackdrop" hidden>
+    <div class="sheet family-sheet" role="dialog" aria-modal="true" aria-labelledby="familySheetTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="familySheetTitle">👨‍👩‍👧 가족 공유</h2>
+        <button type="button" class="circle-btn" id="btnCloseFamily" aria-label="닫기">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="family-status-box">
+        <div class="family-status-row"><span class="family-status-label" id="lblFamilyCode">가족 코드</span><code class="family-code" id="familyCodeValue"></code></div>
+        <div class="family-status-row"><span class="family-status-label" id="lblFamilyStatus">공유 상태</span><span class="family-status-text" id="familyStatusText"></span></div>
+      </div>
+      <p class="family-help" id="familyHelpText"></p>
+      <p class="family-help" id="familyAddHomeText"></p>
+      <label class="family-status-label" id="lblFamilyLink" for="familyLinkValue">가족 링크 주소</label>
+      <div class="family-link-row">
+        <input type="text" class="family-link-input" id="familyLinkValue" readonly>
+        <button type="button" class="family-tank-save-btn" id="btnCopyFamilyLink">복사</button>
+      </div>
+    </div>
+  </div>
+
   <!-- v52: 🤝 합사 체크기 시트 -->
   <div class="sheet-backdrop" id="compatBackdrop" hidden>
     <div class="sheet guide-sheet compat-sheet" role="dialog" aria-modal="true" aria-labelledby="compatTitle">
@@ -3794,9 +3860,245 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 (() => {
   "use strict";
 
-  const SEED_RECORDS = Array.isArray(window.SEED_DIARY) ? window.SEED_DIARY : [];
+  // ===================================================================
+  // v63: 엄마·아빠용 가족 코드 링크(?family=<code>) 모드
+  //   - ?family=<code> 가 없으면 v62 와 100% 같게 동작한다 (경호님 개인 모드)
+  //   - 가족 모드: localStorage 키를 kb:fam:<code>:... 로 전부 분리, data.js 씨앗 기록 0건,
+  //               루미 텍스트 제거(lumi.png 마스코트 그림은 유지), 가족 전용 Supabase 표 사용
+  // ===================================================================
+  const FAMILY_LAST_KEY = "__kb_family_last__"; // 가족 코드 기억(비-네임스페이스, 홈 화면 아이콘 복귀용)
+  const FAMILY_CODE_RE = /^[a-z0-9][a-z0-9_-]{2,31}$/;
+  function familyDeviceHasPersonalData() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || k === FAMILY_LAST_KEY) continue;
+        if (k.indexOf("kb:fam:") === 0) continue;
+        return true;
+      }
+      return false;
+    } catch (e) { return true; }
+  }
+  function detectFamilyMode() {
+    let params = null;
+    try { params = new URLSearchParams(location.search || ""); } catch (e) { params = null; }
+    if (params && params.has("family")) {
+      const norm = String(params.get("family") || "").trim().toLowerCase();
+      const ok = FAMILY_CODE_RE.test(norm);
+      return { param: norm, code: ok ? norm : "", invalid: !ok, remembered: false };
+    }
+    // 홈 화면 아이콘(manifest start_url: ./index.html?app=kiabokka-r1)으로 열었을 때만:
+    // 이 기기에 개인 기록이 전혀 없는(부모님 기기) 경우에 한해, 전에 연 가족 코드를 기억해 이어 간다.
+    // 경호님 기기처럼 개인 데이터가 있는 기기에서는 ?app=... 로 열어도 항상 개인 모드.
+    if (params && params.get("app") === "kiabokka-r1") {
+      let last = "";
+      try { last = localStorage.getItem(FAMILY_LAST_KEY) || ""; } catch (e) { last = ""; }
+      if (last && FAMILY_CODE_RE.test(last) && !familyDeviceHasPersonalData()) {
+        return { param: null, code: last, invalid: false, remembered: true };
+      }
+    }
+    return { param: null, code: "", invalid: false, remembered: false };
+  }
+  const FAMILY_DETECT = detectFamilyMode();
+  const FAMILY_INVALID = !!FAMILY_DETECT.invalid;
+  const FAMILY_MODE = !FAMILY_INVALID && !!FAMILY_DETECT.code;
+  const FAMILY_CODE = FAMILY_MODE ? FAMILY_DETECT.code : "";
+  const FAMILY_PREFIX = FAMILY_MODE ? `kb:fam:${FAMILY_CODE}:` : "";
+  const FAMILY_RECORDS_TABLE = "kiabokka_family_records";
+  const FAMILY_ROUTINES_TABLE = "kiabokka_family_routines";
+  const FAMILY_ALARMS_TABLE = "kiabokka_family_alarms";
+  const FAMILY_TANK_TABLE = "kiabokka_family_tank";
+  const FAMILY_TANKS_KEY = "kb:family:tanks";
+  const FAMILY_TANKS_META_KEY = "kb:family:tanksmeta";
+  const FAMILY_TANKS_DEFAULT = ["전체항", "메인항"];
+
+  const FAMILY_I18N = {
+    ko: {
+      tanksHeading: "어항별 상태",
+      badgeShared: "가족 공유",
+      badgePending: "가족 공유 준비 중",
+      badgeMode: "가족 모드",
+      sheetTitle: "👨‍👩‍👧 가족 공유",
+      codeLabel: "가족 코드",
+      statusLabel: "공유 상태",
+      statusShared: "가족 공유 중 — 엄마·아빠 두 분의 기록·어항·돌봄·알림이 서로 맞춰져요",
+      statusPending: "가족 공유 준비 중 — 지금은 이 기기에만 저장돼요. 준비가 끝나면 자동으로 함께 맞춰져요.",
+      statusLocal: "이 기기에 저장 중 — 연결되면 가족과 함께 맞춰져요",
+      helpText: "같은 주소를 여는 가족이면 누구나 이 가족 일지를 함께 보고 기록할 수 있어요. 가족에게만 이 주소를 보내 주세요.",
+      addHomeText: "📱 홈 화면에 추가: Safari(아이폰)나 Chrome(안드로이드)에서 이 ?family 주소를 연 상태로 [공유 → 홈 화면에 추가]를 누르면 같은 가족 모드로 열려요.",
+      linkLabel: "가족 링크 주소",
+      copy: "복사",
+      copied: "가족 링크 주소를 복사했어요",
+      copyFail: "주소를 길게 눌러 직접 복사해 주세요",
+      close: "닫기",
+      tankAdd: "＋ 어항 추가",
+      tankHint: "댁에 있는 어항을 추가해 보세요",
+      tankAddPlaceholder: "새 어항 이름 (예: 구피항)",
+      tankRenamePlaceholder: "바꿀 어항 이름",
+      tankAddSave: "추가",
+      tankRenameSave: "저장",
+      tankCancel: "취소",
+      tankRename: "이름 바꾸기",
+      tankRenameAria: (n) => `${n} 이름 바꾸기`,
+      tankDelete: "어항 삭제",
+      tankDeleteAria: (n) => `${n} 삭제`,
+      tankDeleteConfirm: "삭제",
+      tankDeleteConfirmAria: (n) => `${n} 정말 삭제`,
+      tankNameEmpty: "어항 이름을 입력해 주세요",
+      tankNameLen: "어항 이름은 1~14자로 적어 주세요",
+      tankNameReserved: "그 이름은 쓸 수 없어요",
+      tankNameDup: "이미 있는 어항 이름이에요",
+      tankMax: "어항은 최대 12개까지 추가할 수 있어요",
+      tankAdded: (n) => `'${n}' 어항을 추가했어요`,
+      tankRenamed: (o, n) => `'${o}' → '${n}' 이름을 바꿨어요`,
+      tankDeleted: (n) => `'${n}' 어항을 목록에서 지웠어요 (기록은 그대로)`,
+      mascotAlt: "마스코트",
+      mascotPoke: "반가워요! 🦎"
+    },
+    en: {
+      tanksHeading: "Tank Status",
+      badgeShared: "Family",
+      badgePending: "Family sync soon",
+      badgeMode: "Family mode",
+      sheetTitle: "👨‍👩‍👧 Family sharing",
+      codeLabel: "Family code",
+      statusLabel: "Status",
+      statusShared: "Sharing with family — logs, tanks, care items and alarms stay in sync",
+      statusPending: "Family sharing is being set up — saved on this device for now. It will sync automatically once ready.",
+      statusLocal: "Saved on this device — will sync with family when connected",
+      helpText: "Anyone who opens this same address can read and write this family diary together. Share the address only with your family.",
+      addHomeText: "📱 Add to Home Screen: with this ?family address open in Safari (iPhone) or Chrome (Android), tap Share → Add to Home Screen. It will open in the same family mode.",
+      linkLabel: "Family link",
+      copy: "Copy",
+      copied: "Family link copied",
+      copyFail: "Press and hold the address to copy it",
+      close: "Close",
+      tankAdd: "＋ Add tank",
+      tankHint: "Add the tanks you have at home",
+      tankAddPlaceholder: "New tank name (e.g. Guppy tank)",
+      tankRenamePlaceholder: "New tank name",
+      tankAddSave: "Add",
+      tankRenameSave: "Save",
+      tankCancel: "Cancel",
+      tankRename: "Rename",
+      tankRenameAria: (n) => `Rename ${n}`,
+      tankDelete: "Delete tank",
+      tankDeleteAria: (n) => `Delete ${n}`,
+      tankDeleteConfirm: "Delete",
+      tankDeleteConfirmAria: (n) => `Confirm delete ${n}`,
+      tankNameEmpty: "Type a tank name first",
+      tankNameLen: "Tank name must be 1-14 characters",
+      tankNameReserved: "That name can't be used",
+      tankNameDup: "That tank name already exists",
+      tankMax: "You can add up to 12 tanks",
+      tankAdded: (n) => `Added the '${n}' tank`,
+      tankRenamed: (o, n) => `Renamed '${o}' → '${n}'`,
+      tankDeleted: (n) => `Removed the '${n}' tank from the list (its logs stay)`,
+      mascotAlt: "Mascot",
+      mascotPoke: "Hi there! 🦎"
+    }
+  };
+
+  // v63: 가족 모드에서 도감·용어사전·꾸미기 자료에 남아 있는 루미 이야기를 걷어 낸다 (화면에 '루미' 0건)
+  function familySanitizeText(v) {
+    if (typeof v === "string") {
+      return v
+        .replace(/루미노즈/g, "러미노즈")
+        .replace(/비바리움·루미\(게코\)/g, "비바리움·파충류")
+        .replace(/파충류\(루미\)/g, "파충류")
+        .replace(/루미처럼 어항 밖에서 기르는 가족에게는 그 아이에게 맞는 먹이를 따로 챙겨요\.\s*/g, "")
+        .replace(/루미|Lumi|lumi/g, "");
+    }
+    if (Array.isArray(v)) {
+      for (let i = 0; i < v.length; i++) v[i] = familySanitizeText(v[i]);
+      return v;
+    }
+    if (v && typeof v === "object") {
+      Object.keys(v).forEach((k) => { v[k] = familySanitizeText(v[k]); });
+      return v;
+    }
+    return v;
+  }
+  function sanitizeFamilyGuideData() {
+    try {
+      const gt = window.GUIDE_TERMS;
+      if (gt && Array.isArray(gt.terms)) {
+        const removed = new Set(gt.terms.filter((t) => t && (t.id === "lumi_meal" || /루미|lumi/i.test(JSON.stringify(t)))).map((t) => t.id));
+        gt.terms = gt.terms.filter((t) => !t || !removed.has(t.id));
+        gt.terms.forEach((t) => {
+          if (!t) return;
+          if (Array.isArray(t.related)) t.related = t.related.filter((id) => !removed.has(id));
+          if (Array.isArray(t.see)) t.see = t.see.filter((id) => !removed.has(id));
+        });
+        familySanitizeText(gt.terms);
+        if (gt.cats) familySanitizeText(gt.cats);
+      }
+      if (window.GUIDE_DATA) familySanitizeText(window.GUIDE_DATA);
+      if (window.HARDSCAPE_DATA) familySanitizeText(window.HARDSCAPE_DATA);
+    } catch (e) {}
+  }
+
+  if (FAMILY_INVALID) {
+    // 잘못된 가족 코드로 열면 경호님 개인 일지가 보이지 않게 막고 안내만 보여 준다
+    try {
+      const wrapEl = document.querySelector(".wrap");
+      if (wrapEl) wrapEl.style.display = "none";
+      const ov = document.createElement("div");
+      ov.id = "familyInvalidScreen";
+      ov.setAttribute("role", "alert");
+      ov.style.cssText = "max-width:560px;margin:56px auto;padding:26px 22px;border-radius:20px;background:#ffffff;box-shadow:0 10px 30px rgba(0,0,0,.12);text-align:center;line-height:1.65;color:#123;";
+      ov.innerHTML = '<div style="font-size:42px" aria-hidden="true">🔗</div>'
+        + '<h1 style="font-size:19px;margin:10px 0 8px">가족 링크 주소가 올바르지 않아요</h1>'
+        + '<p style="margin:0;font-size:14px">가족 코드는 영문 소문자·숫자·-·_ 로 3~32자여야 해요.<br>가족에게 받은 링크 주소를 그대로 다시 열어 주세요.</p>';
+      document.body.appendChild(ov);
+    } catch (e) {}
+    return;
+  }
+  if (FAMILY_MODE) {
+    try { localStorage.setItem(FAMILY_LAST_KEY, FAMILY_CODE); } catch (e) {}
+    try { window.SEED_DIARY = []; } catch (e) {} // 초기 엑셀 기록(data.js)은 가족 모드에서 절대 쓰지 않는다
+    sanitizeFamilyGuideData();
+  }
+
+  const SEED_RECORDS = FAMILY_MODE ? [] : (Array.isArray(window.SEED_DIARY) ? window.SEED_DIARY : []);
   const ACTIVE_TANKS = ["전체항", "메인항", "몰리항", "치어항", "격리항", "새우항", "하프빅항", "루미"];
   const ALL_TANK_FILTERS = ["전체", "전체항", "메인항", "몰리항", "치어항", "격리항", "새우항", "하프빅항", "루미", "복어항", "시클리드항", "거실 메인항", "수초항"];
+
+  // v63: 가족 모드의 어항 목록(전체항·메인항으로 시작, + 어항 추가/이름 변경/삭제) — 가족별 localStorage·DB 에 저장
+  let familyTanks = FAMILY_MODE ? familyTankLoad() : [];
+  let familyTankEditorMode = null;   // null=닫힘, "add"=추가, 그 외=이름을 바꿀 어항 이름
+  let familyTankDeleteArmed = null;  // 삭제 버튼 한 번 누른 어항 이름
+  let familyCloudMissing = false;    // 가족 전용 표가 아직 없음(또는 연결 실패) → 조용히 로컬 모드
+  let familyCloudLastFailAt = 0;
+  let familyCloudReady = false;      // 가족 표와 한 번이라도 성공적으로 맞춰짐
+  let familyCloudOkAt = 0;
+  let familyTankPushPending = false;
+  let familyTankPushChain = Promise.resolve();
+  function familyTankEsc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function familyTankSanitize(arr) {
+    const out = ["전체항"];
+    const seen = new Set(out);
+    (Array.isArray(arr) ? arr : []).forEach((n) => {
+      const s = String(n == null ? "" : n).trim().replace(/\s+/g, " ").slice(0, 14);
+      if (!s || seen.has(s) || /루미|lumi/i.test(s)) return;
+      if (out.length >= 12) return;
+      seen.add(s); out.push(s);
+    });
+    return out;
+  }
+  function familyTankLoad() {
+    try {
+      const raw = readStorage(FAMILY_TANKS_KEY);
+      if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length) return familyTankSanitize(arr); }
+    } catch (e) {}
+    const seed = FAMILY_TANKS_DEFAULT.slice();
+    try { if (FAMILY_PREFIX) localStorage.setItem(FAMILY_PREFIX + FAMILY_TANKS_KEY, JSON.stringify(seed)); } catch (e) {}
+    // 기본 목록은 '아직 이 기기에서 바꾸지 않은 상태'로 표시 → 다른 기기(부모님)의 어항 목록을 그대로 받아들인다
+    try { if (FAMILY_PREFIX) localStorage.setItem(FAMILY_PREFIX + FAMILY_TANKS_META_KEY, layoutSyncHash(JSON.stringify(seed))); } catch (e) {}
+    return seed;
+  }
+  function activeTanks() { return FAMILY_MODE ? familyTanks.slice() : ACTIVE_TANKS; }
+  function allTankFilters() { return FAMILY_MODE ? ["전체"].concat(familyTanks) : ALL_TANK_FILTERS; }
 
   const TANK_EN = {
     "전체": "All",
@@ -4454,9 +4756,25 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   }
 
-  function readStorage(k) { try { return localStorage.getItem(k); } catch { return null; } }
-  function writeStorage(k, v) { try { localStorage.setItem(k, v); } catch {} }
-  function removeStorage(k) { try { localStorage.removeItem(k); } catch {} }
+  // v63: 가족 모드에서는 모든 localStorage 키에 kb:fam:<code>: 접두어가 붙는다 → 경호님 캐시와 100% 분리
+  function readStorage(k) { try { return localStorage.getItem(FAMILY_PREFIX + k); } catch { return null; } }
+  function writeStorage(k, v) { try { localStorage.setItem(FAMILY_PREFIX + k, v); } catch {} }
+  function removeStorage(k) { try { localStorage.removeItem(FAMILY_PREFIX + k); } catch {} }
+  function storageListKeys() {
+    const out = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const rk = localStorage.key(i);
+        if (!rk) continue;
+        if (FAMILY_PREFIX) {
+          if (rk.indexOf(FAMILY_PREFIX) === 0) out.push(rk.slice(FAMILY_PREFIX.length));
+        } else if (rk.indexOf("kb:fam:") !== 0) {
+          out.push(rk);
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
 
   let lang = readStorage("kb:lang") === "en" ? "en" : "ko";
   const today = todayIso();
@@ -4527,6 +4845,23 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   }
 
   function detectTanks(text) {
+    if (FAMILY_MODE) {
+      // v63: 가족 모드 — 가족이 추가한 어항 이름으로만 자동 인식 (경호님 개인 어항·루미 규칙 없음)
+      const found = [];
+      let low = String(text || "").toLowerCase();
+      if (["전체항", "전체 항", "모든항", "모든 항", "all tanks"].some((k) => low.includes(k))) found.push("전체항");
+      const sorted = familyTanks.filter((x) => x !== "전체항").slice().sort((a, b) => b.length - a.length);
+      for (const tk of sorted) {
+        const k = tk.toLowerCase();
+        const alt = tk === "메인항" ? "main tank" : null;
+        if (low.includes(k) || (alt && low.includes(alt))) {
+          found.push(tk);
+          low = low.split(k).join(" ");
+          if (alt) low = low.split(alt).join(" ");
+        }
+      }
+      return familyTanks.filter((x) => found.indexOf(x) !== -1);
+    }
     const rules = [
       ["전체항", ["전체항", "전체 항", "모든항", "모든 항", "all tanks"]],
       ["거실 메인항", ["거실 메인항", "거실메인항", "거실항", "거실 항", "living main"]],
@@ -4745,18 +5080,16 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const edits = new Map();
     const added = [];
     try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (!k) continue;
+      for (const k of storageListKeys()) {
         if (k.startsWith("kb:del:")) deleted.add(k.slice(7));
         else if (k.startsWith("kb:edit:")) {
           try {
-            const obj = JSON.parse(localStorage.getItem(k) || "null");
+            const obj = JSON.parse(readStorage(k) || "null");
             if (obj && obj.id) edits.set(obj.id, obj);
           } catch {}
         } else if (k.startsWith("kb:add:")) {
           try {
-            const obj = JSON.parse(localStorage.getItem(k) || "null");
+            const obj = JSON.parse(readStorage(k) || "null");
             if (obj && obj.id) added.push(obj);
           } catch {}
         }
@@ -4827,7 +5160,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     document.getElementById("btnModeCal").textContent = L.modeCal;
     document.getElementById("btnModeDiary").textContent = L.modeDiary;
     document.getElementById("btnAddOnSelected").textContent = L.addShort;
-    document.getElementById("tanksHeading").textContent = L.tanksHeading;
+    document.getElementById("tanksHeading").textContent = FAMILY_MODE ? FAMILY_I18N[lang].tanksHeading : L.tanksHeading;
     document.getElementById("tanksNote").textContent = L.tanksNote;
     document.getElementById("searchHeading").textContent = L.searchHeading;
     document.getElementById("searchInput").placeholder = L.searchPlaceholder;
@@ -4861,6 +5194,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     if (typeof tankApplyStrings === "function") tankApplyStrings();
     if (typeof toolsApplyLang === "function") toolsApplyLang();
     if (typeof hscrollRefreshLabels === "function") hscrollRefreshLabels();
+    if (FAMILY_MODE && typeof familyApplyStrings === "function") familyApplyStrings();
   }
 
   function parsePhotos(rec) {
@@ -5080,7 +5414,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const grid = document.getElementById("tankGrid");
     grid.innerHTML = "";
 
-    for (const tank of ACTIVE_TANKS) {
+    for (const tank of activeTanks()) {
       const recs = records.filter((r) => {
         const ts = r.tanks || [];
         return tank === "전체항" ? ts.includes("전체항") : (ts.includes(tank) || (tank !== "루미" && ts.includes("전체항")));
@@ -5096,7 +5430,46 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 
       const head = document.createElement("div");
       head.className = "tank-card-head";
-      head.innerHTML = `<h3 class="tank-card-name">${tankLabel(tank)}</h3><span class="tank-card-count">${L.directPrefix}${directRecs.length}${L.cntUnit}</span>`;
+      const tankNameHtml = FAMILY_MODE ? familyTankEsc(tankLabel(tank)) : tankLabel(tank);
+      head.innerHTML = `<h3 class="tank-card-name">${tankNameHtml}</h3><span class="tank-card-count">${L.directPrefix}${directRecs.length}${L.cntUnit}</span>`;
+      if (FAMILY_MODE && tank !== "전체항") {
+        // v63: 가족 모드 — 어항 이름 바꾸기 · 삭제 (기록은 그대로 남고 목록에서만 지운다)
+        const F = FAMILY_I18N[lang];
+        const tools = document.createElement("span");
+        tools.className = "family-tank-tools";
+        if (familyTankDeleteArmed === tank) {
+          const ok = document.createElement("button");
+          ok.type = "button"; ok.className = "family-tank-mini-btn danger";
+          ok.dataset.familyTankDeleteOk = tank;
+          ok.textContent = F.tankDeleteConfirm;
+          ok.setAttribute("aria-label", F.tankDeleteConfirmAria(tank));
+          ok.addEventListener("click", () => familyTankDelete(tank));
+          const cc = document.createElement("button");
+          cc.type = "button"; cc.className = "family-tank-mini-btn";
+          cc.dataset.familyTankDeleteCancel = tank;
+          cc.textContent = F.tankCancel;
+          cc.setAttribute("aria-label", F.tankCancel);
+          cc.addEventListener("click", () => { familyTankDeleteArmed = null; renderTanks(loadMergedRecords()); });
+          tools.append(ok, cc);
+        } else {
+          const rn = document.createElement("button");
+          rn.type = "button"; rn.className = "family-tank-mini-btn";
+          rn.dataset.familyTankRename = tank;
+          rn.textContent = "✏️";
+          rn.title = F.tankRename;
+          rn.setAttribute("aria-label", F.tankRenameAria(tank));
+          rn.addEventListener("click", () => familyTankOpenEditor(tank));
+          const del = document.createElement("button");
+          del.type = "button"; del.className = "family-tank-mini-btn danger";
+          del.dataset.familyTankDelete = tank;
+          del.textContent = "🗑";
+          del.title = F.tankDelete;
+          del.setAttribute("aria-label", F.tankDeleteAria(tank));
+          del.addEventListener("click", () => { familyTankDeleteArmed = tank; renderTanks(loadMergedRecords()); });
+          tools.append(rn, del);
+        }
+        head.appendChild(tools);
+      }
       card.appendChild(head);
 
       // v59: 마지막 환수·청소 '며칠 전' 배지 — 기존 어항별 필터(직접 태그 또는 전체항 포함)와 같은 기록 집합에서 찾되
@@ -5205,16 +5578,22 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       if (raw) {
         const arr = JSON.parse(raw);
         if (Array.isArray(arr)) {
-          searchTankHidden = new Set(arr.filter((x) => typeof x === "string" && x !== "전체" && ALL_TANK_FILTERS.indexOf(x) !== -1));
+          searchTankHidden = new Set(arr.filter((x) => typeof x === "string" && x !== "전체" && allTankFilters().indexOf(x) !== -1));
           return searchTankHidden;
         }
       }
     } catch (e) {}
+    if (FAMILY_MODE) {
+      // v63: 가족 모드는 어항이 적으니 처음부터 모든 가족 어항 칩을 보여 준다 (숨김 없음)
+      searchTankHidden = new Set();
+      writeStorage(TANK_HIDDEN_KEY, "[]");
+      return searchTankHidden;
+    }
     const counts = {};
     for (const r of records || []) for (const tk of (r.tanks || [])) counts[tk] = (counts[tk] || 0) + 1;
-    const ranked = ALL_TANK_FILTERS.filter((tk) => tk !== "전체" && counts[tk] > 0).sort((a, b) => counts[b] - counts[a]);
+    const ranked = allTankFilters().filter((tk) => tk !== "전체" && counts[tk] > 0).sort((a, b) => counts[b] - counts[a]);
     const keep = new Set(["전체"].concat(ranked.slice(0, 5)));
-    searchTankHidden = new Set(ALL_TANK_FILTERS.filter((tk) => !keep.has(tk)));
+    searchTankHidden = new Set(allTankFilters().filter((tk) => !keep.has(tk)));
     writeStorage(TANK_HIDDEN_KEY, JSON.stringify(Array.from(searchTankHidden)));
     return searchTankHidden;
   }
@@ -5245,7 +5624,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const hidden = loadHiddenTanks(records);
     const tWrap = document.getElementById("searchTankChips");
     tWrap.innerHTML = "";
-    for (const tk of ALL_TANK_FILTERS) {
+    for (const tk of allTankFilters()) {
       if (tk !== "전체" && hidden.has(tk)) continue;
       const b = document.createElement("button");
       b.type = "button";
@@ -5288,7 +5667,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         lab.className = "search-tank-hidden-label";
         lab.textContent = L.searchTankHiddenLabel;
         hWrap.appendChild(lab);
-        for (const tk of ALL_TANK_FILTERS) {
+        for (const tk of allTankFilters()) {
           if (tk === "전체" || !hidden.has(tk)) continue;
           const b = document.createElement("button");
           b.type = "button";
@@ -6487,7 +6866,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 
     // 어항 현황
     const tankLines = [];
-    for (const tank of ACTIVE_TANKS) {
+    for (const tank of activeTanks()) {
       if (tank === "전체항") continue;
       const direct = records.filter((r) => (r.tanks || []).includes(tank));
       if (tank === "루미") {
@@ -6838,7 +7217,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   const MY_TANK_KEY = "kiabokka_my_tank_v1";
   const MY_TANK_COLLAPSED_KEY = "kiabokka_my_tank_v1_collapsed";
   const TANK_MAX = 15;
-  const TANK_DEFAULT = ["greenpuffer", "guppy"];
+  const TANK_DEFAULT = FAMILY_MODE ? [] : ["greenpuffer", "guppy"]; // v63: 가족 모드는 빈 '우리 어항'으로 시작
   // 실제 그림 스프라이트가 있는 어종 → images/tank-sprites/{id}.png 를 불러옵니다.
   // v48: 전 어종 일러스트 261종(도감 262종 중 크레스티드 게코 루미 제외) — 256×256 투명 PNG
   // 새 그림을 추가할 때: PNG를 images/tank-sprites/에 넣고 여기 id만 추가하세요. 스프라이트는 sw.js 런타임 캐시로 받아서 ASSETS에 넣지 않습니다.
@@ -8042,26 +8421,27 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const slots = (typeof layoutSlots !== "undefined" && Array.isArray(layoutSlots))
       ? layoutSlots.map((sl) => ({ name: sl.name, at: sl.at || "", data: sl.data }))
       : [];
-    const payload = {
-      id: TANK_CLOUD_ID,
-      layout_json: activeSnap,
-      layout_slots: slots,
-      updated_at: new Date().toISOString()
-    };
+    const payload = FAMILY_MODE
+      ? { family_code: FAMILY_CODE, layout_json: activeSnap, layout_slots: slots, updated_at: new Date().toISOString() }
+      : { id: TANK_CLOUD_ID, layout_json: activeSnap, layout_slots: slots, updated_at: new Date().toISOString() };
+    const postPath = FAMILY_MODE
+      ? `/rest/v1/${FAMILY_TANK_TABLE}?on_conflict=family_code`
+      : `/rest/v1/${TANK_CLOUD_TABLE}?on_conflict=id`;
     try {
-      await sbFetch(`/rest/v1/${TANK_CLOUD_TABLE}?on_conflict=id`, {
+      await sbFetch(postPath, {
         method: "POST",
         headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
         body: JSON.stringify([payload])
       });
       layoutPushPending = false;
+      if (FAMILY_MODE) familyCloudOk();
       const meta = layoutSyncMetaRead();
       meta.a = layoutSyncHash(layoutCanonState(activeSnap));
       meta.s = layoutSyncHash(layoutCanonSlots(slots));
       layoutSyncMetaWrite(meta);
       return true;
     } catch (err) {
-      if (tankCloudIsMissingErr(err)) { tankCloudMissing = true; return false; }
+      if (tankCloudIsMissingErr(err)) { tankCloudMissing = true; if (FAMILY_MODE) familyCloudMarkMissing(); return false; }
       if (layoutCloudIsMissingErr(err)) { layoutCloudMissing = true; layoutCloudLastFailAt = Date.now(); return false; }
       layoutPushPending = true;
       return false;
@@ -8145,24 +8525,81 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     return /HTTP 404/.test(String(err.message || ""));
   }
 
+  // v63: 가족 어항 이름 목록(tank_names) 가족 공유 — kiabokka_family_tank.tank_names (SQL 미실행이면 조용히 로컬)
+  async function pushFamilyTankNamesToCloud() {
+    if (!FAMILY_MODE || !getSyncCfg()) return false;
+    try {
+      await sbFetch(`/rest/v1/${FAMILY_TANK_TABLE}?on_conflict=family_code`, {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([{ family_code: FAMILY_CODE, tank_names: familyTanks, updated_at: new Date().toISOString() }])
+      });
+      writeStorage(FAMILY_TANKS_META_KEY, layoutSyncHash(JSON.stringify(familyTanks)));
+      familyTankPushPending = false;
+      familyCloudOk();
+      return true;
+    } catch (err) {
+      if (tankCloudIsMissingErr(err) || familyCloudIsMissingErr(err)) {
+        tankCloudMissing = true;
+        familyCloudMarkMissing();
+      } else {
+        familyTankPushPending = true; // 오프라인·일시 오류 → 다음 pull 때 먼저 다시 올림
+      }
+      return false;
+    }
+  }
+  function familyScheduleTankNamesPush() {
+    familyTankPushPending = true;
+    familyTankPushChain = familyTankPushChain.then(() => pushFamilyTankNamesToCloud(), () => pushFamilyTankNamesToCloud());
+    return familyTankPushChain;
+  }
+  // 클라우드(부모님 다른 기기)의 tank_names 와 이 기기 목록을 맞춘다 — 로컬 미전송 변경이 있으면 로컬 우선
+  function familyReconcileTankNames(row) {
+    if (!FAMILY_MODE || !row || typeof row !== "object") return;
+    const cloud = Array.isArray(row.tank_names) ? familyTankSanitize(row.tank_names) : null;
+    const localHash = layoutSyncHash(JSON.stringify(familyTanks));
+    const metaHash = readStorage(FAMILY_TANKS_META_KEY) || "";
+    if (cloud && cloud.length) {
+      const cloudHash = layoutSyncHash(JSON.stringify(cloud));
+      if (cloudHash !== localHash) {
+        if (localHash !== metaHash) {
+          familyScheduleTankNamesPush();
+        } else {
+          familyTanks = cloud;
+          writeStorage(FAMILY_TANKS_KEY, JSON.stringify(familyTanks));
+          writeStorage(FAMILY_TANKS_META_KEY, cloudHash);
+          if (familyTanks.indexOf(searchTank) === -1) searchTank = "전체";
+          familyCloudOk();
+          renderAll();
+        }
+      } else if (metaHash !== localHash) {
+        writeStorage(FAMILY_TANKS_META_KEY, localHash);
+      }
+    } else if (localHash !== metaHash) {
+      familyScheduleTankNamesPush();
+    }
+  }
+
   async function pushMyTankToCloud() {
     if (tankCloudMissing) return false;
     if (!getSyncCfg()) return false;
-    const payload = {
-      id: TANK_CLOUD_ID,
-      fish_ids: tankNormalize(myTank),
-      updated_at: new Date().toISOString()
-    };
+    const payload = FAMILY_MODE
+      ? { family_code: FAMILY_CODE, fish_ids: tankNormalize(myTank), updated_at: new Date().toISOString() }
+      : { id: TANK_CLOUD_ID, fish_ids: tankNormalize(myTank), updated_at: new Date().toISOString() };
+    const postPath = FAMILY_MODE
+      ? `/rest/v1/${FAMILY_TANK_TABLE}?on_conflict=family_code`
+      : `/rest/v1/${TANK_CLOUD_TABLE}?on_conflict=id`;
     try {
-      await sbFetch(`/rest/v1/${TANK_CLOUD_TABLE}?on_conflict=id`, {
+      await sbFetch(postPath, {
         method: "POST",
         headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
         body: JSON.stringify([payload])
       });
       tankPushPending = false;
+      if (FAMILY_MODE) familyCloudOk();
       return true;
     } catch (err) {
-      if (tankCloudIsMissingErr(err)) tankCloudMissing = true;
+      if (tankCloudIsMissingErr(err)) { tankCloudMissing = true; if (FAMILY_MODE) familyCloudMarkMissing(); }
       else tankPushPending = true; // 오프라인·일시 오류 → 다음 pull 때 먼저 다시 올림
       return false;
     }
@@ -8177,7 +8614,12 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   }
 
   async function pullMyTankFromCloud(silent) {
-    if (tankCloudMissing) return false;
+    if (tankCloudMissing) {
+      // v63: 가족 표가 아직 없어도 2분 뒤 다시 시도(관리자가 SQL 실행 직후)
+      if (!(FAMILY_MODE && Date.now() - familyCloudLastFailAt > 120000)) return false;
+      tankCloudMissing = false;
+      familyCloudMissing = false;
+    }
     if (!getSyncCfg()) return false;
     if (tankCloudBusy) return false;
     tankCloudBusy = true;
@@ -8189,26 +8631,33 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       // v58: 레이아웃 컬럼이 없는 상태로 막혔어도 2분 지나면 다시 컬럼 포함 조회로 시도(사용자가 SQL 실행 직후)
       if (layoutCloudMissing && (Date.now() - layoutCloudLastFailAt > 120000)) layoutCloudMissing = false;
       if (layoutPushPending && !layoutCloudMissing) await pushLayoutToCloud();
+      if (FAMILY_MODE && familyTankPushPending) await pushFamilyTankNamesToCloud();
       const seq0 = tankEditSeq;
       const seqL0 = layoutEditSeq;
       const withLayout = !layoutCloudMissing;
-      const selectCols = withLayout ? "id,fish_ids,updated_at,layout_json,layout_slots" : "id,fish_ids,updated_at";
+      const selectCols = FAMILY_MODE
+        ? (withLayout ? "family_code,fish_ids,updated_at,layout_json,layout_slots,tank_names" : "family_code,fish_ids,updated_at,tank_names")
+        : (withLayout ? "id,fish_ids,updated_at,layout_json,layout_slots" : "id,fish_ids,updated_at");
+      const table = FAMILY_MODE ? FAMILY_TANK_TABLE : TANK_CLOUD_TABLE;
+      const pkFilter = FAMILY_MODE ? `family_code=eq.${encodeURIComponent(FAMILY_CODE)}` : `id=eq.${encodeURIComponent(TANK_CLOUD_ID)}`;
       let rows;
       try {
-        rows = await sbFetch(`/rest/v1/${TANK_CLOUD_TABLE}?id=eq.${encodeURIComponent(TANK_CLOUD_ID)}&select=${selectCols}`, { method: "GET" });
+        rows = await sbFetch(`/rest/v1/${table}?${pkFilter}&select=${selectCols}`, { method: "GET" });
       } catch (err) {
-        if (tankCloudIsMissingErr(err)) { tankCloudMissing = true; return false; }
+        if (tankCloudIsMissingErr(err)) { tankCloudMissing = true; if (FAMILY_MODE) familyCloudMarkMissing(); return false; }
         if (withLayout && layoutCloudIsMissingErr(err)) {
           // 아직 SQL 미실행 → layout 컬럼 없이 다시 조회해서 물고기 동기화는 그대로 계속
           layoutCloudMissing = true;
           layoutCloudLastFailAt = Date.now();
-          rows = await sbFetch(`/rest/v1/${TANK_CLOUD_TABLE}?id=eq.${encodeURIComponent(TANK_CLOUD_ID)}&select=id,fish_ids,updated_at`, { method: "GET" });
+          const retryCols = FAMILY_MODE ? "family_code,fish_ids,updated_at,tank_names" : "id,fish_ids,updated_at";
+          rows = await sbFetch(`/rest/v1/${table}?${pkFilter}&select=${retryCols}`, { method: "GET" });
         } else {
           throw err;
         }
       }
       if (tankEditSeq === seq0) {
         if (Array.isArray(rows) && rows.length > 0) {
+          if (FAMILY_MODE) familyCloudOk();
           // 클라우드 행이 있으면 클라우드 우선 → 정규화(있는 id만·중복 제거·최대 15마리) 후 로컬에 반영
           const cloud = tankNormalize(rows[0] && rows[0].fish_ids);
           if (JSON.stringify(cloud) !== JSON.stringify(myTank)) {
@@ -8220,16 +8669,19 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
           }
           // v58: 같은 행에 레이아웃 컬럼이 실려 있으면 적용 레이아웃·저장 슬롯도 맞춘다
           if (withLayout && seqL0 === layoutEditSeq) tankReconcileCloudLayout(rows[0]);
+          // v63: 가족 모드 — 같은 행의 tank_names(어항 목록)도 맞춘다
+          if (FAMILY_MODE) familyReconcileTankNames(rows[0]);
         } else {
           // 아직 행이 없음(첫 연동) → 이 기기의 어항 목록을 그대로 클라우드에 초기 upsert
           await pushMyTankToCloud();
+          if (FAMILY_MODE) await pushFamilyTankNamesToCloud();
           // v58: 이 기기에 이미 적용 레이아웃·슬롯이 있으면 새 행에 함께 올려 둠
           if (!layoutCloudMissing && (tankAppliedLayout || (typeof layoutSlots !== "undefined" && layoutSlots.length))) scheduleLayoutPush();
         }
       }
       return true;
     } catch (err) {
-      if (tankCloudIsMissingErr(err)) tankCloudMissing = true; // 표가 아직 없음 → 조용히 localStorage 모드
+      if (tankCloudIsMissingErr(err)) { tankCloudMissing = true; if (FAMILY_MODE) familyCloudMarkMissing(); } // 표가 아직 없음 → 조용히 localStorage 모드
       return false;
     } finally {
       tankCloudBusy = false;
@@ -8268,7 +8720,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const L = t();
     const tWrap = document.getElementById("formTankChips");
     tWrap.innerHTML = "";
-    for (const tk of ACTIVE_TANKS) {
+    for (const tk of activeTanks()) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = `chip ${formSelectedTanks.has(tk) ? "active" : ""}`;
@@ -8426,7 +8878,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       mascotLumi.classList.remove("happy");
       void mascotLumi.offsetWidth;
       mascotLumi.classList.add("happy");
-      showToast(lang === "en" ? "Lumi says hi! 🦎" : "루미도 반가워요 🦎");
+      showToast(FAMILY_MODE ? FAMILY_I18N[lang].mascotPoke : (lang === "en" ? "Lumi says hi! 🦎" : "루미도 반가워요 🦎"));
     };
     mascotLumi.addEventListener("click", pokeLumi);
     mascotLumi.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pokeLumi(); } });
@@ -8685,11 +9137,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   }
   function restoreBackup(recordsArr) {
     try {
-      const keys = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && (k.startsWith("kb:add:") || k.startsWith("kb:edit:") || k.startsWith("kb:del:"))) keys.push(k);
-      }
+      const keys = storageListKeys().filter((k) => k.startsWith("kb:add:") || k.startsWith("kb:edit:") || k.startsWith("kb:del:"));
       keys.forEach((k) => removeStorage(k));
     } catch (e) {}
     const seedIds = new Set(SEED_RECORDS.map((r) => r.id));
@@ -8806,6 +9254,253 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     if (note) note.textContent = last ? ((lang === "en" ? "Last sync: " : "마지막 동기화: ") + last) : "";
   }
 
+  // ===================================================================
+  // v63: 가족 공유 상태 (가족 전용 표가 아직 없거나 오프라인이어도 앱은 조용히 로컬로 동작)
+  // ===================================================================
+  function familyCloudIsMissingErr(err) {
+    if (!err) return false;
+    const code = err.code ? String(err.code) : "";
+    if (code === "PGRST205" || code === "42P01" || code === "PGRST202") return true;
+    if (err.status === 404) return true;
+    return /HTTP 404/.test(String(err.message || ""));
+  }
+  function familyCloudMarkMissing() {
+    familyCloudMissing = true;
+    familyCloudLastFailAt = Date.now();
+    familyCloudReady = false;
+    updateFamilyBadge();
+  }
+  function familyCloudAllowRetry() {
+    if (!familyCloudMissing) return true;
+    if (Date.now() - familyCloudLastFailAt > 120000) { familyCloudMissing = false; return true; }
+    return false;
+  }
+  function familyCloudOk() {
+    familyCloudMissing = false;
+    familyCloudReady = true;
+    familyCloudOkAt = Date.now();
+    updateFamilyBadge();
+  }
+
+  // ---------- v63: 가족 모드 UI (배지 · 가족 시트 · 어항 추가/이름 변경/삭제 · 홈 화면 안내) ----------
+  function familyApplyStrings() {
+    if (!FAMILY_MODE) return;
+    const F = FAMILY_I18N[lang];
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set("familyBadgeText", familyCloudMissing ? F.badgePending : (familyCloudReady ? F.badgeShared : F.badgeMode));
+    set("familySheetTitle", F.sheetTitle);
+    set("lblFamilyCode", F.codeLabel);
+    set("lblFamilyStatus", F.statusLabel);
+    set("lblFamilyLink", F.linkLabel);
+    set("btnCopyFamilyLink", F.copy);
+    set("btnCloseFamily", F.close);
+    set("btnFamilyTankAdd", F.tankAdd);
+    set("familyTankHint", F.tankHint);
+    set("btnFamilyTankSave", familyTankEditorMode && familyTankEditorMode !== "add" ? F.tankRenameSave : F.tankAddSave);
+    set("btnFamilyTankCancel", F.tankCancel);
+    const ml = document.getElementById("mascotLumi");
+    if (ml) {
+      ml.setAttribute("aria-label", F.mascotAlt);
+      const img = ml.querySelector("img");
+      if (img) img.alt = F.mascotAlt;
+    }
+    familyUpdateSheet();
+    updateFamilyBadge();
+  }
+  function familyUpdateSheet() {
+    if (!FAMILY_MODE) return;
+    const F = FAMILY_I18N[lang];
+    const status = document.getElementById("familyStatusText");
+    if (status) status.textContent = familyCloudMissing ? F.statusPending : (familyCloudReady ? F.statusShared : F.statusLocal);
+    const code = document.getElementById("familyCodeValue");
+    if (code) code.textContent = FAMILY_CODE;
+    const url = document.getElementById("familyLinkValue");
+    if (url) url.value = `${location.origin}${location.pathname}?family=${encodeURIComponent(FAMILY_CODE)}`;
+    const hl = document.getElementById("familyHelpText"); if (hl) hl.textContent = F.helpText;
+    const ah = document.getElementById("familyAddHomeText"); if (ah) ah.textContent = F.addHomeText;
+  }
+  function updateFamilyBadge() {
+    if (!FAMILY_MODE) return;
+    const el = document.getElementById("familyBadge");
+    const txt = document.getElementById("familyBadgeText");
+    if (!el || !txt) return;
+    const F = FAMILY_I18N[lang];
+    el.hidden = false;
+    const label = familyCloudMissing ? F.badgePending : (familyCloudReady ? F.badgeShared : F.badgeMode);
+    txt.textContent = label;
+    el.dataset.state = familyCloudMissing ? "pending" : (familyCloudReady ? "shared" : "mode");
+    el.setAttribute("aria-label", label);
+    el.title = label;
+  }
+  function familyOpenSheet() {
+    if (!FAMILY_MODE) return;
+    familyUpdateSheet();
+    const bd = document.getElementById("familyBackdrop");
+    if (!bd || !bd.hidden) return;
+    bd.hidden = false;
+    kbPushBack(() => familyCloseSheet(true));
+  }
+  function familyCloseSheet(fromPop) {
+    const bd = document.getElementById("familyBackdrop");
+    if (!bd || bd.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    bd.hidden = true;
+  }
+  function familyCopyLink() {
+    const F = FAMILY_I18N[lang];
+    const inp = document.getElementById("familyLinkValue");
+    const txt = inp ? inp.value : "";
+    const done = () => showToast(F.copied);
+    const fail = () => showToast(F.copyFail);
+    const legacyCopy = () => {
+      try { if (inp) { inp.focus(); inp.select(); const ok = document.execCommand && document.execCommand("copy"); if (ok) done(); else fail(); } else fail(); } catch (e) { fail(); }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, legacyCopy);
+        return;
+      }
+    } catch (e) {}
+    legacyCopy();
+  }
+  function familyTankSaveLocal() { writeStorage(FAMILY_TANKS_KEY, JSON.stringify(familyTanks)); }
+  function familyTankPersist() {
+    if (!FAMILY_MODE) return;
+    familyTankSaveLocal();
+    if (typeof familyScheduleTankNamesPush === "function") familyScheduleTankNamesPush();
+  }
+  function familyTankOpenEditor(mode) {
+    if (!FAMILY_MODE) return;
+    const F = FAMILY_I18N[lang];
+    familyTankEditorMode = mode || "add";
+    const ed = document.getElementById("familyTankEditor");
+    const inp = document.getElementById("familyTankNameInput");
+    const save = document.getElementById("btnFamilyTankSave");
+    const isRename = familyTankEditorMode !== "add";
+    if (ed) ed.hidden = false;
+    if (inp) {
+      inp.value = isRename ? familyTankEditorMode : "";
+      inp.placeholder = isRename ? F.tankRenamePlaceholder : F.tankAddPlaceholder;
+      inp.setAttribute("aria-label", isRename ? F.tankRenamePlaceholder : F.tankAddPlaceholder);
+    }
+    if (save) save.textContent = isRename ? F.tankRenameSave : F.tankAddSave;
+    try { if (inp && inp.focus) inp.focus(); } catch (e) {}
+  }
+  function familyTankCloseEditor() {
+    familyTankEditorMode = null;
+    const ed = document.getElementById("familyTankEditor");
+    if (ed) ed.hidden = true;
+    const inp = document.getElementById("familyTankNameInput");
+    if (inp) inp.value = "";
+  }
+  function familyTankSubmitEditor() {
+    if (!FAMILY_MODE) return;
+    const F = FAMILY_I18N[lang];
+    const inp = document.getElementById("familyTankNameInput");
+    const raw = String(inp && inp.value || "").trim().replace(/\s+/g, " ");
+    if (!raw) { showToast(F.tankNameEmpty); return; }
+    if (raw.length > 14) { showToast(F.tankNameLen); return; }
+    if (raw === "전체항" || /루미|lumi/i.test(raw)) { showToast(F.tankNameReserved); return; }
+    const mode = familyTankEditorMode;
+    if (mode && mode !== "add") {
+      const oldName = mode;
+      if (raw === oldName) { familyTankCloseEditor(); return; }
+      if (familyTanks.indexOf(raw) !== -1) { showToast(F.tankNameDup); return; }
+      familyTankRename(oldName, raw);
+      showToast(F.tankRenamed(oldName, raw));
+    } else {
+      if (familyTanks.indexOf(raw) !== -1) { showToast(F.tankNameDup); return; }
+      if (familyTanks.length >= 12) { showToast(F.tankMax); return; }
+      familyTanks.push(raw);
+      familyTankPersist();
+      showToast(F.tankAdded(raw));
+      familyTankCloseEditor();
+      renderAll();
+    }
+  }
+  function familyTankRename(oldName, newName) {
+    const idx = familyTanks.indexOf(oldName);
+    if (idx === -1 || oldName === "전체항") return;
+    familyTanks[idx] = newName;
+    familyTankPersist();
+    // 이 기기에 저장된 기록의 어항 이름도 함께 바꿔 준다
+    for (const k of storageListKeys()) {
+      if (!k.startsWith("kb:add:") && !k.startsWith("kb:edit:")) continue;
+      try {
+        const rec = JSON.parse(readStorage(k) || "null");
+        if (!rec || !Array.isArray(rec.tanks) || rec.tanks.indexOf(oldName) === -1) continue;
+        rec.tanks = rec.tanks.map((x) => (x === oldName ? newName : x));
+        writeStorage(k, JSON.stringify(rec));
+        if (typeof pushOneRemote === "function") pushOneRemote(rec, false);
+      } catch (e) {}
+    }
+    if (searchTank === oldName) searchTank = newName;
+    if (formSelectedTanks.has(oldName)) { formSelectedTanks.delete(oldName); formSelectedTanks.add(newName); }
+    familyTankCloseEditor();
+    renderAll();
+  }
+  function familyTankDelete(name) {
+    if (!FAMILY_MODE || name === "전체항") return;
+    const idx = familyTanks.indexOf(name);
+    if (idx === -1) return;
+    familyTanks.splice(idx, 1);
+    familyTankDeleteArmed = null;
+    familyTankPersist();
+    if (searchTank === name) searchTank = "전체";
+    if (formSelectedTanks.has(name)) formSelectedTanks.delete(name);
+    showToast(FAMILY_I18N[lang].tankDeleted(name));
+    renderAll();
+  }
+  function familyTellServiceWorker() {
+    try {
+      if (!FAMILY_MODE || !("serviceWorker" in navigator)) return;
+      const msg = { type: "kiabokka-family-set", family: FAMILY_CODE };
+      const send = (c) => { try { if (c && c.postMessage) c.postMessage(msg); } catch (e) {} };
+      send(navigator.serviceWorker.controller);
+      if (navigator.serviceWorker.ready && navigator.serviceWorker.ready.then) {
+        navigator.serviceWorker.ready.then((reg) => send(navigator.serviceWorker.controller || (reg && reg.active))).catch(() => {});
+      }
+      window.addEventListener("load", () => setTimeout(() => send(navigator.serviceWorker.controller), 500));
+    } catch (e) {}
+  }
+  function initFamilyModule() {
+    if (!FAMILY_MODE) return;
+    // 헤더: 개인용 연동 배지 대신 가족 공유 배지
+    const syncBtn = document.getElementById("btnSyncOpen");
+    if (syncBtn) syncBtn.hidden = true;
+    const badge = document.getElementById("familyBadge");
+    if (badge) badge.addEventListener("click", familyOpenSheet);
+    const closeF = document.getElementById("btnCloseFamily");
+    if (closeF) closeF.addEventListener("click", () => familyCloseSheet());
+    const fb = document.getElementById("familyBackdrop");
+    if (fb) fb.addEventListener("click", (e) => { if (e.target && e.target.id === "familyBackdrop") familyCloseSheet(); });
+    const copyBtn = document.getElementById("btnCopyFamilyLink");
+    if (copyBtn) copyBtn.addEventListener("click", familyCopyLink);
+    // 어항별 탭: + 어항 추가 · 이름 변경 · 삭제
+    const bar = document.getElementById("familyTankBar");
+    if (bar) bar.hidden = false;
+    const addBtn = document.getElementById("btnFamilyTankAdd");
+    if (addBtn) addBtn.addEventListener("click", () => familyTankOpenEditor("add"));
+    const saveBtn = document.getElementById("btnFamilyTankSave");
+    if (saveBtn) saveBtn.addEventListener("click", familyTankSubmitEditor);
+    const cancelBtn = document.getElementById("btnFamilyTankCancel");
+    if (cancelBtn) cancelBtn.addEventListener("click", familyTankCloseEditor);
+    const inp = document.getElementById("familyTankNameInput");
+    if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); familyTankSubmitEditor(); } });
+    familyTellServiceWorker();
+    updateFamilyBadge();
+    // 두 분이 같은 가족 일지·어항·돌봄·알림을 서로 실시간으로 주고받도록 30초마다 조용히 맞춘다
+    const familySyncTick = () => {
+      if (document.hidden || !getSyncCfg()) return;
+      if (!familyCloudAllowRetry()) return;
+      pullFromCloud(true);
+      pullMyTankFromCloud(true);
+      pullAlarmData();
+    };
+    setInterval(familySyncTick, 30000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) familySyncTick(); });
+  }
+
   async function sbFetch(path, opts) {
     const cfg = getSyncCfg();
     if (!cfg) throw new Error("not_configured");
@@ -8835,24 +9530,31 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 
   async function pushOneRemote(rec, isDeleted) {
     if (!getSyncCfg()) return;
+    if (FAMILY_MODE && !familyCloudAllowRetry()) return;
     try {
       setSyncBadge("busy", lang === "en" ? "Syncing" : "저장중");
-      await sbFetch("/rest/v1/kiabokka_records?on_conflict=id", {
+      const table = FAMILY_MODE ? FAMILY_RECORDS_TABLE : "kiabokka_records";
+      const conflict = FAMILY_MODE ? "family_code,id" : "id";
+      const row = Object.assign({
+        id: rec.id,
+        date: rec.date,
+        text: rec.text || "",
+        tanks: rec.tanks || [],
+        cats: rec.cats || ["note"],
+        deleted: !!isDeleted,
+        updated_at: new Date().toISOString()
+      }, { photo: rec.photo || null });
+      if (FAMILY_MODE) row.family_code = FAMILY_CODE;
+      await sbFetch(`/rest/v1/${table}?on_conflict=${conflict}`, {
         method: "POST",
         headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-        body: JSON.stringify([Object.assign({
-          id: rec.id,
-          date: rec.date,
-          text: rec.text || "",
-          tanks: rec.tanks || [],
-          cats: rec.cats || ["note"],
-          deleted: !!isDeleted,
-          updated_at: new Date().toISOString()
-        }, { photo: rec.photo || null })])
+        body: JSON.stringify([row])
       });
+      if (FAMILY_MODE) familyCloudOk();
       writeStorage(SYNC_LAST_KEY, new Date().toLocaleString());
       setSyncBadge("online", lang === "en" ? "Synced" : "연동됨");
     } catch (err) {
+      if (FAMILY_MODE && familyCloudIsMissingErr(err)) { familyCloudMarkMissing(); return; }
       setSyncBadge("err", lang === "en" ? "Retry" : "오류");
     }
   }
@@ -8866,6 +9568,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       setSyncBadge("busy", lang === "en" ? "Uploading" : "업로드중");
       const all = loadMergedRecords();
       const chunkSize = 100;
+      const table = FAMILY_MODE ? FAMILY_RECORDS_TABLE : "kiabokka_records";
+      const conflict = FAMILY_MODE ? "family_code,id" : "id";
       for (let i = 0; i < all.length; i += chunkSize) {
         const chunk = all.slice(i, i + chunkSize).map((r) => Object.assign({
           id: r.id,
@@ -8875,17 +9579,19 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
           cats: r.cats || ["note"],
           deleted: false,
           updated_at: new Date().toISOString()
-        }, { photo: r.photo || null }));
-        await sbFetch("/rest/v1/kiabokka_records?on_conflict=id", {
+        }, { photo: r.photo || null }, FAMILY_MODE ? { family_code: FAMILY_CODE } : {}));
+        await sbFetch(`/rest/v1/${table}?on_conflict=${conflict}`, {
           method: "POST",
           headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
           body: JSON.stringify(chunk)
         });
       }
+      if (FAMILY_MODE) familyCloudOk();
       writeStorage(SYNC_LAST_KEY, new Date().toLocaleString());
       updateSyncStatusUI();
       showToast(lang === "en" ? `Uploaded ${all.length} entries!` : `${all.length}건을 클라우드에 올렸어요 ☁️`);
     } catch (err) {
+      if (FAMILY_MODE && familyCloudIsMissingErr(err)) { familyCloudMarkMissing(); return; }
       setSyncBadge("err", lang === "en" ? "Error" : "오류");
       showToast(lang === "en" ? "Upload failed. Check URL/Key & SQL table." : "업로드 실패! URL·키·테이블을 확인해 주세요.");
     }
@@ -8893,13 +9599,17 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 
   async function pullFromCloud(silent) {
     if (!getSyncCfg()) return;
+    if (FAMILY_MODE && !familyCloudAllowRetry()) return;
     try {
       setSyncBadge("busy", lang === "en" ? "Syncing" : "동기화중");
+      const recTable = FAMILY_MODE ? FAMILY_RECORDS_TABLE : "kiabokka_records";
+      const recFilter = FAMILY_MODE ? `&family_code=eq.${encodeURIComponent(FAMILY_CODE)}` : "";
       let rows;
       try {
-        rows = await sbFetch("/rest/v1/kiabokka_records?select=id,date,text,tanks,cats,deleted,photo&order=date.desc", { method: "GET" });
+        rows = await sbFetch(`/rest/v1/${recTable}?select=id,date,text,tanks,cats,deleted,photo${recFilter}&order=date.desc`, { method: "GET" });
       } catch (e1) {
-        rows = await sbFetch("/rest/v1/kiabokka_records?select=id,date,text,tanks,cats,deleted&order=date.desc", { method: "GET" });
+        if (FAMILY_MODE && familyCloudIsMissingErr(e1)) throw e1;
+        rows = await sbFetch(`/rest/v1/${recTable}?select=id,date,text,tanks,cats,deleted${recFilter}&order=date.desc`, { method: "GET" });
       }
       if (Array.isArray(rows)) {
         for (const r of rows) {
@@ -8918,16 +9628,18 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
               cats: Array.isArray(r.cats) ? r.cats : ["note"],
               photo: r.photo || null
             };
-            if (r.id.startsWith("add-")) writeStorage(`kb:add:${r.id}`, JSON.stringify(entry));
+            if (r.id.startsWith("add-") || FAMILY_MODE) writeStorage(`kb:add:${r.id}`, JSON.stringify(entry));
             else writeStorage(`kb:edit:${r.id}`, JSON.stringify(entry));
           }
         }
       }
+      if (FAMILY_MODE) familyCloudOk();
       writeStorage(SYNC_LAST_KEY, new Date().toLocaleString());
       updateSyncStatusUI();
       renderAll();
       if (!silent) showToast(lang === "en" ? "Cloud sync complete!" : "최신 기록으로 동기화했어요 ☁️");
     } catch (err) {
+      if (FAMILY_MODE) { familyCloudMarkMissing(); return; }
       setSyncBadge("err", lang === "en" ? "Offline" : "연결실패");
       if (!silent) showToast(lang === "en" ? "Sync failed. Check URL/Key." : "동기화 실패! URL과 키를 확인해 주세요.");
     }
@@ -8996,14 +9708,14 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   const PUSH_SUB_KEY = "kb:push:sub";
   const PUSH_ON_KEY = "kb:push:on";
   const PUSH_SERVER_KEY = "kb:push:server";
+  // v63: 가족 모드(?family=...)에서는 '루미 돌봄' 기본 항목을 아예 넣지 않는다 (루미 그림만 유지)
   const DEFAULT_ROUTINES = [
     { id: "r-feed", emoji: "🐟", title: "밥 주기" },
     { id: "r-water", emoji: "💧", title: "물 갈아주기" },
     { id: "r-glass", emoji: "✨", title: "유리 닦기" },
     { id: "r-filter", emoji: "🧽", title: "여과기 돌보기" },
-    { id: "r-sick", emoji: "💊", title: "아픈 애 케어" },
-    { id: "r-lumi", emoji: "🦎", title: "루미 돌봄" }
-  ];
+    { id: "r-sick", emoji: "💊", title: "아픈 애 케어" }
+  ].concat(FAMILY_MODE ? [] : [{ id: "r-lumi", emoji: "🦎", title: "루미 돌봄" }]);
   const ALARM_WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
   const ALARM_WEEKDAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const ALARM_UNIT_KO = { day: "일", week: "주", month: "달" };
@@ -9166,6 +9878,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     return "note";
   }
   function guessLogTanksFromTitle(title) {
+    if (FAMILY_MODE) return ["전체항"];
     if (/루미|lumi|게코|gecko|도마뱀/i.test(String(title || ""))) return ["루미"];
     return ["전체항"];
   }
@@ -9280,20 +9993,26 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const cfg = getSyncCfg();
     if (!cfg) { pushServerReady = false; renderAlarmPushCard(); return false; }
     try {
-      await sbFetch("/rest/v1/kiabokka_routines?on_conflict=id", {
+      const table = FAMILY_MODE ? FAMILY_ROUTINES_TABLE : "kiabokka_routines";
+      const conflict = FAMILY_MODE ? "family_code,id" : "id";
+      const row = {
+        id: r.id, title: r.title, emoji: r.emoji || "🐟", category: r.category || "care",
+        sort_order: r.sort_order || 0, last_done_at: r.last_done_at || null,
+        created_at: r.created_at || new Date().toISOString()
+      };
+      if (FAMILY_MODE) row.family_code = FAMILY_CODE;
+      await sbFetch(`/rest/v1/${table}?on_conflict=${conflict}`, {
         method: "POST",
         headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-        body: JSON.stringify([{
-          id: r.id, title: r.title, emoji: r.emoji || "🐟", category: r.category || "care",
-          sort_order: r.sort_order || 0, last_done_at: r.last_done_at || null,
-          created_at: r.created_at || new Date().toISOString()
-        }])
+        body: JSON.stringify([row])
       });
+      if (FAMILY_MODE) familyCloudOk();
       pushServerReady = true;
       writeStorage(PUSH_SERVER_KEY, "1");
       renderAlarmPushCard();
       return true;
     } catch (e) {
+      if (FAMILY_MODE && familyCloudIsMissingErr(e)) familyCloudMarkMissing();
       pushServerReady = false;
       renderAlarmPushCard();
       return false;
@@ -9304,7 +10023,9 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const cfg = getSyncCfg();
     if (!cfg) return;
     try {
-      await sbFetch(`/rest/v1/kiabokka_routines?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+      const table = FAMILY_MODE ? FAMILY_ROUTINES_TABLE : "kiabokka_routines";
+      const fq = FAMILY_MODE ? `&family_code=eq.${encodeURIComponent(FAMILY_CODE)}` : "";
+      await sbFetch(`/rest/v1/${table}?id=eq.${encodeURIComponent(id)}${fq}`, { method: "DELETE" });
     } catch (e) {}
   }
 
@@ -9312,24 +10033,30 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const cfg = getSyncCfg();
     if (!cfg) { pushServerReady = false; renderAlarmPushCard(); return false; }
     try {
-      await sbFetch("/rest/v1/kiabokka_alarms?on_conflict=id", {
+      const table = FAMILY_MODE ? FAMILY_ALARMS_TABLE : "kiabokka_alarms";
+      const conflict = FAMILY_MODE ? "family_code,id" : "id";
+      const row = {
+        id: a.id, routine_id: a.routine_id || null, title: a.title, emoji: a.emoji || "🔔", mode: a.mode,
+        days: a.days || [], times: a.times || [],
+        interval_num: a.interval_num == null ? null : a.interval_num,
+        interval_unit: a.interval_unit || null, remind_again: !!a.remind_again,
+        specific_dates: a.specific_dates || [], tz: a.tz || "Asia/Seoul",
+        enabled: a.enabled !== false,
+        created_at: a.created_at || new Date().toISOString(), updated_at: new Date().toISOString()
+      };
+      if (FAMILY_MODE) row.family_code = FAMILY_CODE;
+      await sbFetch(`/rest/v1/${table}?on_conflict=${conflict}`, {
         method: "POST",
         headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-        body: JSON.stringify([{
-          id: a.id, routine_id: a.routine_id || null, title: a.title, emoji: a.emoji || "🔔", mode: a.mode,
-          days: a.days || [], times: a.times || [],
-          interval_num: a.interval_num == null ? null : a.interval_num,
-          interval_unit: a.interval_unit || null, remind_again: !!a.remind_again,
-          specific_dates: a.specific_dates || [], tz: a.tz || "Asia/Seoul",
-          enabled: a.enabled !== false,
-          created_at: a.created_at || new Date().toISOString(), updated_at: new Date().toISOString()
-        }])
+        body: JSON.stringify([row])
       });
+      if (FAMILY_MODE) familyCloudOk();
       pushServerReady = true;
       writeStorage(PUSH_SERVER_KEY, "1");
       renderAlarmPushCard();
       return true;
     } catch (e) {
+      if (FAMILY_MODE && familyCloudIsMissingErr(e)) familyCloudMarkMissing();
       pushServerReady = false;
       renderAlarmPushCard();
       return false;
@@ -9340,16 +10067,22 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const cfg = getSyncCfg();
     if (!cfg) return;
     try {
-      await sbFetch(`/rest/v1/kiabokka_alarms?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+      const table = FAMILY_MODE ? FAMILY_ALARMS_TABLE : "kiabokka_alarms";
+      const fq = FAMILY_MODE ? `&family_code=eq.${encodeURIComponent(FAMILY_CODE)}` : "";
+      await sbFetch(`/rest/v1/${table}?id=eq.${encodeURIComponent(id)}${fq}`, { method: "DELETE" });
     } catch (e) {}
   }
 
   async function pullAlarmData() {
     if (!getSyncCfg()) { pushServerReady = false; renderAlarmPushCard(); return; }
+    if (FAMILY_MODE && !familyCloudAllowRetry()) { pushServerReady = false; renderAlarmPushCard(); return; }
     try {
+      const rTable = FAMILY_MODE ? FAMILY_ROUTINES_TABLE : "kiabokka_routines";
+      const aTable = FAMILY_MODE ? FAMILY_ALARMS_TABLE : "kiabokka_alarms";
+      const fq = FAMILY_MODE ? `&family_code=eq.${encodeURIComponent(FAMILY_CODE)}` : "";
       const [rRows, aRows] = await Promise.all([
-        sbFetch("/rest/v1/kiabokka_routines?select=*&order=sort_order.asc", { method: "GET" }),
-        sbFetch("/rest/v1/kiabokka_alarms?select=*&order=created_at.asc", { method: "GET" })
+        sbFetch(`/rest/v1/${rTable}?select=*${fq}&order=sort_order.asc`, { method: "GET" }),
+        sbFetch(`/rest/v1/${aTable}?select=*${fq}&order=created_at.asc`, { method: "GET" })
       ]);
       if (Array.isArray(rRows)) {
         const cloudIds = new Set(rRows.map((r) => r && r.id).filter(Boolean));
@@ -9369,9 +10102,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         localOnly.forEach((a) => pushAlarmRemote(a));
         saveAlarmsLocal();
       }
+      if (FAMILY_MODE) familyCloudOk();
       pushServerReady = true;
       writeStorage(PUSH_SERVER_KEY, "1");
     } catch (e) {
+      if (FAMILY_MODE && familyCloudIsMissingErr(e)) familyCloudMarkMissing();
       pushServerReady = false;
     }
     renderAlarmPanel();
@@ -10141,6 +10876,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   async function syncPushSubRemote(subObj) {
     const cfg = getSyncCfg();
     if (!cfg || !subObj || !subObj.endpoint) { pushServerReady = false; return false; }
+    // v63: 가족 모드에서는 기존 공용 푸시 구독 표(kiabokka_push_subs)에 올리지 않는다 — 경호님 개인 알림이 섞이지 않게
+    if (FAMILY_MODE) { pushServerReady = false; return false; }
     try {
       await sbFetch("/rest/v1/kiabokka_push_subs?on_conflict=endpoint", {
         method: "POST",
@@ -12646,6 +13383,7 @@ function woodSvgInner(item) {
   }
 
 
+  initFamilyModule();
   initAlarmModule();
   initTankModule();
   initToolsModule();

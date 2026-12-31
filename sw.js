@@ -1,4 +1,42 @@
-const CACHE_NAME = "kiabokka-pwa-v62";
+const CACHE_NAME = "kiabokka-pwa-v63";
+// v63: 엄마·아빠용 가족 코드 링크(?family=<code>) — 알림 클릭(notificationclick)이 가족 쿼리(?family=<code>&openLog=1&...)를 보존한다.
+//      앱이 알려 준 가족 코드를 SW 메타 캐시(KB_META_CACHE)에 기억해 두고, 서버 푸시(./#alarms)처럼 family 가 없는 url 에도 붙여 연다.
+//      가족 모드 창과 개인 모드 창이 섞이지 않게, 열려 있는 창 중 family 가 같은 창만 포커스/메시지 대상으로 삼는다.
+const KB_META_CACHE = "kiabokka-sw-meta";
+const KB_FAMILY_META_URL = "./__kb_family_code__";
+function normalizeFamilyCode(v) {
+  const s = String(v == null ? "" : v).trim().toLowerCase();
+  return /^[a-z0-9][a-z0-9_-]{2,31}$/.test(s) ? s : "";
+}
+function familyFromUrl(rawUrl) {
+  try { return normalizeFamilyCode(new URL(rawUrl, self.registration.scope).searchParams.get("family") || ""); }
+  catch (e) { return ""; }
+}
+async function readStoredFamily() {
+  try {
+    if (typeof caches === "undefined" || !caches.match) return "";
+    const res = await caches.match(new URL(KB_FAMILY_META_URL, self.registration.scope).href);
+    if (!res) return "";
+    return normalizeFamilyCode(typeof res.text === "function" ? await res.text() : "");
+  } catch (e) { return ""; }
+}
+async function storeFamily(code) {
+  const fam = normalizeFamilyCode(code);
+  try {
+    if (typeof caches === "undefined" || !caches.open) return;
+    const cache = await caches.open(KB_META_CACHE);
+    const req = new URL(KB_FAMILY_META_URL, self.registration.scope).href;
+    if (fam) await cache.put(req, new Response(fam, { headers: { "Content-Type": "text/plain" } }));
+    else { try { await cache.delete(req); } catch (e) {} }
+  } catch (e) {}
+}
+// 앱이 가족 모드로 열릴 때 알려 주는 가족 코드를 기억한다 (kiabokka-family-set)
+self.addEventListener("message", (event) => {
+  const d = event && event.data;
+  if (!d || d.type !== "kiabokka-family-set") return;
+  const p = storeFamily(d.family);
+  if (event && typeof event.waitUntil === "function") { try { event.waitUntil(p); } catch (e) {} }
+});
 // v62: 알림 → 기록 연결 — 푸시 알림을 누르면 ?openLog=1&alarmTitle=...&alarmId=... 로 앱을 열어 오늘 기록창을 프리필(앱은 한 번 열고 history.replaceState로 정리). 알림 push data에 title·tag 보관, 알림 행에 '기록' 버튼 + '+ 직접 만들기' 이모지 선택 줄은 index.html 안. 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v62로 올림.
 // v61: 알림 탭 단일 통합 — '돌봄 루틴' 카드 + '알림 목록' 카드를 '내 알림' 카드 하나로 합치고(+ 알림 추가 버튼 상단 고정, 켜진 알림 우선 정렬, 켜짐/꺼짐 배지) 돌봄 항목 관리는 기본 접힘 details로, 알림 시트에 '+ 직접 만들기' 추가. DB 스키마·push-tick 변경 없음. 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v61로 올림.
 // v60: 커스텀 레이아웃 적용 시 기본 미니 어항의 회색 돌 4개(.tb-stone) 숨김(기포 .tb는 유지) · 원터치 버튼 줄(#quickBar, ✏️ 편집 시트·DEFAULT_QUICKS·placeQuickBar·i18n 포함) 완전 제거. 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v60으로 올림.
@@ -57,7 +95,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== KB_META_CACHE).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -164,13 +202,16 @@ function alarmTitleFromNotification(notification) {
 }
 
 // v62: 클릭 시 열 주소 — 알림이면 기존 url(#alarms 등)을 유지한 채 ?openLog=1&alarmTitle=...&alarmId=... 를 붙인다
-function buildNotificationClickUrl(rawUrl, notification) {
+// v63: 가족 모드면 ?family=<code> 도 함께 보존·부착한다 (familyCode 인자 또는 url 에 이미 있던 값)
+function buildNotificationClickUrl(rawUrl, notification, familyCode) {
   let u;
   try {
     u = new URL(rawUrl || "./#alarms", self.registration.scope);
   } catch (e) {
     u = new URL("./#alarms", self.registration.scope);
   }
+  const fam = normalizeFamilyCode(familyCode) || familyFromUrl(u.href);
+  if (fam) u.searchParams.set("family", fam);
   const nd = (notification && notification.data) || {};
   const title = alarmTitleFromNotification(notification);
   if (title) {
@@ -189,28 +230,33 @@ self.addEventListener("notificationclick", (event) => {
   const notification = event.notification || {};
   const nd = notification.data || {};
   const rawUrl = nd.url || "./#alarms";
-  const targetUrl = buildNotificationClickUrl(rawUrl, notification);
-  const wantsLog = targetUrl.indexOf("openLog=1") !== -1;
   const alarmTitle = alarmTitleFromNotification(notification);
   const alarmId = alarmIdFromTag(nd.tag || notification.tag || "");
   event.waitUntil((async () => {
+    // v63: 앱이 기억해 둔 가족 코드(있으면)를 클릭 URL 에 붙여 가족 모드로 연다
+    let storedFamily = "";
+    try { storedFamily = await readStoredFamily(); } catch (e) { storedFamily = ""; }
+    const targetUrl = buildNotificationClickUrl(rawUrl, notification, storedFamily);
+    const wantsLog = targetUrl.indexOf("openLog=1") !== -1;
+    const fam = familyFromUrl(targetUrl);
     const clientList = await clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const client of clientList) {
-      if (client.url && client.url.indexOf(self.registration.scope) === 0) {
-        try { await client.focus(); } catch (e) {}
-        // v62: 이미 열려 있으면 새로고침 대신 페이지에 기록창을 바로 열라고 알린다
-        if (wantsLog) {
-          try { client.postMessage({ type: "kiabokka-open-log", alarmTitle, alarmId, url: targetUrl }); return; } catch (e) {}
-        }
-        if (client.url === targetUrl) return;
-        // 이미 알림 탭(#alarms)이 열려 있으면 새로고침하지 않고 그대로 포커스만
-        if (targetUrl.indexOf("#alarms") !== -1 && client.url.indexOf("#alarms") !== -1) return;
-        if ("navigate" in client) {
-          try { await client.navigate(targetUrl); return; } catch (e) {}
-        }
-        try { client.postMessage({ type: "kiabokka-open-alarms", url: targetUrl }); } catch (e) {}
-        return;
+      if (!client.url || client.url.indexOf(self.registration.scope) !== 0) continue;
+      // v63: 가족 모드 창과 개인 모드 창이 섞이지 않게 같은 family 인 창만 대상으로 삼는다
+      if (familyFromUrl(client.url) !== fam) continue;
+      try { await client.focus(); } catch (e) {}
+      // v62: 이미 열려 있으면 새로고침 대신 페이지에 기록창을 바로 열라고 알린다
+      if (wantsLog) {
+        try { client.postMessage({ type: "kiabokka-open-log", alarmTitle, alarmId, url: targetUrl }); return; } catch (e) {}
       }
+      if (client.url === targetUrl) return;
+      // 이미 알림 탭(#alarms)이 열려 있으면 새로고침하지 않고 그대로 포커스만
+      if (targetUrl.indexOf("#alarms") !== -1 && client.url.indexOf("#alarms") !== -1) return;
+      if ("navigate" in client) {
+        try { await client.navigate(targetUrl); return; } catch (e) {}
+      }
+      try { client.postMessage({ type: "kiabokka-open-alarms", url: targetUrl }); } catch (e) {}
+      return;
     }
     await clients.openWindow(targetUrl);
   })());
