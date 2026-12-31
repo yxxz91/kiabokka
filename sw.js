@@ -1,4 +1,5 @@
-const CACHE_NAME = "kiabokka-pwa-v55";
+const CACHE_NAME = "kiabokka-pwa-v56";
+// v56: UI 깔끔 정리 + 탭 재편(사진 탭→검색 탭 '사진만 보기' 칩, 도구 탭 신설), 도감/리포트/레이아웃 개선 — 새 정적 자산 없음(ASSETS 그대로), 캐시 이름만 v56으로 올림.
 // v55: 돌·유목 32종 일러스트 투명 PNG(images/hardscape-sprites/{id}.png) 적용 + 유목 13종 나무형 벡터 폴백 개선.
 //      hardscape-sprites 32장은 프리캐시하지 않고 어종 스프라이트·수초 사진·수초 스프라이트처럼 런타임 캐시(cache-first)로 받습니다(첫 설치 가볍게 유지).
 // v54: 수초 105종 일러스트 투명 PNG(images/plant-sprites/{id}.png) 적용. plant-sprites 105장은 프리캐시하지 않고
