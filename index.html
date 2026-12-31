@@ -2116,10 +2116,10 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 }
 .alarm-target-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .alarm-target-custom-chip { border-style: dashed; border-color: var(--accent); color: var(--accent-strong); background: var(--surface-strong); }
-.alarm-routine-creator { display: flex; gap: 6px; margin-top: 8px; }
+.alarm-routine-creator { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; margin-top: 8px; min-width: 0; }
 .alarm-routine-creator[hidden] { display: none; }
-.alarm-routine-creator-input { flex: 1 1 auto; min-width: 0; min-height: 40px; font-size: 13.5px; }
-.alarm-routine-creator-save { flex: 0 0 auto; min-height: 40px; border-radius: 12px; padding: 0 14px; font-size: 13px; }
+.alarm-routine-creator-input { flex: 1 1 auto; width: auto; min-width: 0; min-height: 40px; font-size: 13.5px; padding: 8px 12px; }
+.alarm-routine-creator-save { flex: 0 0 auto; width: auto; min-height: 40px; border-radius: 12px; padding: 0 16px; font-size: 13.5px; white-space: nowrap; }
 .alarm-mode-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; background: var(--surface-soft); border-radius: 16px; padding: 4px; margin-bottom: 8px; }
 .alarm-mode-tab {
   appearance: none; border: none; background: transparent; color: var(--ink-muted); border-radius: 12px; min-height: 40px;
