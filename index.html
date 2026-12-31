@@ -2617,16 +2617,15 @@ body {
 .plant-svg-fallback svg { display: block; width: 100%; height: auto; }
 /* v55: 돌·유목 PNG 스프라이트(images/hardscape-sprites/{id}.png) 훅 — 없으면 개선된 SVG 벡터를 먼저 표시 */
 .hard-svg-fallback { display: none; }
-.hard-svg-fallback svg { display: block; width: 100%; height: 100%; }
+.hard-svg-fallback svg { display: block; width: 100%; height: auto; }
 /* v54: 수초 PNG 스프라이트 — 레이아웃 캔버스의 svg/img 와 같은 박스, 수초 팔레트 썸네일도 같은 비율 */
 .layout-item.k-plant img.plant-sprite-img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
 .layout-item.k-rock img.hard-sprite-img, .layout-item.k-wood img.hard-sprite-img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
-.layout-pal-item .layout-pal-svg .plant-svg-fallback { width: 86%; height: 86%; }
+.layout-pal-item .layout-pal-svg .plant-svg-fallback, .layout-pal-item .layout-pal-svg .hard-svg-fallback { width: 86%; height: 86%; margin: auto; }
 .layout-pal-item .layout-pal-svg .plant-svg-fallback svg { width: 100%; height: 100%; }
 .layout-pal-item .layout-pal-svg img.plant-sprite-img { width: 92%; height: 92%; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
-.layout-pal-item .layout-pal-svg .hard-svg-fallback { width: 86%; height: 86%; align-items: center; justify-content: center; }
-.layout-pal-item .layout-pal-svg .hard-svg-fallback svg { width: 100%; height: 100%; }
-.layout-pal-item .layout-pal-svg img.hard-sprite-img { width: 92%; height: 92%; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
+.layout-pal-item .layout-pal-svg .hard-svg-fallback svg { width: 88%; height: 88%; }
+.layout-pal-item .layout-pal-svg img.hard-sprite-img { aspect-ratio: auto; border-radius: 0; }
 .layout-fish-layer { position: absolute; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
 .layout-fish { position: absolute; left: 0; width: 12%; animation: layoutSwim 14s linear infinite; }
 .layout-fish img { width: 100%; height: auto; display: block; }
@@ -2671,7 +2670,8 @@ body {
   padding: 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink); font-family: inherit;
 }
 .layout-pal-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; display: block; }
-.layout-pal-item .layout-pal-svg { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+.layout-pal-item .layout-pal-svg { position: relative; width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; }
+.layout-pal-item .layout-pal-svg img.plant-sprite-img, .layout-pal-item .layout-pal-svg img.hard-sprite-img { position: absolute; inset: 0; margin: auto; width: 92%; height: 92%; object-fit: contain; }
 .layout-pal-item .layout-pal-svg svg { width: 88%; height: 88%; }
 .layout-pal-name { font-size: 10.5px; font-weight: 700; line-height: 1.2; text-align: center; word-break: keep-all; }
 .layout-pal-empty { grid-column: 1 / -1; font-size: 12px; color: var(--ink-muted); padding: 8px; text-align: center; }
@@ -10421,11 +10421,15 @@ function woodSvgInner(item) {
     // SVG 실루엣을 먼저 보여 주고, images/plant-sprites/{id}.png 가 실제로 로드되면 그 PNG로 자동 교체 (v54: 105종 PNG 적용)
     // 한 번 로드된 수초는 다시 그릴 때(선택·이동 등) 실루엣 없이 PNG만 바로 보여 깜빡임 없음
     const src = "images/plant-sprites/" + encodeURIComponent(pl.id) + ".png";
-    const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : '';
     if (plantSpriteLoaded[pl.id]) {
-      return `<img class="plant-sprite-img" data-pid="${guideEsc(pl.id)}" src="${src}" alt="" draggable="false"${lazyAttr} style="display:block" onload="if(window.__kbPlantOk)window.__kbPlantOk(this)" onerror="this.style.display='none'">`;
+      return `<img class="plant-sprite-img" data-pid="${guideEsc(pl.id)}" src="${src}" alt="" draggable="false"${lazy ? ' loading="lazy" decoding="async"' : ''} style="display:block" onload="if(window.__kbPlantOk)window.__kbPlantOk(this)" onerror="this.style.display='none'">`;
     }
-    return `<span class="plant-svg-fallback" style="display:block">${plantSvg(pl)}</span><img class="plant-sprite-img" data-pid="${guideEsc(pl.id)}" src="${src}" alt="" draggable="false"${lazyAttr} style="display:none" onload="this.style.display='block';if(this.previousElementSibling)this.previousElementSibling.style.display='none';if(window.__kbPlantOk)window.__kbPlantOk(this)" onerror="this.style.display='none'">`;
+    if (lazy) {
+      // v55.1: 팔레트(lazy)는 img를 display:none으로 두면 브라우저가 loading=lazy 요청을 시작하지 않아 실루엣에서 안 바뀐다(실브라우저 확인).
+      //   → 실루엣 위에 투명(opacity:0) img를 겹쳐 두어 실제로 보이게 하고, 로드되면 opacity:1로 드러내며 실루엣을 숨긴다.
+      return `<span class="plant-svg-fallback" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${plantSvg(pl)}</span><img class="plant-sprite-img" data-pid="${guideEsc(pl.id)}" src="${src}" alt="" draggable="false" loading="lazy" decoding="async" style="display:block;opacity:0" onload="this.style.opacity='1';if(this.previousElementSibling)this.previousElementSibling.style.display='none';if(window.__kbPlantOk)window.__kbPlantOk(this)" onerror="this.style.display='none'">`;
+    }
+    return `<span class="plant-svg-fallback" style="display:block">${plantSvg(pl)}</span><img class="plant-sprite-img" data-pid="${guideEsc(pl.id)}" src="${src}" alt="" draggable="false" style="display:none" onload="this.style.display='block';if(this.previousElementSibling)this.previousElementSibling.style.display='none';if(window.__kbPlantOk)window.__kbPlantOk(this)" onerror="this.style.display='none'">`;
   }
 
   // ---------- 돌·유목 PNG 스프라이트 훅 (v55: images/hardscape-sprites/{id}.png) ----------
@@ -10436,11 +10440,14 @@ function woodSvgInner(item) {
   function hardSpriteSrc(id) { return "images/hardscape-sprites/" + encodeURIComponent(id) + ".png"; }
   function hardItemInner(h, lazy) {
     const src = hardSpriteSrc(h.id);
-    const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : '';
     if (hardSpriteLoaded[h.id]) {
-      return `<img class="hard-sprite-img" data-hid="${guideEsc(h.id)}" src="${src}" alt="" draggable="false"${lazyAttr} style="display:block" onload="if(window.__kbHardOk)window.__kbHardOk(this)" onerror="this.style.display='none'">`;
+      return `<img class="hard-sprite-img" data-hid="${guideEsc(h.id)}" src="${src}" alt="" draggable="false"${lazy ? ' loading="lazy" decoding="async"' : ''} style="display:block" onload="if(window.__kbHardOk)window.__kbHardOk(this)" onerror="this.style.display='none'">`;
     }
-    return `<span class="hard-svg-fallback" style="display:block">${hardSvg(h)}</span><img class="hard-sprite-img" data-hid="${guideEsc(h.id)}" src="${src}" alt="" draggable="false"${lazyAttr} style="display:none" onload="this.style.display='block';if(this.previousElementSibling)this.previousElementSibling.style.display='none';if(window.__kbHardOk)window.__kbHardOk(this)" onerror="this.style.display='none'">`;
+    if (lazy) {
+      // v55.1: 팔레트(lazy) img는 display:none이면 loading=lazy 요청이 시작되지 않는다 → 투명(opacity:0)으로 겹쳐 두고 로드되면 드러낸다.
+      return `<span class="hard-svg-fallback" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${hardSvg(h)}</span><img class="hard-sprite-img" data-hid="${guideEsc(h.id)}" src="${src}" alt="" draggable="false" loading="lazy" decoding="async" style="display:block;opacity:0" onload="this.style.opacity='1';if(this.previousElementSibling)this.previousElementSibling.style.display='none';if(window.__kbHardOk)window.__kbHardOk(this)" onerror="this.style.display='none'">`;
+    }
+    return `<span class="hard-svg-fallback" style="display:block">${hardSvg(h)}</span><img class="hard-sprite-img" data-hid="${guideEsc(h.id)}" src="${src}" alt="" draggable="false" style="display:none" onload="this.style.display='block';if(this.previousElementSibling)this.previousElementSibling.style.display='none';if(window.__kbHardOk)window.__kbHardOk(this)" onerror="this.style.display='none'">`;
   }
 
   // ---------- 레이아웃 상태·저장 ----------
