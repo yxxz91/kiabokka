@@ -2615,6 +2615,11 @@ body {
 .layout-item svg, .layout-item img { display: block; width: 100%; height: auto; pointer-events: none; }
 .plant-svg-fallback { display: none; }
 .plant-svg-fallback svg { display: block; width: 100%; height: auto; }
+/* v54: 수초 PNG 스프라이트 — 레이아웃 캔버스의 svg/img 와 같은 박스, 수초 팔레트 썸네일도 같은 비율 */
+.layout-item.k-plant img.plant-sprite-img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+.layout-pal-item .layout-pal-svg .plant-svg-fallback { width: 86%; height: 86%; }
+.layout-pal-item .layout-pal-svg .plant-svg-fallback svg { width: 100%; height: 100%; }
+.layout-pal-item .layout-pal-svg img.plant-sprite-img { width: 92%; height: 92%; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
 .layout-fish-layer { position: absolute; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
 .layout-fish { position: absolute; left: 0; width: 12%; animation: layoutSwim 14s linear infinite; }
 .layout-fish img { width: 100%; height: auto; display: block; }
@@ -10120,10 +10125,17 @@ body {
   function plantSvg(pl) {
     return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${plantSvgInner(pl)}</svg>`;
   }
-  function plantItemInner(pl) {
-    // SVG 실루엣을 먼저 보여 주고, images/plant-sprites/{id}.png 가 실제로 로드되면 그 PNG로 자동 교체
+  const plantSpriteLoaded = {};
+  window.__kbPlantOk = function (img) { try { const id = img && img.getAttribute ? img.getAttribute("data-pid") : ""; if (id) plantSpriteLoaded[id] = 1; } catch (e) {} };
+  function plantItemInner(pl, lazy) {
+    // SVG 실루엣을 먼저 보여 주고, images/plant-sprites/{id}.png 가 실제로 로드되면 그 PNG로 자동 교체 (v54: 105종 PNG 적용)
+    // 한 번 로드된 수초는 다시 그릴 때(선택·이동 등) 실루엣 없이 PNG만 바로 보여 깜빡임 없음
     const src = "images/plant-sprites/" + encodeURIComponent(pl.id) + ".png";
-    return `<span class="plant-svg-fallback" style="display:block">${plantSvg(pl)}</span><img class="plant-sprite-img" src="${src}" alt="" draggable="false" style="display:none" onload="this.style.display='block';if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'">`;
+    const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : '';
+    if (plantSpriteLoaded[pl.id]) {
+      return `<img class="plant-sprite-img" data-pid="${guideEsc(pl.id)}" src="${src}" alt="" draggable="false"${lazyAttr} style="display:block" onload="if(window.__kbPlantOk)window.__kbPlantOk(this)" onerror="this.style.display='none'">`;
+    }
+    return `<span class="plant-svg-fallback" style="display:block">${plantSvg(pl)}</span><img class="plant-sprite-img" data-pid="${guideEsc(pl.id)}" src="${src}" alt="" draggable="false"${lazyAttr} style="display:none" onload="this.style.display='block';if(this.previousElementSibling)this.previousElementSibling.style.display='none';if(window.__kbPlantOk)window.__kbPlantOk(this)" onerror="this.style.display='none'">`;
   }
 
   // ---------- 레이아웃 상태·저장 ----------
@@ -10443,7 +10455,7 @@ body {
         return guideText([p.name, p.en, p.sci, p.aka, p.tags]).toLowerCase().indexOf(q) !== -1;
       });
       html = list.length
-        ? list.map((p) => `<button type="button" class="layout-pal-item" data-lpal-add="plant:${guideEsc(p.id)}" title="${guideEsc(p.name)}"><span class="layout-pal-svg">${plantSvg(p)}</span><span class="layout-pal-name">${guideEsc(p.name)}</span></button>`).join("")
+        ? list.map((p) => `<button type="button" class="layout-pal-item" data-lpal-add="plant:${guideEsc(p.id)}" title="${guideEsc(p.name)}"><span class="layout-pal-svg">${plantItemInner(p, true)}</span><span class="layout-pal-name">${guideEsc(p.name)}</span></button>`).join("")
         : `<div class="layout-pal-empty">${guideEsc(T.palEmpty)}</div>`;
     } else {
       const list = (layoutPalTab === "rock" ? HARD.rocks : HARD.woods).filter((h) => !q || guideText([h.name, h.en, h.aka, h.tags, h.waterEffect]).toLowerCase().indexOf(q) !== -1);
@@ -10490,7 +10502,26 @@ body {
   }
 
   // ---------- PNG 내보내기 ----------
-  function layoutBuildSvg() {
+  // v54: 수초는 images/plant-sprites/{id}.png 스프라이트를 데이터 URL(base64)로 인라인해 내보낸다.
+  //      (SVG blob → <img> → canvas 경로에서는 같은 출처 URL을 참조할 수 없어 데이터 URL이어야 그려진다)
+  const plantSpriteUrlCache = {};
+  function plantSpriteSrc(id) { return "images/plant-sprites/" + encodeURIComponent(id) + ".png"; }
+  function plantSpriteDataUrl(id) {
+    if (plantSpriteUrlCache[id]) return Promise.resolve(plantSpriteUrlCache[id]);
+    if (typeof fetch !== "function" || typeof FileReader === "undefined") return Promise.resolve("");
+    return fetch(plantSpriteSrc(id)).then((res) => {
+      if (!res || !res.ok || typeof res.blob !== "function") return "";
+      return res.blob().then((blob) => new Promise((resolve) => {
+        try {
+          const fr = new FileReader();
+          fr.onload = () => { const u = String(fr.result || ""); if (u) plantSpriteUrlCache[id] = u; resolve(u); };
+          fr.onerror = () => resolve("");
+          fr.readAsDataURL(blob);
+        } catch (e) { resolve(""); }
+      }));
+    }).catch(() => "");
+  }
+  function layoutBuildSvg(plantSprites) {
     const st = layoutState;
     const tank = LAYOUT_TANKS.find((t) => t.id === st.tank) || LAYOUT_TANKS[3];
     const W = 1000, H = Math.round(1000 * tank.h / tank.w);
@@ -10513,16 +10544,32 @@ body {
       const baseW = (it.kind === "rock" ? 22 : it.kind === "wood" ? 30 : 17) * it.scale / 100 * W;
       const sc = baseW / 100;
       let inner = "";
-      if (it.kind === "plant") { const pl = layoutPlantById(it.id); inner = pl ? plantSvgInner(pl) : ""; }
+      if (it.kind === "plant") {
+        const pl = layoutPlantById(it.id);
+        if (pl) {
+          const dataUrl = plantSprites && plantSprites[pl.id];
+          inner = dataUrl
+            ? `<image href="${dataUrl}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>`
+            : plantSvgInner(pl);
+        }
+      }
       else { const h = HARD_BY_ID[it.id]; inner = h ? hardSvgInner(h) : ""; }
       s += `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${it.rot || 0}) scale(${(it.flip ? -sc : sc).toFixed(4)},${sc.toFixed(4)}) translate(-50,-50)">${inner}</g>`;
     });
     s += `</svg>`;
     return s;
   }
-  function layoutExportPng() {
+  async function layoutExportPng() {
     try {
-      const svg = layoutBuildSvg();
+      const st = layoutState;
+      const ids = [];
+      st.items.forEach((it) => { if (it.kind === "plant" && ids.indexOf(it.id) === -1) ids.push(it.id); });
+      const spriteMap = {};
+      if (ids.length) {
+        const urls = await Promise.all(ids.map((id) => plantSpriteDataUrl(id)));
+        ids.forEach((id, i) => { if (urls[i]) spriteMap[id] = urls[i]; });
+      }
+      const svg = layoutBuildSvg(spriteMap);
       const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const img = new Image();
@@ -10734,7 +10781,7 @@ body {
       layoutSave(); layoutRenderAll(); showToast(layoutTxt().resetDone);
     });
     const saveB = document.getElementById("btnLayoutSave"); if (saveB) saveB.addEventListener("click", layoutSaveSlot);
-    window.__kiabokkaLayout = { state: () => layoutState, svg: layoutBuildSvg, impact: layoutImpactCalc };
+    window.__kiabokkaLayout = { state: () => layoutState, svg: layoutBuildSvg, impact: layoutImpactCalc, exportPng: layoutExportPng, spriteDataUrl: plantSpriteDataUrl, spriteCache: plantSpriteUrlCache };
     try { layoutApplyLang(); } catch (e) {}
     layoutRenderAll();
   }
