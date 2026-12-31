@@ -2116,7 +2116,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 }
 .alarm-target-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .alarm-target-custom-chip { border-style: dashed; border-color: var(--accent); color: var(--accent-strong); background: var(--surface-strong); }
-.alarm-routine-creator { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; margin-top: 8px; min-width: 0; }
+.alarm-routine-creator { display: block; margin-top: 8px; min-width: 0; }
 .alarm-routine-creator[hidden] { display: none; }
 .alarm-routine-creator-input { flex: 1 1 auto; width: auto; min-width: 0; min-height: 40px; font-size: 13.5px; padding: 8px 12px; }
 .alarm-routine-creator-save { flex: 0 0 auto; width: auto; min-height: 40px; border-radius: 12px; padding: 0 16px; font-size: 13.5px; white-space: nowrap; }
@@ -2199,6 +2199,24 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 .alarm-sheet-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 10px; }
 .alarm-cancel-btn { min-height: 48px; border-radius: 14px; }
 .alarm-save-btn { min-height: 48px; border-radius: 14px; }
+/* v62: 알림 행 '기록' 버튼 + 돌봄 항목 이모지 직접 고르기 */
+.alarm-log-btn {
+  appearance: none; border: 1px solid rgba(0, 130, 154, 0.30); background: var(--surface-strong); color: var(--accent-strong);
+  border-radius: 12px; min-height: 34px; padding: 0 10px; font-family: inherit; font-size: 12px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; flex: 0 0 auto; white-space: nowrap;
+}
+.alarm-log-btn svg { width: 14px; height: 14px; }
+.alarm-log-btn:active { transform: scale(0.95); }
+.alarm-routine-creator-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; min-width: 0; }
+.alarm-emoji-picker { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; min-width: 0; }
+.alarm-emoji-opt {
+  appearance: none; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border-subtle);
+  background: var(--surface-soft); font-size: 17px; line-height: 1; padding: 0; cursor: pointer; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.alarm-emoji-opt.active { border-color: var(--accent); background: rgba(0, 130, 154, 0.16); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.alarm-emoji-opt:active { transform: scale(0.94); }
+.routine-edit-emoji { flex: 1 1 100%; width: 100%; margin-top: 2px; }
 
 /* =====================================================================
    v49: AI 상담 복어 — 물에 둥실둥실 (멈춤 없음!) + 큰 Dongle 이름표 크로스페이드
@@ -3702,8 +3720,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         <span class="alarm-target-label" id="alarmTargetLabel">어떤 돌봄 알림인가요?</span>
         <div class="alarm-target-chips" id="alarmTargetChips"></div>
         <div class="alarm-routine-creator" id="alarmRoutineCreator" hidden>
-          <input type="text" class="field-input alarm-routine-creator-input" id="alarmNewRoutineInput" maxlength="30" placeholder="새 돌봄 항목 이름 (예: 수초 물갈이)" autocomplete="off" aria-label="새 돌봄 항목 이름">
-          <button type="button" class="primary-btn alarm-routine-creator-save" id="btnAlarmRoutineCreate">만들기</button>
+          <div class="alarm-routine-creator-row">
+            <input type="text" class="field-input alarm-routine-creator-input" id="alarmNewRoutineInput" maxlength="30" placeholder="새 돌봄 항목 이름 (예: 수초 물갈이)" autocomplete="off" aria-label="새 돌봄 항목 이름">
+            <button type="button" class="primary-btn alarm-routine-creator-save" id="btnAlarmRoutineCreate">만들기</button>
+          </div>
+          <div class="alarm-emoji-picker" id="alarmEmojiPicker" role="group" aria-label="돌봄 항목 이모지 고르기"></div>
         </div>
       </div>
 
@@ -4187,6 +4208,10 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     alarmSwitchAria: "알림 켜기/끄기",
     alarmEditAria: "알림 고치기",
     alarmDeleteAria: "알림 삭제",
+    alarmLog: "기록",
+    alarmLogAria: (name) => `${name} 오늘 기록하기`,
+    emojiPickerAria: "돌봄 항목 이모지 고르기",
+    emojiPickAria: (e) => `이모지 ${e} 고르기`,
     sumEveryday: "매일",
     sumWeeklyPrefix: "매주 ",
     sumInterval: (n, unit, time) => `${n}${unit}마다 ${time}`,
@@ -4290,6 +4315,10 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     alarmSwitchAria: "Toggle alarm",
     alarmEditAria: "Edit alarm",
     alarmDeleteAria: "Delete alarm",
+    alarmLog: "Log",
+    alarmLogAria: (name) => `Log ${name} for today`,
+    emojiPickerAria: "Care item emoji",
+    emojiPickAria: (e) => `Choose emoji ${e}`,
     sumEveryday: "Every day",
     sumWeeklyPrefix: "Every ",
     sumInterval: (n, unit, time) => `Every ${n} ${unit}${n > 1 ? "s" : ""} at ${time}`,
@@ -8978,12 +9007,16 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   const ALARM_WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
   const ALARM_WEEKDAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const ALARM_UNIT_KO = { day: "일", week: "주", month: "달" };
+  // v62: 새 돌봄 항목을 만들 때 직접 고를 수 있는 이모지 (기본은 guessRoutineEmoji 자동 선택)
+  const ROUTINE_EMOJI_CHOICES = ["🐠", "🐟", "💧", "✨", "🧽", "💊", "🌿", "🦎", "🍚", "🧪", "🌡️", "⏰", "🧹", "❤️"];
 
   let routines = [];
   let routinesSeeded = false;
   let alarms = [];
   let routineSearchQuery = "";
   let editingRoutineId = null;
+  let editingRoutineEmoji = null;
+  let openLogQueryDone = false;
   let alarmDraft = null;
   let editingAlarmId = null;
   let pushSupported = false;
@@ -9054,6 +9087,121 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     if (/수초|풀|식물/.test(s)) return "🌿";
     if (/온도|히터|수온/.test(s)) return "🌡️";
     return "🫧";
+  }
+
+  // v62: 돌봄 항목 이모지 선택 줄 — selected 를 active 로 표시하고 누르면 onPick(emoji)
+  function buildRoutineEmojiPicker(container, selected, onPick) {
+    if (!container) return;
+    const A = AL();
+    container.innerHTML = "";
+    container.setAttribute("aria-label", A.emojiPickerAria);
+    ROUTINE_EMOJI_CHOICES.forEach((em) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "alarm-emoji-opt" + (em === selected ? " active" : "");
+      b.dataset.emoji = em;
+      b.textContent = em;
+      b.setAttribute("aria-label", A.emojiPickAria(em));
+      b.setAttribute("aria-pressed", em === selected ? "true" : "false");
+      b.addEventListener("click", () => {
+        container.querySelectorAll(".alarm-emoji-opt").forEach((x) => {
+          const on = x === b;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        if (typeof onPick === "function") onPick(em);
+      });
+      container.appendChild(b);
+    });
+  }
+
+  function renderAlarmEmojiPicker() {
+    const box = document.getElementById("alarmEmojiPicker");
+    if (!box || !alarmDraft) return;
+    const name = String(alarmDraft.newRoutineName || "").trim();
+    const selected = alarmDraft.newRoutineEmoji || (name ? guessRoutineEmoji(name) : "");
+    buildRoutineEmojiPicker(box, selected, (em) => {
+      if (!alarmDraft) return;
+      alarmDraft.newRoutineEmoji = em;
+      alarmDraft.newRoutineEmojiManual = true;
+    });
+  }
+
+  // v62: 알림 → 오늘 기록창 프리필 (알림 이름·분류·대상 매칭, 저장은 사용자가 직접)
+  function stripAlarmTitleEmoji(title) {
+    const raw = String(title == null ? "" : title).trim();
+    let out = raw;
+    try { out = raw.replace(/^[^\p{L}\p{N}]+/u, "").trim(); }
+    catch (e) { out = raw.replace(/^[^0-9A-Za-z가-힣]+/, "").trim(); }
+    return out || raw;
+  }
+  function leadingTitleEmoji(title) {
+    const raw = String(title == null ? "" : title).trim();
+    if (!raw) return "";
+    try {
+      const m = raw.match(/^([^\p{L}\p{N}]+)/u);
+      return m ? m[1].trim() : "";
+    } catch (e) { return ""; }
+  }
+  function resolveAlarmForLog(alarmTitle) {
+    const raw = String(alarmTitle == null ? "" : alarmTitle).trim();
+    const clean = stripAlarmTitleEmoji(raw);
+    const emoji = leadingTitleEmoji(raw);
+    const al = alarms.find((a) => a && (a.title === clean || a.title === raw));
+    if (al) {
+      const r = routines.find((x) => x.id === al.routine_id);
+      return { title: al.title || clean, emoji: (r && r.emoji) || al.emoji || emoji || guessRoutineEmoji(al.title || clean) };
+    }
+    const r = routines.find((x) => x && (x.title === clean || x.title === raw));
+    if (r) return { title: r.title, emoji: r.emoji || emoji || guessRoutineEmoji(r.title) };
+    return { title: clean, emoji: emoji || guessRoutineEmoji(clean) };
+  }
+  function guessLogCatFromTitle(title) {
+    const s = String(title || "");
+    if (/여과|필터|스펀지|유리|닦|청소|이끼|filter|rinse|clean|glass/i.test(s)) return "clean";
+    if (/아픈|약|치료|격리|병원|hospital|sick|med|treat|ich/i.test(s)) return "health";
+    if (/환수|물\s?갈|물보충|물 보충|수질|water|change|top[-\s]?off|refill/i.test(s)) return "water";
+    if (/밥|먹이|사료|급여|냉짱|브라인|feed|meal|bloodworm|shrimp/i.test(s)) return "feed";
+    if (/출산|치어|합사|새끼|fry|birth|born/i.test(s)) return "bio";
+    return "note";
+  }
+  function guessLogTanksFromTitle(title) {
+    if (/루미|lumi|게코|gecko|도마뱀/i.test(String(title || ""))) return ["루미"];
+    return ["전체항"];
+  }
+  function openLogFromAlarm(alarmTitle) {
+    const info = resolveAlarmForLog(alarmTitle);
+    const title = String(info.title || "").trim();
+    if (!title) { switchTab("alarms"); return; }
+    if (alarmDraft) closeAlarmSheet();
+    openSheet(null);
+    document.getElementById("formDate").value = todayIso();
+    document.getElementById("formText").value = title;
+    formSelectedTanks = new Set(guessLogTanksFromTitle(title));
+    formSelectedCats = new Set([guessLogCatFromTitle(title)]);
+    renderSheetChips();
+  }
+  // v62: 푸시 알림 클릭(?openLog=1&alarmTitle=...)으로 앱을 열었을 때 한 번만 프리필 기록창을 열고 주소를 정리
+  function handleOpenLogQuery() {
+    if (openLogQueryDone) return;
+    let params;
+    try { params = new URLSearchParams(location.search || ""); } catch (e) { return; }
+    if (params.get("openLog") !== "1") return;
+    openLogQueryDone = true;
+    const alarmTitle = params.get("alarmTitle") || "";
+    const alarmId = params.get("alarmId") || "";
+    try {
+      params.delete("openLog"); params.delete("alarmTitle"); params.delete("alarmId");
+      const q = params.toString();
+      history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + (location.hash || ""));
+    } catch (e) {}
+    let title = alarmTitle;
+    if (!title && alarmId) {
+      const al = alarms.find((a) => a && a.id === alarmId);
+      if (al) title = al.title || "";
+    }
+    switchTab("alarms");
+    if (title) openLogFromAlarm(title);
   }
 
   // ---------- 로컬 저장 ----------
@@ -9291,15 +9439,19 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         alarmDraft.routineId = dup.id;
         alarmDraft.creatingRoutine = false;
         alarmDraft.newRoutineName = "";
+        alarmDraft.newRoutineEmoji = null;
+        alarmDraft.newRoutineEmojiManual = false;
       }
       if (inp) inp.value = "";
       renderAlarmSheet();
       showToast(A.routineExists);
       return;
     }
+    // v62: 사용자가 고른 이모지가 있으면 그대로, 없으면 이름으로 자동 선택
+    const chosenEmoji = (alarmDraft && alarmDraft.newRoutineEmoji) || guessRoutineEmoji(title);
     const r = normalizeRoutineRow({
       id: `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
-      title, emoji: guessRoutineEmoji(title), category: "care", sort_order: routines.length,
+      title, emoji: chosenEmoji, category: "care", sort_order: routines.length,
       last_done_at: null, created_at: new Date().toISOString()
     });
     routines.push(r);
@@ -9309,6 +9461,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       alarmDraft.routineId = r.id;
       alarmDraft.creatingRoutine = false;
       alarmDraft.newRoutineName = "";
+      alarmDraft.newRoutineEmoji = null;
+      alarmDraft.newRoutineEmojiManual = false;
     }
     if (inp) inp.value = "";
     updateRoutineCountNote();
@@ -9317,13 +9471,16 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     showToast(A.routineAdded);
   }
 
-  function renameRoutine(id, newTitle) {
+  function renameRoutine(id, newTitle, newEmoji) {
     const A = AL();
     const r = routines.find((x) => x.id === id);
     if (!r) return;
     const title = String(newTitle || "").trim().replace(/\s+/g, " ").slice(0, 30);
     if (!title) { showToast(A.routineTitleEmpty); return; }
     r.title = title;
+    // v62: 이모지 선택 줄에서 고른 이모지가 있으면 함께 저장, 없으면 기존 이모지 유지
+    const em = newEmoji || editingRoutineEmoji || r.emoji || guessRoutineEmoji(title);
+    if (em) r.emoji = em;
     if (!r.emoji) r.emoji = guessRoutineEmoji(title);
     // 이 루틴에 붙은 알림 제목·이모지도 함께 바뀐다
     alarms.forEach((a) => {
@@ -9333,6 +9490,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     saveAlarmsLocal();
     pushRoutineRemote(r);
     editingRoutineId = null;
+    editingRoutineEmoji = null;
     renderAlarmPanel();
     showToast(A.routineSaved);
   }
@@ -9347,6 +9505,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     deleteRoutineRemote(id);
     attached.forEach((a) => deleteAlarmRemote(a.id));
     editingRoutineId = null;
+    editingRoutineEmoji = null;
     renderAlarmPanel();
     showToast(A.routineDeleted);
   }
@@ -9415,8 +9574,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         input.maxLength = 30;
         input.setAttribute("aria-label", A.routineEditAria);
         input.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") { e.preventDefault(); renameRoutine(r.id, input.value); }
-          else if (e.key === "Escape") { editingRoutineId = null; renderRoutineList(); }
+          if (e.key === "Enter") { e.preventDefault(); renameRoutine(r.id, input.value, editingRoutineEmoji); }
+          else if (e.key === "Escape") { editingRoutineId = null; editingRoutineEmoji = null; renderRoutineList(); }
         });
         const actions = document.createElement("div");
         actions.className = "routine-edit-actions";
@@ -9424,7 +9583,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         saveBtn.type = "button";
         saveBtn.className = "routine-edit-btn2 primary routine-save-btn";
         saveBtn.textContent = A.routineSave;
-        saveBtn.addEventListener("click", () => renameRoutine(r.id, input.value));
+        saveBtn.addEventListener("click", () => renameRoutine(r.id, input.value, editingRoutineEmoji));
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "routine-edit-btn2 danger routine-del-btn";
@@ -9434,9 +9593,14 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         cancelBtn.type = "button";
         cancelBtn.className = "routine-edit-btn2 routine-cancel-btn";
         cancelBtn.textContent = A.routineCancel;
-        cancelBtn.addEventListener("click", () => { editingRoutineId = null; renderRoutineList(); });
+        cancelBtn.addEventListener("click", () => { editingRoutineId = null; editingRoutineEmoji = null; renderRoutineList(); });
         actions.append(saveBtn, delBtn, cancelBtn);
-        row.append(input, actions);
+        // v62: 루틴 이름 고칠 때 이모지도 함께 바꿀 수 있는 작은 선택 줄
+        const emojiBox = document.createElement("div");
+        emojiBox.className = "alarm-emoji-picker routine-edit-emoji";
+        emojiBox.setAttribute("role", "group");
+        buildRoutineEmojiPicker(emojiBox, editingRoutineEmoji || r.emoji || guessRoutineEmoji(r.title), (em) => { editingRoutineEmoji = em; });
+        row.append(input, actions, emojiBox);
         wrap.appendChild(row);
         return;
       }
@@ -9457,6 +9621,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       editBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>';
       editBtn.addEventListener("click", () => {
         editingRoutineId = r.id;
+        editingRoutineEmoji = r.emoji || null;
         renderRoutineList();
         const inp = wrap.querySelector(".routine-edit-input");
         if (inp) inp.focus();
@@ -9586,6 +9751,15 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       const summary = document.createElement("div");
       summary.className = "alarm-item-summary";
       summary.textContent = alarmSummary(a);
+      // v62: 알림 → 오늘 기록창으로 한 번에 (알림 이름·분류·대상 프리필, 저장은 사용자가 직접)
+      const logBtn = document.createElement("button");
+      logBtn.type = "button";
+      logBtn.className = "alarm-log-btn";
+      logBtn.setAttribute("aria-label", A.alarmLogAria(a.title));
+      logBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg><span></span>';
+      const logLabel = logBtn.querySelector("span");
+      if (logLabel) logLabel.textContent = A.alarmLog;
+      logBtn.addEventListener("click", () => openLogFromAlarm(a.title));
       const editBtn = document.createElement("button");
       editBtn.type = "button";
       editBtn.className = "alarm-icon-btn alarm-edit-btn";
@@ -9598,7 +9772,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       delBtn.setAttribute("aria-label", A.alarmDeleteAria);
       delBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>';
       delBtn.addEventListener("click", () => deleteAlarm(a.id));
-      bottom.append(summary, editBtn, delBtn);
+      bottom.append(summary, logBtn, editBtn, delBtn);
       item.appendChild(bottom);
       wrap.appendChild(item);
     });
@@ -9643,7 +9817,9 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       calY: ty,
       calM: tm,
       creatingRoutine: false,
-      newRoutineName: ""
+      newRoutineName: "",
+      newRoutineEmoji: null,
+      newRoutineEmojiManual: false
     };
     const newRoutineInput = document.getElementById("alarmNewRoutineInput");
     if (newRoutineInput) newRoutineInput.value = "";
@@ -9777,6 +9953,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       creatorInput.setAttribute("aria-label", A.newRoutineAria);
     }
     document.getElementById("btnAlarmRoutineCreate").textContent = A.newRoutineSave;
+    renderAlarmEmojiPicker();
 
     // 돌봄 루틴 고르기 칩
     const chips = document.getElementById("alarmTargetChips");
@@ -10170,7 +10347,16 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 
     const newRoutineInput = document.getElementById("alarmNewRoutineInput");
     if (newRoutineInput) {
-      newRoutineInput.addEventListener("input", () => { if (alarmDraft) alarmDraft.newRoutineName = newRoutineInput.value; });
+      newRoutineInput.addEventListener("input", () => {
+        if (!alarmDraft) return;
+        alarmDraft.newRoutineName = newRoutineInput.value;
+        // v62: 이름을 고치면 자동 이모지가 따라 바뀌고, 사용자가 직접 고르면 그 이모지를 유지
+        if (!alarmDraft.newRoutineEmojiManual) {
+          const nm = newRoutineInput.value.trim();
+          alarmDraft.newRoutineEmoji = nm ? guessRoutineEmoji(nm) : null;
+          renderAlarmEmojiPicker();
+        }
+      });
       newRoutineInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") { e.preventDefault(); createRoutineFromSheet(); }
       });
@@ -10288,7 +10474,16 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     window.addEventListener("hashchange", handleAlarmHash);
     if (navigator.serviceWorker && typeof navigator.serviceWorker.addEventListener === "function") {
       navigator.serviceWorker.addEventListener("message", (ev) => {
-        if (ev && ev.data && ev.data.type === "kiabokka-open-alarms") switchTab("alarms");
+        if (!ev || !ev.data) return;
+        if (ev.data.type === "kiabokka-open-alarms") switchTab("alarms");
+        else if (ev.data.type === "kiabokka-open-log") {
+          // v62: 열려 있는 앱에 푸시 알림 클릭이 도착하면 오늘 기록창을 프리필로 바로 연다
+          let title = ev.data.alarmTitle || "";
+          const aid = ev.data.alarmId || "";
+          if (!title && aid) { const al = alarms.find((a) => a && a.id === aid); if (al) title = al.title || ""; }
+          switchTab("alarms");
+          if (title) openLogFromAlarm(title);
+        }
       });
     }
     if (location.hash === "#alarms" || location.hash === "#alarm") switchTab("alarms");
@@ -12461,6 +12656,8 @@ function woodSvgInner(item) {
   renderAll();
   // v60: 가로 스크롤 칩 줄 공통 UX(휠·드래그·화살표) 초기화 — 첫 렌더 뒤 한 번 훑는다
   hscrollInit();
+  // v62: 푸시 알림 클릭으로 열린 경우(?openLog=1&alarmTitle=...) 오늘 기록창을 한 번만 프리필로 열고 주소를 정리
+  handleOpenLogQuery();
 })();
 </script>
 </body>

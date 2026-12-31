@@ -1,4 +1,5 @@
-const CACHE_NAME = "kiabokka-pwa-v61";
+const CACHE_NAME = "kiabokka-pwa-v62";
+// v62: 알림 → 기록 연결 — 푸시 알림을 누르면 ?openLog=1&alarmTitle=...&alarmId=... 로 앱을 열어 오늘 기록창을 프리필(앱은 한 번 열고 history.replaceState로 정리). 알림 push data에 title·tag 보관, 알림 행에 '기록' 버튼 + '+ 직접 만들기' 이모지 선택 줄은 index.html 안. 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v62로 올림.
 // v61: 알림 탭 단일 통합 — '돌봄 루틴' 카드 + '알림 목록' 카드를 '내 알림' 카드 하나로 합치고(+ 알림 추가 버튼 상단 고정, 켜진 알림 우선 정렬, 켜짐/꺼짐 배지) 돌봄 항목 관리는 기본 접힘 details로, 알림 시트에 '+ 직접 만들기' 추가. DB 스키마·push-tick 변경 없음. 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v61로 올림.
 // v60: 커스텀 레이아웃 적용 시 기본 미니 어항의 회색 돌 4개(.tb-stone) 숨김(기포 .tb는 유지) · 원터치 버튼 줄(#quickBar, ✏️ 편집 시트·DEFAULT_QUICKS·placeQuickBar·i18n 포함) 완전 제거. 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v60으로 올림.
 // v59: 원터치 버튼 고정 해제(하단 플로팅 → 달력·어항별 탭 상단 흐름 한 줄, 날짜 가림 제거 · 모바일 하단 여백을 도크 높이만큼으로 축소) · 어항별 카드에 '마지막 환수·청소 며칠 전' 배지(직접 기록 우선, 전체항 포함 시 표시, 루미는 급여만, 7일 초과 주황 강조, KO/EN). 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v59로 올림.
@@ -137,27 +138,70 @@ self.addEventListener("push", (event) => {
     icon: "./icon-192-r3.png",
     badge: "./icon-192-r3.png",
     tag: data.tag || "kiabokka-alarm",
-    data: { url: data.url || "./#alarms" },
+    // v62: 알림을 누르면 기록창을 알림 이름으로 프리필할 수 있게 title·tag를 함께 보관
+    data: {
+      url: data.url || "./#alarms",
+      title: data.title || "",
+      tag: data.tag || "kiabokka-alarm"
+    },
     vibrate: [80, 40, 80]
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
-// 알림을 누르면 키아보까 창을 열거나 포커스하고 알림 탭(#alarms)으로 보낸다
+// v62: 푸시 알림 payload의 tag(kiabokka-<알림id>-<YYYY-MM-DD-HH-MM>)에서 알림 id를 꺼낸다
+function alarmIdFromTag(tag) {
+  const m = /^kiabokka-(.+?)-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}$/.exec(String(tag || ""));
+  return m ? m[1] : "";
+}
+
+// v62: 알림 제목(예: "🦎 루미 밥 주기")을 기록창 프리필에 쓸 수 있게 꺼낸다. 테스트 알림은 제외
+function alarmTitleFromNotification(notification) {
+  const nd = (notification && notification.data) || {};
+  const tag = String((notification && notification.tag) || nd.tag || "");
+  if (tag === "kiabokka-test" || tag.indexOf("kiabokka-test-") === 0) return "";
+  return String(nd.title || (notification && notification.title) || "").trim();
+}
+
+// v62: 클릭 시 열 주소 — 알림이면 기존 url(#alarms 등)을 유지한 채 ?openLog=1&alarmTitle=...&alarmId=... 를 붙인다
+function buildNotificationClickUrl(rawUrl, notification) {
+  let u;
+  try {
+    u = new URL(rawUrl || "./#alarms", self.registration.scope);
+  } catch (e) {
+    u = new URL("./#alarms", self.registration.scope);
+  }
+  const nd = (notification && notification.data) || {};
+  const title = alarmTitleFromNotification(notification);
+  if (title) {
+    u.searchParams.set("openLog", "1");
+    u.searchParams.set("alarmTitle", title);
+    const aid = alarmIdFromTag(nd.tag || (notification && notification.tag) || "");
+    if (aid) u.searchParams.set("alarmId", aid);
+  }
+  if (!u.hash) u.hash = "#alarms";
+  return u.href;
+}
+
+// 알림을 누르면 키아보까 창을 열거나 포커스하고, 알림 탭(#alarms) + 오늘 기록창(?openLog=1)으로 이어 준다
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const rawUrl = (event.notification.data && event.notification.data.url) || "./#alarms";
-  let targetUrl;
-  try {
-    targetUrl = new URL(rawUrl, self.registration.scope).href;
-  } catch (e) {
-    targetUrl = self.registration.scope + "#alarms";
-  }
+  const notification = event.notification || {};
+  const nd = notification.data || {};
+  const rawUrl = nd.url || "./#alarms";
+  const targetUrl = buildNotificationClickUrl(rawUrl, notification);
+  const wantsLog = targetUrl.indexOf("openLog=1") !== -1;
+  const alarmTitle = alarmTitleFromNotification(notification);
+  const alarmId = alarmIdFromTag(nd.tag || notification.tag || "");
   event.waitUntil((async () => {
     const clientList = await clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const client of clientList) {
       if (client.url && client.url.indexOf(self.registration.scope) === 0) {
         try { await client.focus(); } catch (e) {}
+        // v62: 이미 열려 있으면 새로고침 대신 페이지에 기록창을 바로 열라고 알린다
+        if (wantsLog) {
+          try { client.postMessage({ type: "kiabokka-open-log", alarmTitle, alarmId, url: targetUrl }); return; } catch (e) {}
+        }
         if (client.url === targetUrl) return;
         // 이미 알림 탭(#alarms)이 열려 있으면 새로고침하지 않고 그대로 포커스만
         if (targetUrl.indexOf("#alarms") !== -1 && client.url.indexOf("#alarms") !== -1) return;
