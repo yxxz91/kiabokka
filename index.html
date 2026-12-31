@@ -1091,7 +1091,7 @@ body {
 .import-status.err { color: var(--c-bad); }
 .import-status.ok { color: var(--c-good); }
 /* v56: 활동 리포트 그래프 */
-.report-chart { display: flex; align-items: stretch; gap: 8px; height: 210px; padding: 6px 2px 0; }
+.report-chart { display: flex; align-items: stretch; gap: 8px; height: 224px; padding: 22px 2px 0; }
 .report-chart-months { gap: 4px; }
 .report-col {
   appearance: none; flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: none; background: transparent;
@@ -1099,10 +1099,11 @@ body {
   font-family: inherit; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .report-col:active .report-bar-fill { filter: brightness(0.92); }
-.report-val { font-size: 11.5px; font-weight: 800; line-height: 1; white-space: nowrap; opacity: 0; transform: translateY(3px); transition: opacity 0.15s ease, transform 0.15s ease; font-variant-numeric: tabular-nums; }
+/* v57: 건수 라벨을 막대 트랙 안(막대 바로 위)에 absolute로 붙임 — 막대 높이(--h)만큼 띄워 "10건"이 컨테이너 위에 둥둥 뜨지 않게 */
+.report-val { position: absolute; left: 0; right: 0; bottom: calc(var(--h, 0%) + 5px); text-align: center; pointer-events: none; font-size: 11.5px; font-weight: 800; line-height: 1; white-space: nowrap; opacity: 0; transform: translateY(3px); transition: opacity 0.15s ease, transform 0.15s ease; font-variant-numeric: tabular-nums; }
 .report-col.show-value .report-val, .report-col:focus-visible .report-val { opacity: 1; transform: translateY(0); }
 .report-col.show-value { outline: none; }
-.report-bar-track { width: 100%; max-width: 40px; flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: center; }
+.report-bar-track { position: relative; width: 100%; max-width: 40px; flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: center; }
 .report-chart-months .report-bar-track { max-width: 28px; }
 .report-bar-fill { display: block; width: 100%; border-radius: 8px 8px 4px 4px; min-height: 3px; transition: height 0.25s ease; }
 .report-bar-fill.water { background: var(--c-water); }
@@ -1114,6 +1115,11 @@ body {
 .report-bar-fill.month { background: linear-gradient(180deg, #35b9cf, #1d86a3); }
 .report-col-label { font-size: 11.5px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .report-chart-months .report-col-label { font-size: 10.5px; font-weight: 600; color: var(--ink-muted); }
+/* v57: PC 플로팅 원터치·기록하기 버튼이 달력/어항별 맨 아래를 가리지 않도록 탭 하단 여백 확보 */
+#panel-calendar, #panel-tanks { padding-bottom: 96px; }
+@media (max-width: 599px) {
+  #panel-calendar, #panel-tanks { padding-bottom: 8px; }
+}
 /* v56: 검색 탱크 칩 편집 · 사진만 보기 · 사진 격자 감싸기 */
 .search-tank-row { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
 .search-tank-row #searchTankChips { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
@@ -4952,7 +4958,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     pb.setAttribute("aria-pressed", searchPhotoOnly ? "true" : "false");
     pb.textContent = L.searchPhotoOnly;
     pb.addEventListener("click", () => { searchPhotoOnly = !searchPhotoOnly; renderSearch(records); });
-    catWrap.appendChild(pb);
+    // v57: 사진만 보기 칩을 '전체' 바로 뒤(두 번째)로 옮겨 모바일 390px에서도 스크롤 없이 바로 보이게
+    catWrap.insertBefore(pb, catWrap.children[1] || null);
 
     const hidden = loadHiddenTanks(records);
     const tWrap = document.getElementById("searchTankChips");
@@ -5073,8 +5080,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         + ["water", "feed", "health", "bio", "clean", "note"].map((c) => {
           const pct = Math.round((counts[c] / maxVal) * 100);
           return `<button type="button" class="report-col" data-report-cat="${c}" data-report-count="${counts[c]}" aria-pressed="false" aria-label="${guideEsc(L.cats[c])} ${counts[c]}${L.cntUnit}">`
-            + `<span class="report-val">${counts[c]}${L.cntUnit}</span>`
-            + `<span class="report-bar-track"><span class="report-bar-fill ${c}" style="height:${counts[c] ? Math.max(4, pct) : 0}%"></span></span>`
+            + `<span class="report-bar-track" style="--h:${counts[c] ? Math.max(4, pct) : 0}%"><span class="report-val">${counts[c]}${L.cntUnit}</span><span class="report-bar-fill ${c}" style="height:${counts[c] ? Math.max(4, pct) : 0}%"></span></span>`
             + `<span class="report-col-label">${guideEsc(L.cats[c])}</span></button>`;
         }).join("")
         + `</div>`;
@@ -5093,8 +5099,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         + mc.map((n, i) => {
           const pct = Math.round((n / maxM) * 100);
           return `<button type="button" class="report-col" data-report-month="${i + 1}" data-report-count="${n}" aria-pressed="false" aria-label="${mons[i]} ${n}${L.cntUnit}">`
-            + `<span class="report-val">${n}${L.cntUnit}</span>`
-            + `<span class="report-bar-track"><span class="report-bar-fill month" style="height:${n ? Math.max(4, pct) : 0}%"></span></span>`
+            + `<span class="report-bar-track" style="--h:${n ? Math.max(4, pct) : 0}%"><span class="report-val">${n}${L.cntUnit}</span><span class="report-bar-fill month" style="height:${n ? Math.max(4, pct) : 0}%"></span></span>`
             + `<span class="report-col-label">${mons[i]}</span></button>`;
         }).join("")
         + `</div>`;
