@@ -10121,9 +10121,9 @@ body {
     return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${plantSvgInner(pl)}</svg>`;
   }
   function plantItemInner(pl) {
-    // images/plant-sprites/{id}.png 가 있으면 그 PNG를 먼저 쓰고, 없으면 SVG 실루엣으로 자동 폴백
+    // SVG 실루엣을 먼저 보여 주고, images/plant-sprites/{id}.png 가 실제로 로드되면 그 PNG로 자동 교체
     const src = "images/plant-sprites/" + encodeURIComponent(pl.id) + ".png";
-    return `<img class="plant-sprite-img" src="${src}" alt="" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="plant-svg-fallback" style="display:none">${plantSvg(pl)}</span>`;
+    return `<span class="plant-svg-fallback" style="display:block">${plantSvg(pl)}</span><img class="plant-sprite-img" src="${src}" alt="" draggable="false" style="display:none" onload="this.style.display='block';if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'">`;
   }
 
   // ---------- 레이아웃 상태·저장 ----------
