@@ -1072,6 +1072,31 @@ body {
 
 .chip-scroll::-webkit-scrollbar { display: none; }
 
+/* v60: 가로 스크롤 칩·버튼 줄 공통 UX — PC 마우스 휠(세로 휠 → 가로 이동) · 클릭 드래그 · 넘칠 때만 좌우 ‹ › 화살표 */
+.hs-wrap { display: flex; align-items: center; gap: 4px; min-width: 0; width: 100%; }
+.hs-wrap > .hs-scroll { flex: 1 1 auto; min-width: 0; }
+.hs-wrap > .hs-btn { display: none; }
+.hs-wrap.hs-overflow > .hs-btn { display: inline-flex; }
+.hs-btn {
+  flex: 0 0 auto; align-items: center; justify-content: center;
+  width: 30px; height: 30px; min-width: 30px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--accent-strong);
+  font-family: inherit; font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(6, 52, 66, 0.16); user-select: none; -webkit-user-select: none;
+}
+.hs-btn:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.hs-btn:active:not(:disabled) { transform: scale(0.94); }
+.hs-btn:disabled { opacity: 0.35; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .hs-scroll.hs-can-drag { cursor: grab; }
+}
+.hs-scroll.hs-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+@media (hover: none), (pointer: coarse) {
+  .hs-wrap.hs-overflow > .hs-btn { display: none; }
+}
+.search-tank-row > .hs-wrap { flex: 1 1 auto; width: auto; min-width: 0; }
+.search-tank-row > .hs-wrap #searchTankChips { margin-bottom: 0; }
+
 .chip {
   appearance: none;
   border: 1px solid var(--border-subtle);
@@ -1157,7 +1182,7 @@ body {
 .report-year-btn:active { transform: scale(0.95); }
 .report-year-btn:disabled { opacity: 0.45; cursor: default; }
 .report-year-label { font-size: 14px; font-weight: 800; color: var(--ink); min-width: 72px; text-align: center; font-variant-numeric: tabular-nums; }
-/* v57: PC 플로팅 원터치·기록하기 버튼이 달력/어항별 맨 아래를 가리지 않도록 탭 하단 여백 확보 */
+/* v57: PC 플로팅 기록하기 버튼이 달력/어항별 맨 아래를 가리지 않도록 탭 하단 여백 확보 */
 #panel-calendar, #panel-tanks { padding-bottom: 96px; }
 @media (max-width: 599px) {
   #panel-calendar, #panel-tanks { padding-bottom: 8px; }
@@ -1365,84 +1390,12 @@ body {
   #dayPanel > .card-head { display: none; }
 }
 
-/* v56: 원터치 버튼 · + 기록하기는 달력·어항별 탭에서만 (다른 탭에서는 AI 복어만 남김) */
-html:not([data-tab="calendar"]):not([data-tab="tanks"]) .quick-bar,
+/* v56: + 기록하기는 달력·어항별 탭에서만 (다른 탭에서는 AI 복어만 남김) */
 html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
-/* 원터치 버튼들 — v59: 하단 플로팅(position:fixed)을 걷어내고 달력·어항별 탭 상단의 일반 흐름 한 줄로 배치
-   → 모바일·PC 어떤 스크롤 위치에서도 달력 날짜·어항별 카드를 가리지 않는다 */
-.quick-bar {
-  position: static;
-  width: 100%;
-  max-width: 100%;
-  margin: 0 0 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.quick-bar[hidden] { display: none; }
-.quick-strip {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 2px 2px 2px 0;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.quick-strip::-webkit-scrollbar { display: none; }
-
-.quick-btn {
-  appearance: none;
-  flex: 0 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  min-height: 42px;
-  padding: 0 15px;
-  background: rgba(15, 74, 92, 0.92);
-  color: #ffe6a3;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-  max-width: 170px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 4px 12px rgba(0, 40, 52, 0.2);
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-}
-.quick-btn:active { transform: scale(0.96); }
 
 @media (max-width: 599px) {
-  .quick-bar { margin: 0 0 8px; align-items: flex-start; }
-  .quick-strip {
-    flex-wrap: wrap;
-    overflow-x: visible;
-    row-gap: 6px;
-  }
-  .quick-btn {
-    min-height: 40px;
-    padding: 0 12px;
-    font-size: 13px;
-    max-width: 150px;
-  }
-  .quick-btn.edit { min-height: 40px; padding: 0 11px; }
-  /* v59: 원터치가 흐름 안으로 들어가 모바일 하단에는 도크(+ 기록하기·AI 복어)만 남는다 → 도크 높이만큼만 여백 */
+  /* v59: 모바일 하단에는 도크(+ 기록하기·AI 복어)만 남는다 → 도크 높이만큼만 여백 */
   body { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
-}
-.quick-btn.edit {
-  padding: 0 13px;
-  background: rgba(255, 255, 255, 0.9);
-  color: #0f4a5c;
-}
-
-.quick-edit-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 6px;
 }
 
 /* 바텀 시트 */
@@ -1810,15 +1763,14 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   border-bottom-left-radius: 5px;
 }
 .ai-msg.thinking { color: var(--ink-muted); font-style: italic; }
+/* v60: AI 추천 질문 칩은 항목이 적어(3개) 가로 스크롤 대신 줄바꿈 — 좁은 화면에서도 전부 보이고 바로 클릭 */
 .ai-suggest {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
   padding: 2px 0 8px;
   flex: 0 0 auto;
-  -webkit-overflow-scrolling: touch;
 }
-.ai-suggest::-webkit-scrollbar { display: none; }
 .ai-suggest .chip { flex: 0 0 auto; white-space: nowrap; }
 .ai-input-row { display: flex; gap: 8px; align-items: flex-end; flex: 0 0 auto; }
 .ai-input {
@@ -2114,7 +2066,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 .alarm-sheet { max-width: 540px; }
 .alarm-target { margin-bottom: 10px; }
 .alarm-target-label { display: block; font-size: 12px; font-weight: 800; color: var(--ink-muted); margin-bottom: 6px; }
-.alarm-target-chips { margin-bottom: 0; }
+/* v60: 돌봄 알림 종류 칩(기본 6개+사용자 루틴)은 항목이 적어 PC·모바일 모두 줄바꿈으로 전부 보이게 */
+.alarm-target-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0; min-width: 0; }
 .alarm-target-chip {
   appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink);
   border-radius: 999px; min-height: 34px; padding: 0 11px; font-family: inherit; font-size: 12.5px; font-weight: 800;
@@ -2760,7 +2713,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 .tank-layout-item.k-plant .plant-sprite-img, .tank-layout-item.k-rock .hard-sprite-img, .tank-layout-item.k-wood .hard-sprite-img { aspect-ratio: 1 / 1; object-fit: contain; }
 .tank-layout-item .plant-svg-fallback, .tank-layout-item .hard-svg-fallback { display: block; width: 100%; }
 .tank-layout-item .plant-svg-fallback svg, .tank-layout-item .hard-svg-fallback svg { width: 100%; height: auto; aspect-ratio: 1 / 1; display: block; }
-.tank-glass.layout-applied .tank-sand, .tank-glass.layout-applied .tank-plants { display: none; }
+.tank-glass.layout-applied .tank-sand, .tank-glass.layout-applied .tank-plants, .tank-glass.layout-applied .tb-stone { display: none; } /* v60: 커스텀 레이아웃 적용 시 기본 바닥 회색 돌 4개(.tb-stone)도 숨김 — 기포(.tb)는 유지 */
 .mini-tank.layout-applied .mini-tank-badge { background: rgba(4, 44, 58, 0.5); }
 .layout-chip {
   appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink);
@@ -3058,9 +3011,6 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         <!-- v58: 저장한 레이아웃(최대 5개) 원터치 전환 칩 — 탭 한 번으로 우리 어항에 바로 적용 -->
         <div class="mini-tank-quick" id="miniTankQuick" role="group" aria-label="저장한 레이아웃 바로 적용"></div>
       </section>
-
-      <!-- v59: 원터치 버튼은 달력·어항별 탭 상단의 흐름 안에 배치한다(탭 전환 시 placeQuickBar가 옮김) — 날짜 가림 없음 -->
-      <div class="quick-bar" id="quickBar"></div>
 
       <div id="viewModeRow" style="display:flex; justify-content:flex-end; margin-bottom:10px;">
         <div class="chip-wrap" role="group" aria-label="View mode">
@@ -3457,22 +3407,6 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     </div>
   </div>
 
-  <!-- 원터치 버튼 편집 시트 -->
-  <div class="sheet-backdrop" id="quickBackdrop" hidden>
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="quickSheetTitle">
-      <div class="sheet-head">
-        <h2 class="sheet-title" id="quickSheetTitle">원터치 버튼 편집</h2>
-        <button type="button" class="circle-btn" id="btnCloseQuick" aria-label="Close">
-          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
-        </button>
-      </div>
-      <p class="footer-note" id="quickEditDesc" style="text-align:left;margin:0 0 10px;">달력·어항별 탭 위쪽에 둘 버튼 문구예요. 누르면 오늘 날짜로 그대로 기록돼요.</p>
-      <div class="form-sec" id="quickEditRows"></div>
-      <button type="button" class="outline-btn" id="btnQuickAddRow" style="width:100%;min-height:44px;margin-bottom:8px;">+ 버튼 추가</button>
-      <button type="button" class="primary-btn" id="btnQuickSave">저장하기</button>
-    </div>
-  </div>
-
   <!-- v52: 🤝 합사 체크기 시트 -->
   <div class="sheet-backdrop" id="compatBackdrop" hidden>
     <div class="sheet guide-sheet compat-sheet" role="dialog" aria-modal="true" aria-labelledby="compatTitle">
@@ -3707,7 +3641,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 
       <div class="alarm-target" id="alarmTargetWrap">
         <span class="alarm-target-label" id="alarmTargetLabel">어떤 돌봄 알림인가요?</span>
-        <div class="chip-scroll alarm-target-chips" id="alarmTargetChips"></div>
+        <div class="alarm-target-chips" id="alarmTargetChips"></div>
       </div>
 
       <div class="alarm-mode-tabs" role="tablist" aria-label="알림 방식">
@@ -3905,10 +3839,6 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       agoDays: (n) => `${n}일 전`,
       agoNone: "기록 없음",
       agoAllTank: "전체항 포함",
-      quickEditTitle: "원터치 버튼 편집",
-      quickEditAria: "원터치 버튼 편집",
-      quickEditDesc: "달력·어항별 탭 위쪽에 둘 버튼 문구예요. 누르면 오늘 날짜로 그대로 기록돼요.",
-      quickAddBtn: "+ 버튼 추가",
       searchHeading: "전체 일지 검색",
       searchPlaceholder: "예: 익크, 백점병, 출산, 당근",
       searchPhotoOnly: "📷 사진만 보기",
@@ -4082,10 +4012,6 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       agoDays: (n) => `${n}d ago`,
       agoNone: "No record",
       agoAllTank: "incl. All Tanks",
-      quickEditTitle: "Edit quick buttons",
-      quickEditAria: "Edit quick buttons",
-      quickEditDesc: "Labels for the quick buttons at the top of the Calendar and Tanks tabs. Tap one to log it on today's date.",
-      quickAddBtn: "+ Add button",
       searchHeading: "Search All Logs",
       searchPlaceholder: "e.g., ich, fry, birth, water",
       searchPhotoOnly: "📷 Photos only",
@@ -4535,138 +4461,176 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     return cats;
   }
 
-  const QUICK_KEY = "kb:quickbtns";
-  // v56: 기본 원터치에서 '루미 밥 잘먹음' 제거. 예전 기본값 그대로인 저장값만 새 기본값으로 이전하고,
-  //      사용자가 직접 만든 다른 항목이 있는 값은 건드리지 않는다.
-  const DEFAULT_QUICKS = [{ label: "전체항 냉짱 급여" }, { label: "전체항 물보충" }];
-  const OLD_DEFAULT_QUICK_SETS = [
-    "루미 밥 잘먹음|전체항 냉짱 급여|전체항 물보충",
-    "루미 밥 잘먹음|30% 환수|물보충"
-  ];
-  let quickDraft = null;
-
-  function loadQuicks() {
-    try {
-      const raw = readStorage(QUICK_KEY);
-      if (raw) {
-        const arr = JSON.parse(raw);
-        if (Array.isArray(arr)) {
-          const list = arr.filter((q) => q && q.label).map((q) => ({ label: String(q.label) }));
-          const labels = list.map((q) => q.label).join("|");
-          if (OLD_DEFAULT_QUICK_SETS.indexOf(labels) !== -1) {
-            const migrated = DEFAULT_QUICKS.map((q) => ({ label: q.label }));
-            saveQuicks(migrated);
-            return migrated;
-          }
-          return list;
-        }
-      }
-    } catch {}
-    return DEFAULT_QUICKS.map((q) => ({ label: q.label }));
-  }
-
-  function saveQuicks(arr) {
-    writeStorage(QUICK_KEY, JSON.stringify(arr));
-  }
-
-  function renderQuickBar() {
-    const bar = document.getElementById("quickBar");
-    if (!bar) return;
-    bar.innerHTML = "";
-    const edit = document.createElement("button");
-    edit.type = "button";
-    edit.className = "quick-btn edit";
-    edit.textContent = "✏️";
-    edit.setAttribute("aria-label", t().quickEditAria || "원터치 버튼 편집");
-    edit.title = t().quickEditAria || "원터치 버튼 편집";
-    edit.addEventListener("click", openQuickEditor);
-    bar.appendChild(edit);
-    const strip = document.createElement("div");
-    strip.className = "quick-strip";
-    for (const q of loadQuicks()) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "quick-btn";
-      b.textContent = q.label;
-      b.title = q.label;
-      b.addEventListener("click", () => logQuick(q.label));
-      strip.appendChild(b);
-    }
-    bar.appendChild(strip);
-  }
-
-  function logQuick(label) {
-    const text = label.trim();
-    if (!text) return;
-    const day = todayIso();
-    const id = `add-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-    let tanks = detectTanks(text);
-    if (!tanks.length) tanks = ["전체항"];
-    const entry = { id, date: day, text, tanks, cats: detectCats(text) };
-    writeStorage(`kb:add:${id}`, JSON.stringify(entry));
-    pushOneRemote(entry, false);
-    selectedDate = day;
-    const [y, m] = day.split("-").map(Number);
-    viewYear = y; viewMonth = m;
-    renderAll();
-    showToast(`${text} · 오늘 기록에 저장했어요`);
-  }
-
-  function renderQuickEditor() {
-    const wrap = document.getElementById("quickEditRows");
-    if (!wrap) return;
-    wrap.innerHTML = "";
-    if (quickDraft.length === 0) {
-      const em = document.createElement("p");
-      em.className = "footer-note";
-      em.style.textAlign = "left";
-      em.textContent = "버튼이 없어요. 아래에서 추가해 주세요.";
-      wrap.appendChild(em);
-      return;
-    }
-    quickDraft.forEach((q, i) => {
-      const row = document.createElement("div");
-      row.className = "quick-edit-row";
-      const inp = document.createElement("input");
-      inp.type = "text";
-      inp.className = "field-input";
-      inp.value = q.label;
-      inp.placeholder = "예: 30% 환수";
-      inp.addEventListener("input", () => { quickDraft[i].label = inp.value; });
-      const del = document.createElement("button");
-      del.type = "button";
-      del.className = "mini-btn danger";
-      del.textContent = t().del;
-      del.addEventListener("click", () => { quickDraft.splice(i, 1); renderQuickEditor(); });
-      row.append(inp, del);
-      wrap.appendChild(row);
-    });
-  }
-
-  function openQuickEditor() {
-    quickDraft = loadQuicks();
-    renderQuickEditor();
-    const qbEl = document.getElementById("quickBackdrop");
-    if (qbEl.hidden) {
-      qbEl.hidden = false;
-      kbPushBack(() => closeQuickEditor(true));
-    }
-  }
-
-  function closeQuickEditor(fromPop) {
-    const qbEl = document.getElementById("quickBackdrop");
-    if (qbEl.hidden) return;
-    if (fromPop !== true) kbReleaseBack();
-    quickDraft = null;
-    qbEl.hidden = true;
-  }
-
   function showToast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
     el.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+  }
+
+  // ===================================================================
+  // v60: 가로 스크롤 칩·버튼 줄 공통 UX
+  //   PC 마우스 휠(세로 휠 → 가로 이동) · 마우스 클릭 후 좌우 드래그 · 넘칠 때만 좌우 ‹ › 화살표
+  //   대상: .chip-scroll(검색 카테고리·검색 어항·도감 필터), .mini-tank-quick(레이아웃 전환 칩),
+  //         .layout-sub-row/.layout-sub-more(바닥재), .guide-gallery-thumbs(도감 변이 썸네일)
+  //   항목이 적은 알림 돌봄 칩(.alarm-target-chips)·AI 추천 질문(.ai-suggest)은 CSS flex-wrap으로 줄바꿈
+  // ===================================================================
+  const HS_SELECTOR = ".chip-scroll:not(.alarm-target-chips), .mini-tank-quick, .layout-sub-row, .layout-sub-more, .guide-gallery-thumbs";
+  const hsItems = [];
+
+  function hscrollLabels() {
+    const en = lang === "en";
+    const prevTxt = en ? "Scroll left" : "왼쪽으로 넘기기";
+    const nextTxt = en ? "Scroll right" : "오른쪽으로 넘기기";
+    document.querySelectorAll(".hs-wrap .hs-prev").forEach((b) => { b.setAttribute("aria-label", prevTxt); b.title = prevTxt; });
+    document.querySelectorAll(".hs-wrap .hs-next").forEach((b) => { b.setAttribute("aria-label", nextTxt); b.title = nextTxt; });
+  }
+  function hscrollRefreshLabels() { hscrollLabels(); }
+
+  function hscrollUpdate(item) {
+    const el = item.el, wrap = item.wrap;
+    const max = el.scrollWidth - el.clientWidth;
+    const overflow = max > 1 && el.clientWidth > 0;
+    wrap.classList.toggle("hs-overflow", overflow);
+    el.classList.toggle("hs-can-drag", overflow);
+    item.prev.disabled = !overflow || el.scrollLeft <= 0.5;
+    item.next.disabled = !overflow || el.scrollLeft >= max - 0.5;
+  }
+  function hscrollUpdateAll() {
+    for (const it of hsItems) { try { hscrollUpdate(it); } catch (_) {} }
+  }
+
+  function hscrollSetup(el) {
+    if (!el || el.dataset.hsReady === "1" || !el.parentNode) return null;
+    el.dataset.hsReady = "1";
+    el.classList.add("hs-scroll");
+    const wrap = document.createElement("div");
+    wrap.className = "hs-wrap";
+    const prev = document.createElement("button");
+    prev.type = "button"; prev.className = "hs-btn hs-prev"; prev.textContent = "‹";
+    const next = document.createElement("button");
+    next.type = "button"; next.className = "hs-btn hs-next"; next.textContent = "›";
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(prev);
+    wrap.appendChild(el);
+    wrap.appendChild(next);
+    const item = { el, wrap, prev, next };
+    hsItems.push(item);
+
+    let raf = 0;
+    const schedule = () => {
+      if (raf) return;
+      if (typeof requestAnimationFrame === "function") raf = requestAnimationFrame(() => { raf = 0; hscrollUpdate(item); });
+      else { hscrollUpdate(item); }
+    };
+    const step = (dir) => {
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 1) return;
+      const amt = Math.max(120, Math.round(el.clientWidth * 0.7));
+      el.scrollLeft = Math.max(0, Math.min(max, el.scrollLeft + dir * amt));
+      hscrollUpdate(item);
+    };
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    el.addEventListener("scroll", schedule, { passive: true });
+
+    // 마우스 세로 휠 → 가로 이동 (양 끝에 닿으면 페이지 스크롤은 그대로 허용)
+    el.addEventListener("wheel", (e) => {
+      if (e.ctrlKey) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 1) return;
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!dx) return;
+      const atStart = el.scrollLeft <= 0.5, atEnd = el.scrollLeft >= max - 0.5;
+      if ((dx < 0 && atStart) || (dx > 0 && atEnd)) return;
+      e.preventDefault();
+      const mult = e.deltaMode === 1 ? 32 : 1;
+      el.scrollLeft = Math.max(0, Math.min(max, el.scrollLeft + dx * mult));
+      schedule();
+    }, { passive: false });
+
+    // PC 마우스로 누른 채 좌우로 끌어 이동 (터치 스와이프는 브라우저 기본 동작 유지)
+    let drag = null;
+    let suppressClick = false;
+    el.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch") return;
+      if (e.button !== undefined && e.button !== 0) return;
+      if (el.scrollWidth - el.clientWidth <= 1) return;
+      drag = { id: e.pointerId, x: e.clientX, left: el.scrollLeft, moved: false };
+      try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) < 5) return;
+      drag.moved = true;
+      el.classList.add("hs-dragging");
+      e.preventDefault();
+      el.scrollLeft = drag.left - dx;
+      schedule();
+    });
+    const endDrag = (e) => {
+      if (!drag) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== drag.id) return;
+      const moved = drag.moved;
+      const pid = drag.id;
+      drag = null;
+      el.classList.remove("hs-dragging");
+      try { if (el.hasPointerCapture && el.hasPointerCapture(pid)) el.releasePointerCapture(pid); } catch (_) {}
+      if (moved) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 60); }
+    };
+    el.addEventListener("pointerup", endDrag);
+    el.addEventListener("pointercancel", endDrag);
+    el.addEventListener("click", (e) => {
+      if (!suppressClick) return;
+      e.preventDefault(); e.stopPropagation(); suppressClick = false;
+    }, true);
+    el.addEventListener("dragstart", (e) => { if (el.scrollWidth - el.clientWidth > 1) e.preventDefault(); });
+
+    // 내용·숨김 상태 변화 감지 → 화살표·드래그 가능 상태 갱신
+    if (typeof MutationObserver === "function") {
+      try {
+        new MutationObserver(schedule).observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
+      } catch (_) {}
+    }
+    if (typeof ResizeObserver === "function") {
+      try { new ResizeObserver(schedule).observe(el); } catch (_) {}
+    }
+    hscrollUpdate(item);
+    return item;
+  }
+
+  function hscrollScan() {
+    // 다시 그려져 DOM에서 빠진 옛 항목은 정리
+    for (let i = hsItems.length - 1; i >= 0; i--) { if (!hsItems[i].el.isConnected) hsItems.splice(i, 1); }
+    document.querySelectorAll(HS_SELECTOR).forEach((el) => { if (el.dataset.hsReady !== "1") hscrollSetup(el); });
+    hscrollUpdateAll();
+  }
+
+  function hscrollInit() {
+    hscrollScan();
+    hscrollLabels();
+    window.addEventListener("resize", () => { hscrollUpdateAll(); });
+    if (typeof MutationObserver === "function") {
+      try {
+        const obs = new MutationObserver((muts) => {
+          let added = false, attr = false;
+          for (const m of muts) {
+            if (m.type === "attributes") { attr = true; continue; }
+            for (const n of m.addedNodes) {
+              if (n && n.nodeType === 1) {
+                if ((n.matches && n.matches(HS_SELECTOR)) || (n.querySelector && n.querySelector(HS_SELECTOR))) { added = true; break; }
+              }
+            }
+            if (added) break;
+          }
+          if (added) hscrollScan();
+          else if (attr) hscrollUpdateAll();
+        });
+        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      } catch (_) {}
+    }
   }
 
   function loadMergedRecords() {
@@ -4771,14 +4735,6 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     document.getElementById("lblImport").textContent = L.importBtn;
     
     document.getElementById("fabLabel").textContent = L.fab;
-    const qTitle = document.getElementById("quickSheetTitle");
-    if (qTitle) qTitle.textContent = L.quickEditTitle;
-    const qDesc = document.getElementById("quickEditDesc");
-    if (qDesc) qDesc.textContent = L.quickEditDesc;
-    const qAdd = document.getElementById("btnQuickAddRow");
-    if (qAdd) qAdd.textContent = L.quickAddBtn;
-    const qEdit = document.querySelector("#quickBar .quick-btn.edit");
-    if (qEdit) { qEdit.setAttribute("aria-label", L.quickEditAria); qEdit.title = L.quickEditAria; }
     document.getElementById("lblFormDate").textContent = L.formDate;
     document.getElementById("lblFormTanks").textContent = L.formTanks;
     document.getElementById("lblFormPresets").textContent = L.formPresets;
@@ -4797,6 +4753,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       .join("");
     if (typeof tankApplyStrings === "function") tankApplyStrings();
     if (typeof toolsApplyLang === "function") toolsApplyLang();
+    if (typeof hscrollRefreshLabels === "function") hscrollRefreshLabels();
   }
 
   function parsePhotos(rec) {
@@ -8190,24 +8147,10 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     if (activeTab === "alarms") renderAlarmPanel();
   }
 
-  // v59: 원터치 버튼(#quickBar)을 활성 탭의 상단 흐름 안으로 옮긴다 — 달력 탭은 '달력 보기/다이어리 보기' 줄 바로 위, 어항별 탭은 맨 위
-  function placeQuickBar(tab) {
-    const bar = document.getElementById("quickBar");
-    if (!bar) return;
-    if (tab === "calendar") {
-      const row = document.getElementById("viewModeRow");
-      if (row && row.parentElement) row.parentElement.insertBefore(bar, row);
-    } else if (tab === "tanks") {
-      const panel = document.getElementById("panel-tanks");
-      if (panel) panel.insertBefore(bar, panel.firstChild);
-    }
-  }
-
   function switchTab(tab) {
     if (tab !== "calendar" && typeof tankCloseTip === "function") tankCloseTip(false);
     activeTab = tab;
     document.documentElement.dataset.tab = tab;
-    placeQuickBar(tab);
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== `panel-${tab}`; });
     if (tab === "calendar" && typeof tankOnShow === "function") tankOnShow();
@@ -8442,24 +8385,6 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     panel.addEventListener("touchcancel", () => { tracking = false; }, { passive: true });
   })();
   document.getElementById("fabAdd").addEventListener("click", () => openSheet(null));
-  document.getElementById("btnQuickAddRow").addEventListener("click", () => {
-    if (quickDraft.length >= 6) { showToast("버튼은 6개까지 넣을 수 있어요"); return; }
-    quickDraft.push({ label: "" });
-    renderQuickEditor();
-    const inputs = document.querySelectorAll("#quickEditRows .field-input");
-    if (inputs.length) inputs[inputs.length - 1].focus();
-  });
-  document.getElementById("btnQuickSave").addEventListener("click", () => {
-    const cleaned = quickDraft.map((q) => ({ label: q.label.trim() })).filter((q) => q.label);
-    saveQuicks(cleaned);
-    closeQuickEditor();
-    renderQuickBar();
-    showToast("원터치 버튼을 저장했어요");
-  });
-  document.getElementById("btnCloseQuick").addEventListener("click", () => closeQuickEditor());
-  document.getElementById("quickBackdrop").addEventListener("click", (e) => {
-    if (e.target.id === "quickBackdrop") closeQuickEditor();
-  });
   document.getElementById("btnCloseSheet").addEventListener("click", closeSheet);
   document.getElementById("btnClosePhotoViewer").addEventListener("click", closePhotoViewer);
   document.getElementById("photoViewerPrev").addEventListener("click", () => { viewerPos--; renderViewerItem(); });
@@ -8945,7 +8870,6 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   // Auto-sync on focus & initial load
   window.addEventListener("focus", () => { if (getSyncCfg()) { pullFromCloud(true); pullMyTankFromCloud(true); } });
   updateSyncStatusUI();
-  renderQuickBar();
   if (getSyncCfg()) pullFromCloud(true);
 
   if ("serviceWorker" in navigator) {
@@ -12358,6 +12282,8 @@ function woodSvgInner(item) {
   pullMyTankFromCloud(true);
   startAiFabLabelRotation();
   renderAll();
+  // v60: 가로 스크롤 칩 줄 공통 UX(휠·드래그·화살표) 초기화 — 첫 렌더 뒤 한 번 훑는다
+  hscrollInit();
 })();
 </script>
 </body>
