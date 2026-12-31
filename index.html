@@ -2615,11 +2615,18 @@ body {
 .layout-item svg, .layout-item img { display: block; width: 100%; height: auto; pointer-events: none; }
 .plant-svg-fallback { display: none; }
 .plant-svg-fallback svg { display: block; width: 100%; height: auto; }
+/* v55: 돌·유목 PNG 스프라이트(images/hardscape-sprites/{id}.png) 훅 — 없으면 개선된 SVG 벡터를 먼저 표시 */
+.hard-svg-fallback { display: none; }
+.hard-svg-fallback svg { display: block; width: 100%; height: 100%; }
 /* v54: 수초 PNG 스프라이트 — 레이아웃 캔버스의 svg/img 와 같은 박스, 수초 팔레트 썸네일도 같은 비율 */
 .layout-item.k-plant img.plant-sprite-img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+.layout-item.k-rock img.hard-sprite-img, .layout-item.k-wood img.hard-sprite-img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
 .layout-pal-item .layout-pal-svg .plant-svg-fallback { width: 86%; height: 86%; }
 .layout-pal-item .layout-pal-svg .plant-svg-fallback svg { width: 100%; height: 100%; }
 .layout-pal-item .layout-pal-svg img.plant-sprite-img { width: 92%; height: 92%; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
+.layout-pal-item .layout-pal-svg .hard-svg-fallback { width: 86%; height: 86%; align-items: center; justify-content: center; }
+.layout-pal-item .layout-pal-svg .hard-svg-fallback svg { width: 100%; height: 100%; }
+.layout-pal-item .layout-pal-svg img.hard-sprite-img { width: 92%; height: 92%; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
 .layout-fish-layer { position: absolute; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
 .layout-fish { position: absolute; left: 0; width: 12%; animation: layoutSwim 14s linear infinite; }
 .layout-fish img { width: 100%; height: auto; display: block; }
@@ -9983,7 +9990,290 @@ body {
   }
 
   // ---------- 돌·유목 SVG 벡터 ----------
+  // v55: 유목 13종은 돌처럼 보이지 않도록 나무 형태 전용 벡터(woodSvgInner)로 그린다. (images/hardscape-sprites/{id}.png 가 없을 때의 폴백)
+function kbBezPt(p0, p1, p2, p3, t) {
+  const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+  return [a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]];
+}
+// 베지어 줄기를 따라 폭이 w0→w1로 가늘어지는 가지 폴리곤 path d
+function kbBranchD(p0, p1, p2, p3, w0, w1, n) {
+  n = n || 14;
+  const L = [], R = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const a = kbBezPt(p0, p1, p2, p3, Math.max(0, t - 0.02));
+    const b = kbBezPt(p0, p1, p2, p3, Math.min(1, t + 0.02));
+    let dx = b[0] - a[0], dy = b[1] - a[1];
+    const len = Math.sqrt(dx * dx + dy * dy) || 1; dx /= len; dy /= len;
+    const w = (w0 + (w1 - w0) * t) / 2;
+    const q = kbBezPt(p0, p1, p2, p3, t);
+    L.push([q[0] - dy * w, q[1] + dx * w]);
+    R.push([q[0] + dy * w, q[1] - dx * w]);
+  }
+  const pts = L.concat(R.reverse());
+  return "M" + pts.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" L") + " Z";
+}
+function woodSvgInner(item) {
+  const p = item.svgPreset || { c1: "#8a6a48", c2: "#c4a37c", c3: "#57412b", shape: "trunk", seed: 51 };
+  const shape = p.shape || "trunk";
+  const c1 = p.c1, c2 = p.c2, c3 = p.c3;
+  const br = (p0, p1, p2, p3, w0, w1, fill, op) => `<path d="${kbBranchD(p0, p1, p2, p3, w0, w1)}" fill="${fill}"${op != null ? ` opacity="${op}"` : ""}/>`;
+  const grain = (d, col, w, op) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
+  const dot = (cx, cy, rx, ry, fill, op, rot) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" opacity="${op}"${rot ? ` transform="rotate(${rot} ${cx} ${cy})"` : ""}/>`;
+  let s = "";
+
+  if (shape === "mopani") {
+    // 굵은 통나무 줄기 + 두 갈래 팔 + 2톤 나뭇결·옹이 (모파니 특유의 두 가지 색)
+    s += br([28, 92], [30, 70], [43, 58], [48, 46], 27, 18, c1);
+    s += br([44, 54], [34, 44], [23, 30], [12, 10], 15, 5, c1);
+    s += br([52, 52], [63, 44], [74, 32], [84, 10], 15, 5, c1);
+    s += br([68, 40], [76, 40], [86, 38], [94, 34], 6, 1.8, c1);
+    // 밝은 2톤 나뭇결
+    s += br([31, 88], [33, 70], [44, 58], [48, 46], 7, 3.5, c2, 0.55);
+    s += br([41, 50], [33, 42], [23, 30], [14, 12], 4, 1.6, c2, 0.5);
+    s += br([58, 46], [66, 40], [74, 30], [82, 12], 4, 1.6, c2, 0.5);
+    // 어두운 나무결 선
+    s += grain("M25,86 C27,70 38,58 44,44", c3, 1.5, 0.55);
+    s += grain("M34,90 C36,74 45,60 48,46", c3, 1.5, 0.55);
+    s += grain("M36,50 C30,42 24,32 18,18", c3, 1.2, 0.45);
+    s += grain("M60,44 C68,36 74,26 78,14", c3, 1.2, 0.45);
+    s += dot(38, 66, 3.6, 2.6, c3, 0.65, -24);
+    s += dot(48, 54, 2.8, 2.2, c3, 0.6, -24);
+  } else if (shape === "antler") {
+    // 레드무어: 사슴뿔처럼 가늘고 우아하게 뻗은 다지 + 껍질 음영
+    s += br([44, 92], [40, 72], [48, 54], [46, 30], 10, 3.5, c1);
+    s += br([42, 74], [30, 62], [16, 56], [6, 40], 5.5, 1.2, c1);
+    s += br([44, 64], [36, 46], [24, 34], [14, 12], 5.5, 1, c1);
+    s += br([47, 52], [54, 36], [64, 22], [84, 10], 5, 1, c1);
+    s += br([47, 44], [58, 44], [74, 44], [92, 34], 4.5, 1, c1);
+    s += br([42, 84], [28, 82], [14, 80], [4, 70], 4.5, 1, c1);
+    s += br([30, 62], [26, 50], [24, 42], [20, 34], 2.6, 0.8, c1);
+    s += br([56, 36], [62, 30], [70, 28], [78, 18], 2.4, 0.8, c1);
+    s += br([24, 34], [18, 30], [12, 28], [6, 22], 2.4, 0.7, c1);
+    s += br([62, 44], [70, 40], [80, 40], [88, 30], 2.2, 0.7, c1);
+    s += br([48, 24], [46, 16], [40, 8], [34, 4], 2.2, 0.7, c1);
+    // 껍질 하이라이트
+    s += br([44, 88], [41, 72], [48, 56], [46, 34], 2.6, 1.2, c2, 0.5);
+    s += br([43, 72], [32, 62], [20, 56], [8, 42], 1.8, 0.8, c2, 0.45);
+    s += br([48, 50], [55, 36], [64, 24], [82, 12], 1.8, 0.8, c2, 0.45);
+    s += dot(43, 89, 4.2, 2.8, c3, 0.55);
+    s += dot(46, 60, 2.4, 1.8, c3, 0.5);
+  } else if (shape === "twigs") {
+    // 스파이더우드: 거미줄처럼 넓게 뻗은 가는 가지 다발 (연한 회갈색)
+    s += dot(46, 84, 12, 5, c1, 1);
+    s += br([46, 84], [46, 76], [50, 70], [48, 60], 15, 8, c1);
+    s += br([44, 78], [30, 78], [14, 84], [4, 76], 5.5, 1.2, c1);
+    s += br([42, 72], [28, 64], [14, 58], [4, 46], 5.5, 1.1, c1);
+    s += br([44, 64], [32, 46], [22, 32], [12, 14], 5.5, 1.1, c1);
+    s += br([48, 60], [50, 40], [44, 22], [50, 6], 5, 1, c1);
+    s += br([52, 62], [62, 44], [72, 28], [84, 10], 5.5, 1, c1);
+    s += br([54, 68], [70, 60], [84, 50], [96, 36], 5.5, 1.1, c1);
+    s += br([54, 78], [70, 78], [86, 82], [96, 74], 5, 1.1, c1);
+    s += br([22, 42], [28, 34], [30, 24], [26, 16], 2.6, 0.7, c1);
+    s += br([30, 78], [24, 68], [20, 62], [12, 56], 2.4, 0.7, c1);
+    s += br([64, 50], [70, 42], [80, 38], [88, 30], 2.4, 0.7, c1);
+    s += br([74, 26], [80, 20], [86, 20], [92, 14], 2.2, 0.7, c1);
+    s += br([62, 76], [68, 68], [78, 66], [86, 58], 2.2, 0.7, c1);
+    s += br([50, 30], [56, 24], [54, 14], [60, 8], 2.4, 0.7, c1);
+    // 하이라이트
+    s += br([46, 82], [46, 74], [50, 68], [49, 60], 3, 1.4, c2, 0.5);
+    s += br([44, 64], [33, 47], [24, 34], [14, 16], 1.8, 0.8, c2, 0.45);
+    s += br([54, 68], [70, 60], [84, 50], [94, 38], 1.8, 0.8, c2, 0.45);
+    s += dot(46, 80, 4, 3, c3, 0.55);
+    s += dot(48, 66, 3, 2.2, c3, 0.5);
+  } else if (shape === "trunk") {
+    // 가지 유목: 비스듬히 뻗은 굵은 주간 + 부가지 3~5개 + 나뭇결 선
+    s += br([10, 88], [30, 74], [50, 60], [76, 16], 15, 6, c1);
+    s += br([34, 70], [30, 56], [24, 44], [16, 20], 8, 2.5, c1);
+    s += br([52, 58], [64, 62], [76, 60], [90, 50], 7, 2.2, c1);
+    s += br([60, 46], [68, 38], [76, 30], [86, 8], 6, 2, c1);
+    s += br([24, 44], [20, 36], [12, 32], [8, 22], 3, 1, c1);
+    s += br([70, 62], [78, 68], [86, 66], [94, 62], 2.8, 1, c1);
+    s += br([40, 64], [44, 52], [46, 42], [44, 30], 3, 1, c1);
+    s += br([12, 86], [32, 72], [52, 58], [76, 20], 4.5, 2, c2, 0.5);
+    s += grain("M18,84 C36,72 54,58 74,24", c3, 1.5, 0.5);
+    s += grain("M26,80 C42,68 58,56 72,30", c3, 1.3, 0.45);
+    s += grain("M36,68 C33,56 27,44 20,26", c3, 1.2, 0.45);
+    s += dot(49, 61, 3.2, 2.2, c3, 0.55, -30);
+  } else if (shape === "hook") {
+    // 말레이시안: 묵직하게 굽어 오르는 큰 아치 + 위로 솟은 뿔 (짙은 갈색)
+    s += br([18, 90], [16, 54], [40, 22], [68, 26], 22, 10, c1);
+    s += br([68, 26], [80, 30], [86, 48], [78, 64], 10, 5, c1);
+    s += br([54, 26], [58, 18], [64, 12], [72, 4], 9, 2.5, c1);
+    s += br([18, 88], [18, 56], [40, 26], [64, 26], 6, 3, c2, 0.5);
+    s += br([74, 34], [80, 46], [80, 58], [74, 64], 3, 1.5, c2, 0.45);
+    // 아치 안쪽을 따라 흐르는 나뭇결
+    s += grain("M15,86 C13,56 34,25 60,24", c3, 1.8, 0.5);
+    s += grain("M27,90 C25,62 42,33 64,33", c3, 1.5, 0.45);
+    s += dot(30, 68, 3.6, 2.6, c3, 0.55, -30);
+    s += dot(50, 34, 2.6, 2, c3, 0.5, -50);
+  } else if (shape === "stilt") {
+    // 망그로브: 튼튼한 줄기 + 아치형 스틸트 뿌리 (아래가 트인 창살 실루엣)
+    s += br([50, 24], [52, 40], [50, 52], [50, 62], 16, 12, c1);
+    s += br([50, 26], [43, 19], [36, 13], [26, 6], 7, 1.8, c1);
+    s += br([52, 24], [59, 17], [68, 11], [82, 6], 7, 1.8, c1);
+    s += br([46, 48], [28, 52], [14, 68], [10, 92], 8, 3.4, c1);
+    s += br([50, 58], [40, 68], [32, 78], [30, 94], 8, 3.4, c1);
+    s += br([52, 58], [62, 68], [70, 80], [70, 94], 8, 3.4, c1);
+    s += br([54, 48], [72, 52], [86, 68], [90, 92], 8, 3.4, c1);
+    s += br([50, 62], [48, 74], [52, 84], [50, 94], 6.5, 2.8, c1);
+    s += br([50, 24], [51, 40], [50, 52], [50, 62], 4.5, 2.5, c2, 0.5);
+    s += br([46, 50], [30, 56], [18, 70], [13, 90], 2.2, 1.1, c2, 0.45);
+    s += br([54, 50], [70, 56], [82, 70], [87, 90], 2.2, 1.1, c2, 0.45);
+    s += grain("M45,32 C46,44 45,52 45,60", c3, 1.3, 0.5);
+    s += grain("M56,32 C55,44 56,52 56,60", c3, 1.3, 0.45);
+    s += dot(50, 46, 3.2, 2.4, c3, 0.5);
+  } else if (shape === "twist") {
+    // 포도나무: 꼬인 두 덩굴 줄기 + 옹이 + 나선 덩굴손
+    s += br([34, 94], [30, 70], [54, 56], [46, 30], 13, 8, c1);
+    s += br([46, 30], [42, 18], [52, 10], [62, 14], 8, 4, c1);
+    s += br([62, 14], [70, 16], [72, 24], [66, 28], 4, 1.5, c1);
+    s += br([60, 94], [64, 72], [40, 58], [52, 34], 13, 8, c1);
+    s += br([52, 34], [60, 26], [72, 24], [80, 16], 8, 3, c1);
+    s += br([80, 16], [86, 12], [90, 18], [84, 24], 3, 1.2, c1);
+    s += br([42, 64], [30, 58], [20, 48], [16, 34], 5, 1.5, c1);
+    s += br([16, 34], [14, 28], [20, 24], [24, 30], 2.2, 1, c1);
+    s += br([54, 70], [70, 66], [82, 58], [90, 44], 5, 1.5, c1);
+    s += br([90, 44], [92, 38], [86, 34], [82, 40], 2.2, 1, c1);
+    // 꼬임 하이라이트·골
+    s += br([36, 90], [33, 70], [54, 56], [47, 34], 3.2, 1.6, c2, 0.5);
+    s += br([58, 90], [61, 72], [42, 58], [52, 38], 3.2, 1.6, c2, 0.5);
+    s += grain("M40,88 C38,72 58,62 52,42", c3, 1.6, 0.55);
+    s += grain("M54,92 C58,74 38,62 46,42", c3, 1.6, 0.55);
+    s += dot(50, 52, 4.2, 3.2, c3, 0.55);
+    s += dot(52, 68, 3, 2.2, c3, 0.5, 30);
+    s += grain("M20,46 C16,40 10,38 6,34", c3, 1.2, 0.45);
+  } else if (shape === "cholla") {
+    // 초야우드: 속이 빈 선인장 목질 파이프 — 길쭉한 타공 패턴 + 위쪽 빈 입구
+    s += br([30, 92], [38, 70], [52, 38], [62, 14], 26, 20, c1);
+    // 위쪽 절단면(빈 구멍)
+    s += dot(62, 14, 11, 5.4, c2, 1, 22);
+    s += dot(62, 14, 8.2, 3.4, c3, 0.92, 22);
+    // 세로 결
+    s += grain("M24,86 C32,64 44,36 54,12", c3, 1.5, 0.45);
+    s += grain("M36,94 C44,72 58,40 70,18", c3, 1.5, 0.4);
+    s += grain("M28,88 C36,66 48,38 58,14", c2, 2.2, 0.5);
+    // 길쭉한 타공(구멍) 패턴 — 줄기를 따라 겹쳐 놓은 타원
+    const holes = [
+      [34, 80, 2.6, 5.2, 22], [42, 76, 2.4, 4.8, 22], [30, 68, 2.4, 4.8, 22],
+      [40, 62, 2.6, 5.4, 22], [48, 66, 2.2, 4.2, 22], [38, 48, 2.6, 5.2, 22],
+      [47, 50, 2.4, 4.6, 22], [45, 36, 2.4, 4.8, 22], [54, 38, 2.2, 4.2, 22],
+      [52, 24, 2.2, 4.4, 22], [59, 26, 2, 3.8, 22]
+    ];
+    for (let i = 0; i < holes.length; i++) {
+      const h = holes[i];
+      s += dot(h[0], h[1], h[2], h[3], c3, 0.82, h[4]);
+      s += dot(h[0] - 0.5, h[1], h[2] * 0.55, h[3] * 0.72, c3, 0.0, h[4]);
+    }
+    // 아래쪽 절단면
+    s += dot(31, 92, 10, 4.4, c3, 0.5, 22);
+  } else if (shape === "bonsai") {
+    // 본사이 유목: 휘어진 줄기 + 퍼진 뿌리 + 위쪽 잔가지 캐노피 (미니 분재 형태)
+    s += br([48, 94], [40, 80], [58, 66], [46, 48], 12, 7, c1);
+    s += br([46, 48], [40, 38], [54, 30], [52, 22], 7, 5, c1);
+    // 퍼진 뿌리
+    s += br([48, 88], [36, 88], [22, 92], [8, 92], 5, 1.5, c1);
+    s += br([50, 90], [58, 90], [72, 92], [86, 90], 5, 1.5, c1);
+    s += br([46, 88], [34, 84], [22, 86], [12, 82], 4, 1.4, c1);
+    s += br([52, 88], [62, 84], [74, 86], [84, 82], 4, 1.4, c1);
+    // 위쪽 가지·캐노피 잔가지
+    s += br([44, 36], [34, 32], [24, 28], [12, 20], 5, 1.5, c1);
+    s += br([26, 28], [20, 22], [14, 16], [6, 12], 2.5, 0.8, c1);
+    s += br([50, 30], [62, 30], [74, 26], [88, 20], 4.5, 1.4, c1);
+    s += br([72, 26], [78, 20], [86, 14], [94, 12], 2.4, 0.8, c1);
+    s += br([52, 24], [50, 16], [56, 10], [64, 6], 4, 1.2, c1);
+    s += br([54, 16], [48, 10], [42, 8], [34, 4], 2.4, 0.7, c1);
+    s += br([30, 26], [30, 18], [24, 12], [20, 6], 2.2, 0.7, c1);
+    s += br([76, 24], [76, 16], [80, 12], [86, 6], 2.2, 0.7, c1);
+    s += br([60, 30], [66, 22], [72, 18], [80, 12], 2.2, 0.7, c1);
+    s += br([18, 22], [14, 26], [8, 28], [4, 26], 2, 0.7, c1);
+    // 하이라이트·결
+    s += br([48, 90], [41, 80], [57, 66], [47, 50], 3, 1.5, c2, 0.5);
+    s += grain("M45,86 C40,78 52,68 48,58", c3, 1.3, 0.5);
+    s += grain("M47,56 C44,48 50,40 50,32", c3, 1.3, 0.45);
+    s += dot(52, 72, 3, 2.2, c3, 0.5, 20);
+  } else if (shape === "log") {
+    // 참나무 계류 유목: 굵은 통나무 + 나이테 보이는 절단면 + 갈라진 부가지
+    s += br([22, 62], [40, 56], [60, 58], [86, 74], 28, 24, c1);
+    s += br([58, 56], [62, 42], [66, 32], [76, 12], 10, 3.5, c1);
+    s += br([70, 60], [78, 52], [84, 44], [92, 34], 7, 2.5, c1);
+    // 왼쪽 절단면(나이테)
+    s += dot(22, 62, 10, 14, c2, 1, -10);
+    s += dot(22, 62, 7, 10.5, c1, 0.55, -10);
+    s += dot(22, 62, 4, 6, c3, 0.55, -10);
+    s += dot(22, 62, 1.6, 2.4, c3, 0.6, -10);
+    // 껍질 결
+    s += grain("M30,54 C46,50 62,54 82,64", c3, 1.7, 0.55);
+    s += grain("M28,64 C44,60 62,64 84,76", c3, 1.7, 0.55);
+    s += grain("M32,74 C44,72 58,74 74,82", c3, 1.5, 0.5);
+    s += br([32, 50], [48, 46], [64, 50], [80, 58], 4.5, 2, c2, 0.45);
+    s += grain("M60,52 C63,42 66,34 72,20", c3, 1.3, 0.45);
+    s += dot(54, 68, 3.2, 2.2, c3, 0.5);
+  } else if (shape === "fork") {
+    // 느티나무 유목: 매끈한 줄기가 Y자로 갈라진 두 팔 (느티나무 꽃병형 수형)
+    s += br([48, 94], [46, 78], [52, 64], [52, 50], 16, 11, c1);
+    s += br([50, 54], [42, 40], [32, 26], [20, 6], 10, 3.5, c1);
+    s += br([54, 52], [64, 38], [74, 26], [84, 6], 10, 3.5, c1);
+    s += br([52, 48], [54, 36], [58, 24], [60, 8], 6, 2, c1);
+    s += br([38, 36], [34, 26], [30, 20], [28, 10], 3.5, 1, c1);
+    s += br([68, 36], [72, 28], [76, 22], [80, 12], 3.5, 1, c1);
+    s += br([44, 46], [36, 44], [26, 44], [14, 38], 3.5, 1, c1);
+    s += br([60, 44], [70, 44], [80, 46], [92, 40], 3.5, 1, c1);
+    // 매끈한 하이라이트
+    s += br([48, 90], [47, 78], [52, 64], [52, 54], 4, 2, c2, 0.5);
+    s += br([51, 52], [43, 40], [34, 26], [22, 8], 2.6, 1.2, c2, 0.45);
+    s += br([55, 50], [64, 38], [74, 26], [82, 8], 2.6, 1.2, c2, 0.45);
+    s += grain("M44,90 C43,78 48,66 49,56", c3, 1.4, 0.5);
+    s += grain("M52,88 C52,78 56,68 56,58", c3, 1.3, 0.45);
+    s += dot(51, 70, 3.4, 2.4, c3, 0.5, 10);
+  } else if (shape === "manzanita") {
+    // 만자니타: 매끈한 붉은 껍질의 곡선 가지가 위로 우아하게 뻗은 모양
+    s += br([48, 94], [52, 78], [44, 62], [54, 46], 14, 9, c1);
+    s += br([48, 66], [34, 60], [20, 46], [14, 24], 9, 3, c1);
+    s += br([20, 46], [16, 40], [10, 36], [6, 30], 3.4, 1.1, c1);
+    s += br([52, 52], [66, 44], [76, 32], [86, 10], 9, 3, c1);
+    s += br([76, 32], [82, 28], [88, 26], [94, 20], 3.4, 1.1, c1);
+    s += br([54, 48], [56, 34], [52, 20], [58, 6], 8, 2.4, c1);
+    s += br([56, 30], [62, 24], [68, 20], [72, 12], 3.6, 1.1, c1);
+    s += br([50, 62], [62, 58], [74, 54], [86, 48], 4.4, 1.4, c1);
+    s += br([46, 72], [34, 70], [22, 72], [10, 68], 4.4, 1.4, c1);
+    // 매끈한 껍질 하이라이트
+    s += br([48, 90], [51, 78], [44, 64], [53, 48], 3.4, 1.6, c2, 0.5);
+    s += br([47, 64], [34, 58], [22, 46], [15, 28], 2.2, 1.1, c2, 0.45);
+    s += br([53, 50], [66, 42], [75, 32], [84, 14], 2.2, 1.1, c2, 0.45);
+    s += grain("M45,90 C47,80 43,70 46,60", c3, 1.4, 0.5);
+    s += grain("M56,88 C54,78 58,68 56,58", c3, 1.3, 0.45);
+    s += dot(48, 88, 4.4, 2.8, c3, 0.5);
+  } else if (shape === "bamboo") {
+    // 대나무 파이프: 마디가 있는 원통 + 위쪽 빈 입구 + 옆으로 뻗은 짧은 가지
+    s += br([44, 94], [44, 72], [46, 42], [48, 14], 24, 20, c1);
+    s += br([58, 66], [66, 62], [74, 56], [80, 48], 8, 3.5, c1);
+    s += dot(81, 47, 3.6, 2.8, c3, 0.85, -40);
+    // 위쪽 빈 입구
+    s += dot(48, 14, 10.5, 5, c2, 1, 0);
+    s += dot(48, 14, 7.4, 3.2, c3, 0.92, 0);
+    // 마디 고리 (3개) — 살짝 볼록한 띠 + 아래 그늘
+    const nodes = [34, 56, 78];
+    for (let i = 0; i < nodes.length; i++) {
+      const y = nodes[i];
+      const cx = 44 + (94 - y) * (4 / 80);
+      const hw = ((24 - ((94 - y) / 80) * 4) / 2) + 1.2;
+      s += `<path d="M${(cx - hw).toFixed(1)},${y} Q${cx.toFixed(1)},${(y + 4).toFixed(1)} ${(cx + hw).toFixed(1)},${y}" fill="none" stroke="${c2}" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>`;
+      s += `<path d="M${(cx - hw).toFixed(1)},${(y + 2.4).toFixed(1)} Q${cx.toFixed(1)},${(y + 6.4).toFixed(1)} ${(cx + hw).toFixed(1)},${(y + 2.4).toFixed(1)}" fill="none" stroke="${c3}" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>`;
+    }
+    // 세로 결·하이라이트
+    s += grain("M38,92 C38,72 40,44 41,20", c2, 3.6, 0.45);
+    s += grain("M52,92 C52,74 53,46 54,20", c3, 2.6, 0.38);
+    s += grain("M46,92 C46,74 47,48 48,22", c3, 1.2, 0.35);
+  } else {
+    // 알 수 없는 shape → 둥근 통나무 폴백
+    s += br([30, 92], [40, 70], [50, 46], [62, 10], 24, 16, c1);
+    s += grain("M36,90 C44,68 54,44 64,14", c3, 1.5, 0.5);
+  }
+  return `<g class="wood-vec" data-wood="${item.id}" data-wshape="${shape}">${s}</g>`;
+}
   function hardSvgInner(item) {
+    if (item && item.kind === "wood") return woodSvgInner(item);
     const p = item.svgPreset || { c1: "#8a8a8a", c2: "#c0c0c0", c3: "#555555", shape: "angular", seed: 1 };
     const rnd = layoutRng(p.seed || layoutHash(item.id));
     const shape = p.shape || "angular";
@@ -10136,6 +10426,21 @@ body {
       return `<img class="plant-sprite-img" data-pid="${guideEsc(pl.id)}" src="${src}" alt="" draggable="false"${lazyAttr} style="display:block" onload="if(window.__kbPlantOk)window.__kbPlantOk(this)" onerror="this.style.display='none'">`;
     }
     return `<span class="plant-svg-fallback" style="display:block">${plantSvg(pl)}</span><img class="plant-sprite-img" data-pid="${guideEsc(pl.id)}" src="${src}" alt="" draggable="false"${lazyAttr} style="display:none" onload="this.style.display='block';if(this.previousElementSibling)this.previousElementSibling.style.display='none';if(window.__kbPlantOk)window.__kbPlantOk(this)" onerror="this.style.display='none'">`;
+  }
+
+  // ---------- 돌·유목 PNG 스프라이트 훅 (v55: images/hardscape-sprites/{id}.png) ----------
+  // 수초(plantItemInner)와 같은 방식: SVG 벡터 폴백을 먼저 보여 주고, PNG가 로드되면 그 PNG로 자동 교체.
+  // 한 번 로드된 id는 hardSpriteLoaded에 기억해 다시 그릴 때(선택·이동·재렌더) 깜빡임 없이 PNG만 바로 표시.
+  const hardSpriteLoaded = {};
+  window.__kbHardOk = function (img) { try { const id = img && img.getAttribute ? img.getAttribute("data-hid") : ""; if (id) hardSpriteLoaded[id] = 1; } catch (e) {} };
+  function hardSpriteSrc(id) { return "images/hardscape-sprites/" + encodeURIComponent(id) + ".png"; }
+  function hardItemInner(h, lazy) {
+    const src = hardSpriteSrc(h.id);
+    const lazyAttr = lazy ? ' loading="lazy" decoding="async"' : '';
+    if (hardSpriteLoaded[h.id]) {
+      return `<img class="hard-sprite-img" data-hid="${guideEsc(h.id)}" src="${src}" alt="" draggable="false"${lazyAttr} style="display:block" onload="if(window.__kbHardOk)window.__kbHardOk(this)" onerror="this.style.display='none'">`;
+    }
+    return `<span class="hard-svg-fallback" style="display:block">${hardSvg(h)}</span><img class="hard-sprite-img" data-hid="${guideEsc(h.id)}" src="${src}" alt="" draggable="false"${lazyAttr} style="display:none" onload="this.style.display='block';if(this.previousElementSibling)this.previousElementSibling.style.display='none';if(window.__kbHardOk)window.__kbHardOk(this)" onerror="this.style.display='none'">`;
   }
 
   // ---------- 레이아웃 상태·저장 ----------
@@ -10346,7 +10651,7 @@ body {
         const widthPct = (it.kind === "rock" ? 22 : it.kind === "wood" ? 30 : 17) * it.scale;
         let inner = "";
         if (it.kind === "plant") { const pl = layoutPlantById(it.id); inner = pl ? plantItemInner(pl) : ""; }
-        else { const h = HARD_BY_ID[it.id]; inner = h ? hardSvg(h) : ""; }
+        else { const h = HARD_BY_ID[it.id]; inner = h ? hardItemInner(h) : ""; }
         const sel = it.uid === layoutSelUid ? " selected" : "";
         return `<div class="layout-item k-${it.kind}${sel}" data-layout-uid="${it.uid}" data-lkind="${it.kind}" data-lid="${guideEsc(it.id)}" style="left:${it.x.toFixed(1)}%;top:${it.y.toFixed(1)}%;width:${widthPct.toFixed(1)}%;z-index:${z};transform:translate(-50%,-50%) rotate(${it.rot}deg) scaleX(${it.flip ? -1 : 1})">${inner}</div>`;
       }).join("");
@@ -10460,7 +10765,7 @@ body {
     } else {
       const list = (layoutPalTab === "rock" ? HARD.rocks : HARD.woods).filter((h) => !q || guideText([h.name, h.en, h.aka, h.tags, h.waterEffect]).toLowerCase().indexOf(q) !== -1);
       html = list.length
-        ? list.map((h) => `<button type="button" class="layout-pal-item" data-lpal-add="${layoutPalTab}:${guideEsc(h.id)}" title="${guideEsc(h.name)}"><img src="${guideEsc(h.image)}" alt="" loading="lazy" decoding="async"><span class="layout-pal-name">${guideEsc(h.name)}</span></button>`).join("")
+        ? list.map((h) => `<button type="button" class="layout-pal-item" data-lpal-add="${layoutPalTab}:${guideEsc(h.id)}" title="${guideEsc(h.name)}"><span class="layout-pal-svg">${hardItemInner(h, true)}</span><span class="layout-pal-name">${guideEsc(h.name)}</span></button>`).join("")
         : `<div class="layout-pal-empty">${guideEsc(T.palEmpty)}</div>`;
     }
     box.innerHTML = html;
@@ -10506,21 +10811,25 @@ body {
   //      (SVG blob → <img> → canvas 경로에서는 같은 출처 URL을 참조할 수 없어 데이터 URL이어야 그려진다)
   const plantSpriteUrlCache = {};
   function plantSpriteSrc(id) { return "images/plant-sprites/" + encodeURIComponent(id) + ".png"; }
-  function plantSpriteDataUrl(id) {
-    if (plantSpriteUrlCache[id]) return Promise.resolve(plantSpriteUrlCache[id]);
+  function spriteFetchDataUrl(src, cache, id) {
+    if (cache[id]) return Promise.resolve(cache[id]);
     if (typeof fetch !== "function" || typeof FileReader === "undefined") return Promise.resolve("");
-    return fetch(plantSpriteSrc(id)).then((res) => {
+    return fetch(src).then((res) => {
       if (!res || !res.ok || typeof res.blob !== "function") return "";
       return res.blob().then((blob) => new Promise((resolve) => {
         try {
           const fr = new FileReader();
-          fr.onload = () => { const u = String(fr.result || ""); if (u) plantSpriteUrlCache[id] = u; resolve(u); };
+          fr.onload = () => { const u = String(fr.result || ""); if (u) cache[id] = u; resolve(u); };
           fr.onerror = () => resolve("");
           fr.readAsDataURL(blob);
         } catch (e) { resolve(""); }
       }));
     }).catch(() => "");
   }
+  function plantSpriteDataUrl(id) { return spriteFetchDataUrl(plantSpriteSrc(id), plantSpriteUrlCache, id); }
+  // v55: 돌·유목 PNG 스프라이트(images/hardscape-sprites/{id}.png)도 PNG 저장 시 data URL로 인라인
+  const hardSpriteUrlCache = {};
+  function hardSpriteDataUrl(id) { return spriteFetchDataUrl(hardSpriteSrc(id), hardSpriteUrlCache, id); }
   function layoutBuildSvg(plantSprites) {
     const st = layoutState;
     const tank = LAYOUT_TANKS.find((t) => t.id === st.tank) || LAYOUT_TANKS[3];
@@ -10553,7 +10862,15 @@ body {
             : plantSvgInner(pl);
         }
       }
-      else { const h = HARD_BY_ID[it.id]; inner = h ? hardSvgInner(h) : ""; }
+      else {
+        const h = HARD_BY_ID[it.id];
+        if (h) {
+          const dataUrl = (it.kind === "rock" || it.kind === "wood") && plantSprites && plantSprites["hard:" + h.id];
+          inner = dataUrl
+            ? `<image href="${dataUrl}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>`
+            : hardSvgInner(h);
+        }
+      }
       s += `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${it.rot || 0}) scale(${(it.flip ? -sc : sc).toFixed(4)},${sc.toFixed(4)}) translate(-50,-50)">${inner}</g>`;
     });
     s += `</svg>`;
@@ -10563,11 +10880,19 @@ body {
     try {
       const st = layoutState;
       const ids = [];
-      st.items.forEach((it) => { if (it.kind === "plant" && ids.indexOf(it.id) === -1) ids.push(it.id); });
+      const hardIds = [];
+      st.items.forEach((it) => {
+        if (it.kind === "plant" && ids.indexOf(it.id) === -1) ids.push(it.id);
+        else if ((it.kind === "rock" || it.kind === "wood") && hardIds.indexOf(it.id) === -1) hardIds.push(it.id);
+      });
       const spriteMap = {};
       if (ids.length) {
         const urls = await Promise.all(ids.map((id) => plantSpriteDataUrl(id)));
         ids.forEach((id, i) => { if (urls[i]) spriteMap[id] = urls[i]; });
+      }
+      if (hardIds.length) {
+        const hurls = await Promise.all(hardIds.map((id) => hardSpriteDataUrl(id)));
+        hardIds.forEach((id, i) => { if (hurls[i]) spriteMap["hard:" + id] = hurls[i]; });
       }
       const svg = layoutBuildSvg(spriteMap);
       const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
@@ -10781,7 +11106,7 @@ body {
       layoutSave(); layoutRenderAll(); showToast(layoutTxt().resetDone);
     });
     const saveB = document.getElementById("btnLayoutSave"); if (saveB) saveB.addEventListener("click", layoutSaveSlot);
-    window.__kiabokkaLayout = { state: () => layoutState, svg: layoutBuildSvg, impact: layoutImpactCalc, exportPng: layoutExportPng, spriteDataUrl: plantSpriteDataUrl, spriteCache: plantSpriteUrlCache };
+    window.__kiabokkaLayout = { state: () => layoutState, svg: layoutBuildSvg, impact: layoutImpactCalc, exportPng: layoutExportPng, spriteDataUrl: plantSpriteDataUrl, spriteCache: plantSpriteUrlCache, hardSpriteDataUrl: hardSpriteDataUrl, hardSpriteCache: hardSpriteUrlCache, hardSvg: (id) => { const h = HARD_BY_ID[id]; return h ? hardSvg(h) : ""; } };
     try { layoutApplyLang(); } catch (e) {}
     layoutRenderAll();
   }

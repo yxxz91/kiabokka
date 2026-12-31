@@ -1,4 +1,6 @@
-const CACHE_NAME = "kiabokka-pwa-v54";
+const CACHE_NAME = "kiabokka-pwa-v55";
+// v55: 돌·유목 32종 일러스트 투명 PNG(images/hardscape-sprites/{id}.png) 적용 + 유목 13종 나무형 벡터 폴백 개선.
+//      hardscape-sprites 32장은 프리캐시하지 않고 어종 스프라이트·수초 사진·수초 스프라이트처럼 런타임 캐시(cache-first)로 받습니다(첫 설치 가볍게 유지).
 // v54: 수초 105종 일러스트 투명 PNG(images/plant-sprites/{id}.png) 적용. plant-sprites 105장은 프리캐시하지 않고
 //      어종 스프라이트·수초 사진처럼 런타임 캐시(cache-first)로 받습니다(첫 설치 가볍게 유지).
 // v53: 돌·유목·바닥재 도감(hardscape-data.js) + 🎨 어항 레이아웃 꾸미기. hardscape-data.js만 프리캐시,
@@ -14,6 +16,7 @@ const SPRITE_PATH = "/images/tank-sprites/";
 const PLANT_IMG_PATH = "/images/plants/";
 const HARD_IMG_PATH = "/images/hardscape/";
 const PLANT_SPRITE_PATH = "/images/plant-sprites/";
+const HARD_SPRITE_PATH = "/images/hardscape-sprites/";
 const ASSETS = [
   "./",
   "./index.html",
@@ -64,8 +67,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("index.html") ||
     url.pathname === "/";
 
-  // v48: 어종 스프라이트 / v51: 수초 사진 / v53: 돌·유목·바닥재 사진 / v54: 수초 일러스트 PNG — 캐시 우선(cache-first) + 첫 요청 시 런타임 캐시 저장
-  if (url.origin === self.location.origin && (url.pathname.indexOf(SPRITE_PATH) !== -1 || url.pathname.indexOf(PLANT_IMG_PATH) !== -1 || url.pathname.indexOf(HARD_IMG_PATH) !== -1 || url.pathname.indexOf(PLANT_SPRITE_PATH) !== -1)) {
+  // v48: 어종 스프라이트 / v51: 수초 사진 / v53: 돌·유목·바닥재 사진 / v54: 수초 일러스트 PNG / v55: 돌·유목 일러스트 PNG — 캐시 우선(cache-first) + 첫 요청 시 런타임 캐시 저장
+  if (url.origin === self.location.origin && (url.pathname.indexOf(SPRITE_PATH) !== -1 || url.pathname.indexOf(PLANT_IMG_PATH) !== -1 || url.pathname.indexOf(HARD_IMG_PATH) !== -1 || url.pathname.indexOf(PLANT_SPRITE_PATH) !== -1 || url.pathname.indexOf(HARD_SPRITE_PATH) !== -1)) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(req, { ignoreSearch: true }).then((cached) => {
