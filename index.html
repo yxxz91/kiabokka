@@ -133,6 +133,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* v59: hidden 속성은 항상 숨김 — .cal-layout{display:grid} 같은 클래스 규칙이 [hidden] 기본값(display:none)을 덮어쓰지 않게 */
+[hidden] { display: none !important; }
+
 html, body {
   margin: 0;
   padding: 0;
@@ -629,6 +632,8 @@ body {
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
+/* v59: 다이어리 보기 전환 시 달력 영역·다이어리 영역이 확실히 숨겨지고 보이도록 */
+#calendarViewWrap[hidden], #diaryViewWrap[hidden] { display: none; }
 
 @media (min-width: 820px) {
   .cal-layout {
@@ -994,6 +999,24 @@ body {
 .tank-mini-val { font-size: 14px; font-weight: 700; margin-top: 2px; color: var(--ink); }
 .tank-mini-stat.warn .tank-mini-val { color: var(--c-health); }
 
+/* v59: 어항별 카드 — 마지막 환수·청소 '며칠 전' 배지 (7일 초과는 살짝 따뜻한 주황 톤) */
+.tank-ago-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -3px; }
+.tank-ago {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid transparent; border-radius: 999px; padding: 3px 9px;
+  font-size: 11.5px; font-weight: 800; line-height: 1.4; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tank-ago.water { background: var(--c-water-bg); color: var(--c-water); }
+.tank-ago.clean { background: var(--c-clean-bg); color: var(--c-clean); }
+.tank-ago.feed { background: var(--c-feed-bg); color: var(--c-feed); }
+.tank-ago.none { background: var(--c-note-bg); color: var(--c-note); font-weight: 700; }
+.tank-ago.old { background: rgba(217, 119, 6, 0.14); color: #b45309; border-color: rgba(217, 119, 6, 0.3); }
+.tank-ago-src { font-size: 10.5px; font-weight: 700; opacity: 0.82; }
+@media (prefers-color-scheme: dark) {
+  .tank-ago.old { background: rgba(251, 146, 60, 0.16); color: #fdba74; border-color: rgba(251, 146, 60, 0.36); }
+}
+
 .tank-last-note {
   margin: 0;
   font-size: 13px;
@@ -1345,18 +1368,21 @@ body {
 /* v56: 원터치 버튼 · + 기록하기는 달력·어항별 탭에서만 (다른 탭에서는 AI 복어만 남김) */
 html:not([data-tab="calendar"]):not([data-tab="tanks"]) .quick-bar,
 html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
-/* 원터치 버튼들 */
+/* 원터치 버튼들 — v59: 하단 플로팅(position:fixed)을 걷어내고 달력·어항별 탭 상단의 일반 흐름 한 줄로 배치
+   → 모바일·PC 어떤 스크롤 위치에서도 달력 날짜·어항별 카드를 가리지 않는다 */
 .quick-bar {
-  position: fixed;
-  left: max(12px, calc((100vw - 960px) / 2 + 12px));
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  z-index: 30;
-  max-width: calc(100vw - 238px);
+  position: static;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 10px;
   display: flex;
   align-items: center;
   gap: 6px;
 }
+.quick-bar[hidden] { display: none; }
 .quick-strip {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1372,8 +1398,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   flex: 0 0 auto;
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
-  min-height: 48px;
-  padding: 0 16px;
+  min-height: 42px;
+  padding: 0 15px;
   background: rgba(15, 74, 92, 0.92);
   color: #ffe6a3;
   font-family: inherit;
@@ -1383,33 +1409,28 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   max-width: 170px;
   overflow: hidden;
   text-overflow: ellipsis;
-  box-shadow: 0 10px 24px rgba(0, 40, 52, 0.34);
+  box-shadow: 0 4px 12px rgba(0, 40, 52, 0.2);
   cursor: pointer;
   backdrop-filter: blur(6px);
 }
 .quick-btn:active { transform: scale(0.96); }
 
 @media (max-width: 599px) {
-  .quick-bar {
-    left: 12px;
-    right: 12px;
-    max-width: none;
-    bottom: calc(98px + env(safe-area-inset-bottom));
-    align-items: flex-start;
-  }
+  .quick-bar { margin: 0 0 8px; align-items: flex-start; }
   .quick-strip {
     flex-wrap: wrap;
     overflow-x: visible;
     row-gap: 6px;
   }
   .quick-btn {
-    min-height: 42px;
-    padding: 0 13px;
+    min-height: 40px;
+    padding: 0 12px;
     font-size: 13px;
     max-width: 150px;
   }
-  .quick-btn.edit { min-height: 42px; padding: 0 11px; }
-  body { padding-bottom: calc(230px + env(safe-area-inset-bottom)); }
+  .quick-btn.edit { min-height: 40px; padding: 0 11px; }
+  /* v59: 원터치가 흐름 안으로 들어가 모바일 하단에는 도크(+ 기록하기·AI 복어)만 남는다 → 도크 높이만큼만 여백 */
+  body { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
 }
 .quick-btn.edit {
   padding: 0 13px;
@@ -3038,7 +3059,10 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         <div class="mini-tank-quick" id="miniTankQuick" role="group" aria-label="저장한 레이아웃 바로 적용"></div>
       </section>
 
-      <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+      <!-- v59: 원터치 버튼은 달력·어항별 탭 상단의 흐름 안에 배치한다(탭 전환 시 placeQuickBar가 옮김) — 날짜 가림 없음 -->
+      <div class="quick-bar" id="quickBar"></div>
+
+      <div id="viewModeRow" style="display:flex; justify-content:flex-end; margin-bottom:10px;">
         <div class="chip-wrap" role="group" aria-label="View mode">
           <button type="button" class="chip active" id="btnModeCal">달력 보기</button>
           <button type="button" class="chip" id="btnModeDiary">다이어리 보기</button>
@@ -3314,8 +3338,6 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 
   </div>
 
-  <div class="quick-bar" id="quickBar"></div>
-
   <!-- v40: 하단 도크 — 모바일: 날짜 이동 · 가운데 기록하기 · 맨오른쪽 AI 상담 / PC: 기록하기 오른쪽 AI 상담 -->
   <div class="fab-dock">
     <div class="m-date-nav" id="mDateNav">
@@ -3444,7 +3466,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
           <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
       </div>
-      <p class="footer-note" style="text-align:left;margin:0 0 10px;">왼쪽 아래에 둘 버튼 문구예요. 누르면 오늘 날짜로 그대로 기록돼요.</p>
+      <p class="footer-note" id="quickEditDesc" style="text-align:left;margin:0 0 10px;">달력·어항별 탭 위쪽에 둘 버튼 문구예요. 누르면 오늘 날짜로 그대로 기록돼요.</p>
       <div class="form-sec" id="quickEditRows"></div>
       <button type="button" class="outline-btn" id="btnQuickAddRow" style="width:100%;min-height:44px;margin-bottom:8px;">+ 버튼 추가</button>
       <button type="button" class="primary-btn" id="btnQuickSave">저장하기</button>
@@ -3875,6 +3897,18 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       lumiCount: "누적 기록",
       lumiRecent: "최근 날짜",
       viewTankAll: "기록 모두 보기",
+      /* v59: 어항별 카드 마지막 환수·청소 '며칠 전' 배지 */
+      agoWater: "환수",
+      agoClean: "청소",
+      agoFeed: "급여",
+      agoToday: "오늘",
+      agoDays: (n) => `${n}일 전`,
+      agoNone: "기록 없음",
+      agoAllTank: "전체항 포함",
+      quickEditTitle: "원터치 버튼 편집",
+      quickEditAria: "원터치 버튼 편집",
+      quickEditDesc: "달력·어항별 탭 위쪽에 둘 버튼 문구예요. 누르면 오늘 날짜로 그대로 기록돼요.",
+      quickAddBtn: "+ 버튼 추가",
       searchHeading: "전체 일지 검색",
       searchPlaceholder: "예: 익크, 백점병, 출산, 당근",
       searchPhotoOnly: "📷 사진만 보기",
@@ -4040,6 +4074,18 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       lumiCount: "Total",
       lumiRecent: "Last Date",
       viewTankAll: "View records",
+      /* v59: tank card badges — last water change / cleaning */
+      agoWater: "Water",
+      agoClean: "Clean",
+      agoFeed: "Feed",
+      agoToday: "Today",
+      agoDays: (n) => `${n}d ago`,
+      agoNone: "No record",
+      agoAllTank: "incl. All Tanks",
+      quickEditTitle: "Edit quick buttons",
+      quickEditAria: "Edit quick buttons",
+      quickEditDesc: "Labels for the quick buttons at the top of the Calendar and Tanks tabs. Tap one to log it on today's date.",
+      quickAddBtn: "+ Add button",
       searchHeading: "Search All Logs",
       searchPlaceholder: "e.g., ich, fry, birth, water",
       searchPhotoOnly: "📷 Photos only",
@@ -4531,7 +4577,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     edit.type = "button";
     edit.className = "quick-btn edit";
     edit.textContent = "✏️";
-    edit.setAttribute("aria-label", "원터치 버튼 편집");
+    edit.setAttribute("aria-label", t().quickEditAria || "원터치 버튼 편집");
+    edit.title = t().quickEditAria || "원터치 버튼 편집";
     edit.addEventListener("click", openQuickEditor);
     bar.appendChild(edit);
     const strip = document.createElement("div");
@@ -4724,6 +4771,14 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     document.getElementById("lblImport").textContent = L.importBtn;
     
     document.getElementById("fabLabel").textContent = L.fab;
+    const qTitle = document.getElementById("quickSheetTitle");
+    if (qTitle) qTitle.textContent = L.quickEditTitle;
+    const qDesc = document.getElementById("quickEditDesc");
+    if (qDesc) qDesc.textContent = L.quickEditDesc;
+    const qAdd = document.getElementById("btnQuickAddRow");
+    if (qAdd) qAdd.textContent = L.quickAddBtn;
+    const qEdit = document.querySelector("#quickBar .quick-btn.edit");
+    if (qEdit) { qEdit.setAttribute("aria-label", L.quickEditAria); qEdit.title = L.quickEditAria; }
     document.getElementById("lblFormDate").textContent = L.formDate;
     document.getElementById("lblFormTanks").textContent = L.formTanks;
     document.getElementById("lblFormPresets").textContent = L.formPresets;
@@ -4979,6 +5034,52 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       head.className = "tank-card-head";
       head.innerHTML = `<h3 class="tank-card-name">${tankLabel(tank)}</h3><span class="tank-card-count">${L.directPrefix}${directRecs.length}${L.cntUnit}</span>`;
       card.appendChild(head);
+
+      // v59: 마지막 환수·청소 '며칠 전' 배지 — 기존 어항별 필터(직접 태그 또는 전체항 포함)와 같은 기록 집합에서 찾되
+      //      직접 태그 기록을 우선하고, 전체항 기록이 더 최근이거나 직접 기록이 없을 때만 '(전체항 포함)'을 밝혀 오해를 없앤다.
+      //      루미는 물고기 어항이 아니므로 전체항을 섞지 않고 '급여'만 표시한다.
+      const lastAgo = (cat) => {
+        const direct = records.find((r) => (r.tanks || []).includes(tank) && (r.cats || []).includes(cat)) || null;
+        const all = (tank === "전체항" || tank === "루미")
+          ? null
+          : (records.find((r) => (r.tanks || []).includes("전체항") && (r.cats || []).includes(cat)) || null);
+        if (direct && all) return all.date > direct.date ? { rec: all, fromAll: true } : { rec: direct, fromAll: false };
+        if (direct) return { rec: direct, fromAll: false };
+        if (all) return { rec: all, fromAll: true };
+        return { rec: null, fromAll: false };
+      };
+      const agoRow = document.createElement("div");
+      agoRow.className = "tank-ago-row";
+      const appendAgo = (cat, label) => {
+        const { rec, fromAll } = lastAgo(cat);
+        const b = document.createElement("span");
+        b.className = "tank-ago " + (rec ? cat : "none");
+        b.dataset.agoCat = cat;
+        let txt = L.agoNone;
+        let old = false;
+        if (rec) {
+          const d = diffDays(rec.date);
+          if (d === 0) txt = L.agoToday;
+          else if (d > 0) { txt = L.agoDays(d); old = d > 7; }
+          else txt = `D${d}`;
+        }
+        b.textContent = `${label} ${txt}`;
+        if (old) b.classList.add("old");
+        if (rec && fromAll) {
+          const src = document.createElement("span");
+          src.className = "tank-ago-src";
+          src.textContent = `(${L.agoAllTank})`;
+          b.append(" ", src);
+        }
+        agoRow.appendChild(b);
+      };
+      if (tank === "루미") {
+        appendAgo("feed", L.agoFeed);
+      } else {
+        appendAgo("water", L.agoWater);
+        appendAgo("clean", L.agoClean);
+      }
+      card.appendChild(agoRow);
 
       const mini = document.createElement("div");
       mini.className = "tank-mini-grid";
@@ -8089,10 +8190,24 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     if (activeTab === "alarms") renderAlarmPanel();
   }
 
+  // v59: 원터치 버튼(#quickBar)을 활성 탭의 상단 흐름 안으로 옮긴다 — 달력 탭은 '달력 보기/다이어리 보기' 줄 바로 위, 어항별 탭은 맨 위
+  function placeQuickBar(tab) {
+    const bar = document.getElementById("quickBar");
+    if (!bar) return;
+    if (tab === "calendar") {
+      const row = document.getElementById("viewModeRow");
+      if (row && row.parentElement) row.parentElement.insertBefore(bar, row);
+    } else if (tab === "tanks") {
+      const panel = document.getElementById("panel-tanks");
+      if (panel) panel.insertBefore(bar, panel.firstChild);
+    }
+  }
+
   function switchTab(tab) {
     if (tab !== "calendar" && typeof tankCloseTip === "function") tankCloseTip(false);
     activeTab = tab;
     document.documentElement.dataset.tab = tab;
+    placeQuickBar(tab);
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== `panel-${tab}`; });
     if (tab === "calendar" && typeof tankOnShow === "function") tankOnShow();
