@@ -4843,7 +4843,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   const TANK_EN = {
     "전체": "All",
-    "전체항": "All Tanks",
+    "전체항": "All tanks",
     "거실 메인항": "Living Main",
     "메인항": "Main Tank",
     "몰리항": "Molly Tank",
@@ -5002,7 +5002,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       agoToday: "오늘",
       agoDays: (n) => `${n}일 전`,
       agoNone: "기록 없음",
-      agoAllTank: "전체항 포함",
+      agoAllTank: "모든 어항 공통",
       searchHeading: "전체 일지 검색",
       searchPlaceholder: "예: 익크, 백점병, 출산, 당근",
       searchPhotoOnly: "📷 사진만 보기",
@@ -5238,7 +5238,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       agoToday: "Today",
       agoDays: (n) => `${n}d ago`,
       agoNone: "No record",
-      agoAllTank: "incl. All Tanks",
+      agoAllTank: "all tanks",
       searchHeading: "Search All Logs",
       searchPlaceholder: "e.g., ich, fry, birth, water",
       searchPhotoOnly: "📷 Photos only",
@@ -5754,7 +5754,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   let toastTimer = null;
 
   const t = () => I18N[lang];
-  const tankLabel = (name) => (lang === "en" ? (TANK_EN[name] || name) : name);
+  // v78: 내부 저장값 "전체항"은 기존 데이터 호환을 위해 그대로 두고, 화면 표시만 '모든 어항' / EN 'All tanks'로 통일
+  const tankLabel = (name) => (name === "전체항" ? (lang === "en" ? "All tanks" : "모든 어항") : (lang === "en" ? (TANK_EN[name] || name) : name));
 
   function shortDateDisplay(iso) {
     if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
@@ -6716,6 +6717,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     grid.innerHTML = "";
 
     for (const tank of activeTanks()) {
+      // v78: '전체항'은 유리 어항 하나의 이름이 아니라 '모든 어항 공통' 기록 — 어항별 목록에 카드로 띄우지 않는다(기존 기록·경과일 계산은 그대로)
+      if (tank === "전체항") continue;
       const recs = records.filter((r) => {
         const ts = r.tanks || [];
         return tank === "전체항" ? ts.includes("전체항") : (ts.includes(tank) || (tank !== "루미" && ts.includes("전체항")));
@@ -6775,7 +6778,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       card.appendChild(head);
 
       // v59: 마지막 환수·청소 '며칠 전' 배지 — 기존 어항별 필터(직접 태그 또는 전체항 포함)와 같은 기록 집합에서 찾되
-      //      직접 태그 기록을 우선하고, 전체항 기록이 더 최근이거나 직접 기록이 없을 때만 '(전체항 포함)'을 밝혀 오해를 없앤다.
+      //      직접 태그 기록을 우선하고, 전체항 기록이 더 최근이거나 직접 기록이 없을 때만 '(모든 어항 공통)'을 밝혀 오해를 없앤다.
       //      루미는 물고기 어항이 아니므로 전체항을 섞지 않고 '급여'만 표시한다.
       const lastAgo = (cat) => {
         const direct = records.find((r) => (r.tanks || []).includes(tank) && (r.cats || []).includes(cat)) || null;
