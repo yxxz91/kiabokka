@@ -3802,21 +3802,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
       <!-- v81: 다이어리 + 검색 통합 — 맨 위 검색창 한 줄 + 접힌 [필터 ▾], 검색어·필터가 비면 평소 달간 다이어리, 걸리면 그 자리에서 검색 결과 -->
       <div id="diaryViewWrap" class="glass-card" hidden>
-        <div class="card-head diary-head">
-          <div class="diary-head-left">
-            <h2 class="card-title" id="diaryMonthTitle">2026년 12월 일지</h2>
-            <h2 class="card-title" id="searchHeading" hidden>전체 일지 검색</h2>
-            <span class="card-note diary-search-count" id="searchCount" hidden>0</span>
-          </div>
-          <div class="cal-arrow-group" id="diaryMonthNav">
-            <button type="button" class="circle-btn" id="btnDiaryPrev" aria-label="Prev">
-              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
-            </button>
-            <button type="button" class="circle-btn" id="btnDiaryNext" aria-label="Next">
-              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
-            </button>
-          </div>
-        </div>
         <div class="diary-search-row">
           <div class="search-bar diary-search-bar">
             <input type="search" class="search-input" id="searchInput" placeholder="예: 익크, 백점병, 출산, 당근" autocomplete="off">
@@ -3831,6 +3816,22 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             <button type="button" class="search-tank-edit" id="btnSearchTankEdit" aria-pressed="false">편집</button>
           </div>
           <div class="chip-scroll search-tank-hidden" id="searchTankHiddenChips" hidden></div>
+        </div>
+        <!-- v84: 검색창·필터가 맨 위, 월 헤더(2027년 1월 < >)는 그 아래 — 검색어/필터가 활성일 때는 월 헤더 숨김(renderDiaryView) -->
+        <div class="card-head diary-head">
+          <div class="diary-head-left">
+            <h2 class="card-title" id="diaryMonthTitle">2026년 12월 일지</h2>
+            <h2 class="card-title" id="searchHeading" hidden>전체 일지 검색</h2>
+            <span class="card-note diary-search-count" id="searchCount" hidden>0</span>
+          </div>
+          <div class="cal-arrow-group" id="diaryMonthNav">
+            <button type="button" class="circle-btn" id="btnDiaryPrev" aria-label="Prev">
+              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+            </button>
+            <button type="button" class="circle-btn" id="btnDiaryNext" aria-label="Next">
+              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+            </button>
+          </div>
         </div>
         <div id="diarySearchArea" hidden>
           <div id="searchPhotoWrap" hidden>
@@ -6031,6 +6032,51 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     return cats;
   }
 
+  // v83: 루미(크레스티드 게코)의 밥 기록 판별 — 한 일지에 어항 급여("엔젤피쉬항 냉짱 급여")와 루미 상태("루미는 건강함")가
+  //      함께 적혀 있어도, '루미'가 대상인 밥 기록만 루미의 마지막 밥(마지막 밥·급여 오늘·누적 급여)으로 인정한다.
+  //      · 본문에 루미 언급이 없으면: 루미만 대상으로 적은 기록(빠른 기록 '급여' 등)일 때만 인정
+  //      · 본문에 루미 언급이 있으면: 문장·줄·쉼표 단위 조각 안에서 '루미' 뒤(또는 가까이)에 밥 키워드가 있고,
+  //        그 사이에 다른 어항·물고기 이름이 끼지 않은 경우만 인정
+  //      · 키워드가 '루미' 앞에만 있는 경우("냉짱 급여 루미는 건강함")는 인정하지 않는다
+  const LUMI_FEED_KO = ["밥", "급여", "먹", "피딩", "귀뚜라미", "밀웜", "슈퍼푸드", "분말", "과일", "잘먹", "냉짱", "브라인", "사료"];
+  const LUMI_OTHER_TARGET_RE = /[가-힣A-Za-z]+항|물고기|구피|금붕어|몰리|베타|구라미|시클리드|복어|새우|플래티|안시|코리|테트라|엔젤/;
+  function isLumiFeedRecord(r) {
+    if (!r) return false;
+    const tanks = r.tanks || [];
+    if (!tanks.includes("루미")) return false;
+    const cats = r.cats || [];
+    const text = String(r.text || "");
+    const low = text.toLowerCase();
+    const hasKw = (str) => LUMI_FEED_KO.some((k) => str.indexOf(k) !== -1) || /\b(feed\w*|fed|meal\w*|ate|eat\w*|cricket\w*|mealworm\w*|superfood\w*|fruit\w*|powder\w*)\b/.test(str);
+    if (!/루미|lumi/i.test(low)) {
+      // 본문에 루미 언급이 없으면: 루미만 대상으로 적은 기록(빠른 기록 '급여' 등)일 때만 인정
+      const onlyLumi = tanks.every((t) => !t || t === "루미");
+      return onlyLumi && (cats.includes("feed") || hasKw(low));
+    }
+    // 본문에 루미 언급이 있으면: 문장·줄·쉼표 단위 조각에서 '루미'가 밥 키워드의 대상인지 본다
+    const chunks = low.split(/[\n\r.,;!?·/|]+|\s-\s|→|➡|~/);
+    for (const ch of chunks) {
+      if (!hasKw(ch)) continue;
+      const lm = []; const lre = /루미|lumi/gi; let m;
+      while ((m = lre.exec(ch))) lm.push({ s: m.index, e: m.index + m[0].length });
+      if (!lm.length) continue;
+      const kws = [];
+      for (const k of LUMI_FEED_KO) { let i = -1; while ((i = ch.indexOf(k, i + 1)) !== -1) kws.push({ s: i, e: i + k.length }); }
+      const ere = /\b(feed\w*|fed|meal\w*|ate|eat\w*|cricket\w*|mealworm\w*|superfood\w*|fruit\w*|powder\w*)\b/gi; let em;
+      while ((em = ere.exec(ch))) kws.push({ s: em.index, e: em.index + em[0].length });
+      for (const l of lm) {
+        for (const kw of kws) {
+          if (kw.s < l.e) continue;
+          const between = ch.slice(l.e, kw.s);
+          if (between.length <= 24 && !LUMI_OTHER_TARGET_RE.test(between)) return true;
+        }
+      }
+      // 영문: fed Lumi / feed the Lumi / crickets for Lumi
+      if (/\b(feed|fed|feeding|give|gave)\s+(the\s+)?lumi\b/.test(ch) || /\b(to|for)\s+(the\s+)?lumi\b/.test(ch)) return true;
+    }
+    return false;
+  }
+
   // v66: 토스트는 약 2.2초 뒤 사라지고, 탭하면 바로 닫힌다
   const TOAST_MS = 2200;
   function hideToast() {
@@ -6873,7 +6919,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const directRecs = records.filter((r) => (r.tanks || []).includes(tank));
       const lastWater = recs.find((r) => (r.cats || []).includes("water"));
       const lastClean = recs.find((r) => (r.cats || []).includes("clean"));
-      const lastFeed = recs.find((r) => (r.cats || []).includes("feed"));
+      // v83: 루미 카드는 어항 급여와 섞인 일지("엔젤피쉬항 냉짱 급여 루미는 건강함")를 루미의 밥으로 세지 않는다
+      const lastFeed = tank === "루미" ? recs.find(isLumiFeedRecord) : recs.find((r) => (r.cats || []).includes("feed"));
       const lastRec = directRecs[0] || recs[0] || null;
 
       const card = document.createElement("article");
@@ -6928,7 +6975,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       //      직접 태그 기록을 우선하고, 전체항 기록이 더 최근이거나 직접 기록이 없을 때만 '(모든 어항 공통)'을 밝혀 오해를 없앤다.
       //      루미는 물고기 어항이 아니므로 전체항을 섞지 않고 '급여'만 표시한다.
       const lastAgo = (cat) => {
-        const direct = records.find((r) => (r.tanks || []).includes(tank) && (r.cats || []).includes(cat)) || null;
+        const direct = tank === "루미"
+          ? (records.find((r) => isLumiFeedRecord(r)) || null)
+          : (records.find((r) => (r.tanks || []).includes(tank) && (r.cats || []).includes(cat)) || null);
         const all = (tank === "전체항" || tank === "루미")
           ? null
           : (records.find((r) => (r.tanks || []).includes("전체항") && (r.cats || []).includes(cat)) || null);
@@ -6988,7 +7037,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
       if (tank === "루미") {
         mini.appendChild(makeMini(L.lumiFeed, lastFeed, 10));
-        const lumiCount = directRecs.filter((r) => (r.cats || []).includes("feed")).length;
+        const lumiCount = directRecs.filter((r) => isLumiFeedRecord(r)).length;
         mini.innerHTML += `<div class="tank-mini-stat"><div class="tank-mini-label">${L.lumiCount}</div><div class="tank-mini-val">${lumiCount}</div></div>`;
         mini.innerHTML += `<div class="tank-mini-stat"><div class="tank-mini-label">${L.lumiRecent}</div><div class="tank-mini-val">${lastFeed ? lastFeed.date.slice(5).replace("-", "/") : "-"}</div></div>`;
       } else {
@@ -9563,7 +9612,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (tank === "전체항") continue;
       const direct = records.filter((r) => (r.tanks || []).includes(tank));
       if (tank === "루미") {
-        const lastFeed = direct.find((r) => (r.cats || []).includes("feed"));
+        const lastFeed = direct.find((r) => isLumiFeedRecord(r));
         tankLines.push(`- 루미(크레스티드 게코): 누적 기록 ${direct.length}건 · 마지막 밥 ${lastFeed ? `${lastFeed.date} (${aiDaysAgo(lastFeed.date)})` : "기록 없음"} · 최근 ${lastFeed ? aiClip(lastFeed.text, 80) : "-"}`);
         continue;
       }
@@ -12970,7 +13019,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       try { location.reload(); } catch (e) {}
     };
     try { if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) navigator.serviceWorker.addEventListener("controllerchange", reload, { once: true }); } catch (e) {}
-    setTimeout(reload, 600);
+    // v84: 600ms → 2500ms — 캐시가 교체되기도 전에 먼저 새로고침돼 같은 버전 토스트가 다시 뜨는 현상 방지
+    setTimeout(reload, 2500);
   }
   function showUpdateToast() {
     if (swUpdateReady) return;
