@@ -2949,7 +2949,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .layout-sub-opts { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; border-radius: 12px; background: var(--surface-strong); border: 1px dashed var(--accent); }
 .layout-sub-opts[hidden], .layout-sub-opts [data-msub-opts][hidden] { display: none; }
 .layout-sub-opt-label { font-size: 11px; font-weight: 800; color: var(--ink-muted); align-self: center; }
-.layout-actions-apply { margin-top: 2px; }
+/* v108: 적용 버튼을 시트 아래에 고정 — 소품 목록을 끝까지 스크롤하지 않아도 바로 적용 */
+.layout-actions-apply {
+  position: sticky; bottom: 0; z-index: 30; margin: 12px -18px -22px; padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
+  background: var(--surface-strong); border-top: 1px solid var(--border-subtle);
+  box-shadow: 0 -8px 18px rgba(3, 22, 30, 0.08);
+}
+@media (max-width: 480px) {
+  .layout-actions-apply { bottom: 0; margin: 12px -12px calc(-18px - env(safe-area-inset-bottom)); padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+}
 .layout-action-btn.apply { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .layout-edit-btn[disabled] { opacity: 0.4; cursor: default; }
 /* v56: 메인 화면 미니 어항에 적용된 레이아웃 */
@@ -4625,11 +4633,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <button type="button" class="layout-action-btn" id="btnLayoutFish" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-fish"></use></svg><span id="lblLayoutFish">우리 어항 물고기 미리보기</span></button>
           <button type="button" class="layout-action-btn" id="btnLayoutPng">⬇️ PNG로 저장</button>
         </div>
-        <div class="layout-actions layout-actions-apply">
-          <button type="button" class="layout-action-btn apply" id="btnLayoutApplyTank"><svg class="glyph" aria-hidden="true"><use href="#glyph-fish"></use></svg><span id="lblLayoutApplyTank">우리 어항에 적용</span></button>
-          <button type="button" class="layout-action-btn" id="btnLayoutApplyReset">기본 어항으로 되돌리기</button>
-        </div>
-
         <div class="layout-sec">
           <div class="layout-sec-head"><span id="lblLayoutTemplates">✨ 추천 템플릿 — 한 번에 불러오기</span></div>
           <div class="layout-chips" id="layoutTemplates"></div>
@@ -4644,6 +4647,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           </div>
           <div class="layout-slots" id="layoutSlots"></div>
         </div>
+      </div>
+      <div class="layout-actions layout-actions-apply">
+        <button type="button" class="layout-action-btn apply" id="btnLayoutApplyTank"><svg class="glyph" aria-hidden="true"><use href="#glyph-fish"></use></svg><span id="lblLayoutApplyTank">우리 어항에 적용</span></button>
+        <button type="button" class="layout-action-btn" id="btnLayoutApplyReset">기본 어항으로 되돌리기</button>
       </div>
     </div>
   </div>
@@ -13591,6 +13598,33 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     { id: "r-filter", emoji: "🧽", title: "여과기 돌보기" },
     { id: "r-sick", emoji: "💊", title: "아픈 애 케어" }
   ].concat(FAMILY_MODE ? [] : [{ id: "r-lumi", emoji: "🦎", title: "루미 돌봄" }]);
+  // v108: 기본 돌봄 프리셋 표시 이름만 영어 모드에서 번역한다 (저장된 원본 이름은 건드리지 않음).
+  //      기본 항목 id+원래 이름이 그대로일 때, 또는 알려진 기본 프리셋 이름과 정확히 같을 때만 번역하고
+  //      사용자가 바꾼 이름은 그대로 보여 준다.
+  const DEFAULT_ROUTINE_TITLE_EN = {
+    "r-feed": "Feeding", "r-water": "Water change", "r-glass": "Glass cleaning",
+    "r-filter": "Filter care", "r-sick": "Sick fish care", "r-lumi": "Lumi care"
+  };
+  const PRESET_CARE_TITLE_EN = {
+    "밥 주기": "Feeding", "물갈이": "Water change", "물 갈아주기": "Water change",
+    "여과재 청소": "Filter media cleaning", "수질 검사": "Water quality check",
+    "조명 점검": "Lighting check", "유리 닦기": "Glass cleaning",
+    "여과기 돌보기": "Filter care", "아픈 애 케어": "Sick fish care", "루미 돌봄": "Lumi care"
+  };
+  function routineDisplayTitle(r) {
+    if (!r) return "";
+    if (lang !== "en") return r.title;
+    const def = DEFAULT_ROUTINES.find((x) => x.id === r.id);
+    if (def && r.title === def.title && DEFAULT_ROUTINE_TITLE_EN[def.id]) return DEFAULT_ROUTINE_TITLE_EN[def.id];
+    return PRESET_CARE_TITLE_EN[r.title] || r.title;
+  }
+  function alarmDisplayTitle(a) {
+    if (!a) return "";
+    if (lang !== "en") return a.title;
+    const def = DEFAULT_ROUTINES.find((x) => x.id === a.routine_id);
+    if (def && a.title === def.title && DEFAULT_ROUTINE_TITLE_EN[def.id]) return DEFAULT_ROUTINE_TITLE_EN[def.id];
+    return PRESET_CARE_TITLE_EN[a.title] || a.title;
+  }
   const ALARM_WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
   const ALARM_WEEKDAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const ALARM_UNIT_KO = { day: "일", week: "주", month: "달" };
@@ -14196,7 +14230,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
     if (empty) empty.hidden = true;
 
-    const list = routines.filter((r) => !ql || String(r.title || "").toLowerCase().includes(ql) || String(r.emoji || "").includes(q));
+    const list = routines.filter((r) => !ql || String(r.title || "").toLowerCase().includes(ql) || String(routineDisplayTitle(r) || "").toLowerCase().includes(ql) || String(r.emoji || "").includes(q));
 
     if (!list.length) {
       if (q) {
@@ -14225,7 +14259,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       check.type = "button";
       check.className = "routine-check";
       check.setAttribute("aria-pressed", isDoneToday ? "true" : "false");
-      check.setAttribute("aria-label", A.routineCheckAria(r.title));
+      check.setAttribute("aria-label", A.routineCheckAria(routineDisplayTitle(r)));
       check.innerHTML = isDoneToday ? '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>' : "";
       if (!editing) check.addEventListener("click", () => toggleRoutineDone(r.id));
       row.appendChild(check);
@@ -14272,7 +14306,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         const tankSel = document.createElement("select");
         tankSel.className = "routine-edit-tank-select";
         tankSel.dataset.routineTankEdit = r.id;
-        tankSel.setAttribute("aria-label", (A.routineTankAria || ((n) => `${n} 어항 선택`))(r.title));
+        tankSel.setAttribute("aria-label", (A.routineTankAria || ((n) => `${n} 어항 선택`))(routineDisplayTitle(r)));
         buildRoutineTankOptions(tankSel, editingRoutineTank || routineTankGet(r.id) || "전체항");
         tankSel.addEventListener("change", () => { editingRoutineTank = tankSel.value; });
         tankRow.append(tankLbl, tankSel);
@@ -14289,7 +14323,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       emoji.textContent = r.emoji || "🐟";
       const titleEl = document.createElement("span");
       titleEl.className = "routine-title";
-      titleEl.textContent = r.title;
+      titleEl.textContent = routineDisplayTitle(r);
       const editBtn = document.createElement("button");
       editBtn.type = "button";
       editBtn.className = "routine-edit-btn";
@@ -14320,18 +14354,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const rTankSel = document.createElement("select");
       rTankSel.className = "routine-tank-select";
       rTankSel.dataset.routineTank = r.id;
-      rTankSel.setAttribute("aria-label", (A.routineTankAria || ((n) => `${n} 어항 선택`))(r.title));
+      rTankSel.setAttribute("aria-label", (A.routineTankAria || ((n) => `${n} 어항 선택`))(routineDisplayTitle(r)));
       buildRoutineTankOptions(rTankSel, routineTankGet(r.id) || "전체항");
       rTankSel.addEventListener("change", () => {
         routineTankSet(r.id, rTankSel.value);
-        const msg = (A.routineTankSaved || ((name, tk) => `${name} · ${tk}`))(r.title, tankLabel(rTankSel.value === "전체항" ? "전체항" : rTankSel.value));
+        const msg = (A.routineTankSaved || ((name, tk) => `${name} · ${tk}`))(routineDisplayTitle(r), tankLabel(rTankSel.value === "전체항" ? "전체항" : rTankSel.value));
         showToast(msg);
           });
       meta.appendChild(rTankSel);
       const bell = document.createElement("button");
       bell.type = "button";
       bell.className = "routine-bell" + (hasAlarm ? " has-alarm" : "");
-      bell.setAttribute("aria-label", A.routineBellAria(r.title));
+      bell.setAttribute("aria-label", A.routineBellAria(routineDisplayTitle(r)));
       bell.setAttribute("aria-pressed", hasAlarm ? "true" : "false");
       bell.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>';
       bell.addEventListener("click", () => openAlarmSheetForRoutine(r.id));
@@ -14405,7 +14439,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       emoji.textContent = a.emoji || "🔔";
       const name = document.createElement("span");
       name.className = "alarm-item-name";
-      name.textContent = a.title;
+      name.textContent = alarmDisplayTitle(a);
       const statePill = document.createElement("span");
       statePill.className = "alarm-state-pill";
       statePill.textContent = isOn ? A.alarmStateOn : A.alarmStateOff;
@@ -14428,7 +14462,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       cb.type = "checkbox";
       cb.className = "alarm-switch-input";
       cb.checked = a.enabled !== false;
-      cb.setAttribute("aria-label", A.alarmSwitchAria + " · " + a.title);
+      cb.setAttribute("aria-label", A.alarmSwitchAria + " · " + alarmDisplayTitle(a));
       cb.addEventListener("change", () => {
         a.enabled = cb.checked;
         a.updated_at = new Date().toISOString();
@@ -14455,7 +14489,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const logBtn = document.createElement("button");
       logBtn.type = "button";
       logBtn.className = "alarm-log-btn";
-      logBtn.setAttribute("aria-label", A.alarmLogAria(a.title));
+      logBtn.setAttribute("aria-label", A.alarmLogAria(alarmDisplayTitle(a)));
       logBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg><span></span>';
       const logLabel = logBtn.querySelector("span");
       if (logLabel) logLabel.textContent = A.alarmLog;
@@ -14677,7 +14711,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       b.type = "button";
       b.className = "alarm-target-chip" + (r.id === d.routineId ? " active" : "");
       b.dataset.routineId = r.id;
-      b.textContent = `${r.emoji || "🐟"} ${r.title}`;
+      b.textContent = `${r.emoji || "🐟"} ${routineDisplayTitle(r)}`;
       b.addEventListener("click", () => {
         d.routineId = r.id;
         const rt = routineTankGet(r.id);   // v73: 그 돌봄 항목에 붙은 어항이 있으면(아직 전체항일 때만) 따라 고른다
@@ -16219,7 +16253,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     try {
       calcState.w = v.w; calcState.d = v.d; calcState.h = v.h; calcState.glass = v.g;
       calcState.deduct = true; calcState.deductPct = 10;
-      calcState.sample = false; calcState.specConfirmed = true; // v79: 내 어항 프로필 규격을 불러왔으므로 '예시 규격' 안내 해제
+      calcState.sample = false; calcState.specConfirmed = true; calcState.specConfirmedV2 = true; // v79: 내 어항 프로필 규격을 불러왔으므로 '예시 규격' 안내 해제
       calcState.profileTank = ""; // v85: 프로필 시트에서 넘어온 규격은 '내 어항 규격 기준'으로 안내
       calcSave();
     } catch (e) {}
@@ -16236,7 +16270,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       return;
     }
     const vol = Math.round(c.actual * 10) / 10;
-    doseState.vol = vol; doseState.volManual = true; doseState.volConfirmed = true; doseState.profileTank = tank;
+    doseState.vol = vol; doseState.volManual = true; doseState.volConfirmed = true; doseState.volConfirmedV2 = true; doseState.profileTank = tank;
     try { doseSave(); } catch (e) {}
     openDose();
     showToast(P.doseLoaded(tankLabel(tank), vol));
@@ -16812,11 +16846,20 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   // v79: 기본값 60×30×36cm·유리 0.5cm는 '예시 규격' — sample=true인 동안 안내 배지를 보여 주고,
   //      사용자가 규격을 직접 고치거나 어항 프로필·레이아웃 규격을 불러오면 sample=false(내 어항 규격 기준)
   const CALC_SAMPLE_W = 60, CALC_SAMPLE_D = 30, CALC_SAMPLE_H = 36;
-  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10, subH: 4, sample: true, profileTank: "", specConfirmed: false };
-  // v106: 예시 규격(60×30×36) 그대로인데 출처 확인(specConfirmed·프로필)이 없으면 예시 상태로 본다.
-  //      예전 저장값(sample=false로 굳은 경우)도 투여량 숫자 노출로 이어지지 않게 하는 안전 판정.
+  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10, subH: 4, sample: true, profileTank: "", specConfirmed: false, specConfirmedV2: false };
+  // v106/v108: 예시 규격(60×30×36) 그대로인데 출처 확인이 없으면 예시 상태로 본다.
+  //      v108부터는 새 확인 플래그(specConfirmedV2)만 인정한다 — 예전 저장값에서 sample=false·
+  //      specConfirmed=true로 굳어 있어도(테스트 입력·빠른 규격 등으로 굳은 경우) 예시 규격이면
+  //      다시 예시로 판정해 투여량 숫자가 노출되지 않게 한다. 규격을 직접 입력·빠른 규격 선택·
+  //      프로필/레이아웃 불러오기를 하면 specConfirmedV2가 켜져 정상 표시된다.
+  //      예시와 다른 규격으로 저장된 값은 직접 고른 규격으로 보고 그대로 인정한다.
   function calcIsSampleDims(st) { const c = st || calcState; return c.w === CALC_SAMPLE_W && c.d === CALC_SAMPLE_D && c.h === CALC_SAMPLE_H; }
-  function calcIsSample() { return calcState.sample !== false || (!calcState.specConfirmed && !calcState.profileTank && calcIsSampleDims()); }
+  function calcIsSample() {
+    const pt = String(calcState.profileTank || "");
+    if (pt && tankProfileVol(tankProfileGet(pt))) return false;
+    if (calcState.specConfirmedV2) return false;
+    return calcState.sample !== false || calcIsSampleDims();
+  }
   function calcSave() { writeStorage(CALC_KEY, JSON.stringify(calcState)); }
   function calcLoad() {
     const raw = readStorage(CALC_KEY);
@@ -16835,9 +16878,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (subH != null) calcState.subH = subH;
       // v106: 출처 확인 플래그 — 직접 입력·빠른 규격·프로필·레이아웃으로 고른 규격만 true
       calcState.specConfirmed = o.specConfirmed === true;
-      // v79/v106: 저장값에 sample이 있으면 그대로, 예전 저장값은 예시 규격 그대로일 때만 예시로 본다
+      // v108: 새 확인 플래그만 인정 — 예전 specConfirmed로 굳은 예시 규격은 다시 예시로 본다
+      calcState.specConfirmedV2 = o.specConfirmedV2 === true;
+      // v79/v106/v108: 저장값에 sample이 있으면 그대로, 예전 저장값은 예시 규격 그대로일 때만 예시로 본다
       if (typeof o.sample === "boolean") calcState.sample = o.sample;
-      else calcState.sample = calcIsSampleDims() && !calcState.specConfirmed;
+      else calcState.sample = calcIsSampleDims() && !calcState.specConfirmedV2;
       // v85: 내 어항 프로필 불러오기로 채운 어항 이름(수동으로 규격을 고치면 지운다)
       calcState.profileTank = (typeof o.profileTank === "string") ? o.profileTank : "";
     } catch (e) {}
@@ -16939,7 +16984,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (!tank) {
       // v106: 프로필 선택 해제가 예시 규격을 '내 규격'으로 바꾸지 않게 한다
       calcState.profileTank = "";
-      calcState.sample = !calcState.specConfirmed && calcIsSampleDims();
+      calcState.sample = !calcState.specConfirmedV2 && calcIsSampleDims();
       calcSave(); calcRender(); calcRenderProfileSelect();
       return;
     }
@@ -16954,7 +16999,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const gRaw = (prof.glass === "" || prof.glass == null) ? 0.5 : Number(prof.glass);
     calcState.glass = isFinite(gRaw) ? gRaw : 0.5;
     calcState.deduct = true; calcState.deductPct = 10;
-    calcState.sample = false; calcState.specConfirmed = true;
+    calcState.sample = false; calcState.specConfirmed = true; calcState.specConfirmedV2 = true;
     calcState.profileTank = tank;
     calcSave();
     calcSyncInputs();
@@ -17185,7 +17230,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const DOSE_KEY = "kiabokka_dose_v1";
   const DOSE_DEFAULT_VOL_L = 54.7;
   const DOSE_DROPS_PER_ML = 20;
-  let doseState = { vol: null, volManual: false, volConfirmed: false, baseL: 10, ml: 1, profileTank: "" };
+  let doseState = { vol: null, volManual: false, volConfirmed: false, volConfirmedV2: false, baseL: 10, ml: 1, profileTank: "" };
   function doseSave() { writeStorage(DOSE_KEY, JSON.stringify(doseState)); }
   function doseLoad() {
     const raw = readStorage(DOSE_KEY);
@@ -17196,6 +17241,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const num = (v, lo, hi) => (typeof v === "number" && isFinite(v) && v >= lo && v <= hi ? v : null);
       const vol = num(o.vol, 0, 100000);
       if (vol != null) { doseState.vol = Number(vol.toFixed(1)); doseState.volManual = !!o.volManual; doseState.volConfirmed = o.volConfirmed === true; }
+      // v108: 새 확인 플래그만 인정 — 예전 volConfirmed로 굳은 54.7L는 다시 예시로 본다
+      doseState.volConfirmedV2 = o.volConfirmedV2 === true;
       const baseL = num(o.baseL, 0.1, 100000);
       if (baseL != null) doseState.baseL = baseL;
       const ml = num(o.ml, 0, 10000);
@@ -17216,16 +17263,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (doseState.volManual) return (typeof doseState.vol === "number" && isFinite(doseState.vol)) ? doseState.vol : 0;
     return doseCalcWaterL();
   }
-  // v105/v106: 프로필·직접 입력으로 확인된 물양이 아닌 예시 물양인지 한 곳에서 판정한다.
+  // v105/v106/v108: 프로필·직접 입력으로 확인된 물양이 아닌 예시 물양인지 한 곳에서 판정한다.
   //  - 프로필 물양(유효한 프로필)이면 예시 아님
-  //  - 직접 입력으로 확인(volConfirmed)된 물양이면 예시 아님 (54.7을 직접 넣은 경우 포함)
-  //  - 확인 없이 예시 기본값 54.7L로 굳은 예전 저장값은 예시로 본다 (다시 입력·프로필 불러오면 해제)
+  //  - v108 이후 직접 입력으로 확인(volConfirmedV2)된 물양이면 예시 아님 (54.7을 직접 넣은 경우 포함)
+  //  - 예시 기본값 54.7L는 예전 volConfirmed로 굳어 있어도 다시 예시로 본다 (다시 입력·프로필 불러오면 해제)
+  //  - 예시와 다른 물양을 직접 입력해 둔 값은 그대로 인정한다
   //  - 용량 계산기 물양을 따라가는 경우 calcIsSample() 판정을 따른다
   function doseIsSample() {
     const pt = String(doseState.profileTank || "");
     if (pt && tankProfileVol(tankProfileGet(pt))) return false;
     if (doseState.volManual) {
-      return !doseState.volConfirmed && !pt && doseState.vol === DOSE_DEFAULT_VOL_L;
+      if (doseState.volConfirmedV2) return false;
+      return doseState.vol === DOSE_DEFAULT_VOL_L;
     }
     return calcIsSample();
   }
@@ -17335,7 +17384,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function doseApplyProfileTank(tank) {
     const T = toolsTxt();
     if (!tank) {
-      doseState.profileTank = ""; doseState.volManual = false; doseState.volConfirmed = false;
+      doseState.profileTank = ""; doseState.volManual = false; doseState.volConfirmed = false; doseState.volConfirmedV2 = false;
       doseSave(); doseSyncInputs(); doseRender(); doseRenderProfileSelect();
       return;
     }
@@ -17346,7 +17395,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       return;
     }
     const vol = Math.round(c.actual * 10) / 10;
-    doseState.vol = vol; doseState.volManual = true; doseState.volConfirmed = true; doseState.profileTank = tank;
+    doseState.vol = vol; doseState.volManual = true; doseState.volConfirmed = true; doseState.volConfirmedV2 = true; doseState.profileTank = tank;
     doseSave(); doseSyncInputs(); doseRender(); doseRenderProfileSelect();
     showToast(T.doseProfLoaded ? T.doseProfLoaded(tankLabel(tank), vol) : "");
   }
@@ -17412,7 +17461,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (dv) dv.addEventListener("input", () => {
       const v = numFromDose("doseVol");
       doseState.vol = isFinite(v) ? Math.max(0, v) : 0;
-      doseState.volManual = true; doseState.volConfirmed = true;
+      doseState.volManual = true; doseState.volConfirmed = true; doseState.volConfirmedV2 = true;
       doseState.profileTank = ""; // v85: 직접 입력하면 '프로필 기준' 배지 해제
       doseSave(); doseRender(); doseRenderProfileSelect();
     });
@@ -17421,7 +17470,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (dps) dps.addEventListener("change", () => { doseApplyProfileTank(dps.value || ""); });
     const fc = document.getElementById("btnDoseFromCalc");
     if (fc) fc.addEventListener("click", () => {
-      doseState.volManual = false; doseState.volConfirmed = false;
+      doseState.volManual = false; doseState.volConfirmed = false; doseState.volConfirmedV2 = false;
       doseState.profileTank = "";
       doseState.vol = doseCalcWaterL();
       doseSave(); doseSyncInputs(); doseRender(); doseRenderProfileSelect();
@@ -17661,12 +17710,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const p = CALC_PRESETS.find((x) => x.id === b.dataset.cpreset);
       if (!p) return;
       calcState.w = p.w; calcState.d = p.d; calcState.h = p.h;
-      calcState.sample = false; calcState.specConfirmed = true; // v79: 빠른 규격을 골랐으면 예시 규격 안내 해제
+      calcState.sample = false; calcState.specConfirmed = true; calcState.specConfirmedV2 = true; // v79: 빠른 규격을 골랐으면 예시 규격 안내 해제
       calcState.profileTank = ""; // v85: 프로필 기준 해제
       calcSave(); calcSyncInputs(); calcRender(); calcRenderProfileSelect();
     });
     const numFrom = (id) => { const el = document.getElementById(id); if (!el) return NaN; const v = parseFloat(el.value); return isFinite(v) ? v : NaN; };
-    const bindNum = (id, key) => { const el = document.getElementById(id); if (!el) return; el.addEventListener("input", () => { calcState[key] = numFrom(id); calcState.sample = false; calcState.specConfirmed = true; calcState.profileTank = ""; calcSave(); calcRender(); calcRenderProfileSelect(); }); };
+    const bindNum = (id, key) => { const el = document.getElementById(id); if (!el) return; el.addEventListener("input", () => { calcState[key] = numFrom(id); if (key !== "glass") { calcState.sample = false; calcState.specConfirmed = true; calcState.specConfirmedV2 = true; } calcState.profileTank = ""; calcSave(); calcRender(); calcRenderProfileSelect(); }); };
     bindNum("calcW", "w"); bindNum("calcD", "d"); bindNum("calcH", "h"); bindNum("calcGlass", "glass");
     // v69: 바닥재 높이 입력(0~12cm) + 빠른 선택 칩
     const subHEl = document.getElementById("calcSubH");
@@ -19175,7 +19224,7 @@ function woodSvgInner(item) {
       const tank = LAYOUT_TANKS.find((x) => x.id === layoutState.tank) || LAYOUT_TANKS[3];
       try {
         calcState.w = tank.w; calcState.d = tank.d; calcState.h = tank.h;
-        calcState.sample = false; calcState.specConfirmed = true; // v79: 레이아웃에서 고른 어항 규격을 불러왔으므로 '예시 규격' 안내 해제
+        calcState.sample = false; calcState.specConfirmed = true; calcState.specConfirmedV2 = true; // v79: 레이아웃에서 고른 어항 규격을 불러왔으므로 '예시 규격' 안내 해제
         calcState.profileTank = ""; // v85: 직접 고른 규격은 '내 어항 규격 기준'으로 안내
         calcSave(); calcSyncInputs(); calcRender(); calcRenderProfileSelect(); openCalc();
       } catch (err) {}
