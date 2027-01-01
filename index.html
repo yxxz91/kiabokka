@@ -2630,6 +2630,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 }
 .tank-manage-name-input::placeholder { color: var(--ink-muted); opacity: 0.75; font-weight: 700; }
 .tank-manage-name-input:focus { outline: none; border-color: var(--accent); }
+/* v85: 우리 어항 슬롯 ↔ 어항별 실제 어항 1:1 연결 드롭다운 */
+.tank-manage-link-row { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.tank-link-select { flex: 1 1 auto; min-width: 0; height: 38px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 800; }
+.tank-link-select:focus { outline: none; border-color: var(--accent); }
 .tank-manage-qty { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
 .tank-manage-step {
   appearance: none; width: 30px; height: 30px; padding: 0; border-radius: 999px; border: 1px solid var(--border-subtle);
@@ -2755,6 +2759,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 /* 🤝 합사 체크기 */
 .compat-intro { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--ink-muted); word-break: keep-all; }
 .compat-top-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+/* v85: 합사 체크기 — 실제 어항·슬롯 골라 바로 불러오기 */
+.compat-slot-row { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.compat-slot-lbl { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
+.compat-slot-select { flex: 1 1 auto; min-width: 0; height: 38px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 800; }
+.compat-slot-select:focus { outline: none; border-color: var(--accent); }
 .compat-tank-btn {
   appearance: none; flex: 1 1 180px; min-height: 42px; padding: 0 14px;
   border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
@@ -2834,6 +2843,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .calc-sample-note { display: block; margin: 0 0 10px; padding: 8px 11px; border-radius: 12px; border: 1px solid rgba(168, 107, 0, 0.30); background: rgba(245, 158, 11, 0.12); color: var(--c-warn); font-size: 12px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
 .calc-sample-note.is-own { border-color: rgba(28, 138, 95, 0.26); background: rgba(28, 138, 95, 0.10); color: var(--c-good); }
 .calc-sample-note[hidden] { display: none; }
+/* v85: 계산기 상단 '내 어항 프로필 불러오기' 드롭다운 */
+.calc-prof-row { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.calc-prof-lbl { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
+.calc-prof-select { flex: 1 1 auto; min-width: 0; height: 38px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 800; }
+.calc-prof-select:focus { outline: none; border-color: var(--accent); }
 .calc-inner-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin: 0 0 10px; word-break: keep-all; }
 .calc-invalid { border: 1px solid var(--c-bad); color: var(--c-bad); background: var(--surface-soft); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
 .calc-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
@@ -3425,6 +3439,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .tank-mini-pill { appearance: none; border: 1px solid var(--border-subtle); border-radius: 999px; min-height: 34px; padding: 0 11px; background: var(--surface-soft); color: var(--accent-strong); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .tank-mini-pill:hover { border-color: var(--accent); }
 .tank-mini-pill:active { transform: scale(0.97); }
+/* v85: 어항별 카드 — 연결된 우리 어항 슬롯 배지 + 합사 체크 바로가기 */
+.tank-link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.tank-link-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 10px; background: rgba(11, 120, 142, 0.10); border: 1px solid rgba(11, 120, 142, 0.24); color: var(--accent-strong); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
 
 /* ⑤ ⚙️ 어항 프로필 편집 시트 */
 .prof-sec { margin-bottom: 12px; }
@@ -3509,10 +3526,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .diary-head-left .diary-search-count { white-space: nowrap; }
 
 /* ② 빠른 기록 — 선택한 날짜 일지 카드 안 초슬림 1줄 */
-.day-quick { display: flex; align-items: center; gap: 5px; min-width: 0; flex-wrap: nowrap; margin: 0 0 10px; padding: 0 0 9px; border-bottom: 1px dashed var(--border-subtle); }
+/* v85: 모바일 390px에서 '모든 어항 ▾' 드롭다운 글자 잘림 수정 — 줄바꿈 허용(flex-wrap: wrap) + 어항 셀렉트 최소 폭 88px·width auto·flex-shrink 0 */
+.day-quick { display: flex; align-items: center; gap: 5px; min-width: 0; flex-wrap: wrap; margin: 0 0 10px; padding: 0 0 9px; border-bottom: 1px dashed var(--border-subtle); }
 .day-quick-title { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
 .day-quick-when { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
 .day-quick .taplog-tank-select { flex: 0 1 auto; max-width: 108px; min-height: 30px; height: 30px; padding: 0 2px 0 7px; font-size: 11.5px; }
+.day-quick #tapLogTankSelect { min-width: 88px; width: auto; flex-shrink: 0; }
 .day-quick .taplog-btns { flex: 1 1 auto; min-width: 0; gap: 4px; }
 .day-quick .taplog-btn { min-height: 30px; height: 30px; padding: 0 3px; border-radius: 10px; font-size: 12px; gap: 2px; min-width: 0; }
 .today-care-card { grid-column: 1 / -1; padding: 10px 14px; }
@@ -3520,7 +3539,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 @media (max-width: 599px) {
   .day-quick { gap: 4px; }
   .day-quick-title { display: none; }
-  .day-quick .taplog-tank-select { max-width: 82px; padding: 0 0 0 6px; }
+  .day-quick .taplog-tank-select { padding: 0 0 0 6px; }
   .day-quick .taplog-btn { font-size: 11.5px; padding: 0 2px; }
   .day-quick .taplog-btns { gap: 3px; }
 }
@@ -4267,6 +4286,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         </button>
       </div>
       <p class="compat-intro" id="compatIntro">같이 키우고 싶은 친구를 2~15종 담아 보세요. 도감 데이터로 수온·pH·성격·합사 정보를 바로 비교해 드려요.</p>
+      <!-- v85: 실제 어항·우리 어항 슬롯 골라 바로 불러오기 -->
+      <div class="compat-slot-row">
+        <label class="compat-slot-lbl" id="compatSlotLbl" for="compatSlotSelect">불러올 어항</label>
+        <select class="compat-slot-select" id="compatSlotSelect" aria-label="불러올 어항 선택"></select>
+      </div>
       <div class="compat-top-actions">
         <button type="button" class="compat-tank-btn" id="btnCompatLoadTank">★ 내 어항 친구들 불러오기</button>
         <button type="button" class="compat-clear-btn" id="btnCompatClear">전체 비우기</button>
@@ -4289,6 +4313,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         <button type="button" class="circle-btn" id="btnCloseCalc" aria-label="닫기">
           <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
+      </div>
+      <!-- v85: 도구 탭에서 직접 연 용량 계산기 — 내 어항 프로필 불러오기 -->
+      <div class="calc-prof-row">
+        <label class="calc-prof-lbl" id="lblCalcProf" for="calcProfileSelect">내 어항 프로필 불러오기</label>
+        <select class="calc-prof-select" id="calcProfileSelect" aria-label="내 어항 프로필 불러오기"></select>
       </div>
       <!-- v79: 예시 규격(60×30×36cm) 기준 안내 — 실제 어항 규격을 넣거나 프로필을 불러오면 '내 어항 규격 기준'으로 전환 -->
       <p class="calc-sample-note" id="calcSampleNote" role="status"></p>
@@ -4349,6 +4378,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         <button type="button" class="circle-btn" id="btnCloseDose" aria-label="닫기">
           <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
+      </div>
+      <!-- v85: 투여량 계산기 — 내 어항 프로필 불러오기 -->
+      <div class="calc-prof-row">
+        <label class="calc-prof-lbl" id="lblDoseProf" for="doseProfileSelect">내 어항 프로필 불러오기</label>
+        <select class="calc-prof-select" id="doseProfileSelect" aria-label="내 어항 프로필 불러오기"></select>
       </div>
       <!-- v79: 예시 규격(54.7L) 기준 안내 — 물양을 직접 넣거나 내 어항 규격에서 불러오면 '내 어항 물양 기준'으로 전환 -->
       <p class="calc-sample-note" id="doseSampleNote" role="status"></p>
@@ -4547,6 +4581,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       <div class="tank-manage-name-row">
         <label class="tank-manage-name-lbl" id="tankManageNameLbl" for="tankNameInput">어항 이름</label>
         <input type="text" class="tank-manage-name-input" id="tankNameInput" maxlength="16" placeholder="1번 어항" autocomplete="off">
+      </div>
+      <!-- v85: 슬롯([1][2][3])을 '어항별'의 실제 어항과 1:1 연결 -->
+      <div class="tank-manage-link-row">
+        <label class="tank-manage-name-lbl" id="tankManageLinkLbl" for="tankLinkSelect">연결 어항</label>
+        <select class="tank-link-select" id="tankLinkSelect" aria-label="연결 어항"></select>
       </div>
       <div class="tank-manage-list" id="tankManageList"></div>
       <button type="button" class="outline-btn tank-manage-add" id="btnTankManageGuide">+ 도감에서 담기</button>
@@ -5127,6 +5166,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       lumiRecent: "최근 날짜",
       viewTankAll: "기록 모두 보기",
       tankLogHere: "+ 이 어항 기록",
+      /* v85: 어항별 카드 — 연결된 우리 어항 슬롯 배지 + 합사 체크 바로가기 */
+      linkedSlotBadge: (n, cnt) => `🐟 우리 어항 [${n}] · ${cnt}마리`,
+      linkedCompatBtn: "🤝 합사 체크",
       /* v59: 어항별 카드 마지막 환수·청소 '며칠 전' 배지 */
       agoWater: "환수",
       agoClean: "청소",
@@ -5371,6 +5413,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       lumiRecent: "Last Date",
       viewTankAll: "View records",
       tankLogHere: "+ Log here",
+      linkedSlotBadge: (n, cnt) => `🐟 My Tank [${n}] · ${cnt} fish`,
+      linkedCompatBtn: "🤝 Tank Mate Check",
       /* v59: tank card badges — last water change / cleaning */
       agoWater: "Water",
       agoClean: "Clean",
@@ -5749,7 +5793,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     manageRemoveAllAria: (name) => `${name} 모두 빼기`,
     removeAllTitle: "전부 빼기",
     removedAll: (name) => `'${name}' 모두 뺐어요`,
-    manageCountShort: (n) => `${n}마리`
+    manageCountShort: (n) => `${n}마리`,
+    // v85: 우리 어항 슬롯 ↔ 어항별 실제 어항 1:1 연결
+    linkLabel: "연결 어항",
+    linkAria: "어항별 실제 어항과 연결",
+    linkNone: "연결 안 함",
+    linkSaved: (tank) => `연결 어항 · ${tank}`,
+    linkCleared: "연결 어항을 해제했어요"
   };
   I18N.en.tank = {
     aria: "My mini tank",
@@ -5799,7 +5849,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     manageRemoveAllAria: (name) => `Remove all ${name}`,
     removeAllTitle: "Remove all",
     removedAll: (name) => `Removed all ${name}`,
-    manageCountShort: (n) => `${n} fish`
+    manageCountShort: (n) => `${n} fish`,
+    linkLabel: "Linked tank",
+    linkAria: "Link to a tank in the Tanks tab",
+    linkNone: "No link",
+    linkSaved: (tank) => `Linked tank · ${tank}`,
+    linkCleared: "Cleared the linked tank"
   };
 
   function pad(n) { return String(n).padStart(2, "0"); }
@@ -7060,6 +7115,31 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (tank !== "전체항" && tank !== "루미") {
         const profBox = buildTankProfileSummary(tank);
         if (profBox) card.appendChild(profBox);
+      }
+
+      // v85: 이 어항에 연결된 우리 어항 슬롯 배지 + 합사 체크 바로가기
+      if (tank !== "전체항" && tank !== "루미") {
+        const linkedSlots = (typeof tankSlotsLinkedTo === "function") ? tankSlotsLinkedTo(tank) : [];
+        if (linkedSlots.length) {
+          const lrow = document.createElement("div");
+          lrow.className = "tank-link-row";
+          linkedSlots.forEach((n) => {
+            const cnt = tankSlotList(n).length;
+            const badge = document.createElement("span");
+            badge.className = "tank-link-badge";
+            badge.dataset.tankLinkBadge = `${tank}:${n}`;
+            badge.textContent = typeof L.linkedSlotBadge === "function" ? L.linkedSlotBadge(n, cnt) : `🐟 우리 어항 [${n}] · ${cnt}마리`;
+            const cbtn = document.createElement("button");
+            cbtn.type = "button";
+            cbtn.className = "tank-mini-pill tank-compat-open";
+            cbtn.dataset.compatSlot = String(n);
+            cbtn.textContent = L.linkedCompatBtn || "🤝 합사 체크";
+            cbtn.setAttribute("aria-label", `${tankLabel(tank)} · ${cbtn.textContent}`);
+            cbtn.addEventListener("click", () => openCompat(n));
+            lrow.append(badge, cbtn);
+          });
+          card.appendChild(lrow);
+        }
       }
 
       const actions = document.createElement("div");
@@ -10249,6 +10329,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   let tankActive = 1;                      // v77: 지금 보고 있는 어항 번호(1·2·3)
   let tankSlots3 = { 2: [], 3: [] };       // v77: [2]·[3]번 어항 물고기 목록
   let tankNames = { 1: "", 2: "", 3: "" }; // v77: 어항 별명(빈 값이면 '1번 어항' 기본 이름)
+  let tankLinks = { 1: "", 2: "", 3: "" }; // v85: 슬롯 [1][2][3] ↔ '어항별' 실제 어항 이름(빈 값이면 미연결)
   let tankTipIdx = -1;                     // v77: 말풍선을 연 물고기 인스턴스 번호(같은 종 여러 마리 구분)
   let tankCollapsed = false;
   let tankBuiltKey = "";
@@ -10297,6 +10378,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     try { obj = JSON.parse(readStorage(MINI_TANKS3_KEY) || "null"); } catch (e) { obj = null; }
     if (!obj || typeof obj !== "object") {
       tankActive = 1; tankSlots3 = { 2: [], 3: [] }; tankNames = { 1: "", 2: "", 3: "" };
+      tankLinks = { 1: "", 2: "", 3: "" };
+      tankLinksApplyDefault();
       return;
     }
     tankActive = tankSlotIdx(obj.active);
@@ -10305,11 +10388,22 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const nm = (obj.names && typeof obj.names === "object") ? obj.names : {};
     const cleanName = (v) => (typeof v === "string" ? v.trim().slice(0, 16) : "");
     tankNames = { 1: cleanName(nm[1]), 2: cleanName(nm[2]), 3: cleanName(nm[3]) };
+    // v85: 슬롯↔실제 어항 연결 — 저장된 links 가 없으면(처음 적용) 기본값: [1] → 첫 실제 어항(메인항), [2]·[3] → 미연결
+    const lk = (obj.links && typeof obj.links === "object") ? obj.links : null;
+    if (lk) {
+      const cleanLink = (v) => (typeof v === "string" ? v.trim().slice(0, 14) : "");
+      tankLinks = { 1: cleanLink(lk[1]), 2: cleanLink(lk[2]), 3: cleanLink(lk[3]) };
+    } else {
+      tankLinks = { 1: "", 2: "", 3: "" };
+      tankLinksApplyDefault();
+    }
+    tankLinksNormalize();
   }
   function tankSlotsSave() {
     writeStorage(MINI_TANKS3_KEY, JSON.stringify({
       v: 1, active: tankActive,
       names: { 1: tankNames[1] || "", 2: tankNames[2] || "", 3: tankNames[3] || "" },
+      links: { 1: tankLinks[1] || "", 2: tankLinks[2] || "", 3: tankLinks[3] || "" },
       slots: { 2: tankSlots3[2] || [], 3: tankSlots3[3] || [] }
     }));
   }
@@ -10319,9 +10413,61 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   function tankNameOf(n) {
     const v = String(tankNames[n] || "").trim();
-    return v || tankDefaultName(n);
+    return v || tankLinkOf(n) || tankDefaultName(n);
   }
   function tankHasCustomName(n) { return !!String(tankNames[n] || "").trim(); }
+  // ===== v85: 우리 어항 슬롯 [1][2][3] ↔ '어항별' 실제 어항 1:1 연결 =====
+  //   후보: 어항별의 실제 어항(전체항·루미 제외) — kb:miniTanks3.links 에 저장(기존 슬롯 별명·담은 물고기는 그대로)
+  function tankLinkCandidates() {
+    try {
+      const list = (typeof activeTanks === "function" ? activeTanks() : []);
+      return (Array.isArray(list) ? list : []).filter((x) => x && x !== "전체항" && x !== "루미");
+    } catch (e) { return []; }
+  }
+  function tankLinkOf(n) {
+    const t = String((tankLinks && tankLinks[n]) || "").trim();
+    if (!t) return "";
+    return tankLinkCandidates().indexOf(t) !== -1 ? t : "";
+  }
+  function tankLinksApplyDefault() {
+    try { const first = tankLinkCandidates()[0] || ""; if (first) tankLinks[1] = first; } catch (e) {}
+  }
+  function tankLinksNormalize() {
+    try {
+      const cands = tankLinkCandidates();
+      [1, 2, 3].forEach((n) => { if (tankLinks[n] && cands.indexOf(tankLinks[n]) === -1) tankLinks[n] = ""; });
+    } catch (e) {}
+  }
+  function tankSlotsLinkedTo(tank) {
+    const out = [];
+    [1, 2, 3].forEach((n) => { if (tankLinkOf(n) === tank) out.push(n); });
+    return out;
+  }
+  function tankRenderLinkSelect() {
+    const sel = document.getElementById("tankLinkSelect");
+    if (!sel) return;
+    const L = t().tank;
+    const cands = tankLinkCandidates();
+    const cur = tankLinkOf(tankActive);
+    sel.innerHTML = `<option value="">${guideEsc(L.linkNone || "연결 안 함")}</option>`
+      + cands.map((tk) => `<option value="${guideEsc(tk)}">${guideEsc(tankLabel(tk))}</option>`).join("");
+    sel.value = cur || "";
+    sel.setAttribute("aria-label", L.linkAria || "어항별 실제 어항과 연결");
+    const lbl = document.getElementById("tankManageLinkLbl");
+    if (lbl) lbl.textContent = L.linkLabel || "연결 어항";
+  }
+  function tankLinkSet(n, tank) {
+    const idx = tankSlotIdx(n);
+    tankLinks[idx] = tank && tankLinkCandidates().indexOf(tank) !== -1 ? tank : "";
+    tankLinksNormalize();
+    tankSlotsSave();
+    tankApplySlots();
+    tankRenderLinkSelect();
+    const L = t().tank;
+    if (tankLinks[idx]) showToast(typeof L.linkSaved === "function" ? L.linkSaved(tankLabel(tankLinks[idx])) : tankLabel(tankLinks[idx]));
+    else showToast(L.linkCleared || "연결 어항을 해제했어요");
+    renderAll();
+  }
   function tankSpName(id) {
     const sp = tankSpecies(id);
     if (!sp) return "";
@@ -10945,7 +11091,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       });
     }
     const cslot = document.getElementById("miniTankCompactSlot");
-    if (cslot) cslot.textContent = tankHasCustomName(tankActive) ? `[${tankActive}] ${tankNameOf(tankActive)}` : `[${tankActive}]`;
+    if (cslot) cslot.textContent = (tankHasCustomName(tankActive) || !!tankLinkOf(tankActive)) ? `[${tankActive}] ${tankNameOf(tankActive)}` : `[${tankActive}]`;
     const inp = document.getElementById("tankNameInput");
     if (inp) {
       inp.placeholder = tankDefaultName(tankActive);
@@ -10996,6 +11142,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
     const lblEl = document.getElementById("tankManageNameLbl");
     if (lblEl) lblEl.textContent = L.nameLabel || "어항 이름";
+    tankRenderLinkSelect();
     if (!list.length) {
       box.innerHTML = `<div class="tank-manage-empty">${guideEsc(L.manageEmpty)}</div>`;
       return;
@@ -11153,6 +11300,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (e && e.stopPropagation) e.stopPropagation();
       tankSetActive(Number(b.dataset.tankSlot));
     });
+    // v85: 관리 시트 '연결 어항' 드롭다운 — 슬롯([1][2][3])을 어항별의 실제 어항과 1:1 연결
+    const linkSel = document.getElementById("tankLinkSelect");
+    if (linkSel) linkSel.addEventListener("change", () => { tankLinkSet(tankActive, linkSel.value || ""); });
     // v77: 관리 시트 어항 별명 입력칸 (입력 중 바로 저장 · change/Enter 때 토스트)
     const nameInp = document.getElementById("tankNameInput");
     if (nameInp) {
@@ -12638,6 +12788,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       }
       if (changed) waterParamSave(wp);
       if (waterChartTank === oldName) waterChartTank = newName;
+      // v85: 슬롯↔실제 어항 연결 · 계산기 프로필 기준 이름 따라가기
+      let linkChanged = false;
+      [1, 2, 3].forEach((n) => { if (tankLinks[n] === oldName) { tankLinks[n] = newName; linkChanged = true; } });
+      if (linkChanged) { tankSlotsSave(); tankApplySlots(); }
+      if (calcState.profileTank === oldName) { calcState.profileTank = newName; calcSave(); }
+      if (doseState.profileTank === oldName) { doseState.profileTank = newName; doseSave(); }
     } catch (e) {}
   }
   function tankMapsDelete(name) {
@@ -12648,6 +12804,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const all = tankProfileLoad();
       if (all[name]) { delete all[name]; tankProfileSaveAll(all); }
       if (waterChartTank === name) { waterChartTank = "전체"; waterMetricPinned = false; }
+      // v85: 지운 어항을 가리키던 슬롯 연결·계산기 프로필 기준 정리
+      let linkCleared = false;
+      [1, 2, 3].forEach((n) => { if (tankLinks[n] === name) { tankLinks[n] = ""; linkCleared = true; } });
+      if (linkCleared) { tankSlotsSave(); tankApplySlots(); }
+      if (calcState.profileTank === name) { calcState.profileTank = ""; calcSave(); }
+      if (doseState.profileTank === name) { doseState.profileTank = ""; doseSave(); }
     } catch (e) {}
   }
   function familyTankOpenEditor(mode) {
@@ -14834,6 +14996,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcSampleNotice: "💡 예시 규격(60×30×36cm) 기준이에요 — 실제 어항 크기를 입력해 주세요",
       calcOwnTankNotice: "✅ 내 어항 규격 기준",
       doseOwnVolumeNotice: "✅ 내 어항 물양 기준",
+      /* v85: 도구 탭 계산기 상단 '내 어항 프로필 불러오기' 드롭다운 + 프로필 기준 배지 */
+      calcProfileNotice: (tank) => `✅ [${tank}] 프로필 기준`,
+      calcProfSelectLabel: "내 어항 프로필 불러오기",
+      calcProfLoaded: (tank) => `${tank} 프로필을 불러왔어요`,
+      calcProfMissing: (tank) => `${tank} 규격이 저장돼 있지 않아요 — 어항별 › ⚙️ 프로필에서 규격을 먼저 저장해 주세요`,
+      calcProfNoDims: "규격 없음",
+      doseProfileNotice: (tank) => `✅ [${tank}] 물양 기준`,
+      doseProfLoaded: (tank, vol) => `${tank} 실제 물양 ${vol}L를 불러왔어요`,
+      doseProfMissing: (tank) => `${tank} 규격이 저장돼 있지 않아요 — 어항별 › ⚙️ 프로필에서 규격을 먼저 저장해 주세요`,
+      compatSlotLabel: "불러올 어항",
+      compatTankLoadedNamed: (name, n) => `★ ${name} 친구 ${n}종을 담았어요`,
+      compatSlotEmptyNamed: (name) => `${name}에 담긴 물고기가 없어요`,
+      compatSlotUnavailable: "불러올 어항이 없어요",
       doseBaseLabel: "기준 용량 — 라벨의 ‘몇 L당’",
       doseBaseUnit: "L당",
       doseMlLabel: "권장 투입량 (ml)",
@@ -14998,6 +15173,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcSampleNotice: "💡 Using sample size (60×30×36cm) — enter your actual tank size",
       calcOwnTankNotice: "✅ Based on your tank size",
       doseOwnVolumeNotice: "✅ Based on your tank volume",
+      calcProfileNotice: (tank) => `✅ Based on [${tank}] profile`,
+      calcProfSelectLabel: "Load a tank profile",
+      calcProfLoaded: (tank) => `Loaded the ${tank} profile`,
+      calcProfMissing: (tank) => `No size saved for ${tank} — save it in Tanks › ⚙️ Profile first`,
+      calcProfNoDims: "No size",
+      doseProfileNotice: (tank) => `✅ Based on [${tank}] volume`,
+      doseProfLoaded: (tank, vol) => `Loaded ${tank} real water ${vol}L`,
+      doseProfMissing: (tank) => `No size saved for ${tank} — save it in Tanks › ⚙️ Profile first`,
+      compatSlotLabel: "Tank to load",
+      compatTankLoadedNamed: (name, n) => `★ Added ${n} fish from ${name}`,
+      compatSlotEmptyNamed: (name) => `${name} has no fish yet`,
+      compatSlotUnavailable: "No tank to load",
       doseBaseLabel: "Label basis — per how many L",
       doseBaseUnit: "L",
       doseMlLabel: "Recommended dose (ml)",
@@ -15696,11 +15883,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcState.w = v.w; calcState.d = v.d; calcState.h = v.h; calcState.glass = v.g;
       calcState.deduct = true; calcState.deductPct = 10;
       calcState.sample = false; // v79: 내 어항 프로필 규격을 불러왔으므로 '예시 규격' 안내 해제
+      calcState.profileTank = ""; // v85: 프로필 시트에서 넘어온 규격은 '내 어항 규격 기준'으로 안내
       calcSave();
     } catch (e) {}
     tankProfileClose();
     openCalc();
-    try { calcSyncInputs(); calcRender(); } catch (e) {}
+    try { calcSyncInputs(); calcRender(); calcRenderProfileSelect(); } catch (e) {}
   }
   function openTankDose(tank) {
     const P = v74T();
@@ -15782,6 +15970,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   // ---------- 🤝 합사 체크기 데이터·로직 ----------
   let compatItems = [];
+  let compatSlotPick = 0; // v85: 합사 체크기에서 불러올 우리 어항 슬롯(0이면 지금 보는 슬롯)
   function compatSave() { writeStorage(COMPAT_KEY, JSON.stringify(compatItems.map((it) => it.type + ":" + it.id))); }
   function compatLoad() {
     const out = [];
@@ -16217,28 +16406,59 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     compatSave();
     compatRender();
   }
-  function compatLoadTank() {
+  // v85: 합사 체크기 상단 드롭다운 — [1][2][3] 슬롯(연결된 실제 어항 이름)의 물고기를 바로 불러와 판정
+  function compatRenderSlotSelect() {
+    const sel = document.getElementById("compatSlotSelect");
+    if (!sel) return;
     const T = toolsTxt();
-    // v77: 지금 보고 있는 우리 어항([1]·[2]·[3])의 물고기로 채운다
-    const src = (typeof tankCur === "function") ? tankCur() : ((typeof myTank !== "undefined" && Array.isArray(myTank)) ? myTank : []);
+    const lbl = document.getElementById("compatSlotLbl");
+    if (lbl) lbl.textContent = T.compatSlotLabel || "불러올 어항";
+    if (!compatSlotPick) compatSlotPick = tankSlotIdx(typeof tankActive === "number" ? tankActive : 1);
+    sel.innerHTML = [1, 2, 3].map((n) => {
+      const nm = tankNameOf(n);
+      const cnt = tankSlotList(n).length;
+      const unit = lang === "en" ? " fish" : "마리";
+      return `<option value="${n}">[${n}] ${guideEsc(nm)} (${cnt}${unit})</option>`;
+    }).join("");
+    sel.value = String(compatSlotPick || 1);
+    sel.setAttribute("aria-label", T.compatSlotLabel || "불러올 어항 선택");
+  }
+  function compatLoadSlot(n) {
+    const T = toolsTxt();
+    const idx = tankSlotIdx(n);
+    compatSlotPick = idx;
+    const src = (typeof tankSlotList === "function") ? tankSlotList(idx) : [];
     const ids = [];
-    src.forEach((id) => {
+    (Array.isArray(src) ? src : []).forEach((id) => {
       if (!COMPAT_SPECIES_BY_ID[id]) return;
       if (ids.length >= COMPAT_MAX || ids.indexOf(id) !== -1) return;
       ids.push(id);
     });
-    if (!ids.length) { showToast(T.tankEmpty); return; }
+    if (!ids.length) {
+      showToast(T.compatSlotEmptyNamed ? T.compatSlotEmptyNamed(tankNameOf(idx)) : T.tankEmpty);
+      return;
+    }
     compatItems = ids.map((id) => ({ type: "species", id }));
     compatSave();
     compatRender();
-    showToast(T.tankLoaded(ids.length));
+    showToast(T.compatTankLoadedNamed ? T.compatTankLoadedNamed(tankNameOf(idx), ids.length) : T.tankLoaded(ids.length));
   }
-  function openCompat() {
+  function compatLoadTank() {
+    const sel = document.getElementById("compatSlotSelect");
+    const n = sel && sel.value ? Number(sel.value) : (compatSlotPick || tankActive || 1);
+    compatLoadSlot(n);
+  }
+  function openCompat(slot) {
     const bd = document.getElementById("compatBackdrop");
-    if (!bd || !bd.hidden) return;
+    if (!bd) return;
+    const hasSlot = typeof slot === "number" && slot >= 1 && slot <= 3;
+    if (hasSlot) compatSlotPick = slot;
+    if (!bd.hidden) { compatRenderSlotSelect(); if (hasSlot) compatLoadSlot(slot); return; }
     bd.hidden = false;
     kbPushBack(() => closeCompat(true));
+    compatRenderSlotSelect();
     compatRender();
+    if (hasSlot) compatLoadSlot(slot);
     const sheet = bd.querySelector(".compat-sheet");
     if (sheet) sheet.scrollTop = 0;
   }
@@ -16255,7 +16475,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   // v79: 기본값 60×30×36cm·유리 0.5cm는 '예시 규격' — sample=true인 동안 안내 배지를 보여 주고,
   //      사용자가 규격을 직접 고치거나 어항 프로필·레이아웃 규격을 불러오면 sample=false(내 어항 규격 기준)
   const CALC_SAMPLE_W = 60, CALC_SAMPLE_D = 30, CALC_SAMPLE_H = 36;
-  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10, subH: 4, sample: true };
+  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10, subH: 4, sample: true, profileTank: "" };
   function calcSave() { writeStorage(CALC_KEY, JSON.stringify(calcState)); }
   function calcLoad() {
     const raw = readStorage(CALC_KEY);
@@ -16275,6 +16495,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       // v79: 예시 규격 안내 상태 — 저장값에 sample이 있으면 그대로, 예전(v78 이하) 저장값이면 사용자가 넣은 값으로 본다
       if (typeof o.sample === "boolean") calcState.sample = o.sample;
       else calcState.sample = false;
+      // v85: 내 어항 프로필 불러오기로 채운 어항 이름(수동으로 규격을 고치면 지운다)
+      calcState.profileTank = (typeof o.profileTank === "string") ? o.profileTank : "";
     } catch (e) {}
   }
   function calcCompute(st) {
@@ -16331,14 +16553,68 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function calcUpdateSampleNote(c) {
     const el = document.getElementById("calcSampleNote");
     if (!el) return;
-    if (!c) { el.hidden = true; el.textContent = ""; el.dataset.calcSample = ""; return; }
+    if (!c) { el.hidden = true; el.textContent = ""; el.dataset.calcSample = ""; delete el.dataset.calcProfileTank; return; }
     const T = toolsTxt();
     const sample = calcState.sample !== false;
+    const pt = String(calcState.profileTank || "");
+    const profOk = !!pt && !!tankProfileVol(tankProfileGet(pt));
     el.hidden = false;
-    el.textContent = sample ? (T.calcSampleNotice || "") : (T.calcOwnTankNotice || "");
-    el.classList.toggle("is-sample", sample);
-    el.classList.toggle("is-own", !sample);
+    el.textContent = profOk ? (typeof T.calcProfileNotice === "function" ? T.calcProfileNotice(tankLabel(pt)) : `✅ [${tankLabel(pt)}] 프로필 기준`)
+      : (sample ? (T.calcSampleNotice || "") : (T.calcOwnTankNotice || ""));
+    el.classList.toggle("is-sample", !profOk && sample);
+    el.classList.toggle("is-own", profOk || !sample);
     el.dataset.calcSample = sample ? "1" : "0";
+    if (profOk) el.dataset.calcProfileTank = pt; else delete el.dataset.calcProfileTank;
+  }
+  // v85: 도구 탭 계산기 상단 '내 어항 프로필 불러오기' — 어항별 ⚙️ 프로필 규격(w·d·h·glass)을 바로 채운다
+  function calcProfileDimsText(tank) {
+    const prof = tankProfileGet(tank);
+    const c = tankProfileVol(prof);
+    if (!prof || !c) return "";
+    return `${waterNum(prof.w, 1)}×${waterNum(prof.d, 1)}×${waterNum(prof.h, 1)}cm`;
+  }
+  function calcRenderProfileSelect() {
+    const sel = document.getElementById("calcProfileSelect");
+    if (!sel) return;
+    const T = toolsTxt();
+    const cands = tankLinkCandidates();
+    const cur = String(calcState.profileTank || "");
+    let html = `<option value="">${guideEsc(T.calcProfSelectLabel || "내 어항 프로필 불러오기")}</option>`;
+    cands.forEach((tk) => {
+      const dt = calcProfileDimsText(tk);
+      html += `<option value="${guideEsc(tk)}">${guideEsc(tankLabel(tk))} · ${dt ? guideEsc(dt) : guideEsc(T.calcProfNoDims || "규격 없음")}</option>`;
+    });
+    sel.innerHTML = html;
+    sel.value = cands.indexOf(cur) !== -1 ? cur : "";
+    sel.setAttribute("aria-label", T.calcProfSelectLabel || "내 어항 프로필 불러오기");
+    const lbl = document.getElementById("lblCalcProf");
+    if (lbl) lbl.textContent = T.calcProfSelectLabel || "내 어항 프로필 불러오기";
+  }
+  function calcApplyProfileTank(tank) {
+    const T = toolsTxt();
+    if (!tank) {
+      calcState.profileTank = ""; calcState.sample = false;
+      calcSave(); calcRender(); calcRenderProfileSelect();
+      return;
+    }
+    const prof = tankProfileGet(tank);
+    const c = tankProfileVol(prof);
+    if (!prof || !c) {
+      showToast(T.calcProfMissing ? T.calcProfMissing(tankLabel(tank)) : "");
+      calcRenderProfileSelect();
+      return;
+    }
+    calcState.w = Number(prof.w); calcState.d = Number(prof.d); calcState.h = Number(prof.h);
+    const gRaw = (prof.glass === "" || prof.glass == null) ? 0.5 : Number(prof.glass);
+    calcState.glass = isFinite(gRaw) ? gRaw : 0.5;
+    calcState.deduct = true; calcState.deductPct = 10;
+    calcState.sample = false;
+    calcState.profileTank = tank;
+    calcSave();
+    calcSyncInputs();
+    calcRender();
+    calcRenderProfileSelect();
+    showToast(T.calcProfLoaded ? T.calcProfLoaded(tankLabel(tank)) : "");
   }
   // v68: 실시간 3D 아이소메트릭 수조 미리보기 (순수 SVG · 입력값 비율 그대로)
   function calcRender3d(c) {
@@ -16533,6 +16809,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (!bd || !bd.hidden) return;
     bd.hidden = false;
     kbPushBack(() => closeCalc(true));
+    calcRenderProfileSelect();
     calcSyncInputs();
     calcRender();
     const sheet = bd.querySelector(".calc-sheet");
@@ -16548,7 +16825,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const DOSE_KEY = "kiabokka_dose_v1";
   const DOSE_DEFAULT_VOL_L = 54.7;
   const DOSE_DROPS_PER_ML = 20;
-  let doseState = { vol: null, volManual: false, baseL: 10, ml: 1 };
+  let doseState = { vol: null, volManual: false, baseL: 10, ml: 1, profileTank: "" };
   function doseSave() { writeStorage(DOSE_KEY, JSON.stringify(doseState)); }
   function doseLoad() {
     const raw = readStorage(DOSE_KEY);
@@ -16563,6 +16840,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (baseL != null) doseState.baseL = baseL;
       const ml = num(o.ml, 0, 10000);
       if (ml != null) doseState.ml = ml;
+      // v85: 프로필에서 불러온 물양 기준 어항 이름
+      doseState.profileTank = (typeof o.profileTank === "string") ? o.profileTank : "";
     } catch (e) {}
   }
   // 용량·환수량 계산기의 지금 '실제 물 양'(L) — 기본 규격(60×30×36 · 유리 0.5 · 10% 빼기)이면 54.7 L
@@ -16648,6 +16927,42 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       + `<p class="calc-note" id="doseDropsNoteTxt">${guideEsc(T.doseDropsNote)}</p>`
       + `<p class="calc-note dose-safety" id="doseSafetyTxt">${guideEsc(T.doseSafety)}</p>`;
   }
+  // v85: 투여량 계산기 상단 '내 어항 프로필 불러오기' — 프로필 규격의 실제 물양(L)을 바로 입력
+  function doseRenderProfileSelect() {
+    const sel = document.getElementById("doseProfileSelect");
+    if (!sel) return;
+    const T = toolsTxt();
+    const cands = tankLinkCandidates();
+    const cur = String(doseState.profileTank || "");
+    let html = `<option value="">${guideEsc(T.calcProfSelectLabel || "내 어항 프로필 불러오기")}</option>`;
+    cands.forEach((tk) => {
+      const c = tankProfileVol(tankProfileGet(tk));
+      html += `<option value="${guideEsc(tk)}">${guideEsc(tankLabel(tk))} · ${c ? `${c.actual.toFixed(1)}L` : guideEsc(T.calcProfNoDims || "규격 없음")}</option>`;
+    });
+    sel.innerHTML = html;
+    sel.value = cands.indexOf(cur) !== -1 ? cur : "";
+    sel.setAttribute("aria-label", T.calcProfSelectLabel || "내 어항 프로필 불러오기");
+    const lbl = document.getElementById("lblDoseProf");
+    if (lbl) lbl.textContent = T.calcProfSelectLabel || "내 어항 프로필 불러오기";
+  }
+  function doseApplyProfileTank(tank) {
+    const T = toolsTxt();
+    if (!tank) {
+      doseState.profileTank = ""; doseState.volManual = false;
+      doseSave(); doseSyncInputs(); doseRender(); doseRenderProfileSelect();
+      return;
+    }
+    const c = tankProfileVol(tankProfileGet(tank));
+    if (!c || !(c.actual > 0)) {
+      showToast(T.doseProfMissing ? T.doseProfMissing(tankLabel(tank)) : (T.calcProfMissing ? T.calcProfMissing(tankLabel(tank)) : ""));
+      doseRenderProfileSelect();
+      return;
+    }
+    const vol = Math.round(c.actual * 10) / 10;
+    doseState.vol = vol; doseState.volManual = true; doseState.profileTank = tank;
+    doseSave(); doseSyncInputs(); doseRender(); doseRenderProfileSelect();
+    showToast(T.doseProfLoaded ? T.doseProfLoaded(tankLabel(tank), vol) : "");
+  }
   // v79: 투여량 계산기 상단 기준 안내 — ① 예시 규격(54.7L) ② 내 어항 규격 ③ 내 어항 물양(직접 입력·프로필)
   function doseUpdateSampleNote() {
     const el = document.getElementById("doseSampleNote");
@@ -16655,11 +16970,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const T = toolsTxt();
     const manual = !!doseState.volManual;
     const sample = !manual && calcState.sample !== false;
+    const pt = String(doseState.profileTank || "");
+    const profOk = !!pt && !!tankProfileVol(tankProfileGet(pt));
     el.hidden = false;
-    el.textContent = manual ? (T.doseOwnVolumeNotice || "") : sample ? (T.calcSampleNotice || "") : (T.calcOwnTankNotice || "");
-    el.classList.toggle("is-sample", sample);
-    el.classList.toggle("is-own", !sample);
+    el.textContent = profOk ? (typeof T.doseProfileNotice === "function" ? T.doseProfileNotice(tankLabel(pt)) : `✅ [${tankLabel(pt)}] 물양 기준`)
+      : manual ? (T.doseOwnVolumeNotice || "") : sample ? (T.calcSampleNotice || "") : (T.calcOwnTankNotice || "");
+    el.classList.toggle("is-sample", !profOk && sample);
+    el.classList.toggle("is-own", profOk || !sample);
     el.dataset.doseSample = sample ? "1" : "0";
+    if (profOk) el.dataset.doseProfileTank = pt; else delete el.dataset.doseProfileTank;
   }
   function doseSyncInputs() {
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = (typeof v === "number" && isFinite(v)) ? String(Number(v.toFixed(3))) : ""; };
@@ -16676,6 +16995,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (!bd || !bd.hidden) return;
     bd.hidden = false;
     kbPushBack(() => closeDose(true));
+    doseRenderProfileSelect();
     doseSyncInputs();
     doseRender();
     const sheet = bd.querySelector(".dose-sheet");
@@ -16701,13 +17021,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const v = numFromDose("doseVol");
       doseState.vol = isFinite(v) ? Math.max(0, v) : 0;
       doseState.volManual = true;
-      doseSave(); doseRender();
+      doseState.profileTank = ""; // v85: 직접 입력하면 '프로필 기준' 배지 해제
+      doseSave(); doseRender(); doseRenderProfileSelect();
     });
+    // v85: 투여량 계산기 — 내 어항 프로필 불러오기 드롭다운
+    const dps = document.getElementById("doseProfileSelect");
+    if (dps) dps.addEventListener("change", () => { doseApplyProfileTank(dps.value || ""); });
     const fc = document.getElementById("btnDoseFromCalc");
     if (fc) fc.addEventListener("click", () => {
       doseState.volManual = false;
+      doseState.profileTank = "";
       doseState.vol = doseCalcWaterL();
-      doseSave(); doseSyncInputs(); doseRender();
+      doseSave(); doseSyncInputs(); doseRender(); doseRenderProfileSelect();
       showToast(toolsTxt().doseVolLoaded || "");
     });
     const dbase = document.getElementById("doseBaseL");
@@ -16771,6 +17096,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     closeBtns.forEach((id) => { const el = document.getElementById(id); if (el) el.setAttribute("aria-label", T.close); });
     const pbox = document.getElementById("calcPresets");
     if (pbox) pbox.innerHTML = CALC_PRESETS.map((p) => `<button type="button" class="calc-preset" data-cpreset="${p.id}">${guideEsc(lang === "en" ? p.en : p.ko)}</button>`).join("");
+    compatRenderSlotSelect();
     compatRender();
     calcRender();
     // v70: 💧 투여량 계산기 문구
@@ -16806,6 +17132,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (oc) oc.addEventListener("click", openCompat);
     const ok = document.getElementById("btnOpenCalc");
     if (ok) ok.addEventListener("click", openCalc);
+    // v85: 용량 계산기 — 내 어항 프로필 불러오기 드롭다운
+    const cps = document.getElementById("calcProfileSelect");
+    if (cps) cps.addEventListener("change", () => { calcApplyProfileTank(cps.value || ""); });
     const cb = document.getElementById("compatBackdrop");
     if (cb) cb.addEventListener("click", (e) => {
       if (e.target && e.target.id === "compatBackdrop") { closeCompat(); return; }
@@ -16822,6 +17151,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (closeC) closeC.addEventListener("click", () => closeCompat());
     const lt = document.getElementById("btnCompatLoadTank");
     if (lt) lt.addEventListener("click", compatLoadTank);
+    // v85: 합사 체크기 — 어항 드롭다운을 바꾸면 그 슬롯의 물고기를 즉시 불러와 판정
+    const cslotSel = document.getElementById("compatSlotSelect");
+    if (cslotSel) cslotSel.addEventListener("change", () => { compatLoadSlot(Number(cslotSel.value) || tankSlotIdx(tankActive)); });
     const cl = document.getElementById("btnCompatClear");
     if (cl) cl.addEventListener("click", compatClear);
     const cs = document.getElementById("compatSearch");
@@ -16840,10 +17172,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (!p) return;
       calcState.w = p.w; calcState.d = p.d; calcState.h = p.h;
       calcState.sample = false; // v79: 빠른 규격을 골랐으면 예시 규격 안내 해제
-      calcSave(); calcSyncInputs(); calcRender();
+      calcState.profileTank = ""; // v85: 프로필 기준 해제
+      calcSave(); calcSyncInputs(); calcRender(); calcRenderProfileSelect();
     });
     const numFrom = (id) => { const el = document.getElementById(id); if (!el) return NaN; const v = parseFloat(el.value); return isFinite(v) ? v : NaN; };
-    const bindNum = (id, key) => { const el = document.getElementById(id); if (!el) return; el.addEventListener("input", () => { calcState[key] = numFrom(id); calcState.sample = false; calcSave(); calcRender(); }); };
+    const bindNum = (id, key) => { const el = document.getElementById(id); if (!el) return; el.addEventListener("input", () => { calcState[key] = numFrom(id); calcState.sample = false; calcState.profileTank = ""; calcSave(); calcRender(); calcRenderProfileSelect(); }); };
     bindNum("calcW", "w"); bindNum("calcD", "d"); bindNum("calcH", "h"); bindNum("calcGlass", "glass");
     // v69: 바닥재 높이 입력(0~12cm) + 빠른 선택 칩
     const subHEl = document.getElementById("calcSubH");
@@ -16861,9 +17194,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcSave(); calcSyncInputs(); calcRender();
     });
     const pctEl = document.getElementById("calcDeductPct");
-    if (pctEl) pctEl.addEventListener("input", () => { const v = numFrom("calcDeductPct"); calcState.deductPct = isFinite(v) ? Math.max(0, Math.min(40, v)) : 10; calcSave(); calcRender(); });
+    if (pctEl) pctEl.addEventListener("input", () => { const v = numFrom("calcDeductPct"); calcState.deductPct = isFinite(v) ? Math.max(0, Math.min(40, v)) : 10; calcState.profileTank = ""; calcSave(); calcRender(); calcRenderProfileSelect(); });
     const dedEl = document.getElementById("calcDeduct");
-    if (dedEl) dedEl.addEventListener("change", () => { calcState.deduct = !!dedEl.checked; calcSave(); calcRender(); });
+    if (dedEl) dedEl.addEventListener("change", () => { calcState.deduct = !!dedEl.checked; calcState.profileTank = ""; calcSave(); calcRender(); calcRenderProfileSelect(); });
     const calcCopyBtn = document.getElementById("btnCalcCopy");
     if (calcCopyBtn) calcCopyBtn.addEventListener("click", calcCopyResult);
     // v80: 도구 탭 하단 활용 팁 카드 — 어항 프로필 · 합사 체크기 · 도감 TOP 50 빠른 링크
@@ -18271,7 +18604,8 @@ function woodSvgInner(item) {
       try {
         calcState.w = tank.w; calcState.d = tank.d; calcState.h = tank.h;
         calcState.sample = false; // v79: 레이아웃에서 고른 어항 규격을 불러왔으므로 '예시 규격' 안내 해제
-        calcSave(); calcSyncInputs(); calcRender(); openCalc();
+        calcState.profileTank = ""; // v85: 직접 고른 규격은 '내 어항 규격 기준'으로 안내
+        calcSave(); calcSyncInputs(); calcRender(); calcRenderProfileSelect(); openCalc();
       } catch (err) {}
       return;
     }
