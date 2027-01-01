@@ -3448,9 +3448,56 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 #btnProfClear { width: 100%; min-height: 40px; margin-top: 8px; }
 #btnProfClear[hidden] { display: none !important; }
 
+
+/* ===== v80: EN 도감 보조 스타일 · 시작 화면(스플래시) · 도구 활용 팁 카드 ===== */
+.guide-item-sum { font-size: 11px; font-weight: 600; line-height: 1.4; color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+.guide-detail-ko { font-size: 13px; font-weight: 700; color: var(--ink-muted); margin-left: 2px; flex: 0 0 auto; }
+.guide-en-summary { margin: 0 0 12px; padding: 9px 11px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border-subtle); font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--ink); word-break: break-word; }
+.guide-en-note { margin: 0 0 10px; padding: 7px 10px; border-radius: 10px; background: var(--surface-soft); border: 1px dashed var(--border-subtle); color: var(--ink-muted); line-height: 1.45; }
+
+/* v80: 앱 시작 화면(스플래시) — 복어·루미 그림 위 / 키아보까 문구 아래, 약 0.55초 뒤 페이드아웃 */
+#appSplash {
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: linear-gradient(180deg, #0b788e 0%, #0a6d82 52%, #1496b0 78%, #6fd4e4 100%);
+  opacity: 1; transition: opacity 0.3s ease;
+}
+#appSplash.hide { opacity: 0; pointer-events: none; }
+#appSplash[hidden] { display: none; }
+.splash-mascots { display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+.splash-mascots img { display: block; object-fit: contain; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(3, 32, 44, 0.25)); }
+.splash-puffer { width: 112px; height: 112px; }
+.splash-lumi { width: 86px; height: 86px; }
+.splash-title { font-family: "Dongle", "Pretendard", sans-serif; font-weight: 700; font-size: 54px; line-height: 1; color: #ffffff; letter-spacing: 0.5px; text-shadow: 0 3px 10px rgba(3, 32, 44, 0.35); }
+@media (min-width: 720px) {
+  .splash-puffer { width: 136px; height: 136px; }
+  .splash-lumi { width: 104px; height: 104px; }
+  .splash-title { font-size: 66px; }
+}
+
+/* v80: 도구 탭 하단 활용 팁 카드 */
+.tools-tip-card { margin: 10px 0 0; padding: 11px 12px 12px; border-radius: 16px; border: 1px solid var(--border-subtle); background: linear-gradient(135deg, var(--surface-soft), var(--surface-strong)); }
+.tools-tip-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--ink); margin: 0 0 3px; }
+.tools-tip-desc { margin: 0 0 8px; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--ink-muted); word-break: keep-all; }
+.tools-tip-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools-tip-link { appearance: none; display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--accent-strong); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; text-align: left; }
+.tools-tip-link:hover { border-color: var(--accent); }
+.tools-tip-link:active { transform: scale(0.98); }
+@media (max-width: 460px) {
+  .tools-tip-links { flex-direction: column; align-items: stretch; }
+  .tools-tip-link { width: 100%; justify-content: flex-start; border-radius: 12px; }
+}
 </style>
 </head>
 <body>
+  <!-- v80: 앱 시작 화면(스플래시) — 복어·루미 그림 위 / 키아보까 문구 아래 · 약 0.55초 뒤 페이드아웃 (클릭을 막지 않음) -->
+  <div id="appSplash" aria-hidden="true">
+    <div class="splash-mascots">
+      <img class="splash-puffer" id="appSplashPuffer" src="fish.png" alt="복어" width="112" height="112" decoding="async">
+      <img class="splash-lumi" id="appSplashLumi" src="lumi.png" alt="루미" width="86" height="86" decoding="async">
+    </div>
+    <div class="splash-title" id="appSplashTitle">키아보까</div>
+  </div>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="glyph-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
   <symbol id="glyph-droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"/></symbol>
@@ -3827,6 +3874,16 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             </span>
           </button>
         </div>
+        <!-- v80: 도구 탭 하단 활용 팁 카드 — 어항 프로필 · 합사 체크기 · 도감 TOP 50 빠른 링크 -->
+        <div class="tools-tip-card" id="toolsTipCard">
+          <div class="tools-tip-head"><span aria-hidden="true">💡</span><span id="toolsTipTitle">물생활 도구 활용 팁</span></div>
+          <p class="tools-tip-desc" id="toolsTipDesc">어항 프로필에 규격을 넣으면 용량·투여량 계산기에 바로 불러와요.</p>
+          <div class="tools-tip-links">
+            <button type="button" class="tools-tip-link" id="btnTipProfile" title="⚙️ 어항 프로필"><span id="lblTipProfile">⚙️ 어항 프로필 → 용량·투여량 연동</span></button>
+            <button type="button" class="tools-tip-link" id="btnTipCompat" title="🤝 합사 체크기"><span id="lblTipCompat">🤝 합사 체크기</span></button>
+            <button type="button" class="tools-tip-link" id="btnTipTop50" title="🔥 도감 인기 TOP 50"><span id="lblTipTop50">🔥 도감 인기 TOP 50</span></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -3850,6 +3907,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         <div class="chip-scroll guide-subchips" id="guideSubChips" hidden></div>
         <div class="chip-scroll guide-plantsub" id="guidePlantSubChips" hidden></div>
         <p class="card-note guide-disclaimer" id="guideDisclaimer" hidden></p>
+        <p class="card-note guide-en-note" id="guideEnNote" hidden>UI, names, tags &amp; key summaries are in English. Full Korean care notes appear below where untranslated.</p>
         <div class="guide-results" id="guideResults"></div>
       </div>
     </section>
@@ -7454,6 +7512,432 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const GUIDE_TERMS = (window.GUIDE_TERMS && Array.isArray(window.GUIDE_TERMS.terms))
     ? window.GUIDE_TERMS
     : { cats: [], terms: [] };
+  // ===================================================================
+  // v80: EN 모드 전면 개편 — ① 영어 이름 사전(약품 48 · 기초 14)
+  //   ② 태그·난이도·분류·배지 영문 사전(TAG_EN_MAP) — 데이터 파일의 태그·난이도·상태·종류·대상·질감 값 전수
+  //   ③ 인기 TOP 50 어종 + 질병 20 + 약품 48 핵심 한 줄 영문 요약(GUIDE_EN_SUMMARY)
+  //   ※ KO 데이터(guide-data.js 등)는 한 글자도 건드리지 않고, EN 모드 렌더링에서만 사용한다.
+  // ===================================================================
+  const GUIDE_EN_NAMES = {
+    meds: {
+      ick: "Ick (White Spot Cure)",
+      methylene: "Methylene Blue",
+      malachite: "Malachite Green",
+      formalin: "Formalin",
+      salt: "Aquarium Salt / Salt Bath",
+      praziquantel: "Praziquantel Dewormer",
+      antibiotic: "Broad-Spectrum Antibacterial",
+      conditioner: "Water Conditioner",
+      bacteria: "Beneficial Bacteria",
+      carbon: "Activated Carbon",
+      copper: "Marine Copper Treatment",
+      "sera-costapur": "Sera Costapur",
+      "tetra-contraick": "Tetra Medica ContraIck Plus",
+      acriflavine: "Acriflavine",
+      "sera-mycopur": "Sera Mycopur",
+      "sera-baktopur": "Sera Baktopur",
+      "api-pimafix": "API Pimafix",
+      "api-melifix": "API Melafix",
+      "api-em-erythromycin": "API E.M. Erythromycin",
+      "seachem-kanaplex": "Seachem Kanaplex",
+      "seachem-neoplex": "Seachem Neoplex",
+      "api-furan2": "API Furan-2",
+      "jbl-furanol": "JBL Furanol",
+      "potassium-permanganate": "Potassium Permanganate",
+      "api-general-cure": "API General Cure",
+      "sera-tremazol": "Sera Tremazol",
+      metronidazole: "Metronidazole",
+      "hikari-prazipro": "Hikari PraziPro",
+      flubendazole: "Flubendazole",
+      levamisole: "Levamisole",
+      "seachem-metroplex": "Seachem Metroplex",
+      "seachem-sulfaplex": "Seachem Sulfaplex",
+      "api-fin-body-cure": "API Fin & Body Cure",
+      "api-super-ick-cure": "API Super Ick Cure",
+      "kordon-ridich-plus": "Kordon Rid·Ich Plus",
+      "seachem-paraguard": "Seachem ParaGuard",
+      "seachem-cupramine": "Seachem Cupramine",
+      "seachem-prime": "Seachem Prime",
+      "tetra-aquasafe": "Tetra AquaSafe Plus",
+      "api-stress-coat": "API Stress Coat",
+      "seachem-stability": "Seachem Stability",
+      "tetra-safestart": "Tetra SafeStart",
+      "sera-nitrivec": "Sera bio nitrivec",
+      "api-quick-start": "API Quick Start",
+      "seachem-excel": "Seachem Flourish Excel",
+      "seachem-flourish": "Seachem Flourish",
+      "epsom-salt": "Epsom Salt (Magnesium Sulfate)",
+      "indian-almond-leaf": "Indian Almond Leaf"
+    },
+    basics: {
+      waterchange: "Water Changes 101",
+      filter: "Filter Types & Cleaning",
+      matching: "Acclimating Fish & Matching Temperature",
+      cycling: "Cycling a New Tank",
+      feeding: "Feeding Rules & Preventing Overeating",
+      quarantine: "Running a Quarantine Tank",
+      fry: "Fry Care & Breeding Livebearers",
+      params: "Reading Water Parameters",
+      lighting: "Lighting, Substrate & Plant Basics",
+      heater: "Heaters & Summer Water Temperature",
+      compat: "Tank Mate Basics",
+      marinebase: "Marine Tank Basics",
+      medtips: "Medication Dosing Basics",
+      frozenfood: "Feeding Frozen Bloodworms & Brine Shrimp"
+    }
+  };
+
+  // 태그·난이도·분류·배지·상태·종류·대상 영문 사전 (KO 원문 키 → EN)
+  const TAG_EN_MAP = {
+    // ── 난이도 ──
+    "초보": "Beginner", "중급": "Intermediate", "고급": "Advanced",
+    // ── 수질·수형·식성 ──
+    "합사": "Tank mates", "치어": "Fry", "출산": "Livebearer", "테트라": "Tetra", "군영": "Schooling",
+    "수초항": "Planted tank", "냉수성": "Cool water", "중형": "Medium", "청소": "Algae cleaner",
+    "이끼": "Algae", "바닥": "Bottom dweller", "대형": "Large", "수면": "Surface", "단독": "Solitary",
+    "포식": "Predatory", "복어": "Puffer", "시클리드": "Cichlid", "영역성": "Territorial",
+    "알칼리성": "Alkaline", "새우": "Shrimp", "달팽이": "Snail", "금붕어": "Goldfish", "관상": "Ornamental",
+    "해수": "Marine", "공생": "Symbiosis", "국내 담수어": "Korean Native", "유수성": "Flowing water",
+    "잡식성": "Omnivore", "고유종": "Endemic", "온대성": "Temperate", "어식성": "Piscivore",
+    "평수성": "Still water", "여울성": "Riffle", "보호종": "Protected", "바닥성": "Benthic",
+    "회유성": "Migratory", "기수성": "Brackish", "온수성": "Tropical", "포식성": "Predatory",
+    "육식성": "Carnivore", "정수성": "Slow water", "조식성": "Herbivore", "플랑크톤식": "Planktivore",
+    "교란종": "Invasive", "공기호흡": "Air breather", "코리": "Corydoras", "바브": "Barb", "소형": "Small",
+    "알비노": "Albino", "품종": "Variety", "성격": "Temperament", "산란": "Spawning",
+    // ── 어과 ──
+    "잉어과": "Cyprinidae", "미꾸리과": "Cobitidae", "종개과": "Balitoridae", "메기과": "Siluridae",
+    "동자개과": "Bagridae", "퉁가리과": "Amblycipitidae", "송사리과": "Adrianichthyidae",
+    "큰가시고기과": "Gasterosteidae", "뱀장어과": "Anguillidae", "숭어과": "Mugilidae",
+    "참복과": "Tetraodontidae", "농어과": "Lateolabracidae", "은어과": "Plecoglossidae",
+    "바다빙어과": "Osmeridae", "연어과": "Salmonidae", "둑중개과": "Cottidae", "꺽지과": "Sinipercidae",
+    "동사리과": "Odontobutidae", "망둑어과": "Gobiidae", "검정우럭과": "Centrarchidae",
+    "가물치과": "Channidae", "드렁허리과": "Synbranchidae",
+    // ── 수초 ──
+    "전경": "Foreground", "카펫": "Carpet", "고난도": "Expert", "저CO2": "Low CO₂", "중경겸용": "Midground too",
+    "저온": "Cool-tolerant", "로제트": "Rosette", "붉은잎": "Red-leaved", "포복": "Creeping",
+    "빠른성장": "Fast growth", "러너": "Runner", "중경": "Midground", "저광량": "Low light",
+    "후경겸용": "Background too", "긴잎": "Long leaf", "가는잎": "Narrow leaf", "큰잎": "Large leaf",
+    "무늬": "Variegated", "국내 자생": "Korean native", "후경": "Background", "줄기": "Stem plant",
+    "활착겸용": "Epiphyte too", "부상겸용": "Floating too", "활착": "Epiphyte", "희귀": "Rare",
+    "물흐름": "Water flow", "모스": "Moss", "늘어짐": "Trailing", "느린성장": "Slow growth",
+    "카펫겸용": "Carpet too", "부상": "Floating", "강광": "High light", "강": "Strong", "중": "Medium",
+    "약": "Low", "없어도 됨": "No CO₂ needed", "권장": "Recommended", "필수": "Essential",
+    "보통": "Medium", "빠름": "Fast", "느림": "Slow",
+    // ── 돌·유목·바닥재 ──
+    "이와구미": "Iwagumi", "약알칼리": "Slightly alkaline", "경도↑": "Raises GH", "다공질": "Porous",
+    "중성": "Neutral", "국내 계류": "Korean stream", "흑백": "Black & white", "각진 돌": "Angular stone",
+    "구멍": "Holes", "풍경형": "Landscape style", "줄무늬": "Striped", "동양풍": "Oriental style",
+    "층리": "Layered strata", "매끈": "Smooth", "둥근 돌": "Rounded stone", "알칼리": "Alkaline",
+    "탕가니카": "Tanganyika", "화이트": "White", "판석": "Slate slab", "포인트": "Accent", "화석": "Fossil",
+    "제주풍": "Jeju style", "자연풍": "Natural style", "붉은 돌": "Red stone", "타닌 강": "Strong tannins",
+    "삼각 구도": "Triangle layout", "타닌 중": "Medium tannins", "뿌리": "Root", "베타": "Betta",
+    "타닌 약": "Light tannins", "가지": "Branch", "자연 계곡": "Natural stream", "블랙워터": "Blackwater",
+    "은신처": "Hiding spot", "비바리움": "Vivarium", "주의": "Caution", "새우 은신처": "Shrimp hiding spot",
+    "원통": "Tube", "분재": "Bonsai", "참고용": "Reference", "약산성": "Slightly acidic",
+    "수초 최적": "Great for plants", "수초 가능": "Plant-friendly", "수초 비추": "Not plant-friendly",
+    "절대 씻지 말기": "Never rinse", "초보 추천": "Beginner pick", "코리 안전": "Cory-safe",
+    "코리·바닥어 안전": "Cory & bottom-fish safe", "저비용": "Low cost", "입문": "Starter",
+    "국내어": "Korean fish", "해수·탕가니카 전용": "Marine / Tanganyika only", "입자 부서짐": "Breaks down",
+    "해변풍": "Beach style", "고운 입자": "Fine grain", "금빛": "Golden", "베이스재": "Base layer",
+    "씻지 않기": "Don't rinse", "바닥 여과": "Bottom filter", "격리·치어": "Quarantine / fry",
+    "청소 쉬움": "Easy to clean",
+    "중성(안전)": "Neutral (safe)", "약산성·타닌(블랙워터)": "Slightly acidic · tannin (blackwater)",
+    "약알칼리·경도↑": "Slightly alkaline · ↑GH", "약산성·경도↓": "Slightly acidic · ↓GH",
+    "알칼리·경도↑": "Alkaline · ↑GH",
+    // ── 질병·치료 ──
+    "전염성": "Contagious", "백점": "Ich", "익크": "Ick", "소금욕": "Salt bath", "수온": "Water temperature",
+    "격리": "Quarantine", "후추병": "Velvet", "구리약": "Copper med", "꼬리병": "Fin rot", "세균": "Bacteria",
+    "곰팡이": "Fungus", "수생균": "Water mold", "입병": "Mouth rot", "마름병": "Wasting",
+    "내부기생충": "Internal parasites", "구충": "Dewormer", "중증": "Severe", "복수": "Dropsy",
+    "배부름": "Bloat", "과식": "Overfeeding", "난임": "Egg-bound", "변비": "Constipation",
+    "외부기생충": "External parasites", "아가미흡충": "Gill flukes", "흰변": "White feces", "눈": "Eye",
+    "수질": "Water quality", "암모니아": "Ammonia", "수질쇼크": "Water shock", "물잡이": "Cycling",
+    "외상": "Wounds", "찢어짐": "Tears", "비늘": "Scales", "해수백점": "Marine ich", "구멍병": "Hole-in-the-head", "콜룸나리스": "Columnaris",
+    "디스커스": "Discus", "산소": "Oxygen", "수면호흡": "Surface breathing", "에어레이터": "Aerator",
+    "부레": "Swim bladder", "부력": "Buoyancy", "진주린": "Pearlscale", "수영": "Swimming", "아가미": "Gills",
+    "자연": "Natural", "초여름": "Early summer", "섬모충": "Ciliate", "점액": "Slime", "야생": "Wild",
+    "앵커웜": "Anchor worm", "관각류": "Copepod",
+    // ── 약품·관리 ──
+    "약품": "Medication", "소독": "Disinfectant", "약욕": "Medicated bath", "보조요법": "Adjunct",
+    "기생충": "Parasite", "항균": "Antibacterial", "환수": "Water change", "사이클링": "Cycling",
+    "여과": "Filtration", "약물제거": "Med removal", "무척추주의": "Inverts caution", "흡충": "Flukes",
+    "상처": "Wound", "항생제": "Antibiotic", "강한주의": "Strong caution", "항원충": "Antiprotozoal",
+    "선충": "Nematode", "구리": "Copper", "제염소": "Dechlorinator", "관리제": "Care product",
+    "점액보호": "Slime coat", "박테리아": "Bacteria", "수초": "Plants", "탄소원": "Carbon source",
+    "영양제": "Fertiliser", "삼투압": "Osmotic", "타닌": "Tannin", "자연요법": "Natural remedy",
+    "물갈이": "Water change", "기본": "Basics", "여과기": "Filter", "스펀지": "Sponge", "걸이식": "Hang-on",
+    "외부여과기": "Canister filter", "측면여과기": "Side filter", "세척": "Cleaning", "물맞댐": "Acclimation",
+    "입수": "Introducing fish", "새어항": "New tank", "급여": "Feeding", "먹이": "Food",
+    "냉짱": "Frozen bloodworms", "브라인쉬림프": "Brine shrimp", "격리항": "Quarantine tank",
+    "질병": "Disease", "치어항": "Fry tank", "번식": "Breeding", "구피": "Guppy", "몰리": "Molly",
+    "플래티": "Platy", "아질산": "Nitrite", "질산염": "Nitrate", "pH": "pH", "테스트": "Test",
+    "조명": "Lighting", "바닥재": "Substrate", "유목": "Driftwood", "히터": "Heater", "여름": "Summer",
+    "겨울": "Winter", "수온계": "Thermometer", "비중": "Specific gravity", "염도": "Salinity",
+    "라이브락": "Live rock", "해수항": "Marine tank", "투여": "Dosing", "활성탄": "Activated carbon",
+    "라벨": "Label", "냉동": "Frozen", "블러드웜": "Bloodworms", "물보충": "Top-off", "수분": "Moisture",
+    "키아보까": "Kiabokka", "앱 용어": "App term", "관리": "Care", "루미": "Lumi", "과밀": "Overcrowding",
+    "온도": "Temperature", "경도": "Hardness", "사이클": "Cycle", "유익균": "Beneficial bacteria",
+    "생물 여과": "Biological filtration", "수질안정제": "Water conditioner", "수돗물": "Tap water",
+    "수질 테스트": "Water test", "쇼크": "Shock", "사료": "Fish food", "해동": "Thawing", "금식": "Fasting",
+    "장비": "Equipment", "스펀지 여과기": "Sponge filter", "걸이식 여과기": "Hang-on filter",
+    "측면 여과기": "Side filter", "기포발생기": "Bubbler", "에어펌프": "Air pump", "싸이펀": "Siphon",
+    "어항 크기": "Tank size", "자": "Ruler", "백점병": "Ich", "치료": "Treatment", "꼬리녹음": "Fin rot",
+    "부레병": "Swim bladder disease", "솔방울병": "Dropsy",
+    // ── 법적 지위·보호종 배지 ──
+    "멸종위기 야생생물 II급": "Endangered Wildlife Class II",
+    "멸종위기 야생생물 I급": "Endangered Wildlife Class I",
+    "관찰종": "Watch species", "생태계교란 생물": "Invasive species",
+    "천연기념물 제259호": "Natural Monument No. 259",
+    "천연기념물 제454호": "Natural Monument No. 454",
+    "천연기념물 제455호": "Natural Monument No. 455",
+    // ── 수초 광량·CO₂·성장 값 ──
+    // ── 돌·유목·바닥재 질감(카드 태그) ──
+    "각진 층리·거친 표면": "Angular strata · rough",
+    "구멍 많은 다공질": "Very porous",
+    "다공질·거친 표면": "Porous · rough",
+    "구멍·거친 표면": "Pitted · rough",
+    "각진 절리": "Angular joints",
+    "구멍·요철 많은 점토질": "Pitted clay",
+    "층층이 쌓인 석회암질": "Layered limestone",
+    "매끈하게 깎인 줄무늬": "Smooth striped",
+    "구름처럼 층진 결": "Cloud-like layers",
+    "매끈한 둥근 자갈": "Smooth rounded",
+    "둥글고 단단한 화강암": "Hard rounded granite",
+    "다공질 석회질": "Porous limestone",
+    "매끈한 대리석": "Smooth marble",
+    "얇게 층진 판석": "Thin layered slate",
+    "나무결 무늬의 화석": "Fossil wood grain",
+    "다공질·단단": "Porous · hard",
+    "파도에 깎인 매끈함": "Wave-worn smooth",
+    "층리·무늬가 선명": "Vivid banding",
+    "매끈하고 단단한 점토질": "Smooth hard clay",
+    "매끈한 목결·두툼한 덩어리": "Smooth grain · chunky",
+    "구불구불한 뿌리": "Twisting roots",
+    "가느다란 가지가 뻗은 뿌리": "Fine branching roots",
+    "굽은 가지": "Curved branch",
+    "단단하고 매끈한 유목": "Hard smooth wood",
+    "굵은 뿌리·갈퀴": "Thick forked roots",
+    "구불구불한 덩굴": "Twisting vine",
+    "구멍 뚫린 원통": "Hollow tube",
+    "작은 나무·분재 형태": "Small bonsai-like",
+    "단단한 활엽수 결": "Hard hardwood grain",
+    "매끈한 활엽수 가지": "Smooth hardwood branch",
+    "매끈하고 구불구불한 가지": "Smooth twisting branch",
+    "마디가 있는 원통": "Knotted tube",
+    "둥근 흙 알갱이": "Round soil pellets",
+    "작은 흙 알갱이": "Small soil pellets",
+    "고운 모래": "Fine sand",
+    "아주 고운 모래": "Very fine sand",
+    "고른 모래": "Even sand",
+    "굵은 자갈": "Coarse gravel",
+    "굵은 모래": "Coarse sand",
+    "둥근 굵은 알갱이": "Round coarse pellets",
+    "둥근 점토 알갱이": "Round clay pellets",
+    "둥근 자갈": "Rounded gravel",
+    "굵은 다공질 베이스": "Coarse porous base",
+    "바닥재 없음": "Bare bottom",
+    // ── 약품 종류(43) ──
+    "세균성 질병 치료제": "Bacterial disease treatment",
+    "백점·외부기생충 치료제": "Ich & external parasite treatment",
+    "백점 치료제": "Ich treatment",
+    "박테리아제(물잡이·유익균 보충)": "Bacteria starter (cycling & biofilter boost)",
+    "박테리아제(물잡이)": "Bacteria starter (cycling)",
+    "백점병 치료제": "Ich treatment",
+    "소독·항균 보조제": "Antiseptic / antibacterial support",
+    "백점·기생충 치료제": "Ich & parasite treatment",
+    "외부기생충 치료제": "External parasite treatment",
+    "삼투압 보조 요법": "Osmotic support therapy",
+    "구충제": "Dewormer",
+    "제염소·수질 보호제": "Dechlorinator / water protectant",
+    "생물 여과 촉진제": "Biological filtration booster",
+    "약물·냄새·색 흡착제": "Adsorbs meds, odour & colour",
+    "해수 기생충 치료제": "Marine parasite treatment",
+    "항균·소독제": "Antibacterial / antiseptic",
+    "곰팡이·피부/아가미흡충 치료제": "Fungus & skin/gill fluke treatment",
+    "곰팡이·세균 보조 치료제(천연 오일)": "Fungal & bacterial support (natural oil)",
+    "세균성 상처·지느러미 보조 치료제(천연 오일)": "Bacterial wound & fin support (natural oil)",
+    "항생제(에리스로마이신)": "Antibiotic (erythromycin)",
+    "항생제(카나마이신)": "Antibiotic (kanamycin)",
+    "항생제(네오마이신)": "Antibiotic (neomycin)",
+    "항균제(니트로푸라존)": "Antibacterial (nitrofurazone)",
+    "항균제(니푸르피리놀)": "Antibacterial (nifurpirinol)",
+    "산화 소독제(외부기생충·소독)": "Oxidising disinfectant (external parasites)",
+    "항원충·구충 복합제": "Antiprotozoal + dewormer combo",
+    "구충제(프라지콴텔)": "Dewormer (praziquantel)",
+    "항원충·항혐기성균제": "Antiprotozoal / anti-anaerobic",
+    "구충제(프라지콴텔 액상)": "Dewormer (liquid praziquantel)",
+    "구충제(벤즈이미다졸계)": "Dewormer (benzimidazole)",
+    "구충제(선충)": "Dewormer (nematodes)",
+    "항원충제(메트로니다졸)": "Antiprotozoal (metronidazole)",
+    "설파계 항균제(설파티아졸)": "Sulfa antibacterial (sulfathiazole)",
+    "항생제(독시사이클린)": "Antibiotic (doxycycline)",
+    "외부기생충·외부감염 종합 관리제": "All-round external parasite & infection control",
+    "구리 계열 해수 기생충 치료제": "Copper-based marine parasite treatment",
+    "수질안정제(제염소·중금속·암모니아 독성 완화)": "Water conditioner (chlorine, heavy metals, ammonia toxicity)",
+    "수질안정제(제염소·점액 보호)": "Water conditioner (dechlorinator + slime coat)",
+    "수질안정제+점액 보호제": "Water conditioner + slime coat protectant",
+    "수초 탄소원(액상 카본)": "Plant carbon source (liquid carbon)",
+    "수초 미량·종합 영양제": "Plant trace & comprehensive fertiliser",
+    "삼투압·장 운동 보조 요법": "Osmotic & gut-motility support",
+    "타닌 계열 자연 관리제": "Tannin-based natural care",
+    // ── 약품 대상 질병(39) ──
+    "코스티아·트리코디나(보조)": "Costia / Trichodina (adjunct)",
+    "수질쇼크(보조)": "Water shock (adjunct)",
+    "벨벳병": "Velvet",
+    "복수병(보조)": "Dropsy (adjunct)",
+    "아가미썩음병(보조)": "Gill rot (adjunct)",
+    "코스티아·트리코디나": "Costia / Trichodina",
+    "앵커웜(보조)": "Anchor worm (adjunct)",
+    "팝아이": "Pop-eye",
+    "외상(보조)": "Wounds (adjunct)",
+    "아가미썩음병": "Gill rot",
+    "팝아이(보조)": "Pop-eye (adjunct)",
+    "마름병(보조)": "Wasting (adjunct)",
+    "벨벳병(보조)": "Velvet (adjunct)",
+    "물곰팡이병": "Fungal infection",
+    "물곰팡이병(보조)": "Fungal infection (adjunct)",
+    "아가미흡충(보조)": "Gill flukes (adjunct)",
+    "백점병(보조)": "Ich (adjunct)",
+    "꼬리녹음(보조)": "Fin rot (adjunct)",
+    "부레병(보조)": "Swim bladder (adjunct)",
+    "내부기생충(보조)": "Internal parasites (adjunct)",
+    "산소부족(보조)": "Hypoxia (adjunct)",
+    "해수 백점병": "Marine ich",
+    "수질쇼크·암모니아 중독": "Water shock / ammonia poisoning",
+    "브룩클리넬라(보조)": "Brooklynella (adjunct)",
+    "구멍병(보조)": "Hole-in-the-head (adjunct)",
+    "꼬리녹음·지느러미썩음병": "Fin rot",
+    "외상 감염": "Wound infection",
+    "내부기생충·흰변(보조)": "Internal parasites / white feces (adjunct)",
+    "수질쇼크·암모니아 중독(보조)": "Water shock / ammonia poisoning (adjunct)",
+    "브룩클리넬라": "Brooklynella",
+    "해수 백점병(보조)": "Marine ich (adjunct)",
+    "냉수 8~22℃": "Cool 8~22℃",
+    "냉수성 5~20℃": "Cool-water 5~20℃",
+    "8~24℃ (회유·기수)": "8~24℃ (migratory · brackish)"
+  };
+
+  // 핵심 한 줄 영문 요약 — 인기 TOP 50 어종 · 질병 20 · 약품 48
+  const GUIDE_EN_SUMMARY = {
+    "species:guppy": "Hardy, colorful beginner livebearer — keep more females than males and cover the filter intake for fry.",
+    "species:neontetra": "Peaceful schooling tetra (6+) with a bright blue-and-red stripe; quarantine new fish as ich is common.",
+    "species:cardinal": "Like a neon tetra but with a full red belly — a bit more demanding; keep a school of 6+.",
+    "species:blackneon": "Hardy schooling tetra with a crisp black-and-silver stripe; an easy starter for planted tanks.",
+    "species:betta": "Colorful labyrinth fish kept alone — never mix males, and pick calm tank mates in 15L+.",
+    "species:platy": "Peaceful, colorful livebearer that mixes well with guppies and mollies; keep at 22°C+.",
+    "species:balloonmolly": "Round-bellied molly that swims slowly — avoid big or nippy tank mates; watch for dropsy.",
+    "species:molly": "Active, mostly peaceful livebearer; may nibble soft plants, so choose tough species.",
+    "species:swordtail": "Lively livebearer with the male’s sword-shaped tail; keep a group in 40L+.",
+    "species:cory": "Peaceful bottom cleaner — keep at least 4 so they feel secure.",
+    "species:ancistrus": "Gentle algae-eating pleco; males grow forked bristles and can be territorial.",
+    "species:otocinclus": "Tiny algae eater that grazes on biofilm — supplement with sinking food or blanched veg.",
+    "species:angelfish": "Elegant cichlid with a tall body; territorial and may eat small fish, so pick similar-sized mates.",
+    "species:discus": "Stunning but sensitive — needs 28~31°C, soft clean water and a group of 6+.",
+    "species:zebradanio": "Fast, hardy schooling fish that tolerates cooler water without a heater.",
+    "species:harlequin": "Peaceful schooling rasbora with a black wedge — a planted-tank classic in groups of 6+.",
+    "species:cherrybarb": "Peaceful barb; males glow cherry-red when in good condition.",
+    "species:ram": "Peaceful dwarf cichlid with blue speckles and red eyes — stable water quality is key.",
+    "species:apisto": "Colorful dwarf cichlid that loves caves and hiding spots; one male with several females works well.",
+    "species:arowana": "Majestic surface predator for very large tanks (400L+) — best kept alone.",
+    "species:oscar": "Intelligent, personable cichlid that grows large — needs 200L+ and robust filtration.",
+    "species:goldfish": "Fast-swimming common goldfish with a long body — needs a big tank and cool water.",
+    "species:oranda": "Fancy goldfish with a raspberry-like head growth; keep in cool, well-filtered water.",
+    "species:pearlscale": "Elegant goldfish with pearl-like raised scales; a swollen belly points to overeating or dropsy.",
+    "species:ryukin": "Fancy goldfish with a pointed hump and long flowing fins.",
+    "species:koi": "Large ornamental carp with unique patterns — a pond suits it far better than a tank.",
+    "species:greenpuffer": "Brackish/marine puffer with dark spots and a round belly — check local permits before buying.",
+    "species:dwarfpuffer": "Tiny, curious puffer that eats bloodworms; a single fish in 20L+ is safest.",
+    "species:cherryshrimp": "Easy red shrimp that breeds on its own once the tank is stable.",
+    "species:whitecloud": "Hardy cool-water minnow; its red fins intensify at lower temperatures.",
+    "species:endler": "Small, vivid livebearer that is even easier than a guppy.",
+    "species:dwarfgourami": "Peaceful gourami with red-and-blue stripes; keep one male in 30L+.",
+    "species:honeygourami": "Gentle honey-colored gourami whose male turns deep yellow when happy.",
+    "species:tigerbarb": "Active striped barb — keep in groups of 6+ to spread out fin-nipping.",
+    "species:clownfish": "Hardy marine clownfish that does well with an anemone, though none is required.",
+    "species:siamalgaeater": "Excellent black-algae eater for planted tanks — also called SAE.",
+    "species:amano": "Outstanding algae-eating shrimp; breeding needs a brackish larval stage, so it rarely reproduces.",
+    "species:clownloach": "Large striped clown loach that eats snails — needs 200L+ and company.",
+    "species:kuhlioach": "Eel-like loach with yellow bands; more active with hiding places and dim light.",
+    "species:corypanda": "Panda-patterned cory — adorable and peaceful, but sensitive to water swings in new tanks.",
+    "species:albinocory": "Pink-white albino cory with red eyes; a peaceful schooler for the bottom.",
+    "species:pepperedcory": "Speckled cory for cooler water; a red belly or fading spots can signal stress.",
+    "species:pygmycory": "Tiny cory with a dark mid-body stripe — great for nanos, keep in groups.",
+    "species:galaxyrasbora": "Deep-bodied rasbora scattered with starry white spots — also called celestial pearl danio.",
+    "species:ember": "Glowing orange-amber micro tetra; perfect for planted nano tanks with shrimp.",
+    "species:neonrainbow": "Bright blue rainbowfish with red fins — keep in a group of 6+.",
+    "species:parrot": "Round, bright hybrid cichlid with a beak-like mouth — needs 150L+ and warm water.",
+    "species:fantailgoldfish": "Classic twin-tailed fancy goldfish with a fan-shaped tail.",
+    "species:bluetang": "Bright blue surgeonfish with a yellow tail — prone to marine ich, so quarantine new fish.",
+    "species:songsari": "Hardy Japanese medaka that schools near the surface and thrives in cool water.",
+    "disease:ich": "White salt-like spots on body and fins — highly contagious; isolate at once, raise the temperature and treat.",
+    "disease:velvet": "Fine gold-grey dust on skin and fins — spreads fast; isolate and treat promptly.",
+    "disease:finrot": "Frayed, white-edged or rotting fins, usually from poor water quality or stress.",
+    "disease:fungus": "White cotton-like tufts on wounds or dead tissue — often follows injury or cold water.",
+    "disease:columnaris": "White patches or an eroded mouth and gills — spreads quickly in warm, dirty water; isolate now.",
+    "disease:wasting": "Progressive weight loss and a sunken belly — often internal parasites, gut infection or poor feeding.",
+    "disease:dropsy": "Swollen belly with pinecone-like scales — a serious fluid-retention sign; act fast.",
+    "disease:bloat": "Swollen belly with normal scales — usually overeating, constipation, eggs or gut parasites.",
+    "disease:flukes": "Fast gill movement and scratching — gill flukes and external parasites; contagious.",
+    "disease:whitepoop": "Stringy white feces and a sunken belly — internal parasites or gut infection.",
+    "disease:popeye": "One or both eyes bulge out — infection, poor water quality or injury; check the water.",
+    "disease:ammonia": "Gasping at the surface, reddened skin or shock after a big water change — test and fix the water.",
+    "disease:injury": "Torn fins, missing scales or scrapes from nipping, decor or heater burns.",
+    "disease:marineich": "White spots or pale slime on marine fish — highly contagious; quarantine new fish 4~6 weeks.",
+    "disease:holehead": "Small pits on the head and lateral line with white mucus — common in discus and cichlids.",
+    "disease:hypoxia": "Gasping at the surface for air — add aeration, lower the temperature and check the filter is running.",
+    "disease:swimbladder": "Sinking, floating or tilted swimming — often constipation or overeating in round-bodied goldfish.",
+    "disease:gillrot": "Pale or swollen gills and gasping near the surface — fungal/bacterial gill rot; isolate and improve water.",
+    "disease:costia": "Grey-white slime and scratching — ciliate skin parasites that spread quickly; isolate.",
+    "disease:anchorworm": "Thread-like 1cm parasites anchored in skin or fin bases — remove with tweezers and treat the wound.",
+    "med:ick": "Classic ich (white spot) remedy for quarantine tanks only — follow the label and remove carbon.",
+    "med:methylene": "Mild antiseptic stain used for fungus, wounds and mild external infections.",
+    "med:malachite": "Powerful anti-ich and anti-parasite ingredient — toxic to shrimp, snails, plants and people.",
+    "med:formalin": "Strong external-parasite treatment (flukes, costia) — use only in quarantine with strong aeration.",
+    "med:salt": "Salt bath or mild salt therapy to support osmoregulation — never in shrimp, snail or plant tanks.",
+    "med:praziquantel": "Gentle dewormer for gill flukes and internal parasites — keep carbon out during treatment.",
+    "med:antibiotic": "Broad-spectrum antibacterial for bacterial infections — use only in quarantine, with clean water.",
+    "med:conditioner": "Water conditioner that neutralises chlorine and protects fish from water-change stress.",
+    "med:bacteria": "Beneficial bacteria to kick-start or restore biological filtration in new tanks.",
+    "med:carbon": "Activated carbon to absorb leftover medication, odour and colour — not during treatment.",
+    "med:copper": "Copper-based marine parasite treatment — fatal to inverts; dose by test kit in a quarantine tank.",
+    "med:sera-costapur": "Sera’s anti-ich and external-parasite treatment for freshwater quarantine tanks.",
+    "med:tetra-contraick": "Tetra’s ich treatment — effective against white spot; careful with scaleless fish and inverts.",
+    "med:acriflavine": "Yellow antiseptic/antibacterial for wounds, fungus and fin rot in quarantine.",
+    "med:sera-mycopur": "Sera’s fungus and skin/gill fluke treatment (contains copper) — quarantine only.",
+    "med:sera-baktopur": "Sera’s antibacterial for fin rot, columnaris and bacterial infections.",
+    "med:api-pimafix": "Pimafix (natural oil) supportive antifungal/antibacterial — avoid with labyrinth or scaleless fish.",
+    "med:api-melifix": "Melafix (tea-tree oil) supportive treatment for wounds and fin damage — watch the surface film.",
+    "med:api-em-erythromycin": "Erythromycin antibiotic for bacterial infections — quarantine only, protect the biological filter.",
+    "med:seachem-kanaplex": "Kanamycin antibiotic for pop-eye, dropsy and bacterial infections — quarantine use.",
+    "med:seachem-neoplex": "Neomycin antibiotic for external bacterial infections and internal gut infection.",
+    "med:api-furan2": "Nitrofurazone antibacterial for fin rot, columnaris and gill rot — light-sensitive.",
+    "med:jbl-furanol": "Nifurpirinol antibacterial for bacterial infections in quarantine — may affect the biofilter.",
+    "med:potassium-permanganate": "Strong oxidising disinfectant/bath for external parasites — experts only, never in the main tank.",
+    "med:api-general-cure": "General Cure combines metronidazole and praziquantel for flukes, internal parasites and hexamita.",
+    "med:sera-tremazol": "Sera’s praziquantel dewormer for gill flukes and internal parasites.",
+    "med:metronidazole": "Metronidazole for hexamita, internal protozoa and as an adjunct for bloating.",
+    "med:hikari-prazipro": "Liquid praziquantel dewormer for flukes and internal parasites — gentle on fish and plants.",
+    "med:flubendazole": "Benzimidazole dewormer for gill flukes and internal parasites; hard to dissolve.",
+    "med:levamisole": "Nematode dewormer for internal parasites and wasting — quarantined fish only; toxic if misused.",
+    "med:seachem-metroplex": "Metroplex (metronidazole) for hole-in-the-head, internal parasites and bloat support.",
+    "med:seachem-sulfaplex": "Sulfaplex (sulfathiazole) sulfa antibacterial for columnaris, fin rot and wounds.",
+    "med:api-fin-body-cure": "Doxycycline antibiotic for fin and body infections, columnaris and gill rot.",
+    "med:api-super-ick-cure": "Super Ick Cure for white spot — take extra care with scaleless fish.",
+    "med:kordon-ridich-plus": "Rid·Ich Plus (formalin + malachite) for ich and external parasites — inverts beware.",
+    "med:seachem-paraguard": "ParaGuard broad external-parasite and infection control — quarantine tank only.",
+    "med:seachem-cupramine": "Cupramine chelated copper for marine ich — never in tanks with inverts or live rock.",
+    "med:seachem-prime": "Prime neutralises chlorine/chloramine and heavy metals and reduces ammonia/nitrite toxicity.",
+    "med:tetra-aquasafe": "AquaSafe Plus water conditioner with colloids that protect the slime coat.",
+    "med:api-stress-coat": "Stress Coat dechlorinates and supports the slime coat and wounds (aloe-based).",
+    "med:seachem-stability": "Stability adds beneficial bacteria after water changes, filter swaps or medication.",
+    "med:tetra-safestart": "SafeStart live bacteria to speed up cycling a new tank — dechlorinate first.",
+    "med:sera-nitrivec": "Sera bio nitrivec bacteria starter with minerals to clarify water and support cycling.",
+    "med:api-quick-start": "Quick Start bacteria starter to establish the biofilter in new and cleaned tanks.",
+    "med:seachem-excel": "Flourish Excel is a liquid carbon source for plants — follow the dose; it can harm sensitive plants.",
+    "med:seachem-flourish": "Flourish comprehensive trace fertiliser for plants — dose small in shrimp tanks.",
+    "med:epsom-salt": "Epsom salt (magnesium sulfate) as an osmotic aid for constipation and buoyancy.",
+    "med:indian-almond-leaf": "Indian almond leaf releases tannins that lower pH and gently deter fungus and bacteria."
+  };
   // v71: 도감 어종 통합 별칭 — 앵무새시클리드(parrot)와 혈앵무(bloodparrot)는 같은 어종이라
   // 예전 ID(bloodparrot)를 딥링크·저장된 어항·합사 기록에서 만나면 parrot으로 안전하게 잇는다
   const GUIDE_SPECIES_ALIAS = { bloodparrot: "parrot" };
@@ -7494,6 +7978,30 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   function guidePhotoCountLabel(n) {
     return lang === "en" ? `${n} photo${n > 1 ? "s" : ""}` : `사진 ${n}장`;
+  }
+  // v80: EN 모드 도감 표시 도우미 — 메인 제목은 영어 이름, 한글 이름은 작은 보조 부제,
+  //      태그·난이도·분류·배지·종류·대상은 TAG_EN_MAP 으로 영문 변환 (KO 모드에서는 원문 그대로)
+  function guideEnTitle(type, r) {
+    if (!r) return "";
+    if (lang !== "en") return (type === "term" ? r.term : r.name) || "";
+    if (type === "term") return r.en || r.term || "";
+    if (type === "med") return r.en || (GUIDE_EN_NAMES.meds || {})[r.id] || r.name || "";
+    if (type === "basic") return r.en || (GUIDE_EN_NAMES.basics || {})[r.id] || r.name || "";
+    return r.en || r.name || "";
+  }
+  function guideKoTitle(type, r) { return r ? ((type === "term" ? r.term : r.name) || "") : ""; }
+  function guideValEn(v) {
+    if (lang !== "en" || v == null) return v;
+    const k = String(v);
+    return Object.prototype.hasOwnProperty.call(TAG_EN_MAP, k) ? TAG_EN_MAP[k] : v;
+  }
+  function guideSummaryEn(type, r) {
+    if (lang !== "en" || !r) return "";
+    return GUIDE_EN_SUMMARY[type + ":" + r.id] || "";
+  }
+  function guideStatusEn(s) {
+    const icon = (/교란/.test(s) ? "⚠️ " : /멸종위기|천연기념물/.test(s) ? "🛡️ " : "");
+    return icon + guideValEn(s);
   }
   function guideIsAiPhoto(p) {
     if (!p) return false;
@@ -7586,14 +8094,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     for (const sp of GUIDE.species || []) {
       idx.push({
         type: "species", ref: sp, cat: sp.cat,
-        hay: guideText([sp.name, sp.en, sp.sci, sp.aka, sp.tags, sp.level, sp.temp, sp.ph, sp.tank, sp.size, sp.feed, sp.food, sp.temper, sp.care, sp.tip, sp.distribution, sp.tankMates, sp.avoid, sp.commonDiseases, (sp.photos || []).map((p) => p.caption), sp.domestic ? "국내 담수어 국내어 토종 민물고기 korean native" : "", sp.endemic ? "고유종 endemic" : "", sp.status, sp.careNotes]).toLowerCase(),
+        hay: guideText([sp.name, sp.en, sp.sci, sp.aka, sp.tags, (sp.tags || []).map((k) => TAG_EN_MAP[k] || ""), sp.level, sp.temp, sp.ph, sp.tank, sp.size, sp.feed, sp.food, sp.temper, sp.care, sp.tip, sp.distribution, sp.tankMates, sp.avoid, sp.commonDiseases, (sp.photos || []).map((p) => p.caption), sp.domestic ? "국내 담수어 국내어 토종 민물고기 korean native" : "", sp.endemic ? "고유종 endemic" : "", sp.status, sp.careNotes, GUIDE_EN_SUMMARY["species:" + sp.id] || ""]).toLowerCase(),
         nameHay: guideText([sp.name, sp.en, sp.sci, sp.aka]).toLowerCase()
       });
     }
     for (const pl of PLANTS) {
       idx.push({
         type: "plant", ref: pl, cat: "plant", zone: pl.zone,
-        hay: guideText([pl.name, pl.en, pl.sci, pl.aka, pl.tags, pl.zone, pl.level, pl.light, pl.co2, "수초 수초도감 plant plants 수생식물", pl.domestic ? "국내 자생 국내자생 토종 자생 korean native" : "", pl.co2 === "없어도 됨" ? "무CO2 저CO2 no co2" : "", pl.origin, pl.planting, pl.care, pl.issues, pl.size, pl.temp, pl.ph, pl.growth, (I18N.ko.guidePlantZone || {})[pl.zone] || "", (I18N.en.guidePlantZone || {})[pl.zone] || "", (I18N.ko.guidePlantSub || {})[pl.zone] || "", (I18N.en.guidePlantSub || {})[pl.zone] || ""]).toLowerCase(),
+        hay: guideText([pl.name, pl.en, pl.sci, pl.aka, pl.tags, (pl.tags || []).map((k) => TAG_EN_MAP[k] || ""), pl.zone, pl.level, pl.light, pl.co2, "수초 수초도감 plant plants 수생식물", pl.domestic ? "국내 자생 국내자생 토종 자생 korean native" : "", pl.co2 === "없어도 됨" ? "무CO2 저CO2 no co2" : "", pl.origin, pl.planting, pl.care, pl.issues, pl.size, pl.temp, pl.ph, pl.growth, (I18N.ko.guidePlantZone || {})[pl.zone] || "", (I18N.en.guidePlantZone || {})[pl.zone] || "", (I18N.ko.guidePlantSub || {})[pl.zone] || "", (I18N.en.guidePlantSub || {})[pl.zone] || ""]).toLowerCase(),
         nameHay: guideText([pl.name, pl.en, pl.sci, pl.aka]).toLowerCase()
       });
     }
@@ -7608,22 +8116,22 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     for (const d of GUIDE.diseases || []) {
       idx.push({
         type: "disease", ref: d,
-        hay: guideText([d.name, d.en, d.aka, d.symptoms, d.cause, d.contagious, d.steps, d.prevention, d.tags]).toLowerCase(),
+        hay: guideText([d.name, d.en, d.aka, d.symptoms, d.cause, d.contagious, d.steps, d.prevention, d.tags, (d.tags || []).map((k) => TAG_EN_MAP[k] || ""), GUIDE_EN_SUMMARY["disease:" + d.id] || ""]).toLowerCase(),
         nameHay: guideText([d.name, d.en, d.aka]).toLowerCase()
       });
     }
     for (const m of GUIDE.meds || []) {
       idx.push({
         type: "med", ref: m,
-        hay: guideText([m.name, m.aka, m.kind, m.active, m.targets, m.usage, m.caution, m.tags]).toLowerCase(),
-        nameHay: guideText([m.name, m.aka]).toLowerCase()
+        hay: guideText([m.name, (GUIDE_EN_NAMES.meds || {})[m.id] || "", m.aka, m.kind, TAG_EN_MAP[m.kind] || "", m.active, m.targets, (m.targets || []).map((k) => TAG_EN_MAP[k] || ""), m.usage, m.caution, m.tags, GUIDE_EN_SUMMARY["med:" + m.id] || ""]).toLowerCase(),
+        nameHay: guideText([m.name, (GUIDE_EN_NAMES.meds || {})[m.id] || "", m.aka]).toLowerCase()
       });
     }
     for (const b of GUIDE.basics || []) {
       idx.push({
         type: "basic", ref: b,
-        hay: guideText([b.name, b.summary, b.points, b.tags]).toLowerCase(),
-        nameHay: guideText([b.name, b.tags]).toLowerCase()
+        hay: guideText([b.name, (GUIDE_EN_NAMES.basics || {})[b.id] || "", b.summary, b.points, b.tags, (b.tags || []).map((k) => TAG_EN_MAP[k] || "")]).toLowerCase(),
+        nameHay: guideText([b.name, (GUIDE_EN_NAMES.basics || {})[b.id] || "", b.tags]).toLowerCase()
       });
     }
     for (const tm of GUIDE_TERMS.terms || []) {
@@ -7854,34 +8362,39 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function guideRankCardHtml(item, L) {
     const r = item.ref;
     const isPlant = item.type === "plant";
+    const catType = isPlant ? "plant" : "species";
+    const en = lang === "en";
     const rank = Number(r.popularRank) || 0;
     const tone = rank === 1 ? "rank-gold" : rank === 2 ? "rank-silver" : rank === 3 ? "rank-bronze" : "rank-teal";
     let tags, stTags, feature, emoji;
     if (isPlant) {
       const zL = (L.guidePlantZone || {})[r.zone] || r.zone || "";
       const domL = r.domestic ? guideNativePlantLabel(L) : "";
-      tags = [domL || zL, r.level, r.light].filter(Boolean).slice(0, 3);
+      tags = [domL || zL, r.level, r.light].filter(Boolean).slice(0, 3).map(guideValEn);
       stTags = "";
       feature = guideRankPlantLine(r);
       emoji = "🌿";
     } else {
       const catL = L.guideCatL[r.cat] || (L.guideCatL && L.guideCatL.fresh) || "";
       const domL = r.domestic ? (L.guideNative || GUIDE_NATIVE_LABEL[lang]) : "";
-      tags = [domL || catL, r.level, r.temp].filter(Boolean).slice(0, 3);
-      stTags = (r.status || []).map((s) => `<span class="guide-tag guide-tag-status">${guideEsc((/교란/.test(s) ? "⚠️ " : /멸종위기|천연기념물/.test(s) ? "🛡️ " : "") + s)}</span>`).join("");
-      feature = guideRankFirstLine(r);
+      tags = [domL || catL, r.level, guideValEn(r.temp)].filter(Boolean).slice(0, 3).map(guideValEn);
+      stTags = (r.status || []).map((s) => `<span class="guide-tag guide-tag-status">${guideEsc(guideStatusEn(s))}</span>`).join("");
+      // v80: EN 모드에서는 한 줄 영문 요약을 카드 특징 줄로 보여 준다 (요약이 없으면 기존 첫 문장 폴백)
+      feature = guideSummaryEn("species", r) || guideRankFirstLine(r);
       emoji = GUIDE_CAT_EMOJI[r.cat] || "🐟";
     }
+    const dispName = guideEnTitle(catType, r);
+    const dispSub = en ? (r.name || "") : (r.en || "");
     const thumbHtml = r.image
-      ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
+      ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(dispName)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
       : `<span class="guide-item-emoji" aria-hidden="true">${emoji}</span>`;
     const aria = typeof L.guideRankAria === "function" ? L.guideRankAria(rank) : `${rank}위`;
     return `<div class="guide-card-wrap guide-rank-wrap${isPlant ? " no-tank" : ""}">`
       + `<button type="button" class="guide-item guide-rank-item" data-gtype="${isPlant ? "plant" : "species"}" data-gid="${guideEsc(r.id)}" data-rank="${rank}">`
       + `<span class="guide-rank-badge ${tone}" role="img" aria-label="${guideEsc(aria)}">${rank}</span>`
       + thumbHtml
-      + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
-      + `<span class="guide-item-sub">${guideEsc(r.en || "")}</span>`
+      + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(dispName)}</span>`
+      + `<span class="guide-item-sub">${guideEsc(dispSub)}</span>`
       + (feature ? `<span class="guide-rank-reason">${guideEsc(feature)}</span>` : "")
       + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${stTags}</span></span></button>`
       + (isPlant ? "" : guideTankBtnHtml(r.id, L))
@@ -7890,76 +8403,99 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   function guideCardHtml(item, L) {
     const r = item.ref;
+    const en = lang === "en";
     if (item.type === "plant") {
       const zL = (L.guidePlantZone || {})[r.zone] || r.zone;
       const domL = r.domestic ? guideNativePlantLabel(L) : "";
-      const subs = [r.en, r.sci].filter(Boolean).join(" · ");
-      const tags = [zL, r.level, r.light, r.co2].filter(Boolean).slice(0, 3);
+      const dispName = guideEnTitle("plant", r);
+      const subs = en ? r.name : [r.en, r.sci].filter(Boolean).join(" · ");
+      const tags = [zL, guideValEn(r.level), guideValEn(r.light), guideValEn(r.co2)].filter(Boolean).slice(0, 3);
       const thumbHtml = r.image
-        ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
+        ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(dispName)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
         : `<span class="guide-item-emoji" aria-hidden="true">🌿</span>`;
       const domTag = r.domestic ? `<span class="guide-tag">🇰🇷 ${guideEsc(domL)}</span>` : "";
       const popTag = r.popular ? `<span class="guide-tag guide-tag-plant-pop">🌿 TOP ${Number(r.popularRank) || ""}</span>` : "";
       return `<button type="button" class="guide-item guide-item-plant" data-gtype="plant" data-gid="${guideEsc(r.id)}">`
         + thumbHtml
-        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
+        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(dispName)}</span>`
         + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
         + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${domTag}${popTag}</span></span></button>`;
     }
     if (item.type === "rock" || item.type === "wood" || item.type === "substrate") {
       const HT = layoutTxt();
+      const dispName = guideEnTitle(item.type, r);
       const extra = item.type === "rock" ? r.texture : item.type === "wood" ? (HT.tannin + " " + r.tannin) : r.planted;
+      const enExtra = item.type === "rock" ? guideValEn(r.texture) : item.type === "wood" ? (guideValEn(r.tannin) + " tannin") : guideValEn(r.planted);
       // v56: 유목 타닌은 아래 칩에만 한 번 표시(부제 중복 제거), AI 참고는 썸네일 배지 하나만
-      const subs = [r.en, item.type === "substrate" ? r.grain : item.type === "wood" ? "" : r.color].filter(Boolean).join(" · ");
-      const tags = [r.waterEffect, extra].filter(Boolean).slice(0, 2);
+      const subs = en ? r.name : [r.en, item.type === "substrate" ? r.grain : item.type === "wood" ? "" : r.color].filter(Boolean).join(" · ");
+      const tags = [r.waterEffect, en ? enExtra : extra].filter(Boolean).slice(0, 2);
       const thumbHtml = r.image
-        ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
+        ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(dispName)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
         : `<span class="guide-item-emoji" aria-hidden="true">${GUIDE_TYPE_EMOJI[item.type] || "🪨"}</span>`;
       return `<button type="button" class="guide-item guide-item-hard" data-gtype="${item.type}" data-gid="${guideEsc(r.id)}">`
         + thumbHtml
-        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
+        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(dispName)}</span>`
         + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
-        + `<span class="guide-item-tags">${tags.map((tg, i) => `<span class="guide-tag${i === 0 ? " guide-tag-water " + hardWaterClass(tg) : ""}">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
+        + `<span class="guide-item-tags">${tags.map((tg, i) => `<span class="guide-tag${i === 0 ? " guide-tag-water " + hardWaterClass(r.waterEffect) : ""}">${guideEsc(guideValEn(tg))}</span>`).join("")}</span></span></button>`;
     }
     if (item.type === "species") {
       const catL = L.guideCatL[r.cat] || (L.guideCatL && L.guideCatL.fresh) || "";
       const domL = r.domestic ? (L.guideNative || GUIDE_NATIVE_LABEL[lang]) : "";
-      const subs = [r.en, r.size].filter(Boolean).join(" · ");
-      const tags = [domL || catL, r.level, r.temp].filter(Boolean).slice(0, 3);
+      const dispName = guideEnTitle("species", r);
+      const subs = en ? (r.name || "") : [r.en, r.size].filter(Boolean).join(" · ");
+      const sum = guideSummaryEn("species", r);
+      const tags = [domL || catL, guideValEn(r.level), guideValEn(r.temp)].filter(Boolean).slice(0, 3);
       const pCnt = (r.photos || []).length;
-      const stTags = (r.status || []).map((s) => `<span class="guide-tag guide-tag-status">${guideEsc((/교란/.test(s) ? "⚠️ " : /멸종위기|천연기념물/.test(s) ? "🛡️ " : "") + s)}</span>`).join("");
+      const stTags = (r.status || []).map((s) => `<span class="guide-tag guide-tag-status">${guideEsc(guideStatusEn(s))}</span>`).join("");
       const thumbHtml = r.image
-        ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
+        ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(dispName)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
         : `<span class="guide-item-emoji" aria-hidden="true">${GUIDE_CAT_EMOJI[r.cat] || "🐟"}</span>`;
       const pCountTag = pCnt > 1 ? `<span class="guide-tag">${lang === "en" ? `${pCnt} photos` : `사진 ${pCnt}장`}</span>` : "";
       const hotTag = r.popular ? `<span class="guide-tag guide-tag-hot">🔥 TOP ${Number(r.popularRank) || ""}</span>` : "";
       return `<div class="guide-card-wrap">`
         + `<button type="button" class="guide-item" data-gtype="species" data-gid="${guideEsc(r.id)}">`
         + thumbHtml
-        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
+        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(dispName)}</span>`
         + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
+        + (sum ? `<span class="guide-item-sum">${guideEsc(sum)}</span>` : "")
         + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${pCountTag}${hotTag}${stTags}</span></span></button>`
         + guideTankBtnHtml(r.id, L)
         + `</div>`;
     }
     if (item.type === "disease") {
+      const dispName = guideEnTitle("disease", r);
+      const subs = en ? (r.name || "") : r.symptoms;
+      const sum = guideSummaryEn("disease", r);
       const tags = ["🩺", ...(r.tags || [])].slice(0, 3);
       return `<button type="button" class="guide-item" data-gtype="disease" data-gid="${guideEsc(r.id)}">`
         + `<span class="guide-item-emoji" aria-hidden="true">🩺</span>`
-        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
-        + `<span class="guide-item-sub">${guideEsc(r.symptoms)}</span>`
-        + `<span class="guide-item-tags">${tags.slice(1).map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
+        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(dispName)}</span>`
+        + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
+        + (sum ? `<span class="guide-item-sum">${guideEsc(sum)}</span>` : "")
+        + `<span class="guide-item-tags">${tags.slice(1).map((tg) => `<span class="guide-tag">${guideEsc(guideValEn(tg))}</span>`).join("")}</span></span></button>`;
     }
     if (item.type === "med") {
-      const tags = [r.kind, ...(r.targets || [])].filter(Boolean).slice(0, 3);
+      const dispName = guideEnTitle("med", r);
+      const subs = en ? (r.name || "") : r.kind;
+      const sum = guideSummaryEn("med", r);
+      const tags = [r.kind, ...(r.targets || [])].filter(Boolean).slice(0, 3).map(guideValEn);
       return `<button type="button" class="guide-item" data-gtype="med" data-gid="${guideEsc(r.id)}">`
         + `<span class="guide-item-emoji" aria-hidden="true">💊</span>`
-        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
-        + `<span class="guide-item-sub">${guideEsc(r.kind)}</span>`
+        + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(dispName)}</span>`
+        + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
+        + (sum ? `<span class="guide-item-sum">${guideEsc(sum)}</span>` : "")
         + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
     }
     if (item.type === "term") {
       const catLabel = (L.guideTermCat || {})[r.cat] || "";
+      if (en) {
+        const tags = [catLabel, ...(r.tags || []).map(guideValEn)].filter(Boolean).slice(0, 2);
+        return `<button type="button" class="guide-item guide-item-term" data-gtype="term" data-gid="${guideEsc(r.id)}">`
+          + `<span class="guide-item-emoji" aria-hidden="true">${TERM_CAT_EMOJI[r.cat] || "📖"}</span>`
+          + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(guideEnTitle("term", r))}</span>`
+          + `<span class="guide-item-sub">${guideEsc(r.term)}</span>`
+          + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
+      }
       const tags = [catLabel, ...(r.aliases || [])].filter(Boolean).slice(0, 2);
       return `<button type="button" class="guide-item guide-item-term" data-gtype="term" data-gid="${guideEsc(r.id)}">`
         + `<span class="guide-item-emoji" aria-hidden="true">${TERM_CAT_EMOJI[r.cat] || "📖"}</span>`
@@ -7967,11 +8503,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         + `<span class="guide-item-sub">${guideEsc(r.short)}</span>`
         + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
     }
-    const tags = (r.tags || []).slice(0, 3);
+    const dispName = guideEnTitle("basic", r);
+    const subs = en ? (r.name || "") : r.summary;
+    const tags = (r.tags || []).slice(0, 3).map(guideValEn);
     return `<button type="button" class="guide-item" data-gtype="basic" data-gid="${guideEsc(r.id)}">`
       + `<span class="guide-item-emoji" aria-hidden="true">${r.icon || "📘"}</span>`
-      + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
-      + `<span class="guide-item-sub">${guideEsc(r.summary)}</span>`
+      + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(dispName)}</span>`
+      + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
       + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
   }
 
@@ -8074,6 +8612,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const wrap = document.getElementById("guideResults");
     const note = document.getElementById("guideCountNote");
     if (!wrap) return;
+    // v80: EN 모드 도감 상단 정직한 한 줄 안내 (KO 모드에서는 숨김)
+    const enNote = document.getElementById("guideEnNote");
+    if (enNote) enNote.hidden = lang !== "en";
     updateGuideChips();
     updateGuideClearVisibility();
     const q = guideQuery.trim();
@@ -8419,7 +8960,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(zL)}</span>`
         + (r.popular ? `<span class="guide-d-badge plant-pop">🌿 ${lang === "en" ? `Popular #${r.popularRank}` : `인기 TOP ${r.popularRank}위`}</span>` : "")
         + (r.domestic ? `<span class="guide-d-badge">🇰🇷 ${guideEsc(guideNativePlantLabel(L))}</span>` : "")
-        + `<span class="guide-d-badge">${guideEsc(L.guideL.level)} · ${guideEsc(r.level)}</span>`
+        + `<span class="guide-d-badge">${guideEsc(L.guideL.level)} · ${guideEsc(guideValEn(r.level))}</span>`
         + (r.sci ? `<span class="guide-d-badge">${guideEsc(r.sci)}</span>` : "")
         + (r.aiGenerated ? `<span class="guide-d-badge ai">${guideEsc(L.guideL.aiRefFull || "AI 참고 이미지")}</span>` : "")
         + `</div>`;
@@ -8427,17 +8968,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (guideGalleryIdx >= guideGalleryPhotos.length) guideGalleryIdx = 0;
       html += guideGalleryHtml(guideGalleryPhotos, guideGalleryIdx);
       html += guideQuickCardsHtml([
-        { icon: "💡", label: PD.quickLight, val: r.light },
-        { icon: "🫧", label: PD.quickCo2, val: r.co2 },
+        { icon: "💡", label: PD.quickLight, val: guideValEn(r.light) },
+        { icon: "🫧", label: PD.quickCo2, val: guideValEn(r.co2) },
         { icon: "📍", label: PD.quickZone, val: zL }
       ]);
       html += `<div class="guide-profile">`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.zone)}</div><div class="guide-profile-val">${guideEsc(zL)}</div></div>`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.light)}</div><div class="guide-profile-val">${guideEsc(r.light)}</div></div>`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.co2)}</div><div class="guide-profile-val">${guideEsc(r.co2)}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.light)}</div><div class="guide-profile-val">${guideEsc(guideValEn(r.light))}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.co2)}</div><div class="guide-profile-val">${guideEsc(guideValEn(r.co2))}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(r.temp)}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(r.ph)}</div></div>`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.growth)}</div><div class="guide-profile-val">${guideEsc(r.growth)}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.growth)}</div><div class="guide-profile-val">${guideEsc(guideValEn(r.growth))}</div></div>`
         + `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size)}</div></div>`
         + `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(L.guideL.origin)}</div><div class="guide-profile-val">${guideEsc(r.origin)}</div></div>`
         + `</div>`;
@@ -8450,13 +8991,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       html += `</div>`;
       const goodSp = (r.goodFish || []).map((id) => guideFind("species", id)).filter(Boolean);
       if (goodSp.length) {
-        html += sec(L.guideL.goodFish, `<div class="guide-mate-chips">${goodSp.map((sp) => `<button type="button" class="guide-mate-chip" data-gjump="species" data-gjid="${guideEsc(sp.id)}">🐟 ${guideEsc(sp.name)}</button>`).join("")}</div>`);
+        html += sec(L.guideL.goodFish, `<div class="guide-mate-chips">${goodSp.map((sp) => `<button type="button" class="guide-mate-chip" data-gjump="species" data-gjid="${guideEsc(sp.id)}">🐟 ${guideEsc(guideEnTitle("species", sp))}</button>`).join("")}</div>`);
       }
       const badSp = (r.avoidFish || []).map((id) => guideFind("species", id)).filter(Boolean);
       if (badSp.length) {
-        html += sec(L.guideL.avoidFish, `<div class="guide-chip-links">${badSp.map((sp) => `<button type="button" class="guide-avoid-name" data-gjump="species" data-gjid="${guideEsc(sp.id)}">⚠️ ${guideEsc(sp.name)}</button>`).join("")}</div>`);
+        html += sec(L.guideL.avoidFish, `<div class="guide-chip-links">${badSp.map((sp) => `<button type="button" class="guide-avoid-name" data-gjump="species" data-gjid="${guideEsc(sp.id)}">⚠️ ${guideEsc(guideEnTitle("species", sp))}</button>`).join("")}</div>`);
       }
-      if (r.tags && r.tags.length) html += sec(L.guideL.tags || "태그", `<div class="guide-chip-links">${r.tags.map((a) => `<span class="guide-d-badge">#${guideEsc(a)}</span>`).join("")}</div>`);
+      if (r.tags && r.tags.length) html += sec(L.guideL.tags || "태그", `<div class="guide-chip-links">${r.tags.map((a) => `<span class="guide-d-badge">#${guideEsc(guideValEn(a))}</span>`).join("")}</div>`);
       html += `<div class="guide-tip-box">🌿 ${guideEsc(L.guideL.plantNote || "")}</div>`;
       html += guideBuySectionHtml(r, L);
     } else if (cur.type === "rock" || cur.type === "wood" || cur.type === "substrate") {
@@ -8469,20 +9010,20 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const cell = (label, val) => `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(label)}</div><div class="guide-profile-val">${guideEsc(val || "—")}</div></div>`;
       const wide = (label, val) => `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(label)}</div><div class="guide-profile-val">${guideEsc(val || "—")}</div></div>`;
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(kindLabel)}</span>`
-        + `<span class="guide-d-badge water-${hardWaterClass(r.waterEffect)}" id="guideWaterBadge">💧 ${guideEsc(r.waterEffect)}</span>`
+        + `<span class="guide-d-badge water-${hardWaterClass(r.waterEffect)}" id="guideWaterBadge">💧 ${guideEsc(guideValEn(r.waterEffect))}</span>`
         + (r.aiGenerated ? `<span class="guide-d-badge ai">${guideEsc(L.guideL.aiRefFull || "AI 참고 이미지")}</span>` : "")
         + `</div>`;
       guideGalleryPhotos = (r.photos || []).slice();
       if (guideGalleryIdx >= guideGalleryPhotos.length) guideGalleryIdx = 0;
       html += guideGalleryHtml(guideGalleryPhotos, guideGalleryIdx);
       html += `<div class="guide-profile">`
-        + cell(HT.ph, r.phImpact) + cell(HT.gh, r.ghImpact) + cell(HT.waterEffect, r.waterEffect);
+        + cell(HT.ph, r.phImpact) + cell(HT.gh, r.ghImpact) + cell(HT.waterEffect, guideValEn(r.waterEffect));
       if (cur.type === "rock") {
-        html += cell(HT.color, r.color) + cell(HT.texture, r.texture);
+        html += cell(HT.color, r.color) + cell(HT.texture, guideValEn(r.texture));
       } else if (cur.type === "wood") {
-        html += cell(HT.tannin, r.tannin) + cell(HT.color, r.color) + cell(HT.texture, r.texture);
+        html += cell(HT.tannin, guideValEn(r.tannin)) + cell(HT.color, r.color) + cell(HT.texture, guideValEn(r.texture));
       } else {
-        html += cell(HT.grain, r.grain) + cell(HT.planted, r.planted) + cell(HT.corySafe, r.corySafe);
+        html += cell(HT.grain, r.grain) + cell(HT.planted, guideValEn(r.planted)) + cell(HT.corySafe, guideValEn(r.corySafe));
       }
       html += `</div>`;
       html += `<button type="button" class="layout-add-btn" id="btnLayoutPlace" data-layout-add="${cur.type}:${guideEsc(r.id)}">🎨 ${guideEsc(HT.addToLayout)}</button>`;
@@ -8496,7 +9037,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (r.caution) html += sec(L.guideL.caution, `<div class="guide-tip-box">⚠️ ${guideEsc(r.caution)}</div>`);
       const akaL = guideAkaList(r);
       if (akaL.length) html += sec(L.guideL.aka, `<div class="guide-chip-links">${akaL.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
-      if (r.tags && r.tags.length) html += sec(L.guideL.tags || "태그", `<div class="guide-chip-links">${r.tags.map((a) => `<span class="guide-d-badge">#${guideEsc(a)}</span>`).join("")}</div>`);
+      if (r.tags && r.tags.length) html += sec(L.guideL.tags || "태그", `<div class="guide-chip-links">${r.tags.map((a) => `<span class="guide-d-badge">#${guideEsc(guideValEn(a))}</span>`).join("")}</div>`);
       html += guideBuySectionHtml(r, L);
     } else if (cur.type === "species") {
       emoji = GUIDE_CAT_EMOJI[r.cat] || "🐟";
@@ -8513,11 +9054,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         + (r.popular ? `<span class="guide-d-badge popular">${lang === "en" ? `🔥 Popular #${r.popularRank}` : `🔥 인기 TOP ${r.popularRank}위`}</span>` : "")
         + (r.domestic ? `<span class="guide-d-badge">🇰🇷 ${guideEsc(L.guideNative || GUIDE_NATIVE_LABEL[lang])}</span>` : "")
         + (r.endemic ? `<span class="guide-d-badge">${guideEsc(L.guideL.endemicBadge)}</span>` : "")
-        + `<span class="guide-d-badge">${guideEsc(L.guideL.level)} · ${guideEsc(r.level)}</span>`
+        + `<span class="guide-d-badge">${guideEsc(L.guideL.level)} · ${guideEsc(guideValEn(r.level))}</span>`
         + (r.sci ? `<span class="guide-d-badge">${guideEsc(r.sci)}</span>` : "")
-        + (r.status || []).map((s) => `<span class="guide-d-badge status">${guideEsc((/교란/.test(s) ? "⚠️ " : /멸종위기|천연기념물/.test(s) ? "🛡️ " : "") + s)}</span>`).join("")
+        + (r.status || []).map((s) => `<span class="guide-d-badge status">${guideEsc(guideStatusEn(s))}</span>`).join("")
         + (r.aiGenerated ? `<span class="guide-d-badge ai">${guideEsc(L.guideL.aiRefFull || "AI 참고 이미지")}</span>` : "")
         + `</div>`;
+      const spSummaryEn = guideSummaryEn("species", r);
+      if (spSummaryEn) html += `<div class="guide-en-summary" id="guideEnSummary">${guideEsc(spSummaryEn)}</div>`;
       html += `<div class="guide-tank-pill-row">${guideTankPillHtml(r.id, L)}</div>`;
       guideGalleryPhotos = (r.photos || []).slice();
       if (guideGalleryIdx >= guideGalleryPhotos.length) guideGalleryIdx = 0;
@@ -8548,7 +9091,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if ((r.tankMates || []).length) {
         const mateHtml = r.tankMates.map((nm) => {
           const mSp = guideFindSpeciesByName(nm);
-          if (mSp) return `<button type="button" class="guide-mate-chip" data-gjump="species" data-gjid="${guideEsc(mSp.id)}">✅ ${guideEsc(nm)}</button>`;
+          if (mSp) return `<button type="button" class="guide-mate-chip" data-gjump="species" data-gjid="${guideEsc(mSp.id)}">✅ ${guideEsc(guideEnTitle("species", mSp))}</button>`;
           return `<span class="guide-d-badge">${guideEsc(nm)}</span>`;
         }).join("");
         matesHtml += sec(L.guideL.tankMates, `<div class="guide-mate-chips">${mateHtml}</div>`);
@@ -8559,7 +9102,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         const avHtml = r.avoid.map((a) => {
           const aSp = guideFindSpeciesByName(a.name);
           const nmHtml = aSp
-            ? `<button type="button" class="guide-avoid-name" data-gjump="species" data-gjid="${guideEsc(aSp.id)}">⚠️ ${guideEsc(a.name)}</button>`
+            ? `<button type="button" class="guide-avoid-name" data-gjump="species" data-gjid="${guideEsc(aSp.id)}">⚠️ ${guideEsc(guideEnTitle("species", aSp))}</button>`
             : `<span class="guide-avoid-name plain">⚠️ ${guideEsc(a.name)}</span>`;
           return `<div class="guide-avoid-item">${nmHtml}<span>${guideEsc(a.reason)}</span></div>`;
         }).join("");
@@ -8580,12 +9123,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           const mds = (d.meds || []).map((id) => guideFind("med", id)).filter(Boolean);
           const stepsShort = (d.steps || []).slice(0, 3).map((st, i) => `${i + 1}) ${st}`).join(" ");
           return `<div class="guide-dis-card">`
-            + `<button type="button" class="guide-dis-head" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(d.name)} ›</button>`
+            + `<button type="button" class="guide-dis-head" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(guideEnTitle("disease", d))} ›</button>`
             + `<div class="guide-dis-note">${guideEsc(note)}</div>`
             + `<div class="guide-dis-row"><b>${guideEsc(L.guideL.symptomsShort)}</b>${guideEsc(d.symptoms)}</div>`
             + `<div class="guide-dis-row"><b>${guideEsc(L.guideL.isolation)}</b>${guideEsc(d.contagious)}</div>`
             + `<div class="guide-dis-row"><b>${guideEsc(L.guideL.treatment)}</b>${guideEsc(stepsShort)}</div>`
-            + (mds.length ? `<div class="guide-chip-links guide-dis-meds">${mds.map((m) => `<button type="button" class="guide-chip-link" data-gjump="med" data-gjid="${guideEsc(m.id)}">💊 ${guideEsc(m.name)}</button>`).join("")}</div>` : "")
+            + (mds.length ? `<div class="guide-chip-links guide-dis-meds">${mds.map((m) => `<button type="button" class="guide-chip-link" data-gjump="med" data-gjid="${guideEsc(m.id)}">💊 ${guideEsc(guideEnTitle("med", m))}</button>`).join("")}</div>` : "")
             + `</div>`;
         }).join("");
         html += sec(L.guideL.commonDis, `<div class="guide-dis-list">${cdHtml}</div>`);
@@ -8593,15 +9136,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const dis = (r.dis || []).map((id) => guideFind("disease", id)).filter(Boolean);
       if (dis.length) {
         html += sec(L.guideL.dis, `<div class="guide-chip-links">`
-          + dis.map((d) => `<button type="button" class="guide-chip-link" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(d.name)}</button>`).join("")
+          + dis.map((d) => `<button type="button" class="guide-chip-link" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(guideEnTitle("disease", d))}</button>`).join("")
           + `</div>`);
       }
       // v75: 어종 상세에서는 구매처 섹션 제거(수초·돌·유목·바닥재·약품은 유지)
     } else if (cur.type === "disease") {
       emoji = "🩺";
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecDisease)}</span>`
-        + (r.en ? `<span class="guide-d-badge">${guideEsc(r.en)}</span>` : "")
+        + (lang === "en" ? (r.name ? `<span class="guide-d-badge">${guideEsc(r.name)}</span>` : "") : (r.en ? `<span class="guide-d-badge">${guideEsc(r.en)}</span>` : ""))
         + `</div>`;
+      const disSummaryEn = guideSummaryEn("disease", r);
+      if (disSummaryEn) html += `<div class="guide-en-summary" id="guideEnSummary">${guideEsc(disSummaryEn)}</div>`;
       html += sec(L.guideL.symptoms, p(r.symptoms));
       html += sec(L.guideL.cause, p(r.cause));
       html += sec(L.guideL.contagious, p(r.contagious));
@@ -8610,7 +9155,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const meds = (r.meds || []).map((id) => guideFind("med", id)).filter(Boolean);
       if (meds.length) {
         html += sec(L.guideL.meds, `<div class="guide-chip-links">`
-          + meds.map((m) => `<button type="button" class="guide-chip-link" data-gjump="med" data-gjid="${guideEsc(m.id)}">💊 ${guideEsc(m.name)}</button>`).join("")
+          + meds.map((m) => `<button type="button" class="guide-chip-link" data-gjump="med" data-gjid="${guideEsc(m.id)}">💊 ${guideEsc(guideEnTitle("med", m))}</button>`).join("")
           + `</div>`);
       }
       // v66: 질병별 대표 취약 어종(proneIds)이 있으면 그 목록만 + 안내 한 줄(백점병 158종 나열 방지)
@@ -8620,7 +9165,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (prone.length) {
         const proneNote = r.proneNote ? `<p class="guide-section-text guide-prone-note">${guideEsc(lang === "en" && r.proneNoteEn ? r.proneNoteEn : r.proneNote)}</p>` : "";
         html += sec(L.guideL.proneSpecies, `<div class="guide-chip-links">`
-          + prone.map((sp) => `<button type="button" class="guide-chip-link" data-gjump="species" data-gjid="${guideEsc(sp.id)}">🐟 ${guideEsc(sp.name)}</button>`).join("")
+          + prone.map((sp) => `<button type="button" class="guide-chip-link" data-gjump="species" data-gjid="${guideEsc(sp.id)}">🐟 ${guideEsc(guideEnTitle("species", sp))}</button>`).join("")
           + `</div>` + proneNote);
       }
     } else if (cur.type === "med") {
@@ -8629,14 +9174,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       html += guideAnchorRowHtml([{ id: "gd-sec-info", label: MD.anchorInfo }, { id: "gd-sec-buy", label: MD.anchorBuy }]);
       html += `<div id="gd-sec-info" class="guide-anchor-target"></div>`;
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecMed)}</span>`
-        + (r.kind ? `<span class="guide-d-badge">${guideEsc(r.kind)}</span>` : "")
+        + (r.kind ? `<span class="guide-d-badge">${guideEsc(guideValEn(r.kind))}</span>` : "")
         + `</div>`;
+      const medSummaryEn = guideSummaryEn("med", r);
+      if (medSummaryEn) html += `<div class="guide-en-summary" id="guideEnSummary">${guideEsc(medSummaryEn)}</div>`;
       html += sec(L.guideL.active, p(r.active));
       if ((r.targets || []).length) {
         const tHtml = r.targets.map((tg) => {
           const d = guideFindDiseaseByName(tg);
-          if (d) return `<button type="button" class="guide-chip-link" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(tg)}</button>`;
-          return `<span class="guide-d-badge">${guideEsc(tg)}</span>`;
+          const tgDisp = guideValEn(tg);
+          if (d) return `<button type="button" class="guide-chip-link" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(lang === "en" ? guideEnTitle("disease", d) : tgDisp)}</button>`;
+          return `<span class="guide-d-badge">${guideEsc(tgDisp)}</span>`;
         }).join("");
         html += sec(L.guideL.targets, `<div class="guide-chip-links">${tHtml}</div>`);
       }
@@ -8648,7 +9196,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const catLabel = (L.guideTermCat || {})[r.cat] || "";
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecTerm)}</span>`
         + (catLabel ? `<span class="guide-d-badge">${guideEsc(catLabel)}</span>` : "")
-        + (r.en ? `<span class="guide-d-badge">${guideEsc(r.en)}</span>` : "")
+        + (lang === "en" ? (r.term ? `<span class="guide-d-badge">${guideEsc(r.term)}</span>` : "") : (r.en ? `<span class="guide-d-badge">${guideEsc(r.en)}</span>` : ""))
         + `</div>`;
       html += `<p class="guide-section-text guide-term-short">${guideEsc(r.short)}</p>`;
       html += `<div class="guide-tip-box guide-term-detail"><b>📖 ${guideEsc(L.guideL.termMeaning)}</b><br>${guideEsc(r.detail)}</div>`;
@@ -8659,14 +9207,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const rel = (r.related || []).map((id) => guideFind("term", id)).filter(Boolean);
       if (rel.length) {
         html += sec(L.guideL.termRelated, `<div class="guide-chip-links">`
-          + rel.map((x) => `<button type="button" class="guide-chip-link" data-gjump="term" data-gjid="${guideEsc(x.id)}">📖 ${guideEsc(x.term)}</button>`).join("")
+          + rel.map((x) => `<button type="button" class="guide-chip-link" data-gjump="term" data-gjid="${guideEsc(x.id)}">📖 ${guideEsc(guideEnTitle("term", x))}</button>`).join("")
           + `</div>`);
       }
       const sees = (r.see || []).map((x) => ({ x, it: guideFind(x.type, x.id) })).filter((o) => o.it);
       if (sees.length) {
         const ic = { species: "🐟", disease: "🩺", med: "💊", basic: "📘", term: "📖" };
         html += sec(L.guideL.termSee, `<div class="guide-chip-links">`
-          + sees.map(({ x, it }) => `<button type="button" class="guide-chip-link" data-gjump="${x.type}" data-gjid="${guideEsc(x.id)}">${ic[x.type] || "📖"} ${guideEsc(it.name || it.term)}</button>`).join("")
+          + sees.map(({ x, it }) => `<button type="button" class="guide-chip-link" data-gjump="${x.type}" data-gjid="${guideEsc(x.id)}">${ic[x.type] || "📖"} ${guideEsc(guideEnTitle(x.type, it))}</button>`).join("")
           + `</div>`);
       }
     } else {
@@ -8675,7 +9223,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       html += `<p class="guide-section-text" style="margin-bottom:10px">${guideEsc(r.summary)}</p>`;
       html += `<div class="guide-steps">${(r.points || []).map((pt) => `<div class="guide-steps-item" style="font-size:13.5px;line-height:1.55;color:var(--ink);background:var(--surface-soft);border-radius:10px;padding:8px 10px;word-break:keep-all">${guideEsc(pt)}</div>`).join("")}</div>`;
     }
-    if (titleEl) titleEl.innerHTML = `<span class="guide-detail-head-emoji" aria-hidden="true">${emoji}</span><span>${guideEsc(r.name || r.term)}</span>`;
+    if (titleEl) {
+      const mainTitle = guideEnTitle(cur.type, r);
+      const koTitle = guideKoTitle(cur.type, r);
+      titleEl.innerHTML = `<span class="guide-detail-head-emoji" aria-hidden="true">${emoji}</span><span class="guide-detail-name">${guideEsc(mainTitle)}</span>`
+        + (lang === "en" && koTitle && koTitle !== mainTitle ? `<span class="guide-detail-ko">${guideEsc(koTitle)}</span>` : "");
+    }
     if (body) body.innerHTML = html;
     // v69: 열려 있는 상세에 맞춰 주소 해시를 딥링크로 (#guide/species/guppy, ?family 쿼리 보존)
     guideSyncHash(cur.type, cur.id);
@@ -14076,6 +14629,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       toolLayoutSub: "돌·유목·수초 배치",
       toolDoseName: "투여량 계산기",
       toolDoseSub: "물양·라벨 기준 → ml·방울",
+      toolsTipTitle: "물생활 도구 활용 팁",
+      toolsTipDesc: "어항 프로필에 규격을 넣으면 용량·투여량 계산기에 바로 불러와요.",
+      tipProfile: "⚙️ 어항 프로필 → 용량·투여량 연동",
+      tipCompat: "🤝 합사 체크기",
+      tipTop50: "🔥 도감 인기 TOP 50",
       doseTitle: "💧 투여량 계산기",
       doseIntro: "제품 라벨에 적힌 ‘L당 몇 ml’ 숫자를 그대로 넣으면 내 어항 물양에 맞는 투입량을 계산해 드려요. 특정 약품의 용량을 미리 정해 두지 않은 범용 계산기예요.",
       doseVolLabel: "내 어항 실제 물양 (L)",
@@ -14236,6 +14794,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       toolLayoutSub: "Rocks · wood · plants",
       toolDoseName: "Dosage Calculator",
       toolDoseSub: "Tank volume + label → ml · drops",
+      toolsTipTitle: "Aquarium tool tips",
+      toolsTipDesc: "Save your tank size in the tank profile and load it straight into the volume and dosage calculators.",
+      tipProfile: "⚙️ Tank profile → volume & dosage",
+      tipCompat: "🤝 Tank Mate Checker",
+      tipTop50: "🔥 Guide Popular TOP 50",
       doseTitle: "💧 Dosage Calculator",
       doseIntro: "Type the ‘ml per L’ from the product label and we work out the dose for your tank volume. A generic calculator — no product doses are pre-set.",
       doseVolLabel: "Your tank's actual water volume (L)",
@@ -16022,6 +16585,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     // v70: 💧 투여량 계산기 문구
     txt("lblToolDose", T.toolDoseName);
     txt("lblToolDoseSub", T.toolDoseSub);
+    txt("toolsTipTitle", T.toolsTipTitle);
+    txt("toolsTipDesc", T.toolsTipDesc);
+    txt("lblTipProfile", T.tipProfile);
+    txt("lblTipCompat", T.tipCompat);
+    txt("lblTipTop50", T.tipTop50);
     txt("doseTitle", T.doseTitle);
     txt("doseIntro", T.doseIntro);
     txt("lblDoseVol", T.doseVolLabel);
@@ -16107,6 +16675,20 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (dedEl) dedEl.addEventListener("change", () => { calcState.deduct = !!dedEl.checked; calcSave(); calcRender(); });
     const calcCopyBtn = document.getElementById("btnCalcCopy");
     if (calcCopyBtn) calcCopyBtn.addEventListener("click", calcCopyResult);
+    // v80: 도구 탭 하단 활용 팁 카드 — 어항 프로필 · 합사 체크기 · 도감 TOP 50 빠른 링크
+    const tipProf = document.getElementById("btnTipProfile");
+    if (tipProf) tipProf.addEventListener("click", () => {
+      const tk = (activeTanks()[0]) || "전체항";
+      tankProfileOpen(tk);
+    });
+    const tipCompat = document.getElementById("btnTipCompat");
+    if (tipCompat) tipCompat.addEventListener("click", openCompat);
+    const tipTop = document.getElementById("btnTipTop50");
+    if (tipTop) tipTop.addEventListener("click", () => {
+      guideFilter = "popular"; guidePlantSub = "all"; guideQuery = ""; guidePage = 1;
+      const gs = document.getElementById("guideSearch"); if (gs) gs.value = "";
+      switchTab("guide");
+    });
     initDoseBindings();
     try { toolsApplyLang(); } catch (e) {}
   }
@@ -17608,6 +18190,23 @@ function woodSvgInner(item) {
   // v58: 레이아웃 슬롯(layoutLoad)까지 끝난 뒤 첫 클라우드 pull — 물고기와 레이아웃을 한 번에 맞춘다
   pullMyTankFromCloud(true);
   startAiFabLabelRotation();
+  // v80: 앱 시작 화면(스플래시) — 복어·루미 위 / 키아보까(EN: Kiabokka) 아래, 약 0.55초 뒤 페이드아웃 + display:none
+  //      pointer-events:none 이라 클릭·테스트를 막지 않고, prefers-reduced-motion: reduce 에서는 즉시 생략한다.
+  (function initAppSplash() {
+    const sp = document.getElementById("appSplash");
+    if (!sp) return;
+    const st = document.getElementById("appSplashTitle");
+    if (st) st.textContent = readStorage("kb:lang") === "en" ? "Kiabokka" : "키아보까";
+    let reduce = false;
+    try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { reduce = false; }
+    if (reduce) { sp.hidden = true; sp.style.display = "none"; return; }
+    if (window.__KB_SPLASH_HOLD__) return; // 검증용: 스플래시 화면을 잠시 붙잡아 스크린샷을 찍을 때
+    setTimeout(() => {
+      sp.classList.add("hide");
+      sp.style.pointerEvents = "none";
+      setTimeout(() => { sp.hidden = true; sp.style.display = "none"; }, 320);
+    }, 550);
+  })();
   renderAll();
   // v69: #guide/species/guppy 같은 딥링크로 바로 들어온 경우 도감 상세 모달을 연다
   if (pendingGuideDeepLink) { const dlPending = pendingGuideDeepLink; pendingGuideDeepLink = null; openGuideDeepLink(dlPending); }
