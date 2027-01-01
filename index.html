@@ -3982,7 +3982,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             <button type="button" class="tools-tip-link" id="btnTipTop50" title="🔥 도감 인기 TOP 50"><span id="lblTipTop50">🔥 도감 인기 TOP 50</span></button>
           </div>
         </div>
-        <!-- v88: 도구 탭 개인화 대시보드 — 최근 계산 · 오늘의 돌봄/알림 · 자주 쓰는 도구 · 도감 인기 TOP -->
+        <!-- v90: 도구 탭 개인화 대시보드 — 최근 계산 · 도감 인기 TOP 5 (오늘의 돌봄·자주 쓰는 도구 제거) -->
         <div class="tools-dash" id="toolsDash"></div>
       </div>
     </section>
@@ -11197,8 +11197,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const L = t().tank;
     if (tankTipId) tankCloseTip(false);
     tankActive = next;
+    // v89: 적용 레이아웃도 슬롯별로 분리 — 전환한 어항의 레이아웃으로 교체해 보여준다(다른 어항 레이아웃은 그대로)
+    tankAppliedLayout = tankAppliedLayouts[next] || null;
     tankSlotsSave();
     tankRenderTank();
+    tankRenderLayout();
+    tankRenderQuickChips();
     tankApplySlots();
     tankSyncButtons();
     if (tankManageIsOpen()) tankRenderManageList();
@@ -11490,17 +11494,52 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
 
   // ===== v56: 레이아웃 꾸미기 '우리 어항에 적용' → 메인 미니 어항(#miniTank)에 배경·바닥재·소품 반영 =====
+  // v89: 적용 레이아웃을 우리 어항 슬롯 [1][2][3]별로 분리 저장한다.
+  //   - 새 키 kiabokka_my_tank_layouts_v2 에 {1: 스냅샷|null, 2: …, 3: …} 형태로 저장(가족 모드는 접두어로 자동 분리)
+  //   - 예전 단일 키(kiabokka_my_tank_layout_v1)에 있던 레이아웃은 [1]번 어항 것으로 보존해 옮긴다(데이터 손실 없음).
+  //     예전 키도 [1]번 레이아웃과 계속 맞춰 써 두어, 이전 버전으로 돌아가도 [1]번 레이아웃이 그대로 보인다.
+  //   - 클라우드 동기화(layout_json)는 물고기와 같은 규칙으로 [1]번 어항 레이아웃만 오간다. [2]·[3]은 이 기기에만 저장.
   const MY_TANK_LAYOUT_KEY = "kiabokka_my_tank_layout_v1";
-  let tankAppliedLayout = null;
+  const MY_TANK_LAYOUTS_KEY = "kiabokka_my_tank_layouts_v2";
+  let tankAppliedLayouts = { 1: null, 2: null, 3: null }; // v89: 슬롯별 적용 레이아웃
+  let tankAppliedLayout = null; // 지금 보고 있는 슬롯(tankActive)의 적용 레이아웃 — 렌더링용 거울
+  function tankLayoutPersist() {
+    const snapOf = (st) => (st ? layoutSnapshot(st) : null);
+    writeStorage(MY_TANK_LAYOUTS_KEY, JSON.stringify({
+      v: 2, 1: snapOf(tankAppliedLayouts[1]), 2: snapOf(tankAppliedLayouts[2]), 3: snapOf(tankAppliedLayouts[3])
+    }));
+    // 예전 단일 키는 [1]번 레이아웃과 동기화(이전 버전 호환)
+    if (tankAppliedLayouts[1]) writeStorage(MY_TANK_LAYOUT_KEY, JSON.stringify(snapOf(tankAppliedLayouts[1])));
+    else removeStorage(MY_TANK_LAYOUT_KEY);
+  }
   function tankLayoutLoad() {
-    tankAppliedLayout = null;
+    tankAppliedLayouts = { 1: null, 2: null, 3: null };
+    let loaded = false;
     try {
-      const raw = readStorage(MY_TANK_LAYOUT_KEY);
+      const raw = readStorage(MY_TANK_LAYOUTS_KEY);
       if (raw) {
         const obj = JSON.parse(raw);
-        if (obj && typeof obj === "object") tankAppliedLayout = layoutStateFromCur(obj);
+        if (obj && typeof obj === "object") {
+          [1, 2, 3].forEach((n) => {
+            const v = obj[n];
+            if (v && typeof v === "object") tankAppliedLayouts[n] = layoutStateFromCur(v);
+          });
+          loaded = true;
+        }
       }
-    } catch (e) { tankAppliedLayout = null; }
+    } catch (e) { loaded = false; }
+    if (!loaded) {
+      // v89 마이그레이션: 예전 단일 레이아웃은 [1]번 어항 것으로 보존하고 새 키로 옮겨 저장
+      try {
+        const raw = readStorage(MY_TANK_LAYOUT_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          if (obj && typeof obj === "object") tankAppliedLayouts[1] = layoutStateFromCur(obj);
+        }
+      } catch (e) { tankAppliedLayouts[1] = null; }
+      tankLayoutPersist();
+    }
+    tankAppliedLayout = tankAppliedLayouts[tankActive] || null;
   }
   function tankLayoutTerrainHtml(st, gradId) {
     const sub = st.substrateId ? HARD_BY_ID[st.substrateId] : null;
@@ -11585,18 +11624,23 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   function tankApplyLayoutSnapshot() {
     const snap = layoutSnapshot(layoutState);
-    tankAppliedLayout = layoutStateFromCur(snap);
-    writeStorage(MY_TANK_LAYOUT_KEY, JSON.stringify(snap));
+    // v89: 지금 보고 있는 슬롯에만 적용 — 다른 어항([1]·[2]·[3] 중 나머지) 레이아웃은 건드리지 않는다
+    tankAppliedLayouts[tankActive] = layoutStateFromCur(snap);
+    tankAppliedLayout = tankAppliedLayouts[tankActive];
+    tankLayoutPersist();
     tankRenderLayout();
     if (typeof tankRenderQuickChips === "function") tankRenderQuickChips();
-    if (typeof scheduleLayoutPush === "function") scheduleLayoutPush(); // v58: 적용 레이아웃 클라우드 동기화
+    // v58: 적용 레이아웃 클라우드 동기화 — v89부터 클라우드는 [1]번 어항 레이아웃만 오가므로 [1]번일 때만 올린다
+    if (tankActive === 1 && typeof scheduleLayoutPush === "function") scheduleLayoutPush();
   }
   function tankResetLayoutSnapshot() {
+    // v89: 지금 보고 있는 슬롯만 기본으로 되돌린다(다른 어항 레이아웃 유지)
+    tankAppliedLayouts[tankActive] = null;
     tankAppliedLayout = null;
-    removeStorage(MY_TANK_LAYOUT_KEY);
+    tankLayoutPersist();
     tankRenderLayout();
     if (typeof tankRenderQuickChips === "function") tankRenderQuickChips();
-    if (typeof scheduleLayoutPush === "function") scheduleLayoutPush(); // v58: 기본으로 되돌림도 동기화
+    if (tankActive === 1 && typeof scheduleLayoutPush === "function") scheduleLayoutPush(); // v58: 기본으로 되돌림도 동기화
   }
 
   function initTankModule() {
@@ -11695,13 +11739,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function layoutSyncMetaWrite(meta) {
     writeStorage(LAYOUT_SYNC_META_KEY, JSON.stringify({ a: (meta && meta.a) || "", s: (meta && meta.s) || "" }));
   }
-  function layoutLocalCanonActive() { return tankAppliedLayout ? layoutCanonState(tankAppliedLayout) : ""; }
+  // v89: 클라우드 layout_json 은 [1]번 어항 적용 레이아웃과만 맞춘다([2]·[3] 레이아웃은 이 기기 localStorage 전용)
+  function layoutLocalCanonActive() { return tankAppliedLayouts[1] ? layoutCanonState(tankAppliedLayouts[1]) : ""; }
   function layoutLocalCanonSlots() { return layoutCanonSlots((typeof layoutSlots !== "undefined" && Array.isArray(layoutSlots)) ? layoutSlots : []); }
 
   async function pushLayoutToCloud() {
     if (tankCloudMissing || layoutCloudMissing) return false;
     if (!getSyncCfg()) return false;
-    const activeSnap = tankAppliedLayout ? layoutSnapshot(tankAppliedLayout) : null;
+    const activeSnap = tankAppliedLayouts[1] ? layoutSnapshot(tankAppliedLayouts[1]) : null; // v89: [1]번 어항 레이아웃만 클라우드로
     const slots = (typeof layoutSlots !== "undefined" && Array.isArray(layoutSlots))
       ? layoutSlots.map((sl) => ({ name: sl.name, at: sl.at || "", data: sl.data }))
       : [];
@@ -11757,14 +11802,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (localAHash !== meta.a) {
         needPush = true; // 이 기기의 새/아직 안 올린 변경 → 로컬을 올림
       } else {
-        // 다른 기기에서 바뀜 → 클라우드 우선으로 이 기기에 적용
-        if (cloudActive) {
-          tankAppliedLayout = cloudActive;
-          writeStorage(MY_TANK_LAYOUT_KEY, JSON.stringify(layoutSnapshot(cloudActive)));
-        } else {
-          tankAppliedLayout = null;
-          removeStorage(MY_TANK_LAYOUT_KEY);
-        }
+        // 다른 기기에서 바뀜 → 클라우드 우선으로 이 기기 [1]번 어항에 적용(v89: [2]·[3] 레이아웃은 그대로)
+        tankAppliedLayouts[1] = cloudActive || null;
+        if (tankActive === 1) tankAppliedLayout = tankAppliedLayouts[1];
+        tankLayoutPersist();
         tankRenderLayout();
         meta.a = cloudAHash;
       }
@@ -11965,7 +12006,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           await pushMyTankToCloud();
           if (FAMILY_MODE) await pushFamilyTankNamesToCloud();
           // v58: 이 기기에 이미 적용 레이아웃·슬롯이 있으면 새 행에 함께 올려 둠
-          if (!layoutCloudMissing && (tankAppliedLayout || (typeof layoutSlots !== "undefined" && layoutSlots.length))) scheduleLayoutPush();
+          if (!layoutCloudMissing && (tankAppliedLayouts[1] || (typeof layoutSlots !== "undefined" && layoutSlots.length))) scheduleLayoutPush();
         }
       }
       return true;
@@ -15090,17 +15131,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       dashCalcLine: (dims, vol, ch) => `용량 ${dims} · 실제 물양 약 ${vol}L · 30% 환수 약 ${ch}L`,
       dashDoseLine: (vol, ml) => `투여량 물양 ${vol}L 기준 · 약 ${ml}ml`,
       dashCompatLine: (names) => `합사 체크: ${names}`,
-      dashCareTitle: "🫧 오늘의 돌봄 · 알림",
-      dashCareEmpty: "돌봄 항목이 아직 없어요. 알림 탭에서 돌봄 항목과 알림을 만들 수 있어요.",
-      dashCareDone: (d, t) => `오늘 돌봄 ${d}/${t} 완료`,
-      dashCarePending: (names) => `남은 돌봄: ${names}`,
-      dashCareAllDone: "오늘 돌봄을 모두 마쳤어요 🎉",
-      dashAlarmOn: (n) => `켜진 알림 ${n}개`,
-      dashAlarmNone: "켜진 알림이 없어요",
-      dashGoAlarms: "🔔 알림 탭으로",
-      dashGoCalendar: "📅 달력으로",
-      dashQuickTitle: "⭐ 자주 쓰는 도구",
-      dashQuickNote: "도구를 쓸수록 자주 쓰는 순서로 정렬돼요.",
       dashPopTitle: "🔥 도감 인기 TOP 5",
       dashPopMore: "인기 TOP 50 전체 보기",
       doseTitle: "💧 투여량 계산기",
@@ -15293,17 +15323,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       dashCalcLine: (dims, vol, ch) => `Volume ${dims} · actual ≈ ${vol}L · 30% change ≈ ${ch}L`,
       dashDoseLine: (vol, ml) => `Dosage for ${vol}L · about ${ml} ml`,
       dashCompatLine: (names) => `Tank mates: ${names}`,
-      dashCareTitle: "🫧 Today's care & alarms",
-      dashCareEmpty: "No care items yet. Create care items and alarms in the Alarms tab.",
-      dashCareDone: (d, t) => `Today's care ${d}/${t} done`,
-      dashCarePending: (names) => `Still to do: ${names}`,
-      dashCareAllDone: "All of today's care is done 🎉",
-      dashAlarmOn: (n) => `${n} alarm(s) on`,
-      dashAlarmNone: "No alarms on",
-      dashGoAlarms: "🔔 Go to Alarms",
-      dashGoCalendar: "📅 Go to Calendar",
-      dashQuickTitle: "⭐ Frequently used tools",
-      dashQuickNote: "Tools you use more move to the front.",
       dashPopTitle: "🔥 Guide Popular TOP 5",
       dashPopMore: "See the full TOP 50",
       doseTitle: "💧 Dosage Calculator",
@@ -17152,7 +17171,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     doseLoad();
     const numFromDose = (id) => { const el = document.getElementById(id); if (!el) return NaN; const v = parseFloat(el.value); return isFinite(v) ? v : NaN; };
     const od = document.getElementById("btnOpenDose");
-    if (od) od.addEventListener("click", () => { toolUseBump("dose"); openDose(); });
+    if (od) od.addEventListener("click", () => { openDose(); });
     const dbd = document.getElementById("doseBackdrop");
     if (dbd) dbd.addEventListener("click", (e) => { if (e.target && e.target.id === "doseBackdrop") closeDose(); });
     const cd = document.getElementById("btnCloseDose");
@@ -17247,15 +17266,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }));
   }
 
-  // v88: 도구 탭 개인화 대시보드 — 실제 저장 데이터(계산 상태·돌봄·알림·도구 사용 횟수·도감 인기 순위)만 표시, 가짜 데이터 없음
-  const TOOL_USE_KEY = "kb:toolUse";
-  function toolUseCounts() {
-    try { const o = JSON.parse(readStorage(TOOL_USE_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; }
-  }
-  function toolUseBump(id) {
-    const o = toolUseCounts(); o[id] = (Number(o[id]) || 0) + 1;
-    writeStorage(TOOL_USE_KEY, JSON.stringify(o));
-  }
+  // v90: 도구 탭 개인화 대시보드 — 최근 계산 · 도감 인기 TOP 5만 표시 (가짜 데이터 없음)
   function renderToolsDash() {
     const box = document.getElementById("toolsDash");
     if (!box) return;
@@ -17285,44 +17296,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const recentHtml = `<div class="tools-dash-card"><div class="tools-dash-head">${esc(T.dashRecentTitle)}</div>`
       + (recent.length ? recent.join("") : `<p class="tools-dash-empty">${esc(T.dashRecentEmpty)}</p>`)
       + `</div>`;
-    // ② 오늘의 돌봄 · 알림 요약 — routines/alarms 실제 데이터
-    let careHtml = "";
-    try {
-      const todayStr = todayIso();
-      const rs = (typeof routines !== "undefined" && Array.isArray(routines)) ? routines : [];
-      const als = (typeof alarms !== "undefined" && Array.isArray(alarms)) ? alarms : [];
-      const onAlarms = als.filter((a) => a.enabled !== false);
-      let body = "";
-      if (!rs.length && !als.length) {
-        body = `<p class="tools-dash-empty">${esc(T.dashCareEmpty)}</p>`;
-      } else {
-        const done = rs.filter((r) => r.last_done_date === todayStr);
-        const pending = rs.filter((r) => r.last_done_date !== todayStr);
-        if (rs.length) {
-          body += `<div class="tools-dash-row"><span class="tools-dash-strong">${esc(T.dashCareDone(done.length, rs.length))}</span></div>`;
-          body += `<div class="tools-dash-row"><span>${esc(pending.length ? T.dashCarePending(pending.slice(0, 4).map((r) => `${r.emoji || "🫧"} ${r.title}`).join(", ") + (pending.length > 4 ? ` +${pending.length - 4}` : "")) : T.dashCareAllDone)}</span></div>`;
-        }
-        body += `<div class="tools-dash-row"><span>${esc(onAlarms.length ? T.dashAlarmOn(onAlarms.length) : T.dashAlarmNone)}</span></div>`;
-        onAlarms.slice(0, 3).forEach((a) => {
-          let sum = ""; try { sum = alarmSummary(a); } catch (e) {}
-          body += `<div class="tools-dash-row"><span>${esc(`${a.emoji || "🔔"} ${a.title}`)}</span><span>${esc(sum)}</span></div>`;
-        });
-      }
-      careHtml = `<div class="tools-dash-card"><div class="tools-dash-head">${esc(T.dashCareTitle)}</div>${body}`
-        + `<div class="tools-dash-links"><button type="button" class="tools-tip-link" data-dash-go="alarms">${esc(T.dashGoAlarms)}</button><button type="button" class="tools-tip-link" data-dash-go="calendar">${esc(T.dashGoCalendar)}</button></div></div>`;
-    } catch (e) { careHtml = ""; }
-    // ③ 자주 쓰는 도구 — 실제 클릭 횟수(kb:toolUse) 순, 기록 없으면 기본 순서 + 안내
-    const counts = toolUseCounts();
-    const toolDefs = [
-      { id: "compat", label: T.tipCompat },
-      { id: "calc", label: T.tankSummaryCalc },
-      { id: "layout", label: `🎨 ${T.toolLayoutName}` },
-      { id: "dose", label: T.tankSummaryDose }
-    ].sort((a, b) => (Number(counts[b.id]) || 0) - (Number(counts[a.id]) || 0));
-    const quickHtml = `<div class="tools-dash-card"><div class="tools-dash-head">${esc(T.dashQuickTitle)}</div>`
-      + `<p class="tools-dash-empty">${esc(T.dashQuickNote)}</p>`
-      + `<div class="tools-dash-links">${toolDefs.map((d) => `<button type="button" class="tools-tip-link" data-dash-open="${d.id}">${esc(d.label)}${counts[d.id] ? ` · ${Number(counts[d.id])}` : ""}</button>`).join("")}</div></div>`;
-    // ④ 도감 인기 TOP 5 — popularRank 실제 데이터, 누르면 상세
+    // ② 도감 인기 TOP 5 — popularRank 실제 데이터, 누르면 상세
     let popHtml = "";
     try {
       const top = (GUIDE.species || []).filter((r) => r.popular && r.popularRank).sort((a, b) => a.popularRank - b.popularRank).slice(0, 5);
@@ -17332,9 +17306,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           + `<div class="tools-dash-links"><button type="button" class="tools-tip-link" data-dash-go="top50">${esc(T.tipTop50)}</button></div></div>`;
       }
     } catch (e) {}
-    box.innerHTML = recentHtml + careHtml + quickHtml + popHtml;
+    box.innerHTML = recentHtml + popHtml;
     box.querySelectorAll("[data-dash-open]").forEach((b) => b.addEventListener("click", () => {
-      const id = b.dataset.dashOpen; if (id !== "layout") toolUseBump(id); // 레이아웃은 메인 버튼 클릭에서 집계
+      const id = b.dataset.dashOpen;
       if (id === "compat") openCompat();
       else if (id === "calc") openCalc();
       else if (id === "dose") openDose();
@@ -17413,9 +17387,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     compatLoad();
     calcLoad();
     const oc = document.getElementById("btnOpenCompat");
-    if (oc) oc.addEventListener("click", () => { toolUseBump("compat"); openCompat(); });
+    if (oc) oc.addEventListener("click", () => { openCompat(); });
     const ok = document.getElementById("btnOpenCalc");
-    if (ok) ok.addEventListener("click", () => { toolUseBump("calc"); openCalc(); });
+    if (ok) ok.addEventListener("click", () => { openCalc(); });
     // v85: 용량 계산기 — 내 어항 프로필 불러오기 드롭다운
     const cps = document.getElementById("calcProfileSelect");
     if (cps) cps.addEventListener("change", () => { calcApplyProfileTank(cps.value || ""); });
@@ -18927,7 +18901,7 @@ function woodSvgInner(item) {
   function initLayoutModule() {
     layoutLoad();
     const ob = document.getElementById("btnOpenLayout");
-    if (ob) ob.addEventListener("click", () => { try { toolUseBump("layout"); } catch (e) {} openLayoutSheet(); });
+    if (ob) ob.addEventListener("click", () => { openLayoutSheet(); });
     const cb = document.getElementById("btnCloseLayout");
     if (cb) cb.addEventListener("click", () => closeLayoutSheet());
     const bd = document.getElementById("layoutBackdrop");

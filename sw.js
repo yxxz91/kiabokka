@@ -1,4 +1,5 @@
-const CACHE_NAME = "kiabokka-pwa-v88";
+const CACHE_NAME = "kiabokka-pwa-v90";
+// v89: 우리 어항 [1][2][3] 슬롯별 적용 레이아웃 분리 — 예전에는 적용 레이아웃이 하나만 저장돼 한 어항에서 레이아웃을 바꾸면 다른 어항도 함께 바뀌던 버그 수정. 새 키 kiabokka_my_tank_layouts_v2에 슬롯별 저장, 예전 단일 레이아웃은 [1]번 어항 것으로 보존해 마이그레이션(예전 키도 [1]번과 동기화 유지). 클라우드 layout_json은 물고기와 같은 규칙으로 [1]번 레이아웃만 동기화, [2]·[3]은 이 기기 전용. KO/EN 화면·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v89로 올림.
 // v88: 도구 탭 개인화 대시보드 — 최근 계산(용량·투여량·합사 저장 상태) · 오늘의 돌봄/알림 요약(실제 routines/alarms) · 자주 쓰는 도구(kb:toolUse 실제 클릭 횟수 순) · 도감 인기 TOP 5 바로가기. 데스크톱 2열, 모바일 1열. 가짜 데이터 없음(없으면 안내 문구). KO 원본 데이터·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v88로 올림.
 // v87: EN 도감 상세 본문 번역 2차 완료 — 어종 나머지 210 + 수초 105 + 재료 49 + 기초 14 + 용어 55, 전 551개 항목 상세 본문 영어 번역 완료(guide-en-data.js 확장, index.html 오버레이에 rock/wood/substrate/basic/term 버킷 추가, 도감 상단 안내 완료 문구로 갱신). KO 원본 데이터·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v87로 올림.
 // v86: ① PC 도구 탭 카드 2×2 크게 + '내 어항 요약' 카드(프로필 규격·실제 물양·30% 환수량·계산기/투여량 연결) ② 어항 카드 1개일 때 '＋ 새 어항 추가' 점선 카드 ③ EN 도감 상세 본문 번역 1차(guide-en-data.js 신규 — 인기 TOP 50 어종 + 질병 20 + 약품 48 상세 본문, TOP 50 외 어종 210 + 수초 105 영어 한 줄 요약, 미번역 상세 안내 한 줄). KO 원본 데이터·DB 스키마·Edge Function·data.js 변경 없음. 새 정적 자산 guide-en-data.js를 ASSETS에 추가.
