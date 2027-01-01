@@ -3061,6 +3061,60 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 /* 도감 상단 필터 칩 활성 항목 자동 스크롤용 */
 .guide-cats, .guide-subchips, .guide-plantsub { scroll-behavior: smooth; }
 
+/* ===== v69: 기록 검색 빈 결과 → 도감 찾기 · 도감 검색 분리 · 리포트 빈 상태 · 시작하기 카드 · 딥링크 · 바닥재 ===== */
+/* 도감 검색 '이름·별명 일치' vs '관련 설명에 언급된 항목(접이식)' */
+.guide-search-none { margin: 2px 2px 6px; font-size: 12.5px; line-height: 1.5; color: var(--ink-muted); word-break: keep-all; }
+.guide-dedupe-note { margin: 4px 2px 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-muted); word-break: keep-all; }
+.guide-mentions { margin-top: 14px; border-top: 1px dashed var(--border-subtle); padding-top: 6px; }
+.guide-mentions-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; min-height: 42px; padding: 4px 2px; }
+.guide-mentions-summary::-webkit-details-marker { display: none; }
+.guide-mentions-title { margin: 0; font-family: "Pretendard", sans-serif; font-size: 14.5px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 6px; word-break: keep-all; }
+.guide-mentions-chev { flex: 0 0 auto; font-size: 12px; color: var(--ink-muted); transition: transform 0.15s ease; }
+.guide-mentions[open] .guide-mentions-chev { transform: rotate(180deg); }
+.guide-mentions .guide-grid { margin-top: 8px; }
+/* v69: 리포트 선택 달 0건 빈 상태 카드 */
+.report-empty-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; border: 1px dashed var(--border-subtle); border-radius: 18px; background: var(--surface-soft); padding: 22px 14px 18px; margin: 4px 0 6px; }
+.report-empty-card[hidden] { display: none; }
+.report-empty-emoji { font-size: 30px; line-height: 1; }
+.report-empty-text { margin: 0; white-space: pre-line; font-size: 14px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.report-empty-add { appearance: none; border: none; border-radius: 999px; min-height: 42px; padding: 0 22px; background: var(--accent); color: var(--accent-ink); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.report-empty-add:active { transform: scale(0.97); }
+/* v69: 기록 검색 0건 → 도감에서 찾기 */
+.search-empty-box { white-space: normal; }
+.search-empty-text { font-size: 14px; line-height: 1.5; }
+.search-empty-guide-btn { appearance: none; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); border-radius: 999px; min-height: 40px; padding: 4px 16px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; max-width: 100%; white-space: normal; word-break: keep-all; line-height: 1.4; }
+.search-empty-guide-btn:active { transform: scale(0.97); }
+/* v69: 처음 시작하기 3단계 카드 (닫기 가능한 아담한 칩 스타일) */
+.onboarding-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 7px 10px 9px; margin-bottom: 10px; box-shadow: var(--shadow); }
+.onboarding-card[hidden] { display: none; }
+.onboarding-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.onboarding-title { font-size: 12.5px; font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
+.onboarding-close { appearance: none; border: none; background: transparent; color: var(--ink-muted); font-family: inherit; font-size: 11.5px; font-weight: 700; min-height: 28px; padding: 0 6px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.onboarding-steps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.onboarding-step { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink); border-radius: 999px; min-height: 32px; padding: 0 10px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.onboarding-step:active { transform: scale(0.97); }
+@media (max-width: 420px) { .onboarding-step { font-size: 11px; padding: 0 8px; } }
+/* v69: 미니 어항 물고기 이름 말풍선 — '구피 · 도감 보기 ›' 한 줄 칩 + 빼기 */
+.tank-tip { min-width: 0; max-width: 250px; padding: 6px 8px; }
+.tank-tip-row { display: flex; align-items: center; gap: 5px; justify-content: center; }
+.tank-tip-go { appearance: none; border: none; background: transparent; color: inherit; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; padding: 2px 4px; border-radius: 999px; min-height: 32px; max-width: 190px; min-width: 0; }
+.tank-tip-go .tank-tip-name { margin-bottom: 0; font-size: 13px; font-weight: 800; }
+.tank-tip-go-lbl { font-size: 12px; font-weight: 800; color: #0b7f99; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { .tank-tip-go-lbl { color: #7fe6f5; } }
+.tank-tip .tank-tip-btn { min-height: 30px; padding: 5px 10px; }
+/* v69: 도감 상세 '🔗 링크 복사' 버튼 */
+.guide-link-btn { appearance: none; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--accent-strong); border-radius: 999px; min-height: 34px; padding: 0 9px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.guide-link-btn:active { transform: scale(0.96); }
+/* v69: 계산기 바닥재 높이 + 권장 바닥재 양 */
+.calc-subh-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; align-items: end; margin-bottom: 8px; }
+.calc-subh-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding-bottom: 4px; }
+.calc-subh-chip { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink); border-radius: 999px; min-height: 30px; padding: 0 9px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.calc-subh-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.calc-sub-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; }
+.calc-sub-k { color: var(--ink-muted); font-weight: 800; word-break: keep-all; }
+.calc-sub-v { font-weight: 800; text-align: right; word-break: keep-all; }
+@media (max-width: 380px) { .calc-subh-row { grid-template-columns: minmax(0, 1fr); } }
+
 </style>
 </head>
 <body>
@@ -3141,7 +3195,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       </button>
       <button type="button" class="tab-btn" data-tab="search">
         <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-search"></use></svg>
-        <span id="tabLblSearch">검색</span>
+        <span id="tabLblSearch">기록 검색</span>
       </button>
       <button type="button" class="tab-btn" data-tab="tools">
         <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-tools"></use></svg>
@@ -3210,10 +3264,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <div class="tank-sand" aria-hidden="true"></div>
           <div class="tank-food-layer" id="tankFoodLayer" aria-hidden="true"></div>
           <div class="tank-empty" id="tankEmpty" hidden>도감에서 어항에 담아 보세요 🐠</div>
+          <!-- v69: 물고기 이름 말풍선 — '구피 · 도감 보기 ›' 한 줄 칩(누르면 도감 상세) + 빼기 / 3초 후 자동으로 사라짐 -->
           <div class="tank-tip" id="tankFishTip" role="dialog" aria-label="물고기" hidden>
-            <div class="tank-tip-name" id="tankFishTipName"></div>
-            <div class="tank-tip-actions">
-              <button type="button" class="tank-tip-btn" id="btnTankTipGuide">도감 보기</button>
+            <div class="tank-tip-row">
+              <button type="button" class="tank-tip-go" id="btnTankTipGuide"><span class="tank-tip-name" id="tankFishTipName"></span><span class="tank-tip-go-lbl" id="tankFishTipGoLbl"> · 도감 보기 ›</span></button>
               <button type="button" class="tank-tip-btn ghost" id="btnTankTipRemove">빼기</button>
             </div>
           </div>
@@ -3234,7 +3288,20 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         <div class="mini-tank-quick" id="miniTankQuick" role="group" aria-label="저장한 레이아웃 바로 적용"></div>
       </section>
 
-      <div id="viewModeRow" style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+      <!-- v69: 처음 시작하기 3단계 카드 — 기록이 적거나 가족 링크 첫 접속 때만, 닫으면 kb:hideOnboarding 기억 -->
+      <section class="onboarding-card" id="onboardingCard" aria-label="처음 시작하기" hidden>
+        <div class="onboarding-head">
+          <span class="onboarding-title" id="onboardingTitle">🌱 처음 시작하기</span>
+          <button type="button" class="onboarding-close" id="btnOnboardingClose" aria-label="다시 보지 않기">다시 보지 않기 ✕</button>
+        </div>
+        <div class="onboarding-steps" id="onboardingSteps">
+          <button type="button" class="onboarding-step" data-onboard-step="guide" id="onboardStepGuide">1️⃣ 도감에서 어항 친구 담기</button>
+          <button type="button" class="onboarding-step" data-onboard-step="log" id="onboardStepLog">2️⃣ 어항별·달력에 첫 기록 남기기</button>
+          <button type="button" class="onboarding-step" data-onboard-step="tools" id="onboardStepTools">3️⃣ 도구(합사·계산기·레이아웃) 활용하기</button>
+        </div>
+      </section>
+
+      <div id="viewModeRow" style="display:flex; justify-content: flex-end; margin-bottom:10px;">
         <div class="chip-wrap" role="group" aria-label="View mode" data-aria-key="viewMode">
           <button type="button" class="chip active" id="btnModeCal">달력 보기</button>
           <button type="button" class="chip" id="btnModeDiary">다이어리 보기</button>
@@ -3437,6 +3504,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             <button type="button" class="report-year-btn" id="btnReportYearNext" aria-label="다음 연도">›</button>
           </div>
           <div class="bar-list" id="reportBars"></div>
+          <!-- v69: 선택 달에 기록이 0건일 때 막대 대신 보여 주는 빈 상태 카드 -->
+          <div class="report-empty-card" id="reportEmptyCard" hidden>
+            <div class="report-empty-emoji" aria-hidden="true">🪣</div>
+            <p class="report-empty-text" id="reportEmptyText"></p>
+            <button type="button" class="report-empty-add" id="btnReportEmptyAdd">＋ 기록하기</button>
+          </div>
         </div>
 
         <div class="glass-card">
@@ -3737,6 +3810,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <span id="lblCalcDeductUnit">%</span>
         </label>
       </div>
+      <!-- v69: 바닥재 높이(0~12cm, 기본 4cm) → 권장 바닥재 양(L) 계산 -->
+      <div class="calc-subh-row">
+        <label class="calc-field" for="calcSubH"><span id="lblCalcSubH">바닥재 높이 (cm)</span><input type="number" class="field-input" id="calcSubH" inputmode="decimal" min="0" max="12" step="0.5" value="4"></label>
+        <div class="calc-subh-chips" id="calcSubHQuick" role="group" aria-label="바닥재 높이 빠른 선택">
+          <button type="button" class="calc-subh-chip" data-csubh="0">0cm</button>
+          <button type="button" class="calc-subh-chip" data-csubh="2">2cm</button>
+          <button type="button" class="calc-subh-chip active" data-csubh="4">4cm</button>
+          <button type="button" class="calc-subh-chip" data-csubh="6">6cm</button>
+          <button type="button" class="calc-subh-chip" data-csubh="8">8cm</button>
+          <button type="button" class="calc-subh-chip" data-csubh="12">12cm</button>
+        </div>
+      </div>
       <p class="calc-inner-note" id="calcInnerNote"></p>
       <div class="calc-result" id="calcResult"></div>
       <div class="calc-copy-row"><button type="button" class="calc-copy-btn" id="btnCalcCopy">📋 결과 복사</button></div>
@@ -3862,6 +3947,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       <div class="sheet-head">
         <button type="button" class="circle-btn" id="guideDetailBack" aria-label="뒤로" hidden>←</button>
         <h2 class="guide-detail-title" id="guideDetailTitle"></h2>
+        <button type="button" class="guide-link-btn" id="btnGuideCopyLink" title="링크 복사" aria-label="링크 복사"><span aria-hidden="true">🔗</span><span id="lblGuideCopyLink">링크 복사</span></button>
         <button type="button" class="circle-btn" id="btnCloseGuideDetail" aria-label="Close">
           <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
@@ -4256,10 +4342,16 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       today: "오늘",
       tabCalendar: "달력",
       tabTanks: "어항별",
-      tabSearch: "검색",
+      tabSearch: "기록 검색",
       tabTools: "도구",
       tabReport: "리포트",
       tabGuide: "도감",
+      onboardingTitle: "🌱 처음 시작하기",
+      onboardingClose: "다시 보지 않기 ✕",
+      onboardingCloseAria: "다시 보지 않기",
+      onboardingStepGuide: "1️⃣ 도감에서 어항 친구 담기",
+      onboardingStepLog: "2️⃣ 어항별·달력에 첫 기록 남기기",
+      onboardingStepTools: "3️⃣ 도구(합사·계산기·레이아웃) 활용하기",
       guideHeading: "물고기 · 수초 도감",
       guideSearchPlaceholder: "어종·수초·증상·약품·먹이·용어 검색 (예: 구피, 아누비아스, 백점, 냉짱)",
       guideClear: "지우기",
@@ -4302,6 +4394,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideSecBasic: "기본 상식",
       guideCount: (s, pl, other) => `${s}어종 · ${pl}수초 · ${other}자료`,
       guideFound: (n) => `${n}건`,
+      guideNameHitsCount: (n) => `이름·별명 일치 (${n}건)`,
+      guideBodyMentionsCount: (n) => `관련 설명에 언급된 항목 (${n}건)`,
+      guideNameNone: "이름·별명이 맞는 항목은 없어요.",
+      guideDedupeNote: "'백점병' 용어는 질병 도감으로 통합했어요.",
+      guideLinkCopy: "링크 복사",
+      guideLinkCopied: "링크를 복사했어요",
+      guideLinkCopyFail: "복사하지 못했어요. 다시 시도해 주세요.",
       guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", aka: "다른 이름", endemicBadge: "한국 고유종", legalBadge: "법적 지위", careNotes: "국내종 사육 유의사항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진", termMeaning: "무슨 뜻이에요?", termAliases: "다른 말", termRelated: "함께 보면 좋은 용어", termSee: "관련 도감 항목", aiRef: "AI 참고", aiRefFull: "AI 참고 이미지", aiRefNote: "실제 생김새와 다를 수 있어요", light: "광량", co2: "CO₂", growth: "성장 속도", zone: "심는 위치", origin: "서식지 / 원산지", planting: "심는 법 · 번식", issues: "자주 생기는 문제", goodFish: "어울리는 어종 추천", avoidFish: "주의 어종 (수초를 뜯거나 파헤쳐요)", plantNote: "수초 도감은 참고용이에요. 수질·조명·수온에 따라 자람이 달라질 수 있어요.", tags: "태그" },
       guideCatL: { fresh: "담수어", marine: "해수어", plant: "수초" },
       guideDetail: {
@@ -4386,6 +4485,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       clear: "지우기",
       all: "전체",
       noResults: "조건에 맞는 기록이 없어요.",
+      searchEmpty: "일치하는 기록이 없어요.",
+      searchGoGuide: (q) => `도감에서 '${q}' 찾기 →`,
       moreHint: (n) => `최신 ${n}건을 표시했어요. 필터나 검색어로 더 좁혀 보세요.`,
       showMore: (n) => `더 보기 (남은 ${n}건)`,
       reportHeading: "활동 리포트",
@@ -4397,6 +4498,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       reportYearLabel: (y) => `${y}년`,
       reportYearPrev: "이전 연도",
       reportYearNext: "다음 연도",
+      reportEmpty: (y, m) => `${y}년 ${m}월에는 아직 기록이 없어요.\n첫 어항 일지를 남겨 보세요!`,
+      reportEmptyAdd: "＋ 기록하기",
       backupHeading: "백업 · 점검",
       backupDesc: "기록은 이 기기에 자동 저장돼요. CSV·JSON으로 꺼내 두거나, JSON 백업 파일로 되돌릴 수 있어요.",
       csv: "CSV 받기",
@@ -4452,10 +4555,16 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       today: "Today",
       tabCalendar: "Calendar",
       tabTanks: "Tanks",
-      tabSearch: "Search",
+      tabSearch: "Logs",
       tabTools: "Tools",
       tabReport: "Report",
       tabGuide: "Guide",
+      onboardingTitle: "🌱 Getting started",
+      onboardingClose: "Hide ✕",
+      onboardingCloseAria: "Hide getting started",
+      onboardingStepGuide: "1️⃣ Add tank friends from the guide",
+      onboardingStepLog: "2️⃣ Write your first log (tanks · calendar)",
+      onboardingStepTools: "3️⃣ Try the tools (mates · calculator · layout)",
       guideHeading: "Fish & Plant Guide",
       guideSearchPlaceholder: "Search fish, plants, symptoms, meds, food, terms (e.g. guppy, anubias, ich, brine)",
       guideClear: "Clear",
@@ -4498,6 +4607,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideSecBasic: "Basics",
       guideCount: (s, pl, other) => `${s} fish · ${pl} plants · ${other} more`,
       guideFound: (n) => `${n} found`,
+      guideNameHitsCount: (n) => `Name or alias match (${n})`,
+      guideBodyMentionsCount: (n) => `Mentioned in descriptions (${n})`,
+      guideNameNone: "Nothing matches by name or alias.",
+      guideDedupeNote: "The 'White spot (Ich)' term is merged into the disease guide.",
+      guideLinkCopy: "Copy link",
+      guideLinkCopied: "Link copied",
+      guideLinkCopyFail: "Couldn't copy. Please try again.",
       guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", aka: "Also known as", endemicBadge: "Korean Endemic", legalBadge: "Legal status", careNotes: "Notes for keeping", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo", termMeaning: "What it means", termAliases: "Also called", termRelated: "Related terms", termSee: "Related guide entries", aiRef: "AI ref", aiRefFull: "AI reference", aiRefNote: "may differ from the real fish", light: "Light", co2: "CO₂", growth: "Growth", zone: "Planting zone", origin: "Habitat / Origin", planting: "Planting & propagation", issues: "Common problems", goodFish: "Recommended tank mates", avoidFish: "Avoid (nippers / diggers)", plantNote: "Plant guide is for reference only — growth varies with light, CO₂ and water.", tags: "Tags" },
       guideCatL: { fresh: "Freshwater", marine: "Saltwater", plant: "Plants" },
       guideDetail: {
@@ -4582,6 +4698,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       clear: "Clear",
       all: "All",
       noResults: "No matching entries found.",
+      searchEmpty: "No matching entries found.",
+      searchGoGuide: (q) => `Find '${q}' in the guide →`,
       moreHint: (n) => `Showing latest ${n} entries. Narrow down with search or filters.`,
       showMore: (n) => `Show more (${n} left)`,
       reportHeading: "Activity Report",
@@ -4593,6 +4711,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       reportYearLabel: (y) => `${y}`,
       reportYearPrev: "Previous year",
       reportYearNext: "Next year",
+      reportEmpty: (y, m) => { const mn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][Math.max(0, Math.min(11, m - 1))]; return `No entries yet for ${mn} ${y}.\nWrite your first aquarium log!`; },
+      reportEmptyAdd: "＋ Add log",
       backupHeading: "Backup & Check",
       backupDesc: "Records are saved on this device. Export CSV/JSON or restore from a JSON backup anytime.",
       csv: "Export CSV",
@@ -4871,6 +4991,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     added: (n) => `어항에 쏙 담았어요! (${n}/15)`,
     removed: "어항에서 뺐어요",
     viewGuide: "도감 보기",
+    tipGo: " · 도감 보기 ›",
     remove: "빼기",
     addBtn: "어항에 담기",
     inBtn: "어항에 담김 (빼기)",
@@ -4904,6 +5025,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     added: (n) => `Added to your tank! (${n}/15)`,
     removed: "Removed from your tank",
     viewGuide: "View in Guide",
+    tipGo: " · Guide ›",
     remove: "Remove",
     addBtn: "Add to Tank",
     inBtn: "In Tank",
@@ -4962,6 +5084,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   // v66: URL 해시 탭 라우팅 — ?family=<code> 쿼리는 보존, 해시만 #guide 처럼 바꿔 뒤로가기를 지원
   const TAB_HASHES = ["calendar", "tanks", "search", "tools", "guide", "report", "alarms"];
   let currentHistoryTab = "calendar";
+  let pendingGuideDeepLink = null;   // v69: 첫 진입 딥링크(#guide/species/guppy) — 앱 초기화 뒤 상세를 연다
   function tabHashUrl(tab) {
     return location.pathname + location.search + (tab && tab !== "calendar" ? "#" + tab : "");
   }
@@ -5330,6 +5453,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     document.getElementById("guideSearch").placeholder = L.guideSearchPlaceholder;
     document.getElementById("btnGuideClear").textContent = L.guideClear;
     document.getElementById("btnCloseGuideDetail").setAttribute("aria-label", L.close);
+    // v69: 도감 상세 '링크 복사' 버튼 · 처음 시작하기 3단계 카드 문구
+    const gcl = document.getElementById("btnGuideCopyLink");
+    if (gcl) { gcl.setAttribute("aria-label", L.guideLinkCopy || "링크 복사"); gcl.setAttribute("title", L.guideLinkCopy || "링크 복사"); }
+    const gclLbl = document.getElementById("lblGuideCopyLink");
+    if (gclLbl) gclLbl.textContent = L.guideLinkCopy || "링크 복사";
+    const obSet = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+    obSet("onboardingTitle", L.onboardingTitle);
+    obSet("btnOnboardingClose", L.onboardingClose);
+    obSet("onboardStepGuide", L.onboardingStepGuide);
+    obSet("onboardStepLog", L.onboardingStepLog);
+    obSet("onboardStepTools", L.onboardingStepTools);
+    const obClose = document.getElementById("btnOnboardingClose");
+    if (obClose && L.onboardingCloseAria) obClose.setAttribute("aria-label", L.onboardingCloseAria);
     if (typeof buildGuideChips === "function") buildGuideChips();
     const aiSheetEl = document.getElementById("aiSheetTitle");
     if (aiSheetEl) {
@@ -5953,7 +6089,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       }
     }
 
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const qRaw = document.getElementById("searchInput").value.trim();
+    const q = qRaw.toLowerCase();
     const filtered = records.filter((r) => {
       if (searchCat !== "all" && !(r.cats || []).includes(searchCat)) return false;
       if (searchTank !== "전체" && !(r.tanks || []).includes(searchTank)) return false;
@@ -5980,7 +6117,16 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (sig !== searchSig) { searchSig = sig; searchVisibleCount = SEARCH_PAGE; }
     const slice = filtered.slice(0, searchVisibleCount);
     if (slice.length === 0) {
-      listEl.innerHTML = `<div class="empty-box">${L.noResults}</div>`;
+      if (qRaw) {
+        // v69: 검색어가 있는데 기록이 0건 → 도감에서 같은 낱말로 찾아보게 연결
+        listEl.innerHTML = `<div class="empty-box search-empty-box" id="searchEmptyBox">`
+          + `<div class="search-empty-text" id="searchEmptyText">${guideEsc(L.searchEmpty || "일치하는 기록이 없어요.")}</div>`
+          + `<button type="button" class="search-empty-guide-btn" id="btnSearchGoGuide">${guideEsc((typeof L.searchGoGuide === "function" ? L.searchGoGuide(qRaw) : `도감에서 '${qRaw}' 찾기 →`))}</button></div>`;
+        const gb = listEl.querySelector("#btnSearchGoGuide");
+        if (gb) gb.addEventListener("click", () => gotoGuideFromSearch(qRaw));
+      } else {
+        listEl.innerHTML = `<div class="empty-box">${L.noResults}</div>`;
+      }
       return;
     }
     for (const r of slice) listEl.appendChild(renderEntryCard(r, true));
@@ -5995,6 +6141,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       more.addEventListener("click", () => { searchVisibleCount += SEARCH_PAGE; renderSearch(loadMergedRecords()); });
       listEl.appendChild(more);
     }
+  }
+
+  // v69: 기록 검색 0건 → 도감 탭으로 이동해 같은 검색어를 자동 입력하고 결과 표시
+  function gotoGuideFromSearch(raw) {
+    const term = String(raw == null ? "" : raw).trim();
+    switchTab("guide");
+    const input = document.getElementById("guideSearch");
+    if (input) input.value = term;
+    guideQuery = term;
+    guideFilter = "all";
+    guidePlantSub = "all";
+    renderGuide();
   }
 
   // v58: 전체 모드 연도 전환 도우미 — 기록이 있는 연도 + 현재 연도(달력에서 보는 연도 포함)
@@ -6082,6 +6240,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         }).join("")
         + `</div>`;
     }
+    // v69: 선택 달에 기록이 0건이면 막대 대신 친절한 빈 상태 카드(+ 기록하기)
+    const reportEmptyCard = document.getElementById("reportEmptyCard");
+    const isEmptyMonth = reportScope === "month" && target.length === 0;
+    if (reportEmptyCard) {
+      reportEmptyCard.hidden = !isEmptyMonth;
+      if (isEmptyMonth) {
+        const ret = document.getElementById("reportEmptyText");
+        if (ret) ret.textContent = typeof L.reportEmpty === "function" ? L.reportEmpty(viewYear, viewMonth) : "";
+        const reb = document.getElementById("btnReportEmptyAdd");
+        if (reb) reb.textContent = L.reportEmptyAdd || "＋ 기록하기";
+      }
+    }
+    if (barsEl) barsEl.style.display = isEmptyMonth ? "none" : "";
     barsEl.onclick = (e) => {
       const col = e.target && e.target.closest ? e.target.closest(".report-col") : null;
       if (!col) return;
@@ -6587,6 +6758,55 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     // 여러 단어 검색: 모든 단어가 이름에 걸린 정도의 평균과 전체 일치(q) 중 큰 값
     return Math.max(full, Math.round(sum / tokens.length));
   }
+  // v69: 도감 검색 중복 정리 — terms-data.js의 '백점병' 용어는 질병 도감 '백점병'과 같은 내용이라
+  //      검색 결과에서는 질병 항목을 대표로만 보여 주고 용어 항목은 숨긴다 (상세 열람·직접 링크는 그대로)
+  const GUIDE_SEARCH_EXCLUDED = { "term:ich": { type: "disease", id: "ich" } };
+  function guideIndexId(item) { return item && (item.id != null ? item.id : (item.ref && item.ref.id)); }
+  function guideSearchExcluded(item) { return !!GUIDE_SEARCH_EXCLUDED[item.type + ":" + guideIndexId(item)]; }
+  function guideSearchDedupeHit(q, matched) {
+    const tokens = String(q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return null;
+    for (const key of Object.keys(GUIDE_SEARCH_EXCLUDED)) {
+      const ex = GUIDE_INDEX.find((it) => it.type + ":" + guideIndexId(it) === key);
+      if (!ex) continue;
+      if (!tokens.every((tk) => ex.hay.indexOf(tk) !== -1)) continue;
+      const rep = GUIDE_SEARCH_EXCLUDED[key];
+      if ((matched || []).some((it) => it.type === rep.type && guideIndexId(it) === rep.id)) return rep;
+    }
+    return null;
+  }
+  // v69: 이름·별명 일치 점수만 계산(본문 언급 제외). 0이면 '관련 설명에 언급된 항목'으로 분류된다
+  function guideNameScore(item) {
+    const q = guideQuery.trim().toLowerCase();
+    if (!q) return 0;
+    const r = item.ref || {};
+    let mainNames, aliasNames;
+    if (item.type === "term") {
+      mainNames = [r.term];
+      aliasNames = [r.en, ...(r.aliases || [])];
+    } else {
+      mainNames = [r.name];
+      aliasNames = [r.en, r.sci, ...(r.aka || [])];
+    }
+    mainNames = mainNames.filter(Boolean).map((x) => String(x).toLowerCase().trim());
+    aliasNames = aliasNames.filter(Boolean).map((x) => String(x).toLowerCase().trim());
+    const scoreOne = (t) => {
+      if (!t) return 0;
+      if (mainNames.indexOf(t) !== -1) return 1000;
+      if (mainNames.some((n) => n.indexOf(t) === 0)) return 800;
+      if (aliasNames.indexOf(t) !== -1) return 800;
+      if (mainNames.some((n) => n.indexOf(t) !== -1)) return 300;
+      if (aliasNames.some((n) => n.indexOf(t) !== -1)) return 200;
+      return 0;
+    };
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const full = scoreOne(q);
+    if (tokens.length <= 1) return full;
+    let sum = 0, min = Infinity;
+    for (const tk of tokens) { const s = scoreOne(tk); sum += s; if (s < min) min = s; }
+    if (min === 0) return full;
+    return Math.max(full, Math.round(sum / tokens.length));
+  }
 
   // v67: 🔥 인기 TOP 50 순위 카드 — 큰 순위 번호 배지(1~3위 금·은·동, 4~50위 청록) + 기존 사진·이름·핵심 태그·어항 담기 버튼
   // v68: 🌿 인기 수초 TOP 20도 같은 순위 카드 재사용 (수초는 care 첫 문장을 한 줄 특징으로, 어항 담기 버튼 없음)
@@ -6756,9 +6976,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const note = document.getElementById("guideCountNote");
     if (!wrap) return;
     updateGuideChips();
-    const matched = GUIDE_INDEX.filter(guideMatches);
-    const scored = matched.map((it) => ({ it, sc: guideScore(it) }));
     const q = guideQuery.trim();
+    // v69: 검색 중에는 중복 항목(용어 '백점병' = 질병 '백점병')을 제외하고 질병을 대표로 보여 준다
+    const matched = GUIDE_INDEX.filter(guideMatches).filter((it) => !(q && guideSearchExcluded(it)));
+    const scored = matched.map((it) => ({ it, sc: guideScore(it) }));
     if (q) {
       // v66: 검색어가 있으면 유형별 묶음을 풀고 점수순으로 정렬 — '백점' → 백점병, '구피' → 구피가 맨 위
       const nameLen = (x) => { const r = x.it.ref || {}; const nm = String(x.it.type === "term" ? r.term : r.name || "").toLowerCase(); return nm.indexOf(q.toLowerCase()) === 0 ? nm.length : 999; };
@@ -6784,9 +7005,28 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       return;
     }
     if (q) {
-      // 검색 중: 점수순 평면 목록(점수 0이 아닌 항목이 먼저, 본문 언급만 있는 항목도 아래에 이어서)
-      wrap.innerHTML = `<section class="guide-group guide-group-search" data-group="search">`
-        + `<div class="guide-grid">${scored.map((x) => guideCardHtml(x.it, L)).join("")}</div></section>`;
+      // v69: 검색 결과를 '이름·별명 일치'(상단 고정 노출)와 '관련 설명에 언급된 항목'(하단 접이식)으로 분리
+      const nameHits = scored.filter((x) => guideNameScore(x.it) > 0);
+      const bodyHits = scored.filter((x) => guideNameScore(x.it) <= 0);
+      const promoted = guideSearchDedupeHit(q, matched);
+      const nameLbl = typeof L.guideNameHitsCount === "function" ? L.guideNameHitsCount(nameHits.length) : `이름·별명 일치 (${nameHits.length}건)`;
+      const bodyLbl = typeof L.guideBodyMentionsCount === "function" ? L.guideBodyMentionsCount(bodyHits.length) : `관련 설명에 언급된 항목 (${bodyHits.length}건)`;
+      let html = `<section class="guide-group guide-group-search guide-group-names" data-group="search-names">`
+        + `<div class="guide-group-head"><h3 class="guide-group-title"><span aria-hidden="true">🎯</span><span id="guideNameHitsTitle">${guideEsc(nameLbl)}</span></h3></div>`
+        + (nameHits.length
+          ? `<div class="guide-grid" id="guideNameHitGrid">${nameHits.map((x) => guideCardHtml(x.it, L)).join("")}</div>`
+          : `<p class="guide-search-none" id="guideNameHitsNone">${guideEsc(L.guideNameNone || "")}</p>`)
+        + (promoted ? `<p class="guide-dedupe-note" id="guideDedupeNote">${guideEsc(L.guideDedupeNote || "")}</p>` : "")
+        + `</section>`;
+      if (bodyHits.length) {
+        // 이름·별명 일치가 0건이면 자동으로 펼침(open) — 그 외에는 기본 접힘
+        const openAttr = nameHits.length === 0 ? " open" : "";
+        html += `<details class="guide-mentions" id="guideMentions"${openAttr}>`
+          + `<summary class="guide-mentions-summary"><span class="guide-mentions-title"><span aria-hidden="true">📝</span><span id="guideBodyMentionsTitle">${guideEsc(bodyLbl)}</span></span><span class="guide-mentions-chev" aria-hidden="true">▾</span></summary>`
+          + `<div class="guide-grid" id="guideMentionGrid">${bodyHits.map((x) => guideCardHtml(x.it, L)).join("")}</div>`
+          + `</details>`;
+      }
+      wrap.innerHTML = html;
       return;
     }
     if (guideFilter === "popular") {
@@ -6840,6 +7080,63 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const parts = stripped.split(/[\s·,/]+/).filter((p) => p.length >= 2);
     d = byLen.find((x) => parts.some((p) => x.name.indexOf(p) !== -1));
     return d || null;
+  }
+
+  // v69: 도감 상세 딥링크 — #guide/<type>/<id> (?family 등 쿼리 보존)
+  const GUIDE_DEEP_TYPES = ["species", "plant", "rock", "wood", "substrate", "disease", "med", "basic", "term"];
+  function guideDeepHash(type, id) { return "#guide/" + encodeURIComponent(type) + "/" + encodeURIComponent(id); }
+  function guideDeepUrl(type, id, absolute) {
+    const base = (absolute && location.origin ? location.origin : "") + location.pathname + location.search;
+    return base + guideDeepHash(type, id);
+  }
+  function guideParseDeepHash(raw) {
+    const h = String(raw == null ? "" : raw).replace(/^#/, "");
+    const parts = h.split("/");
+    if (parts.length !== 3 || parts[0] !== "guide" || GUIDE_DEEP_TYPES.indexOf(parts[1]) === -1 || !parts[2]) return null;
+    let id = parts[2];
+    try { id = decodeURIComponent(id); } catch (e) {}
+    return { type: parts[1], id };
+  }
+  function guideSyncHash(type, id) {
+    try {
+      const bd = document.getElementById("guideBackdrop");
+      if (!bd || bd.hidden) return;
+      const url = guideDeepUrl(type, id, false);
+      if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", url);
+    } catch (e) {}
+  }
+  function openGuideDeepLink(dl) {
+    if (!dl) return false;
+    const item = guideFind(dl.type, dl.id);
+    if (!item) return false;
+    if (activeTab !== "guide") switchTab("guide", { fromHistory: true, noHistory: true });
+    openGuideDetail(dl.type, dl.id);
+    return true;
+  }
+  function guideCopyLink() {
+    const L = t();
+    const cur = guideDetailStack[guideDetailStack.length - 1];
+    if (!cur) return;
+    const url = guideDeepUrl(cur.type, cur.id, true);
+    const done = () => showToast(L.guideLinkCopied || "링크를 복사했어요");
+    const fail = () => showToast(L.guideLinkCopyFail || "복사하지 못했어요. 다시 시도해 주세요.");
+    const legacyCopy = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      } catch (e) { fail(); }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, legacyCopy);
+        return;
+      }
+    } catch (e) {}
+    legacyCopy();
   }
 
   function openGuideDetail(type, id, fromJump) {
@@ -7246,6 +7543,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
     if (titleEl) titleEl.innerHTML = `<span class="guide-detail-head-emoji" aria-hidden="true">${emoji}</span><span>${guideEsc(r.name || r.term)}</span>`;
     if (body) body.innerHTML = html;
+    // v69: 열려 있는 상세에 맞춰 주소 해시를 딥링크로 (#guide/species/guppy, ?family 쿼리 보존)
+    guideSyncHash(cur.type, cur.id);
   }
 
   (function bindGuide() {
@@ -7294,6 +7593,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     });
     const closeBtn = document.getElementById("btnCloseGuideDetail");
     if (closeBtn) closeBtn.addEventListener("click", () => closeGuideDetail());
+    const copyLinkBtn = document.getElementById("btnGuideCopyLink");
+    if (copyLinkBtn) copyLinkBtn.addEventListener("click", guideCopyLink);
     const bd = document.getElementById("guideBackdrop");
     if (bd) bd.addEventListener("click", (e) => { if (e.target && e.target.id === "guideBackdrop") closeGuideDetail(); });
     const body = document.getElementById("guideDetailBody");
@@ -8552,7 +8853,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (mq) mq.setAttribute("aria-label", L.quickAria);
     const tg = document.getElementById("btnTankTipGuide");
     const tr = document.getElementById("btnTankTipRemove");
-    if (tg) tg.textContent = L.viewGuide;
+    const tgl = document.getElementById("tankFishTipGoLbl");
+    if (tgl) tgl.textContent = L.tipGo || " · 도감 보기 ›";
     if (tr) tr.textContent = L.remove;
     tankApplyCollapsed();
     const badge = document.getElementById("miniTankBadge");
@@ -8650,6 +8952,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     tankApplySlotQuick(Number(v));
   }
 
+  // v69: 이름 말풍선은 3초 뒤 자동으로 사라진다
+  const TANK_TIP_MS = 3000;
+  let tankTipTimer = null;
+  function tankClearTipTimer() {
+    if (tankTipTimer) { clearTimeout(tankTipTimer); tankTipTimer = null; }
+  }
+  function tankArmTipTimer(id) {
+    tankClearTipTimer();
+    tankTipTimer = setTimeout(() => {
+      tankTipTimer = null;
+      if (tankTipId === id) tankCloseTip(false);
+    }, TANK_TIP_MS);
+  }
   function tankFishClick(id) {
     if (tankTipId === id) { tankCloseTip(false); return; }
     tankOpenTip(id);
@@ -8677,10 +8992,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       tip.style.left = Math.max(half, Math.min(W - half, W / 2)).toFixed(1) + "px";
       tip.style.top = (H * 0.5 - 12).toFixed(1) + "px";
     }
+    tankArmTipTimer(id);
   }
   function tankCloseTip(fromPop) {
     const tip = document.getElementById("tankFishTip");
     if (!tankTipId) return;
+    tankClearTipTimer();
     if (tip) tip.hidden = true;
     tankTipId = null;
     tankEls.forEach((f) => { if (f.el) f.el.classList.remove("is-active"); });
@@ -8755,6 +9072,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         if (tankTipId) tankCloseTip(false);
         if (tankManageIsOpen()) tankCloseManage();
       }
+    });
+    // v69: 말풍선 바깥(어항 밖 포함)을 누르면 이름 말풍선이 닫힌다
+    document.addEventListener("click", (e) => {
+      if (!tankTipId) return;
+      const tgt = e.target;
+      if (tgt && tgt.closest && tgt.closest(".tank-tip, .tank-fish")) return;
+      tankCloseTip(false);
     });
     window.addEventListener("resize", () => {
       tankMeasure();
@@ -9253,9 +9577,35 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
   }
 
+  // ===== v69: 처음 시작하기 3단계 카드 =====
+  // 닫으면 kb:hideOnboarding 기억 — 가족 모드(?family=)는 readStorage/writeStorage가 가족 접두어로 키를 분리한다
+  const ONBOARDING_HIDE_KEY = "kb:hideOnboarding";
+  function onboardingHidden() { return readStorage(ONBOARDING_HIDE_KEY) === "1"; }
+  function onboardingShouldShow(records) {
+    if (onboardingHidden()) return false;
+    if (FAMILY_MODE) return true;       // 가족 링크 첫 접속
+    return (records || []).length < 3;  // 기록이 적은 새 사용자
+  }
+  function renderOnboarding(records) {
+    const card = document.getElementById("onboardingCard");
+    if (!card) return;
+    card.hidden = !onboardingShouldShow(records);
+  }
+  function onboardingClose() {
+    writeStorage(ONBOARDING_HIDE_KEY, "1");
+    const card = document.getElementById("onboardingCard");
+    if (card) card.hidden = true;
+  }
+  function onboardingStepClick(step) {
+    if (step === "guide") { switchTab("guide"); return; }
+    if (step === "tools") { switchTab("tools"); return; }
+    if (step === "log") { openSheet(null); return; }
+  }
+
   function renderAll() {
     applyStaticStrings();
     const records = loadMergedRecords();
+    if (typeof renderOnboarding === "function") renderOnboarding(records);
     renderHero(records);
     document.getElementById("btnModeCal").classList.toggle("active", calMode === "calendar");
     document.getElementById("btnModeDiary").classList.toggle("active", calMode === "diary");
@@ -9491,6 +9841,24 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     viewYear = y; viewMonth = m; selectedDate = today; renderAll();
   });
   document.getElementById("btnAddOnSelected").addEventListener("click", () => openSheet(null));
+  // v69: 리포트 빈 상태 카드의 [+ 기록하기] → 기록 작성 모달 (보는 달과 오늘 달이 다르면 날짜 기본값을 그 달로)
+  const reportEmptyAddBtn = document.getElementById("btnReportEmptyAdd");
+  if (reportEmptyAddBtn) reportEmptyAddBtn.addEventListener("click", () => {
+    openSheet(null);
+    const dateEl = document.getElementById("formDate");
+    if (dateEl && `${viewYear}-${pad(viewMonth)}` !== String(selectedDate).slice(0, 7)) {
+      const lastDay = new Date(viewYear, viewMonth, 0).getDate();
+      const day = Math.min(Number(String(today).slice(8, 10)) || 1, lastDay);
+      dateEl.value = `${viewYear}-${pad(viewMonth)}-${pad(day)}`;
+    }
+  });
+  // v69: 처음 시작하기 3단계 카드 — 단계 클릭(이동·기록 모달) + 닫기(다시 보지 않기)
+  const onboardingCardEl = document.getElementById("onboardingCard");
+  if (onboardingCardEl) onboardingCardEl.addEventListener("click", (e) => {
+    const stepBtn = e.target && e.target.closest ? e.target.closest("[data-onboard-step]") : null;
+    if (stepBtn) { onboardingStepClick(stepBtn.dataset.onboardStep); return; }
+    if (e.target && e.target.closest && e.target.closest("#btnOnboardingClose")) onboardingClose();
+  });
 
   function shiftSelectedDay(delta) {
     const [y, m, d] = selectedDate.split("-").map(Number);
@@ -11789,6 +12157,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   function handleAlarmHash() {
     // v66: #alarms/#alarm 뿐 아니라 모든 탭 해시(#guide 등)로 바로 이동
+    // v69: #guide/<type>/<id> 딥링크면 도감 탭 + 해당 상세 모달을 연다
+    const deep = guideParseDeepHash(location.hash);
+    if (deep) { openGuideDeepLink(deep); return; }
     const h = String(location.hash || "").replace(/^#/, "");
     const tab = h === "alarm" ? "alarms" : h;
     if (TAB_HASHES.indexOf(tab) === -1) return;
@@ -11797,11 +12168,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   function initTabRouting() {
     // v66: 첫 진입 해시에 맞는 탭을 열고 현재 탭을 history 첫 상태로 기록(?family 쿼리 유지)
+    // v69: #guide/<type>/<id> 딥링크면 도감 탭을 연 뒤(주소는 #guide로 정리) 초기화 뒤 상세 모달을 연다
+    const deep = guideParseDeepHash(location.hash);
     const h = String(location.hash || "").replace(/^#/, "");
-    const tab = h === "alarm" ? "alarms" : (TAB_HASHES.indexOf(h) !== -1 ? h : "calendar");
+    const tab = deep ? "guide" : (h === "alarm" ? "alarms" : (TAB_HASHES.indexOf(h) !== -1 ? h : "calendar"));
     currentHistoryTab = tab;
     if (tab !== activeTab) switchTab(tab, { fromHistory: true, noHistory: true });
     try { history.replaceState({ kbTab: tab }, "", tabHashUrl(tab)); } catch (e) {}
+    if (deep) pendingGuideDeepLink = deep;
   }
 
   function initAlarmModule() {
@@ -12009,6 +12383,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcCopied: "계산 결과를 복사했어요",
       calcCopyFail: "복사하지 못했어요. 다시 시도해 주세요.",
       calcCopySize: "규격",
+      calcSubstrate: "권장 바닥재 양",
+      calcSubHeight: "바닥재 높이 (cm)",
+      calcSubBags: (n) => `8L 소일 약 ${n}포대 기준`,
+      calcSubNote: "※ 권장 바닥재 양은 내경 가로 × 세로 × 바닥재 높이 ÷ 1000 기준이에요. (예: 8L 소일 1포대 기준 포대 수는 올림)",
+      calcSubQuickAria: "바닥재 높이 빠른 선택",
       calcInvalid: "가로·세로·높이를 1~1000cm 사이 숫자로 입력해 주세요. (유리 두께는 0~5cm)"
     },
     en: {
@@ -12132,6 +12511,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcCopied: "Results copied",
       calcCopyFail: "Couldn't copy. Please try again.",
       calcCopySize: "Tank size",
+      calcSubstrate: "Recommended substrate",
+      calcSubHeight: "Substrate height (cm)",
+      calcSubBags: (n) => `about ${n} bag${n === 1 ? "" : "s"} of 8L soil`,
+      calcSubNote: "※ Substrate volume = inner width × depth × substrate height ÷ 1000. Bags assume 8L soil and round up.",
+      calcSubQuickAria: "Quick substrate height",
       calcInvalid: "Enter width, depth and height between 1 and 1000 cm (glass 0–5 cm)."
     }
   };
@@ -12603,7 +12987,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
 
   // ---------- 📏 어항 용량 · 환수량 계산기 ----------
-  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10 };
+  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10, subH: 4 };
   function calcSave() { writeStorage(CALC_KEY, JSON.stringify(calcState)); }
   function calcLoad() {
     const raw = readStorage(CALC_KEY);
@@ -12612,13 +12996,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const o = JSON.parse(raw);
       if (!o || typeof o !== "object") return;
       const num = (v, lo, hi) => (typeof v === "number" && isFinite(v) && v >= lo && v <= hi ? v : null);
-      const w = num(o.w, 1, 1000), d = num(o.d, 1, 1000), h = num(o.h, 1, 1000), g = num(o.glass, 0, 5), pct = num(o.deductPct, 0, 40);
+      const w = num(o.w, 1, 1000), d = num(o.d, 1, 1000), h = num(o.h, 1, 1000), g = num(o.glass, 0, 5), pct = num(o.deductPct, 0, 40), subH = num(o.subH, 0, 12);
       if (w != null) calcState.w = w;
       if (d != null) calcState.d = d;
       if (h != null) calcState.h = h;
       if (g != null) calcState.glass = g;
       if (typeof o.deduct === "boolean") calcState.deduct = o.deduct;
       if (pct != null) calcState.deductPct = pct;
+      if (subH != null) calcState.subH = subH;
     } catch (e) {}
   }
   function calcCompute(st) {
@@ -12642,6 +13027,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const waterKg = r1(actual);
     const glassKg = r1((glassArea * g * 2.5) / 1000);
     const totalKg = r1(waterKg + glassKg);
+    // v69: 권장 바닥재 양 = 내경 가로 × 내경 세로 × 바닥재 높이 / 1000 (L), 8L 소일 포대 수는 올림
+    const subH = (typeof st.subH === "number" && isFinite(st.subH)) ? Math.max(0, Math.min(12, st.subH)) : 4;
+    const subRaw = (innerW > 0 && innerD > 0 && subH > 0) ? (innerW * innerD * subH) / 1000 : 0;
+    const subBags = subRaw > 0 ? Math.ceil(subRaw / 8) : 0;
     return {
       pct,
       total: r1(totalRaw),
@@ -12663,7 +13052,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       totalWeight: totalKg,
       fishLo: Math.floor(actual / 3),
       fishHi: Math.floor(actual / 2),
-      innerW: r1(innerW), innerD: r1(innerD), innerH: r1(innerH), innerL: r1(innerL)
+      innerW: r1(innerW), innerD: r1(innerD), innerH: r1(innerH), innerL: r1(innerL),
+      subH, subL: r1(subRaw), subBags
     };
   }
   // v68: 실시간 3D 아이소메트릭 수조 미리보기 (순수 SVG · 입력값 비율 그대로)
@@ -12769,7 +13159,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       `${T.calcFilter}: ${c.filterLo}~${c.filterHi} L/h`,
       `${T.calcWeight}: ${c.weight.toFixed(1)} kg`,
       `${T.calcGlassWeight}: ${c.glassWeight.toFixed(1)} kg`,
-      `${T.calcTotalWeight}: ${c.totalWeight.toFixed(1)} kg`
+      `${T.calcTotalWeight}: ${c.totalWeight.toFixed(1)} kg`,
+      `${T.calcSubstrate}: 약 ${c.subL.toFixed(1)} L (${T.calcSubBags(c.subBags)})`
     ].join("\n");
   }
   function calcCopyResult() {
@@ -12823,7 +13214,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     res.innerHTML = `<div class="calc-result-grid">`
       + `<div class="calc-res-card"><div class="calc-res-label">${guideEsc(T.calcTotal)}</div><div class="calc-res-val"><span id="calcTotalVol">${c.total.toFixed(1)}</span><span class="calc-res-unit">L</span></div></div>`
       + `<div class="calc-res-card accent"><div class="calc-res-label">${guideEsc(actualLabel)}</div><div class="calc-res-val"><span id="calcActualVol">${c.actual.toFixed(1)}</span><span class="calc-res-unit">L</span></div></div>`
-      + `</div><div class="calc-res-list">`
+      + `</div>`
+      + `<div class="calc-sub-card" id="calcSubCard"><span class="calc-sub-k" id="calcSubK">${guideEsc(T.calcSubstrate)}</span><span class="calc-sub-v"><span id="calcSubLine">약 <b id="calcSubL">${c.subL.toFixed(1)}</b> L</span><span class="calc-res-sub" id="calcSubBags">${guideEsc(T.calcSubBags(c.subBags))}</span></span></div>`
+      + `<div class="calc-res-list">`
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcChange20)}</span><span class="calc-res-v"><b id="calcChange20">${c.ch20.toFixed(1)}</b> L</span></div>`
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcChange30)}</span><span class="calc-res-v"><b id="calcChange30">${c.ch30.toFixed(1)}</b> L</span></div>`
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcChange50)}</span><span class="calc-res-v"><b id="calcChange50">${c.ch50.toFixed(1)}</b> L</span></div>`
@@ -12837,12 +13230,16 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       + `<p class="calc-note">${guideEsc(T.calcBasisNote || "")}</p>`
       + `<p class="calc-note">${guideEsc(T.calcNoteFish)}</p>`
       + `<p class="calc-note">${guideEsc(T.calcNoteWeight)}</p>`
-      + `<p class="calc-note">${guideEsc(T.calcNoteGlass || "")}</p>`;
+      + `<p class="calc-note">${guideEsc(T.calcNoteGlass || "")}</p>`
+      + `<p class="calc-note">${guideEsc(T.calcSubNote || "")}</p>`;
+    // v69: 바닥재 높이 빠른 선택 칩 활성 표시
+    document.querySelectorAll("#calcSubHQuick .calc-subh-chip").forEach((b) => b.classList.toggle("active", (Number(b.dataset.csubh) || 0) === c.subH));
   }
   function calcSyncInputs() {
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = (typeof v === "number" && isFinite(v)) ? String(v) : ""; };
     set("calcW", calcState.w); set("calcD", calcState.d); set("calcH", calcState.h);
     set("calcGlass", calcState.glass); set("calcDeductPct", calcState.deductPct);
+    set("calcSubH", (typeof calcState.subH === "number" && isFinite(calcState.subH)) ? calcState.subH : 4);
     const ded = document.getElementById("calcDeduct"); if (ded) ded.checked = !!calcState.deduct;
   }
   function openCalc() {
@@ -12880,6 +13277,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     txt("lblCalcPresets", T.calcPresetsLabel);
     txt("lblCalcW", T.calcW); txt("lblCalcD", T.calcD); txt("lblCalcH", T.calcH);
     txt("lblCalcGlass", T.calcGlass);
+    txt("lblCalcSubH", T.calcSubHeight || "바닥재 높이 (cm)");
+    const shq = document.getElementById("calcSubHQuick");
+    if (shq) shq.setAttribute("aria-label", T.calcSubQuickAria || "바닥재 높이 빠른 선택");
     txt("lblCalcDeduct", T.calcDeduct);
     txt("lblCalcDeductUnit", T.calcDeductUnit);
     txt("btnCalcCopy", T.calcCopyBtn);
@@ -12936,6 +13336,21 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const numFrom = (id) => { const el = document.getElementById(id); if (!el) return NaN; const v = parseFloat(el.value); return isFinite(v) ? v : NaN; };
     const bindNum = (id, key) => { const el = document.getElementById(id); if (!el) return; el.addEventListener("input", () => { calcState[key] = numFrom(id); calcSave(); calcRender(); }); };
     bindNum("calcW", "w"); bindNum("calcD", "d"); bindNum("calcH", "h"); bindNum("calcGlass", "glass");
+    // v69: 바닥재 높이 입력(0~12cm) + 빠른 선택 칩
+    const subHEl = document.getElementById("calcSubH");
+    if (subHEl) subHEl.addEventListener("input", () => {
+      const v = numFrom("calcSubH");
+      calcState.subH = isFinite(v) ? Math.max(0, Math.min(12, v)) : 0;
+      calcSave(); calcRender();
+    });
+    const subHQuick = document.getElementById("calcSubHQuick");
+    if (subHQuick) subHQuick.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-csubh]") : null;
+      if (!b) return;
+      const v = Number(b.dataset.csubh);
+      calcState.subH = isFinite(v) ? Math.max(0, Math.min(12, v)) : 4;
+      calcSave(); calcSyncInputs(); calcRender();
+    });
     const pctEl = document.getElementById("calcDeductPct");
     if (pctEl) pctEl.addEventListener("input", () => { const v = numFrom("calcDeductPct"); calcState.deductPct = isFinite(v) ? Math.max(0, Math.min(40, v)) : 10; calcSave(); calcRender(); });
     const dedEl = document.getElementById("calcDeduct");
@@ -14436,6 +14851,8 @@ function woodSvgInner(item) {
   pullMyTankFromCloud(true);
   startAiFabLabelRotation();
   renderAll();
+  // v69: #guide/species/guppy 같은 딥링크로 바로 들어온 경우 도감 상세 모달을 연다
+  if (pendingGuideDeepLink) { const dlPending = pendingGuideDeepLink; pendingGuideDeepLink = null; openGuideDeepLink(dlPending); }
   // v60: 가로 스크롤 칩 줄 공통 UX(휠·드래그·화살표) 초기화 — 첫 렌더 뒤 한 번 훑는다
   hscrollInit();
   // v62: 푸시 알림 클릭으로 열린 경우(?openLog=1&alarmTitle=...) 오늘 기록창을 한 번만 프리필로 열고 주소를 정리
