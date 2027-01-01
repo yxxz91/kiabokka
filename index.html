@@ -1398,7 +1398,8 @@ body {
   .ai-fab-pc { display: none; }
   /* PC와 같은 모양·크기 (배경 원 없이 캐릭터 크게 + 이름표) */
   .ai-fab-mobile { display: inline-flex; justify-self: end; grid-column: 3; }
-  html:not([data-tab="calendar"]):not([data-tab="diary"]) .m-date-nav { visibility: hidden; }
+  /* v76: 달력·다이어리 외 탭(어항별 등)에서는 날짜 영역을 display:none 으로 빼서 하단 바 정렬을 자연스럽게 */
+  html:not([data-tab="calendar"]):not([data-tab="diary"]) .m-date-nav { display: none; }
   /* 날짜 이동과 '+ 추가'가 하단 바로 옮겨졌으니 모바일에서는 카드 머리 숨김 */
   #dayPanel > .card-head { display: none; }
 }
@@ -3251,7 +3252,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .taplog-card { grid-column: 1 / -1; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
 .taplog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 .taplog-title { font-size: 13px; font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
-.taplog-meta { font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.taplog-meta { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; min-width: 0; }
+/* v76: 홈 빠른 기록 대상 어항 — 1탭 전환 셀렉트 */
+.taplog-meta-sep { flex: 0 0 auto; }
+.taplog-tank-select { appearance: auto; flex: 0 1 auto; min-width: 0; max-width: 128px; min-height: 32px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 800; padding: 0 6px; }
 .taplog-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .taplog-btn { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink); border-radius: 12px; min-height: 42px; padding: 0 6px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .taplog-btn:hover { border-color: var(--accent); }
@@ -3280,10 +3284,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .alarm-tank-select { appearance: auto; flex: 1 1 auto; min-width: 0; max-width: 220px; min-height: 36px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 700; padding: 0 8px; }
 .alarm-tank-badge { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #0b5d70; background: rgba(11, 120, 142, 0.10); border: 1px solid rgba(11, 120, 142, 0.22); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
 .routine-tank-select { appearance: auto; min-height: 28px; max-width: 64px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--surface-strong); color: var(--ink-muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 0 1px; }
-@media (max-width: 599px) {
-  /* v73: 모바일 390px에서도 돌봄 항목 제목이 잘리지 않게 간격을 조금 줄인다 */
-  .routine-row { gap: 8px; }
-  .routine-row .routine-meta { gap: 2px; }
+@media (max-width: 600px) {
+  /* v76: 모바일 390px 돌봄 항목 행 — 2줄 컴팩트(1줄: 체크·이모지·전체 제목·수정 / 2줄: 어항 드롭다운·완료 시각·알림) → 제목 잘림 0건 */
+  .routine-row:not(.editing) {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "check main" "meta meta";
+    align-items: center; column-gap: 8px; row-gap: 6px; padding: 9px 10px 9px 12px;
+  }
+  .routine-row:not(.editing) .routine-check { grid-area: check; }
+  .routine-row:not(.editing) .routine-main { grid-area: main; min-width: 0; }
+  .routine-row:not(.editing) .routine-title { flex: 1 1 auto; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.3; }
+  .routine-row:not(.editing) .routine-meta { grid-area: meta; justify-content: flex-start; gap: 6px; min-width: 0; padding-left: 38px; flex-wrap: wrap; }
+  .routine-row:not(.editing) .routine-tank-select { max-width: 132px; min-height: 30px; padding: 0 6px; font-size: 11.5px; }
 }
 .routine-edit-tank { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
 .routine-edit-tank select { flex: 1 1 auto; min-width: 0; max-width: 220px; min-height: 36px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 700; padding: 0 8px; }
@@ -3352,6 +3363,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .prof-dims .prof-field-lbl { font-size: 11px; font-weight: 700; color: var(--ink-muted); text-align: center; }
 .prof-dims .field-input { padding: 8px 4px; min-height: 42px; font-size: 14px; font-weight: 800; text-align: center; }
 .prof-preview { margin-top: 8px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-soft); padding: 8px 10px; font-size: 12.5px; font-weight: 800; line-height: 1.5; color: var(--accent-strong); word-break: keep-all; }
+/* v76: 규격 미설정 칸의 60/30/36/0.5 는 실제 값이 아니라 연한 placeholder 임을 분명히 */
+.prof-dims .field-input::placeholder { color: var(--ink-muted); opacity: 0.5; font-weight: 500; font-style: italic; }
+.prof-dims .field-input.is-placeholder { border-style: dashed; background: var(--surface-soft); color: var(--ink-muted); }
+.prof-preview.is-empty { border-style: dashed; color: var(--ink-muted); font-weight: 700; }
 .prof-type-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .prof-type-chip { appearance: none; border: 1px solid var(--border-subtle); border-radius: 999px; min-height: 36px; padding: 0 14px; background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
 .prof-type-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -3538,7 +3553,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             <button type="button" class="mini-tank-goto" id="btnTankGoGuide">+ 도감에서 담기</button>
           </div>
         </div>
-        <!-- v58: 저장한 레이아웃(최대 5개) 원터치 전환 칩 — 탭 한 번으로 우리 어항에 바로 적용 -->
+          <!-- v58: 저장한 레이아웃(최대 3개, v76) 원터치 전환 칩 — 탭 한 번으로 우리 어항에 바로 적용 -->
         <div class="mini-tank-quick" id="miniTankQuick" role="group" aria-label="저장한 레이아웃 바로 적용"></div>
       </section>
 
@@ -3560,7 +3575,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         <section class="glass-card taplog-card" id="tapLogCard" aria-label="빠른 기록">
           <div class="taplog-head">
             <span class="taplog-title" id="tapLogLabel">빠른 기록</span>
-            <span class="taplog-meta"><span id="tapLogWhen">오늘</span> · <span id="tapLogTarget">전체항</span></span>
+            <span class="taplog-meta"><span id="tapLogWhen">오늘</span><span class="taplog-meta-sep" aria-hidden="true">·</span><select class="taplog-tank-select" id="tapLogTankSelect" aria-label="빠른 기록 어항 선택"></select></span>
           </div>
           <div class="taplog-btns" id="tapLogBtns" role="group" aria-label="1탭 퀵 기록">
             <button type="button" class="taplog-btn feed" id="btnTapFeed" data-quick="feed" aria-label="급여 바로 기록"><span aria-hidden="true">🐟</span><span id="lblTapFeed">급여</span></button>
@@ -3887,7 +3902,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             </summary>
             <div class="routine-manage-body">
               <div class="search-bar">
-                <input type="search" class="search-input" id="routineSearch" placeholder="돌봄 항목 찾기 · 새로 만들기 (예: 물 갈아주기)" autocomplete="off">
+                <input type="search" class="search-input" id="routineSearch" placeholder="돌봄 항목 검색 · 추가" autocomplete="off">
                 <button type="button" class="circle-btn" id="btnRoutineAdd">+ 추가</button>
               </div>
               <div class="routine-list" id="routineList"></div>
@@ -4001,8 +4016,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
               <label class="water-field" for="formWaterNo3"><span id="lblWaterNo3">질산염 NO3 (ppm)</span><input type="number" class="field-input" id="formWaterNo3" inputmode="decimal" step="0.1" min="0" max="2000" placeholder="20" autocomplete="off"></label>
               <label class="water-field" for="formWaterTds"><span id="lblWaterTds">TDS (ppm)</span><input type="number" class="field-input" id="formWaterTds" inputmode="decimal" step="1" min="0" max="20000" placeholder="180" autocomplete="off"></label>
               <label class="water-field" for="formWaterSg"><span id="lblWaterSg">비중 (해수)</span><input type="number" class="field-input" id="formWaterSg" inputmode="decimal" step="0.001" min="0.9" max="1.1" placeholder="1.024" autocomplete="off"></label>
+              <label class="water-field" for="formWaterGh"><span id="lblWaterGh">GH (총경도)</span><input type="number" class="field-input" id="formWaterGh" inputmode="decimal" step="0.1" min="0" max="100" placeholder="8" autocomplete="off"></label>
+              <label class="water-field" for="formWaterKh"><span id="lblWaterKh">KH (탄산경도)</span><input type="number" class="field-input" id="formWaterKh" inputmode="decimal" step="0.1" min="0" max="100" placeholder="4" autocomplete="off"></label>
             </div>
-            <p class="water-hint" id="lblWaterHint">빈 칸은 저장하지 않아요 · NO2·NH3가 0보다 크면 리포트에 주의 배지가 떠요.</p>
+            <p class="water-hint" id="lblWaterHint">빈 칸은 저장하지 않아요 · NO2·NH3가 0보다 크면 리포트에 주의 배지가 떠요 · GH·KH 단위는 dGH·dKH예요.</p>
           </div>
         </details>
         <button type="submit" class="primary-btn" id="btnSubmitForm">저장하기</button>
@@ -4322,7 +4339,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         </div>
 
         <div class="layout-sec">
-          <div class="layout-sec-head"><span id="lblLayoutSave">💾 내 레이아웃 저장 (최대 5개)</span></div>
+          <div class="layout-sec-head"><span id="lblLayoutSave">💾 내 레이아웃 저장 (최대 3개)</span></div>
           <div class="layout-save-row">
             <input type="text" id="layoutSlotName" placeholder="레이아웃 이름 (예: 거실 수초항)" maxlength="24" autocomplete="off">
             <button type="button" id="btnLayoutSave">저장</button>
@@ -4988,6 +5005,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       quickLogDone: (tank, what) => `${tank} · ${what} 기록했어요`,
       quickLogUndo: "실행 취소",
       quickLogUndone: "방금 기록을 지웠어요",
+      quickLogTankAria: "빠른 기록 어항 선택",
+      quickLogTankSaved: (name) => `빠른 기록 대상: ${name}`,
       todayCareTitle: "오늘의 돌봄",
       todayCareAutoLog: "일지 자동 기록",
       todayCareEmpty: "돌봄 항목이 아직 없어요",
@@ -5222,6 +5241,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       quickLogDone: (tank, what) => `${tank} · ${what} logged`,
       quickLogUndo: "Undo",
       quickLogUndone: "Removed that entry",
+      quickLogTankAria: "Quick log tank",
+      quickLogTankSaved: (name) => `Quick log target: ${name}`,
       todayCareTitle: "Today's Care",
       todayCareAutoLog: "Auto-log to diary",
       todayCareEmpty: "No care items yet",
@@ -5257,7 +5278,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     tabAlarm: "알림",
     routinesHeading: "돌봄 항목 관리",
     routinesCount: (n) => `${n}개`,
-    routineSearchPlaceholder: "돌봄 항목 찾기 · 새로 만들기 (예: 물 갈아주기)",
+    routineSearchPlaceholder: "돌봄 항목 검색 · 추가",
     routineAdd: "+ 추가",
     routineAddHint: "만들 루틴 이름을 검색칸에 적어 주세요 🫧",
     routineAddNoMatch: (q) => `+ "${q}" 루틴으로 새로 넣기`,
@@ -5368,7 +5389,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     tabAlarm: "Alarms",
     routinesHeading: "Care items",
     routinesCount: (n) => `${n}`,
-    routineSearchPlaceholder: "Find a care item · create new (e.g. Water change)",
+    routineSearchPlaceholder: "Search or add care",
     routineAdd: "+ Add",
     routineAddHint: "Type a routine name in the search box first 🫧",
     routineAddNoMatch: (q) => `+ Add "${q}" as a new routine`,
@@ -6471,6 +6492,29 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const msg = (L.quickLogDone || ((tk, w) => `${tk} · ${w} 기록했어요`))(tankLabel(tank), what);
     showToastAction(msg, L.quickLogUndo || "실행 취소", () => quickLogUndo(entry), 5200);
   }
+  // v76: 홈 빠른 기록 대상 어항 셀렉트 — 어항을 1탭으로 바꿔 바로 급여·환수·물보충을 기록한다(선택은 kb:lastlogtank 에 기억)
+  function quickLogTankSelectSync() {
+    const sel = document.getElementById("tapLogTankSelect");
+    if (!sel) return;
+    const L = t();
+    const tanks = activeTanks();
+    const opts = tanks.length ? tanks : ["전체항"];
+    // 언어가 바뀌면 옵션 이름(EN: All Tanks · Main Tank …)도 다시 칠한다
+    const sig = lang + "\u0001" + opts.join("\u0001");
+    if (sel.dataset.tankSig !== sig) {
+      sel.innerHTML = "";
+      opts.forEach((tk) => {
+        const o = document.createElement("option");
+        o.value = tk;
+        o.textContent = tankLabel(tk);
+        sel.appendChild(o);
+      });
+      sel.dataset.tankSig = sig;
+    }
+    const cur = quickLogTank();
+    if (sel.value !== cur) sel.value = cur;
+    sel.setAttribute("aria-label", (L.quickLogTankAria || "빠른 기록 어항 선택"));
+  }
   function updateQuickHomeStrings() {
     const L = t();
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
@@ -6494,8 +6538,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         ? (L.today || "오늘")
         : (lang === "en" ? selectedDate.slice(5).replace("-", "/") : formatDateChip(selectedDate));
     }
-    const tg = document.getElementById("tapLogTarget");
-    if (tg) tg.textContent = tankLabel(quickLogTank());
+    quickLogTankSelectSync();
     const ts = document.getElementById("todayCareSummary");
     if (ts) ts.setAttribute("aria-label", (L.todayCareTitle || "오늘의 돌봄"));
   }
@@ -6541,6 +6584,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (btns) btns.addEventListener("click", (e) => {
       const b = e.target && e.target.closest ? e.target.closest("[data-quick]") : null;
       if (b) quickLogDo(b.dataset.quick);
+    });
+    const tankSel = document.getElementById("tapLogTankSelect");
+    if (tankSel) tankSel.addEventListener("change", () => {
+      const tk = tankSel.value || "전체항";
+      writeStorage(LAST_LOG_TANK_KEY, tk);
+      updateQuickHomeStrings();
+      const L = t();
+      const msg = (L.quickLogTankSaved || ((name) => `빠른 기록 대상: ${name}`))(tankLabel(tk));
+      showToast(msg);
     });
     const chk = document.getElementById("chkRoutineAutoLog");
     if (chk) chk.addEventListener("change", () => {
@@ -8885,10 +8937,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (imgViewer) imgViewer.addEventListener("click", (e) => { if (e.target && e.target.id === "aiImgViewer") closeAiImgViewer(); });
     const imgClose = document.getElementById("btnCloseAiImgViewer");
     if (imgClose) imgClose.addEventListener("click", () => closeAiImgViewer());
-    document.addEventListener("keydown", (e) => {
-      const v = document.getElementById("aiImgViewer");
-      if (e.key === "Escape" && v && !v.hidden) closeAiImgViewer();
-    });
+    // v76: Esc 닫기는 아래 공통 핸들러 하나로 통일(aiImgViewer → aiBackdrop 순서)
     const input = document.getElementById("aiInput");
     if (input) {
       input.addEventListener("keydown", (e) => {
@@ -9778,7 +9827,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     bd.hidden = true;
   }
 
-  // ===== v58: 저장한 레이아웃(최대 5개) 원터치 전환 칩 =====
+  // ===== v58: 저장한 레이아웃(최대 3개·v76) 원터치 전환 칩 =====
   function tankRenderQuickChips() {
     const box = document.getElementById("miniTankQuick");
     if (!box) return;
@@ -9938,12 +9987,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const id = tankTipId;
       if (id) tankToggle(id);
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (tankTipId) tankCloseTip(false);
-        if (tankManageIsOpen()) tankCloseManage();
-      }
-    });
+    // v76: Esc 닫기는 공통 핸들러 하나로 통일(말풍선 → 열린 시트 순서)
     // v69: 말풍선 바깥(어항 밖 포함)을 누르면 이름 말풍선이 닫힌다
     document.addEventListener("click", (e) => {
       if (!tankTipId) return;
@@ -10250,7 +10294,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     // ---- 저장 슬롯 (layout_slots) ----
     let cloudSlots = [];
     if (Array.isArray(row.layout_slots)) {
-      cloudSlots = row.layout_slots.slice(0, LAYOUT_MAX_SLOTS).map((sl) => ({
+      // v76: 클라우드에 3개를 넘게 저장된 기존 슬롯도 잘라내지 않는다(자동 삭제 금지)
+      cloudSlots = row.layout_slots.map((sl) => ({
         name: String((sl && sl.name) || "레이아웃").slice(0, 24),
         at: String((sl && sl.at) || ""),
         data: (sl && sl.data && typeof sl.data === "object") ? sl.data : null
@@ -10955,7 +11000,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     stage.addEventListener("touchend", endPinch, { passive: true });
     stage.addEventListener("touchcancel", endPinch, { passive: true });
   })();
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("photoViewer").hidden) closePhotoViewer(); });
   (function () {
     const pv = document.getElementById("photoViewer");
     let sx = 0, sy = 0, tracking = false;
@@ -10977,11 +11021,24 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }, { passive: true });
   })();
   document.getElementById("sheetBackdrop").addEventListener("click", (e) => { if (e.target.id === "sheetBackdrop") closeSheet(); });
-  // v73: 기록 작성/수정 모달에서 Esc 키를 누르면 닫힌다
+  // v76: 모든 열린 모달/시트를 Esc 키 하나로 통일해서 닫는다 — 위에 겹쳐 열린 것부터 하나씩
+  //      (AI 사진 뷰어·사진 뷰어 → 어항 말풍선 → 열린 시트 중 DOM에서 가장 나중 = 가장 위에 보이는 것)
   document.addEventListener("keydown", (e) => {
     if (!e || e.key !== "Escape") return;
-    const sb = document.getElementById("sheetBackdrop");
-    if (sb && !sb.hidden) closeSheet();
+    const shown = (id) => { const el = document.getElementById(id); return !!(el && !el.hidden); };
+    if (shown("aiImgViewer")) { closeAiImgViewer(); return; }
+    if (shown("photoViewer")) { closePhotoViewer(); return; }
+    if (typeof tankTipId !== "undefined" && tankTipId) { tankCloseTip(false); return; }
+    const closeStack = [
+      ["sheetBackdrop", closeSheet], ["syncBackdrop", closeSyncSheet], ["familyBackdrop", familyCloseSheet],
+      ["compatBackdrop", closeCompat], ["calcBackdrop", closeCalc], ["doseBackdrop", closeDose],
+      ["tankProfileBackdrop", tankProfileClose], ["layoutBackdrop", closeLayoutSheet],
+      ["tankManageBackdrop", tankCloseManage], ["guideBackdrop", closeGuideDetail],
+      ["aiBackdrop", closeAiSheet], ["alarmBackdrop", closeAlarmSheet]
+    ];
+    for (let i = closeStack.length - 1; i >= 0; i--) {
+      if (shown(closeStack[i][0])) { closeStack[i][1](); return; }
+    }
   });
 
   document.getElementById("entryForm").addEventListener("submit", (e) => {
@@ -13391,10 +13448,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (alarmDraft.calM > 12) { alarmDraft.calM = 1; alarmDraft.calY++; }
       renderAlarmSheet();
     });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && alarmDraft) closeAlarmSheet();
-    });
   }
 
   function handleAlarmHash() {
@@ -13829,11 +13882,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   // ===================================================================
   const WATER_PARAMS_KEY = "kb:waterParams";
   const TANK_PROFILES_KEY = "kb:tankProfiles";
-  const WATER_KEYS = ["temp", "ph", "nh3", "no2", "no3", "tds", "sg"];
-  const WATER_INPUT_IDS = { temp: "formWaterTemp", ph: "formWaterPh", nh3: "formWaterNh3", no2: "formWaterNo2", no3: "formWaterNo3", tds: "formWaterTds", sg: "formWaterSg" };
-  const WATER_RANGES = { temp: [0, 50], ph: [0, 14], nh3: [0, 1000], no2: [0, 1000], no3: [0, 2000], tds: [0, 20000], sg: [0.9, 1.1] };
+  const WATER_KEYS = ["temp", "ph", "nh3", "no2", "no3", "tds", "sg", "gh", "kh"];
+  const WATER_INPUT_IDS = { temp: "formWaterTemp", ph: "formWaterPh", nh3: "formWaterNh3", no2: "formWaterNo2", no3: "formWaterNo3", tds: "formWaterTds", sg: "formWaterSg", gh: "formWaterGh", kh: "formWaterKh" };
+  const WATER_RANGES = { temp: [0, 50], ph: [0, 14], nh3: [0, 1000], no2: [0, 1000], no3: [0, 2000], tds: [0, 20000], sg: [0.9, 1.1], gh: [0, 100], kh: [0, 100] };
   const WATER_METRICS = [
-    { key: "temp" }, { key: "ph" }, { key: "no2" }, { key: "no3" }, { key: "tds" }, { key: "nh3" }, { key: "sg" }
+    { key: "temp" }, { key: "ph" }, { key: "no2" }, { key: "no3" }, { key: "tds" }, { key: "nh3" }, { key: "sg" }, { key: "gh" }, { key: "kh" }
   ];
   const TANK_WATER_TYPES = ["담수", "해수", "기수"];
   const TANK_WATER_TYPE_EN = { "담수": "Freshwater", "해수": "Saltwater", "기수": "Brackish" };
@@ -13846,14 +13899,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const V74_I18N = {
     ko: {
       formWaterTitle: "🧪 수질 수치 기록 (선택)",
-      wTemp: "수온 (℃)", wPh: "pH", wNh3: "암모니아 NH3/4 (ppm)", wNo2: "아질산 NO2 (ppm)", wNo3: "질산염 NO3 (ppm)", wTds: "TDS (ppm)", wSg: "비중 (해수)",
-      formWaterHint: "빈 칸은 저장하지 않아요 · NO2·NH3가 0보다 크면 리포트에 주의 배지가 떠요.",
+      wTemp: "수온 (℃)", wPh: "pH", wNh3: "암모니아 NH3/4 (ppm)", wNo2: "아질산 NO2 (ppm)", wNo3: "질산염 NO3 (ppm)", wTds: "TDS (ppm)", wSg: "비중 (해수)", wGh: "GH (총경도)", wKh: "KH (탄산경도)",
+      formWaterHint: "빈 칸은 저장하지 않아요 · NO2·NH3가 0보다 크면 리포트에 주의 배지가 떠요 · GH·KH 단위는 dGH·dKH예요.",
       chartTitle: "📈 수질 추이 그래프",
       chartNote: (n) => `수질 기록 ${n}건`,
       all: "전체",
       tankFilterAria: "어항 필터",
       metricAria: "수질 항목 선택",
-      metricName: { temp: "수온", ph: "pH", no2: "NO2", no3: "NO3", tds: "TDS", nh3: "NH3", sg: "비중" },
+      metricName: { temp: "수온", ph: "pH", no2: "NO2", no3: "NO3", tds: "TDS", nh3: "NH3", sg: "비중", gh: "GH", kh: "KH" },
       emptyChart: "기록 작성에서 수질 수치를 남기면\n여기에 변화 그래프가 그려져요!",
       warnBadge: (s) => `⚠️ 주의 수치 — ${s}`,
       warnNo2: (v, md) => `아질산(NO2) ${v} ppm (${md})`,
@@ -13871,7 +13924,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       profTitle: (tank) => `⚙️ ${tank} 프로필`,
       profDimsLabel: "어항 규격 — 가로 × 세로 × 높이 (cm) · 유리 두께",
       profW: "가로", profD: "세로", profH: "높이", profGlass: "유리",
-      profPreviewEmpty: "가로·세로·높이를 넣으면 실제 물양과 30% 환수량을 자동 계산해요",
+      profPreviewEmpty: "규격을 입력하면 물양과 30% 환수량을 계산해 드려요",
       profPreview: (inner, actual, ch30) => `내경 ${inner}L → 실제 물양 ${actual}L · 30% 환수 ${ch30}L`,
       profStart: "세팅일",
       profType: "유형",
@@ -13894,14 +13947,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     },
     en: {
       formWaterTitle: "🧪 Water test values (optional)",
-      wTemp: "Temp (℃)", wPh: "pH", wNh3: "Ammonia NH3/4 (ppm)", wNo2: "Nitrite NO2 (ppm)", wNo3: "Nitrate NO3 (ppm)", wTds: "TDS (ppm)", wSg: "Salinity SG",
-      formWaterHint: "Blank fields are not saved · NO2 or NH3 above 0 shows a warning badge in the report.",
+      wTemp: "Temp (℃)", wPh: "pH", wNh3: "Ammonia NH3/4 (ppm)", wNo2: "Nitrite NO2 (ppm)", wNo3: "Nitrate NO3 (ppm)", wTds: "TDS (ppm)", wSg: "Salinity SG", wGh: "GH (general hardness)", wKh: "KH (carbonate hardness)",
+      formWaterHint: "Blank fields are not saved · NO2 or NH3 above 0 shows a warning badge in the report · GH and KH are in dGH and dKH.",
       chartTitle: "📈 Water trends",
       chartNote: (n) => `${n} water reading${n === 1 ? "" : "s"}`,
       all: "All",
       tankFilterAria: "Tank filter",
       metricAria: "Choose a water metric",
-      metricName: { temp: "Temp", ph: "pH", no2: "NO2", no3: "NO3", tds: "TDS", nh3: "NH3", sg: "SG" },
+      metricName: { temp: "Temp", ph: "pH", no2: "NO2", no3: "NO3", tds: "TDS", nh3: "NH3", sg: "SG", gh: "GH", kh: "KH" },
       emptyChart: "Save water test values when you add a log entry\nand a trend chart will appear here!",
       warnBadge: (s) => `⚠️ Warning — ${s}`,
       warnNo2: (v, md) => `Nitrite (NO2) ${v} ppm (${md})`,
@@ -13919,7 +13972,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       profTitle: (tank) => `⚙️ ${tank} profile`,
       profDimsLabel: "Tank size — W × D × H (cm) · glass",
       profW: "W", profD: "D", profH: "H", profGlass: "Glass",
-      profPreviewEmpty: "Enter width, depth and height to auto-calculate the real volume and 30% water change.",
+      profPreviewEmpty: "Enter the tank size to calculate the water volume and 30% water change.",
       profPreview: (inner, actual, ch30) => `Inner ${inner}L → real water ${actual}L · 30% change ${ch30}L`,
       profStart: "Set up date",
       profType: "Type",
@@ -14021,6 +14074,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (typeof wp.no3 === "number") add("no3", `NO3 ${waterValText("no3", wp.no3)}`, false);
     if (typeof wp.tds === "number") add("tds", `TDS ${waterValText("tds", wp.tds)}`, false);
     if (typeof wp.sg === "number") add("sg", `${P.chipSg} ${waterValText("sg", wp.sg)}`, false);
+    if (typeof wp.gh === "number") add("gh", `GH ${waterValText("gh", wp.gh)} dGH`, false);
+    if (typeof wp.kh === "number") add("kh", `KH ${waterValText("kh", wp.kh)} dKH`, false);
     return row.children.length ? row : null;
   }
   // 현재 보고 있는 기록(삭제된 기록 제외)과 kb:waterParams 를 잇는다 — 기록이 지워졌으면 수질 값도 그래프에서 빠진다
@@ -14271,8 +14326,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const el = document.getElementById("profPreview");
     if (!el) return;
     const v = tankProfileReadForm();
-    if (!v.vol) { el.textContent = P.profPreviewEmpty; return; }
+    if (!v.vol) { el.textContent = P.profPreviewEmpty; el.classList.add("is-empty"); return; }
+    el.classList.remove("is-empty");
     el.textContent = P.profPreview(v.vol.total.toFixed(1), v.vol.actual.toFixed(1), v.vol.ch30.toFixed(1));
+  }
+  // v76: 비어 있는 규격 입력칸은 연한 placeholder(예시 60/30/36/0.5) 상태로 표시
+  function tankProfileMarkEmpties() {
+    ["profW", "profD", "profH", "profGlass"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("is-placeholder", String(el.value == null ? "" : el.value).trim() === "");
+    });
   }
   function tankProfileApplyStatic() {
     const P = v74T();
@@ -14306,6 +14370,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const clearBtn = document.getElementById("btnProfClear"); if (clearBtn) clearBtn.hidden = !tankProfileHasContent(prof);
     tankProfileApplyStatic();
     tankProfileRenderType();
+    tankProfileMarkEmpties();
     tankProfilePreview();
     if (bd.hidden) { bd.hidden = false; kbPushBack(() => tankProfileClose(true)); }
     const sheet = bd.querySelector(".prof-sheet"); if (sheet) sheet.scrollTop = 0;
@@ -14396,6 +14461,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
     txt("lblFormWater", P.formWaterTitle);
     txt("lblWaterTemp", P.wTemp); txt("lblWaterPh", P.wPh); txt("lblWaterNh3", P.wNh3); txt("lblWaterNo2", P.wNo2); txt("lblWaterNo3", P.wNo3); txt("lblWaterTds", P.wTds); txt("lblWaterSg", P.wSg);
+    txt("lblWaterGh", P.wGh); txt("lblWaterKh", P.wKh);
     txt("lblWaterHint", P.formWaterHint);
     txt("waterChartHeading", P.chartTitle);
     tankProfileApplyStatic();
@@ -14428,7 +14494,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         if (/^prof(W|D|H|Glass|StartDate|Memo)$/.test(t.id)) {
           const err = document.getElementById("profError");
           if (err) err.hidden = true;
-          if (t.id !== "profMemo" && t.id !== "profStartDate") tankProfilePreview();
+          if (t.id !== "profMemo" && t.id !== "profStartDate") { tankProfileMarkEmpties(); tankProfilePreview(); }
         }
       });
       bd.addEventListener("click", (e) => {
@@ -15201,7 +15267,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (!o || typeof o !== "object") return;
       const num = (v, lo, hi) => (typeof v === "number" && isFinite(v) && v >= lo && v <= hi ? v : null);
       const vol = num(o.vol, 0, 100000);
-      if (vol != null) { doseState.vol = vol; doseState.volManual = !!o.volManual; }
+      if (vol != null) { doseState.vol = Number(vol.toFixed(1)); doseState.volManual = !!o.volManual; }
       const baseL = num(o.baseL, 0.1, 100000);
       if (baseL != null) doseState.baseL = baseL;
       const ml = num(o.ml, 0, 10000);
@@ -15292,7 +15358,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   function doseSyncInputs() {
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = (typeof v === "number" && isFinite(v)) ? String(v) : ""; };
-    set("doseVol", doseEffectiveVol());
+    // v76: 54.70000076293945 같은 부동소수점 노출 정리 — 소수 첫째 자리로 반올림해 표시
+    const volRaw = doseEffectiveVol();
+    const volClean = (typeof volRaw === "number" && isFinite(volRaw)) ? Number(volRaw.toFixed(1)) : 0;
+    set("doseVol", volClean);
     const baseEl = document.getElementById("doseBaseL"); if (baseEl) baseEl.value = (typeof doseState.baseL === "number" && isFinite(doseState.baseL)) ? String(doseState.baseL) : "";
     const mlEl = document.getElementById("doseMl"); if (mlEl) mlEl.value = (typeof doseState.ml === "number" && isFinite(doseState.ml)) ? String(doseState.ml) : "";
   }
@@ -15492,7 +15561,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   // ===== v53: 돌·유목·바닥재 도감 + 🎨 어항 레이아웃 꾸미기 (아쿠아스케이프) =====
   const LAYOUT_KEY = "kiabokka_layout_v1";
-  const LAYOUT_MAX_SLOTS = 5;
+  // v76: 저장 슬롯 한도 5 → 3 (우리 어항 밑 칩 줄이 붐비지 않게). 기존에 이미 저장된 슬롯은 절대 자동 삭제하지 않고 그대로 둔다.
+  const LAYOUT_MAX_SLOTS = 3;
   const LAYOUT_TANKS = [
     { id: "cube30", w: 30, d: 30, h: 30, ko: "큐브 30", en: "Cube 30" },
     { id: "jar1", w: 35, d: 22, h: 26, ko: "1자", en: "1-ja" },
@@ -15575,10 +15645,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       palEmpty: "검색 결과가 없어요.",
       tplLabel: "✨ 추천 템플릿 — 한 번에 불러오기",
       tplLoaded: (n) => `✨ '${n}' 템플릿을 불러왔어요`,
-      saveLabel: "💾 내 레이아웃 저장 (최대 5개)", slotPlaceholder: "레이아웃 이름 (예: 거실 수초항)",
+      saveLabel: "💾 내 레이아웃 저장 (최대 3개)", slotPlaceholder: "레이아웃 이름 (예: 거실 수초항)",
       save: "저장", reset: "초기화", resetDone: "레이아웃을 비웠어요", load: "불러오기", del: "삭제",
       slotEmpty: "저장한 레이아웃이 없어요. 이름을 넣고 저장을 눌러 보세요.",
-      slotsFull: "레이아웃은 최대 5개까지 저장할 수 있어요",
+      slotsFull: "레이아웃은 최대 3개까지 저장할 수 있어요",
       defaultSlotName: (n) => `레이아웃 ${n}`, slotSaved: (n) => `'${n}' 저장했어요`, slotLoaded: (n) => `'${n}' 불러왔어요`,
       fishOff: "우리 어항 물고기 미리보기", fishOn: "우리 어항 물고기 ON",
       fishEmpty: "우리 어항이 비어 있어요 — 도감에서 물고기를 먼저 담아 주세요",
@@ -15618,10 +15688,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       palEmpty: "No matches.",
       tplLabel: "✨ Templates — load in one tap",
       tplLoaded: (n) => `✨ Loaded template '${n}'`,
-      saveLabel: "💾 Save my layouts (up to 5)", slotPlaceholder: "Layout name (e.g. Living room plant tank)",
+      saveLabel: "💾 Save my layouts (up to 3)", slotPlaceholder: "Layout name (e.g. Living room plant tank)",
       save: "Save", reset: "Reset", resetDone: "Layout cleared", load: "Load", del: "Delete",
       slotEmpty: "No saved layouts yet. Enter a name and tap Save.",
-      slotsFull: "You can save up to 5 layouts",
+      slotsFull: "You can save up to 3 layouts",
       defaultSlotName: (n) => `Layout ${n}`, slotSaved: (n) => `Saved '${n}'`, slotLoaded: (n) => `Loaded '${n}'`,
       fishOff: "Preview my tank fish", fishOn: "My tank fish ON",
       fishEmpty: "Your tank is empty — add fish from the guide first",
@@ -16272,7 +16342,8 @@ function woodSvgInner(item) {
       const obj = JSON.parse(raw);
       if (obj && obj.current) layoutState = layoutStateFromCur(obj.current);
       if (obj && Array.isArray(obj.slots)) {
-        obj.slots.slice(0, LAYOUT_MAX_SLOTS).forEach((sl) => {
+        // v76: 예전 한도(5개)로 이미 저장해 둔 슬롯이 있어도 잘라내지 않고 그대로 보존한다(새 저장만 3개에서 막음)
+        obj.slots.forEach((sl) => {
           if (!sl || !sl.data) return;
           layoutSlots.push({ name: String(sl.name || "레이아웃").slice(0, 24), at: String(sl.at || ""), data: sl.data });
         });
