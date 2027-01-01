@@ -1667,6 +1667,39 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .guide-tag-hot { color: #b4232f; border-color: #f0a9a0; background: #fff0ee; }
 .guide-d-badge.status { color: #8a4b00; border-color: #e0b25c; background: #fff6e0; }
 .guide-d-badge.popular { color: #b4232f; border-color: #f0a9a0; background: #fff0ee; }
+/* v68: 도감 상세 앵커 칩 · 3칸 요약 카드 · 새우 합사 배지 · 구매처 */
+.guide-anchors { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.guide-anchor-chip { appearance: none; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); font-family: inherit; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 6px 11px; min-height: 34px; cursor: pointer; white-space: nowrap; }
+.guide-anchor-chip:active { transform: scale(0.97); }
+.guide-quick-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 10px; }
+.guide-quick-card { background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 8px 5px; min-width: 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.guide-quick-icon { font-size: 16px; line-height: 1.1; }
+.guide-quick-label { font-size: 10.5px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
+.guide-quick-val { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 400px) {
+  .guide-quick-val { font-size: 11px; }
+  .guide-quick-card { padding: 8px 4px; }
+  .guide-anchor-chip { font-size: 11.5px; padding: 6px 9px; }
+}
+.guide-shrimp-badge { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--surface-soft); font-size: 12px; line-height: 1.4; }
+.guide-shrimp-title { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.guide-shrimp-level { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.guide-shrimp-badge.safe { border-color: var(--c-good); }
+.guide-shrimp-badge.safe .guide-shrimp-level { color: var(--c-good); }
+.guide-shrimp-badge.caution { border-color: var(--c-warn); }
+.guide-shrimp-badge.caution .guide-shrimp-level { color: var(--c-warn); }
+.guide-shrimp-badge.danger { border-color: var(--c-bad); }
+.guide-shrimp-badge.danger .guide-shrimp-level { color: var(--c-bad); }
+.guide-shrimp-badge.na .guide-shrimp-level { color: var(--ink-muted); }
+.guide-shrimp-reason { color: var(--ink); font-weight: 700; flex: 1 1 140px; min-width: 0; word-break: keep-all; }
+.guide-shrimp-ref { color: var(--ink-muted); font-size: 10.5px; opacity: 0.85; white-space: nowrap; }
+.guide-buy-section { border-top: 1px dashed var(--border-subtle); padding-top: 12px; }
+.guide-buy-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 6px; }
+.guide-buy-btn { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 42px; padding: 8px 8px; border-radius: 12px; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); text-decoration: none; font-size: 12.5px; font-weight: 800; text-align: center; word-break: keep-all; line-height: 1.3; }
+.guide-buy-btn:active { transform: scale(0.98); }
+.guide-buy-note { margin: 0; font-size: 11px; color: var(--ink-muted); line-height: 1.45; word-break: keep-all; }
+.guide-tag-plant-pop { color: var(--c-good); border-color: var(--border-subtle); background: var(--surface-soft); font-weight: 800; }
+.guide-d-badge.plant-pop { color: var(--c-good); border-color: var(--border-subtle); background: var(--surface-soft); }
 .guide-legal-box { border-style: solid; border-color: #d9902f; background: #fff6e0; }
 .guide-item-thumb { position: relative; flex: 0 0 auto; width: 58px; height: 58px; border-radius: 12px; overflow: hidden; background: var(--surface-soft); display: block; }
 .guide-item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -2570,6 +2603,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 /* 도감 목록 카드: 미니 어항 + / ✓ 버튼 */
 .guide-card-wrap { position: relative; min-width: 0; display: flex; }
 .guide-card-wrap > .guide-item { flex: 1; padding-right: 44px; }
+.guide-card-wrap.no-tank > .guide-item { padding-right: 12px; }
 .guide-tank-btn {
   position: absolute; right: 7px; top: 7px; z-index: 2; width: 32px; height: 32px; padding: 0;
   border-radius: 11px; border: 1.5px solid var(--accent); background: var(--surface-strong); color: var(--accent);
@@ -2751,6 +2785,23 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .calc-res-v { font-weight: 800; text-align: right; word-break: keep-all; }
 .calc-res-sub { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink-muted); margin-top: 2px; }
 .calc-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin: 0 0 6px; word-break: keep-all; }
+/* v68: 계산기 실시간 3D 입체 수조 미리보기 · 예상 무게 · 결과 복사 */
+.calc3d-wrap { margin: 0 0 10px; border-radius: 16px; border: 1px solid var(--border-subtle); background: linear-gradient(180deg, rgba(2, 132, 199, 0.08), rgba(2, 132, 199, 0.02)); padding: 6px 8px 4px; }
+.calc3d-svg { display: block; width: 100%; height: auto; max-height: 220px; }
+.calc3d-dims { text-align: center; font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: 0.2px; margin-top: 1px; font-variant-numeric: tabular-nums; }
+.calc3d-glass { fill: rgba(125, 200, 228, 0.13); stroke: none; }
+.calc3d-edge { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.calc3d-edge-top { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-linejoin: round; opacity: 0.85; }
+.calc3d-back { fill: none; stroke: var(--accent); stroke-width: 1.1; stroke-dasharray: 3 3; opacity: 0.42; }
+.calc3d-water-side { fill: rgba(2, 132, 199, 0.30); stroke: rgba(2, 132, 199, 0.5); stroke-width: 0.8; }
+.calc3d-water-top { fill: rgba(96, 190, 235, 0.55); stroke: rgba(2, 132, 199, 0.6); stroke-width: 0.9; }
+.calc3d-dim { stroke: var(--ink-muted); stroke-width: 1; opacity: 0.7; }
+.calc3d-dim-label { font-size: 10.5px; font-weight: 800; fill: var(--ink-muted); font-family: "Pretendard", sans-serif; }
+.calc3d-empty { font-size: 12px; font-weight: 700; fill: var(--ink-muted); }
+.calc-copy-row { margin: 4px 0 2px; }
+.calc-copy-btn { appearance: none; width: 100%; min-height: 46px; border-radius: 14px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.calc-copy-btn:active { transform: scale(0.99); }
+.calc-copy-btn[disabled] { opacity: 0.45; cursor: default; }
 @media (max-width: 460px) {
   .calc-sheet .sheet-title, .compat-sheet .sheet-title { font-size: 17px; line-height: 1.3; word-break: keep-all; }
   .calc-check { font-size: 11.5px; gap: 4px; padding: 6px 6px; }
@@ -3656,6 +3707,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
       </div>
+      <div class="calc3d-wrap" id="calc3dWrap">
+        <svg class="calc3d-svg" id="calc3dSvg" viewBox="0 0 320 210" role="img" aria-label="수조 미리보기"></svg>
+        <div class="calc3d-dims" id="calc3dDims"></div>
+      </div>
       <div class="calc-sec">
         <div class="calc-label" id="lblCalcPresets">빠른 규격</div>
         <div class="calc-presets" id="calcPresets">
@@ -3684,6 +3739,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       </div>
       <p class="calc-inner-note" id="calcInnerNote"></p>
       <div class="calc-result" id="calcResult"></div>
+      <div class="calc-copy-row"><button type="button" class="calc-copy-btn" id="btnCalcCopy">📋 결과 복사</button></div>
     </div>
   </div>
 
@@ -4217,6 +4273,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideNativePlant: "국내 자생 수초",
       guidePopular: "🔥 인기 TOP 50",
       guidePopularNote: "국내 수족관·물생활 입문 기준 추천 순위예요.",
+      guidePlantPopular: "🌿 인기 TOP 20",
+      guidePlantPopularNote: "국내 수초항 입문·초보 기준 추천 순위예요.",
       guideRankAria: (n) => `${n}위`,
       guideMarine: "해수어",
       guideDisease: "질병·치료",
@@ -4246,6 +4304,22 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideFound: (n) => `${n}건`,
       guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", aka: "다른 이름", endemicBadge: "한국 고유종", legalBadge: "법적 지위", careNotes: "국내종 사육 유의사항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진", termMeaning: "무슨 뜻이에요?", termAliases: "다른 말", termRelated: "함께 보면 좋은 용어", termSee: "관련 도감 항목", aiRef: "AI 참고", aiRefFull: "AI 참고 이미지", aiRefNote: "실제 생김새와 다를 수 있어요", light: "광량", co2: "CO₂", growth: "성장 속도", zone: "심는 위치", origin: "서식지 / 원산지", planting: "심는 법 · 번식", issues: "자주 생기는 문제", goodFish: "어울리는 어종 추천", avoidFish: "주의 어종 (수초를 뜯거나 파헤쳐요)", plantNote: "수초 도감은 참고용이에요. 수질·조명·수온에 따라 자람이 달라질 수 있어요.", tags: "태그" },
       guideCatL: { fresh: "담수어", marine: "해수어", plant: "수초" },
+      guideDetail: {
+        anchorInfo: "상세 정보", anchorCare: "사육 팁", anchorGrow: "키우기 팁", anchorMates: "합사/주의", anchorBuy: "구매처",
+        quickTemp: "온도", quickPh: "pH", quickSize: "크기", quickLight: "광량", quickCo2: "CO₂", quickZone: "위치",
+        buyTitle: "🛒 구매처", buyNaver: "네이버쇼핑 검색", buyCoupang: "쿠팡 검색",
+        buyNote: "외부 쇼핑몰 검색 결과로 이동해요(광고·제휴 없음).",
+        shrimpTitle: "🦐 새우 합사", shrimpSafe: "안전", shrimpCaution: "주의", shrimpDanger: "위험", shrimpNa: "담수 새우 해당 없음",
+        shrimpRef: "생이·체리새우 기준",
+        shrimpReason: {
+          mate: "도감 합사 추천 어종이에요.", rule: "수온·pH가 맞고 온순해 함께 기를 수 있어요.",
+          avoidFallback: "새우를 먹이로 보는 어종이에요.", predator: "체급이 커서 새우를 먹이로 볼 수 있어요.",
+          size: "체급 차이가 커요 — 새우가 위협받을 수 있어요.", temper: "성격이 거칠거나 영역성이 있어요.",
+          tempNarrow: "공통 수온 폭이 좁아요.", phNarrow: "공통 pH 폭이 좁아요.",
+          temp: "수온이 새우와 맞지 않아요.", ph: "pH가 새우와 맞지 않아요.",
+          mixed: "사는 물이 달라요.", other: "함께 기르기 어려워요."
+        }
+      },
       aiFab: "AI 상담",
       aiFabAria: "AI 상담 열기",
       aiSheetTitle: "🐠 AI 어항 상담",
@@ -4395,6 +4469,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideNativePlant: "Korean Native Plant",
       guidePopular: "🔥 Popular Top 50",
       guidePopularNote: "Recommended popularity list based on aquarium hobbyists in Korea.",
+      guidePlantPopular: "🌿 Popular Top 20",
+      guidePlantPopularNote: "Recommended popular plants for Korean planted tanks — beginner-friendly picks.",
       guideRankAria: (n) => `No. ${n}`,
       guideMarine: "Marine",
       guideDisease: "Diseases",
@@ -4424,6 +4500,22 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideFound: (n) => `${n} found`,
       guideL: { temp: "Temp", ph: "pH", tank: "Tank size", size: "Adult size", level: "Level", feed: "Feeding", food: "Staple food", temper: "Temperament / Tank mates", care: "Basic care", tip: "Tip", symptoms: "Symptoms", cause: "Cause", contagious: "Contagious / Isolation", steps: "Step-by-step treatment", prevention: "Prevention", meds: "Related meds", kind: "Type", active: "Active ingredient / action", targets: "Targets", usage: "How to use", caution: "Cautions", dis: "Related diseases", back: "Back", myBadge: "My Fish", aka: "Also known as", endemicBadge: "Korean Endemic", legalBadge: "Legal status", careNotes: "Notes for keeping", dist: "Native range", tankMates: "Compatible tank mates", avoid: "Avoid / Caution", commonDis: "Common illnesses — symptoms, treatment, isolation, meds", symptomsShort: "Symptoms", isolation: "Isolation", treatment: "Treatment", proneSpecies: "Species prone to this illness", photo: "Photo", prevPhoto: "Previous photo", nextPhoto: "Next photo", termMeaning: "What it means", termAliases: "Also called", termRelated: "Related terms", termSee: "Related guide entries", aiRef: "AI ref", aiRefFull: "AI reference", aiRefNote: "may differ from the real fish", light: "Light", co2: "CO₂", growth: "Growth", zone: "Planting zone", origin: "Habitat / Origin", planting: "Planting & propagation", issues: "Common problems", goodFish: "Recommended tank mates", avoidFish: "Avoid (nippers / diggers)", plantNote: "Plant guide is for reference only — growth varies with light, CO₂ and water.", tags: "Tags" },
       guideCatL: { fresh: "Freshwater", marine: "Saltwater", plant: "Plants" },
+      guideDetail: {
+        anchorInfo: "Details", anchorCare: "Care tips", anchorGrow: "Growing tips", anchorMates: "Tank mates / cautions", anchorBuy: "Where to buy",
+        quickTemp: "Temp", quickPh: "pH", quickSize: "Size", quickLight: "Light", quickCo2: "CO₂", quickZone: "Zone",
+        buyTitle: "🛒 Where to buy", buyNaver: "Search Naver Shopping", buyCoupang: "Search Coupang",
+        buyNote: "Opens external shopping search results (no ads or affiliates).",
+        shrimpTitle: "🦐 Shrimp tank mates", shrimpSafe: "Safe", shrimpCaution: "Caution", shrimpDanger: "Avoid", shrimpNa: "Not applicable to freshwater shrimp",
+        shrimpRef: "Based on Neocaridina / cherry shrimp",
+        shrimpReason: {
+          mate: "Listed as a compatible tank mate in the guide.", rule: "Temperature, pH and temperament all fit with shrimp.",
+          avoidFallback: "Listed as preying on or attacking shrimp in the guide.", predator: "Large enough to see shrimp as food.",
+          size: "Big size difference — shrimp may be threatened.", temper: "Aggressive or territorial temperament.",
+          tempNarrow: "Narrow shared temperature range.", phNarrow: "Narrow shared pH range.",
+          temp: "Temperature does not match shrimp.", ph: "pH does not match shrimp.",
+          mixed: "Need different water.", other: "Not suitable to keep together."
+        }
+      },
       aiFab: "AI Help",
       aiFabAria: "Open AI chat",
       aiSheetTitle: "🐠 Tank AI Chat",
@@ -6191,7 +6283,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   HARD_ALL.forEach((h) => { HARD_BY_ID[h.id] = h; });
   const GUIDE_CAT_EMOJI = { fresh: "🐟", marine: "🐠", plant: "🌿" };
   const GUIDE_TYPE_EMOJI = { plant: "🌿", rock: "🪨", wood: "🪵", substrate: "🏖️", disease: "🩺", med: "💊", basic: "📘", term: "📖" };
-  const PLANT_SUB_FILTERS = ["all", "fore", "mid", "back", "epiphyte", "moss", "float", "native", "noco2"];
+  const PLANT_SUB_FILTERS = ["all", "popular", "fore", "mid", "back", "epiphyte", "moss", "float", "native", "noco2"];
   const PLANT_SUB_LABELS = { all: "전체", fore: "전경", mid: "중경", back: "후경", epiphyte: "활착", moss: "모스", float: "부상", native: "국내 자생", noco2: "무CO₂" };
   const TERM_CAT_EMOJI = { basic: "📘", water: "💧", feed: "🍤", equip: "🛠️", health: "🩺", breed: "🐣" };
   const GUIDE_TYPE_ORDER = ["species", "plant", "rock", "wood", "substrate", "disease", "med", "basic", "term"];
@@ -6407,6 +6499,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     renderGuide();
   }
   function plantSubLabel(k, L) {
+    if (k === "popular") return (L && L.guidePlantPopular) || "🌿 인기 TOP 20";
     const m = (L && L.guidePlantSub) || {};
     return m[k] || PLANT_SUB_LABELS[k] || k;
   }
@@ -6441,7 +6534,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
     else if (f === "plant") {
       if (item.type !== "plant") return false;
-      if (guidePlantSub === "native") { if (!item.ref.domestic) return false; }
+      if (guidePlantSub === "popular") { if (!item.ref.popular) return false; }
+      else if (guidePlantSub === "native") { if (!item.ref.domestic) return false; }
       else if (guidePlantSub === "noco2") { if (item.ref.co2 !== "없어도 됨") return false; }
       else if (guidePlantSub !== "all") { if (item.ref.zone !== guidePlantSub) return false; }
     }
@@ -6495,34 +6589,55 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
 
   // v67: 🔥 인기 TOP 50 순위 카드 — 큰 순위 번호 배지(1~3위 금·은·동, 4~50위 청록) + 기존 사진·이름·핵심 태그·어항 담기 버튼
+  // v68: 🌿 인기 수초 TOP 20도 같은 순위 카드 재사용 (수초는 care 첫 문장을 한 줄 특징으로, 어항 담기 버튼 없음)
   function guideRankFirstLine(r) {
     const tip = String(r.tip || "").trim();
     if (!tip) return "";
     const m = tip.match(/^.*?[.。!?！？](?:\s|$)/);
     return (m ? m[0] : tip).trim();
   }
+  function guideRankPlantLine(r) {
+    const src = String(r.care || r.planting || "").trim();
+    if (!src) return "";
+    const m = src.match(/^.*?[.。!?！？](?:\s|$)/);
+    let line = (m ? m[0] : src).trim();
+    if (line.length > 44) line = line.slice(0, 43).trim() + "…";
+    return line;
+  }
   function guideRankCardHtml(item, L) {
     const r = item.ref;
+    const isPlant = item.type === "plant";
     const rank = Number(r.popularRank) || 0;
     const tone = rank === 1 ? "rank-gold" : rank === 2 ? "rank-silver" : rank === 3 ? "rank-bronze" : "rank-teal";
-    const catL = L.guideCatL[r.cat] || (L.guideCatL && L.guideCatL.fresh) || "";
-    const domL = r.domestic ? (L.guideNative || GUIDE_NATIVE_LABEL[lang]) : "";
-    const tags = [domL || catL, r.level, r.temp].filter(Boolean).slice(0, 3);
-    const stTags = (r.status || []).map((s) => `<span class="guide-tag guide-tag-status">${guideEsc((/교란/.test(s) ? "⚠️ " : /멸종위기|천연기념물/.test(s) ? "🛡️ " : "") + s)}</span>`).join("");
-    const feature = guideRankFirstLine(r);
+    let tags, stTags, feature, emoji;
+    if (isPlant) {
+      const zL = (L.guidePlantZone || {})[r.zone] || r.zone || "";
+      const domL = r.domestic ? guideNativePlantLabel(L) : "";
+      tags = [domL || zL, r.level, r.light].filter(Boolean).slice(0, 3);
+      stTags = "";
+      feature = guideRankPlantLine(r);
+      emoji = "🌿";
+    } else {
+      const catL = L.guideCatL[r.cat] || (L.guideCatL && L.guideCatL.fresh) || "";
+      const domL = r.domestic ? (L.guideNative || GUIDE_NATIVE_LABEL[lang]) : "";
+      tags = [domL || catL, r.level, r.temp].filter(Boolean).slice(0, 3);
+      stTags = (r.status || []).map((s) => `<span class="guide-tag guide-tag-status">${guideEsc((/교란/.test(s) ? "⚠️ " : /멸종위기|천연기념물/.test(s) ? "🛡️ " : "") + s)}</span>`).join("");
+      feature = guideRankFirstLine(r);
+      emoji = GUIDE_CAT_EMOJI[r.cat] || "🐟";
+    }
     const thumbHtml = r.image
       ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
-      : `<span class="guide-item-emoji" aria-hidden="true">${GUIDE_CAT_EMOJI[r.cat] || "🐟"}</span>`;
+      : `<span class="guide-item-emoji" aria-hidden="true">${emoji}</span>`;
     const aria = typeof L.guideRankAria === "function" ? L.guideRankAria(rank) : `${rank}위`;
-    return `<div class="guide-card-wrap guide-rank-wrap">`
-      + `<button type="button" class="guide-item guide-rank-item" data-gtype="species" data-gid="${guideEsc(r.id)}" data-rank="${rank}">`
+    return `<div class="guide-card-wrap guide-rank-wrap${isPlant ? " no-tank" : ""}">`
+      + `<button type="button" class="guide-item guide-rank-item" data-gtype="${isPlant ? "plant" : "species"}" data-gid="${guideEsc(r.id)}" data-rank="${rank}">`
       + `<span class="guide-rank-badge ${tone}" role="img" aria-label="${guideEsc(aria)}">${rank}</span>`
       + thumbHtml
       + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
       + `<span class="guide-item-sub">${guideEsc(r.en || "")}</span>`
       + (feature ? `<span class="guide-rank-reason">${guideEsc(feature)}</span>` : "")
       + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${stTags}</span></span></button>`
-      + guideTankBtnHtml(r.id, L)
+      + (isPlant ? "" : guideTankBtnHtml(r.id, L))
       + `</div>`;
   }
 
@@ -6537,11 +6652,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
         : `<span class="guide-item-emoji" aria-hidden="true">🌿</span>`;
       const domTag = r.domestic ? `<span class="guide-tag">🇰🇷 ${guideEsc(domL)}</span>` : "";
+      const popTag = r.popular ? `<span class="guide-tag guide-tag-plant-pop">🌿 TOP ${Number(r.popularRank) || ""}</span>` : "";
       return `<button type="button" class="guide-item guide-item-plant" data-gtype="plant" data-gid="${guideEsc(r.id)}">`
         + thumbHtml
         + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
         + `<span class="guide-item-sub">${guideEsc(subs)}</span>`
-        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${domTag}</span></span></button>`;
+        + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${domTag}${popTag}</span></span></button>`;
     }
     if (item.type === "rock" || item.type === "wood" || item.type === "substrate") {
       const HT = layoutTxt();
@@ -6647,14 +6763,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       // v66: 검색어가 있으면 유형별 묶음을 풀고 점수순으로 정렬 — '백점' → 백점병, '구피' → 구피가 맨 위
       const nameLen = (x) => { const r = x.it.ref || {}; const nm = String(x.it.type === "term" ? r.term : r.name || "").toLowerCase(); return nm.indexOf(q.toLowerCase()) === 0 ? nm.length : 999; };
       scored.sort((a, b) => b.sc - a.sc || nameLen(a) - nameLen(b) || GUIDE_TYPE_ORDER.indexOf(a.it.type) - GUIDE_TYPE_ORDER.indexOf(b.it.type));
-    } else if (guideFilter === "popular") {
+    } else if (guideFilter === "popular" || (guideFilter === "plant" && guidePlantSub === "popular")) {
       scored.sort((a, b) => (Number(a.it.ref.popularRank) || 999) - (Number(b.it.ref.popularRank) || 999));
     } else {
       scored.sort((a, b) => b.sc - a.sc);
     }
     if (note) {
       const otherCount = (GUIDE.diseases || []).length + (GUIDE.meds || []).length + (GUIDE.basics || []).length + (GUIDE_TERMS.terms || []).length + HARD_ALL.length;
-      note.textContent = (q || guideFilter === "popular")
+      note.textContent = (q || guideFilter === "popular" || (guideFilter === "plant" && guidePlantSub === "popular"))
         ? L.guideFound(scored.length)
         : L.guideCount((GUIDE.species || []).length, PLANTS.length, otherCount);
     }
@@ -6677,6 +6793,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       // v67: 🔥 인기 TOP 50 — 1→50위 오름차순 순위 카드(검색어가 있으면 위의 v66 검색 랭킹 평면 목록)
       wrap.innerHTML = `<p class="guide-rank-note" id="guidePopularNote">${guideEsc(L.guidePopularNote || "")}</p>`
         + `<section class="guide-group guide-group-rank" data-group="popular">`
+        + `<div class="guide-rank-grid">${scored.map((x) => guideRankCardHtml(x.it, L)).join("")}</div></section>`;
+      return;
+    }
+    if (guideFilter === "plant" && guidePlantSub === "popular") {
+      // v68: 🌿 인기 수초 TOP 20 — v67 인기 TOP 50과 같은 금/은/동/청록 순위 카드 재사용
+      wrap.innerHTML = `<p class="guide-rank-note" id="guidePlantPopularNote">${guideEsc(L.guidePlantPopularNote || "")}</p>`
+        + `<section class="guide-group guide-group-rank" data-group="plant-popular">`
         + `<div class="guide-rank-grid">${scored.map((x) => guideRankCardHtml(x.it, L)).join("")}</div></section>`;
       return;
     }
@@ -6742,6 +6865,100 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     guideDetailStack = [];
   }
 
+  // v68: 도감 상세 앵커 칩 · 3칸 요약 카드 · 새우 합사 배지 · 구매처 검색
+  function guideDetailTxt(L) {
+    return (L && L.guideDetail) || (I18N.ko && I18N.ko.guideDetail) || {};
+  }
+  function guideAnchorRowHtml(items) {
+    const list = (items || []).filter((it) => it && it.id && it.label);
+    if (!list.length) return "";
+    return `<div class="guide-anchors" id="guideAnchors">`
+      + list.map((it) => `<button type="button" class="guide-anchor-chip" data-ganchor="${guideEsc(it.id)}">${guideEsc(it.label)}</button>`).join("")
+      + `</div>`;
+  }
+  function guideQuickCardsHtml(cards) {
+    const list = (cards || []).filter(Boolean);
+    if (!list.length) return "";
+    return `<div class="guide-quick-cards" id="guideQuickCards">`
+      + list.map((c) => `<div class="guide-quick-card"><span class="guide-quick-icon" aria-hidden="true">${c.icon}</span><span class="guide-quick-label">${guideEsc(c.label || "")}</span><span class="guide-quick-val">${guideEsc(c.val || "—")}</span></div>`).join("")
+      + `</div>`;
+  }
+  function guideBuySectionHtml(r, L) {
+    const D = guideDetailTxt(L);
+    const q = encodeURIComponent(String((r && r.name) || ""));
+    const naver = `https://search.shopping.naver.com/search/all?query=${q}`;
+    const coupang = `https://www.coupang.com/np/search?q=${q}`;
+    return `<div class="guide-section guide-buy-section" id="gd-sec-buy">`
+      + `<div class="guide-section-title">${guideEsc(D.buyTitle || "🛒 구매처")}</div>`
+      + `<div class="guide-buy-btns">`
+      + `<a class="guide-buy-btn" id="guideBuyNaver" href="${guideEsc(naver)}" target="_blank" rel="noopener noreferrer">🛍️ ${guideEsc(D.buyNaver || "네이버쇼핑 검색")}</a>`
+      + `<a class="guide-buy-btn" id="guideBuyCoupang" href="${guideEsc(coupang)}" target="_blank" rel="noopener noreferrer">🛒 ${guideEsc(D.buyCoupang || "쿠팡 검색")}</a>`
+      + `</div>`
+      + `<p class="guide-buy-note">${guideEsc(D.buyNote || "")}</p>`
+      + `</div>`;
+  }
+  function guideShrimpReasonText(pair, D) {
+    const R = D.shrimpReason || {};
+    const kind = (pair && pair.kind) || "rule";
+    if (kind === "avoid") {
+      if (lang === "ko") {
+        const bad = (pair.lines || []).find((l) => l && l.kind === "bad" && String(l.text || "").indexOf("❌") !== -1);
+        if (bad) {
+          const after = String(bad.text).split("❌").pop().trim();
+          if (after) return after;
+        }
+      }
+      return R.avoidFallback || R.avoid || "";
+    }
+    return R[kind] || R.rule || "";
+  }
+  function guideShrimpBadgeHtml(sp, L) {
+    const D = guideDetailTxt(L);
+    if (!sp) return "";
+    const title = `<span class="guide-shrimp-title">${guideEsc(D.shrimpTitle || "🦐 새우 합사")}</span>`;
+    // 해수어·비담수종: 담수 새우 해당 없음
+    if (sp.cat === "marine") {
+      return `<div class="guide-shrimp-badge na" id="guideShrimpBadge" data-shrimp-level="na">${title}<span class="guide-shrimp-level">${guideEsc(D.shrimpNa || "담수 새우 해당 없음")}</span></div>`;
+    }
+    if (sp.cat !== "fresh") return "";
+    // 기준이 되는 생이·체리새우 자신에게는 표시하지 않음
+    const SHRIMP_IDS = ["neocaridina", "cherryshrimp"];
+    if (SHRIMP_IDS.indexOf(sp.id) !== -1 || sp.id === "amano") return "";
+    const T = toolsTxt();
+    const rank = { good: 0, caution: 1, bad: 2 };
+    let worst = null;
+    SHRIMP_IDS.forEach((id) => {
+      const ref = guideFind("species", id);
+      if (!ref) return;
+      let p = null;
+      try { p = compatFishPair(sp, ref, T); } catch (e) { p = null; }
+      if (!p) return;
+      if (!worst || (rank[p.level] || 0) > (rank[worst.level] || 0)) worst = p;
+    });
+    if (!worst) return "";
+    const level = worst.level === "good" ? "safe" : worst.level === "caution" ? "caution" : "danger";
+    const levelLabel = level === "safe" ? (D.shrimpSafe || "안전") : level === "caution" ? (D.shrimpCaution || "주의") : (D.shrimpDanger || "위험");
+    const reason = guideShrimpReasonText(worst, D);
+    return `<div class="guide-shrimp-badge ${level}" id="guideShrimpBadge" data-shrimp-level="${level}">`
+      + title
+      + `<span class="guide-shrimp-level">${guideEsc(levelLabel)}</span>`
+      + `<span class="guide-shrimp-reason">${guideEsc(reason)}</span>`
+      + `<span class="guide-shrimp-ref">${guideEsc(D.shrimpRef || "")}</span>`
+      + `</div>`;
+  }
+  function guideDetailScrollTo(id) {
+    const sheet = document.querySelector("#guideBackdrop .guide-sheet");
+    const target = document.getElementById(id);
+    if (!sheet || !target) return;
+    let y = 0;
+    try {
+      const sRect = sheet.getBoundingClientRect();
+      const tRect = target.getBoundingClientRect();
+      y = sheet.scrollTop + (tRect.top - sRect.top) - 6;
+    } catch (e) { y = target.offsetTop || 0; }
+    y = Math.max(0, Math.round(y));
+    try { sheet.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { sheet.scrollTop = y; }
+  }
   function renderGuideDetail() {
     const L = t();
     const cur = guideDetailStack[guideDetailStack.length - 1];
@@ -6765,7 +6982,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (cur.type === "plant") {
       emoji = "🌿";
       const zL = (L.guidePlantZone || {})[r.zone] || r.zone;
+      const PD = guideDetailTxt(L);
+      html += guideAnchorRowHtml([
+        { id: "gd-sec-info", label: PD.anchorInfo },
+        { id: "gd-sec-care", label: PD.anchorGrow || PD.anchorCare },
+        { id: "gd-sec-buy", label: PD.anchorBuy }
+      ]);
+      html += `<div id="gd-sec-info" class="guide-anchor-target"></div>`;
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(zL)}</span>`
+        + (r.popular ? `<span class="guide-d-badge plant-pop">🌿 ${lang === "en" ? `Popular #${r.popularRank}` : `인기 TOP ${r.popularRank}위`}</span>` : "")
         + (r.domestic ? `<span class="guide-d-badge">🇰🇷 ${guideEsc(guideNativePlantLabel(L))}</span>` : "")
         + `<span class="guide-d-badge">${guideEsc(L.guideL.level)} · ${guideEsc(r.level)}</span>`
         + (r.sci ? `<span class="guide-d-badge">${guideEsc(r.sci)}</span>` : "")
@@ -6774,6 +6999,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideGalleryPhotos = (r.photos || []).slice();
       if (guideGalleryIdx >= guideGalleryPhotos.length) guideGalleryIdx = 0;
       html += guideGalleryHtml(guideGalleryPhotos, guideGalleryIdx);
+      html += guideQuickCardsHtml([
+        { icon: "💡", label: PD.quickLight, val: r.light },
+        { icon: "🫧", label: PD.quickCo2, val: r.co2 },
+        { icon: "📍", label: PD.quickZone, val: zL }
+      ]);
       html += `<div class="guide-profile">`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.zone)}</div><div class="guide-profile-val">${guideEsc(zL)}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.light)}</div><div class="guide-profile-val">${guideEsc(r.light)}</div></div>`
@@ -6785,9 +7015,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         + `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(L.guideL.origin)}</div><div class="guide-profile-val">${guideEsc(r.origin)}</div></div>`
         + `</div>`;
       if ((r.aka || []).length) html += sec(L.guideL.aka, `<div class="guide-chip-links">${r.aka.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
+      html += `<div id="gd-sec-care" class="guide-anchor-target">`;
       html += sec(L.guideL.planting, p(r.planting));
       html += sec(L.guideL.care, p(r.care));
       html += sec(L.guideL.issues, `<div class="guide-tip-box">${guideEsc(r.issues)}</div>`);
+      html += `</div>`;
       const goodSp = (r.goodFish || []).map((id) => guideFind("species", id)).filter(Boolean);
       if (goodSp.length) {
         html += sec(L.guideL.goodFish, `<div class="guide-mate-chips">${goodSp.map((sp) => `<button type="button" class="guide-mate-chip" data-gjump="species" data-gjid="${guideEsc(sp.id)}">🐟 ${guideEsc(sp.name)}</button>`).join("")}</div>`);
@@ -6798,10 +7030,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       }
       if (r.tags && r.tags.length) html += sec(L.guideL.tags || "태그", `<div class="guide-chip-links">${r.tags.map((a) => `<span class="guide-d-badge">#${guideEsc(a)}</span>`).join("")}</div>`);
       html += `<div class="guide-tip-box">🌿 ${guideEsc(L.guideL.plantNote || "")}</div>`;
+      html += guideBuySectionHtml(r, L);
     } else if (cur.type === "rock" || cur.type === "wood" || cur.type === "substrate") {
       const HT = layoutTxt();
       emoji = GUIDE_TYPE_EMOJI[cur.type] || "🪨";
       const kindLabel = cur.type === "rock" ? HT.kindRock : cur.type === "wood" ? HT.kindWood : HT.kindSubstrate;
+      const HD = guideDetailTxt(L);
+      html += guideAnchorRowHtml([{ id: "gd-sec-info", label: HD.anchorInfo }, { id: "gd-sec-buy", label: HD.anchorBuy }]);
+      html += `<div id="gd-sec-info" class="guide-anchor-target"></div>`;
       const cell = (label, val) => `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(label)}</div><div class="guide-profile-val">${guideEsc(val || "—")}</div></div>`;
       const wide = (label, val) => `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(label)}</div><div class="guide-profile-val">${guideEsc(val || "—")}</div></div>`;
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(kindLabel)}</span>`
@@ -6832,9 +7068,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (r.caution) html += sec(L.guideL.caution, `<div class="guide-tip-box">⚠️ ${guideEsc(r.caution)}</div>`);
       if ((r.aka || []).length) html += sec(L.guideL.aka, `<div class="guide-chip-links">${r.aka.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
       if (r.tags && r.tags.length) html += sec(L.guideL.tags || "태그", `<div class="guide-chip-links">${r.tags.map((a) => `<span class="guide-d-badge">#${guideEsc(a)}</span>`).join("")}</div>`);
+      html += guideBuySectionHtml(r, L);
     } else if (cur.type === "species") {
       emoji = GUIDE_CAT_EMOJI[r.cat] || "🐟";
       const catL = L.guideCatL[r.cat] || (L.guideCatL && L.guideCatL.fresh) || "";
+      const SD = guideDetailTxt(L);
+      html += guideAnchorRowHtml([
+        { id: "gd-sec-info", label: SD.anchorInfo },
+        { id: "gd-sec-care", label: SD.anchorCare },
+        { id: "gd-sec-mates", label: SD.anchorMates },
+        { id: "gd-sec-buy", label: SD.anchorBuy }
+      ]);
+      html += `<div id="gd-sec-info" class="guide-anchor-target"></div>`;
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(catL)}</span>`
         + (r.popular ? `<span class="guide-d-badge popular">${lang === "en" ? `🔥 Popular #${r.popularRank}` : `🔥 인기 TOP ${r.popularRank}위`}</span>` : "")
         + (r.domestic ? `<span class="guide-d-badge">🇰🇷 ${guideEsc(L.guideNative || GUIDE_NATIVE_LABEL[lang])}</span>` : "")
@@ -6848,6 +7093,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideGalleryPhotos = (r.photos || []).slice();
       if (guideGalleryIdx >= guideGalleryPhotos.length) guideGalleryIdx = 0;
       html += guideGalleryHtml(guideGalleryPhotos, guideGalleryIdx);
+      html += guideQuickCardsHtml([
+        { icon: "🌡️", label: SD.quickTemp, val: r.temp },
+        { icon: "💧", label: SD.quickPh, val: r.ph },
+        { icon: "📏", label: SD.quickSize, val: r.size }
+      ]);
+      html += guideShrimpBadgeHtml(r, L);
       html += `<div class="guide-profile">`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(r.temp)}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(r.ph)}</div></div>`
@@ -6855,21 +7106,24 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size)}</div></div>`
         + (r.distribution ? `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(L.guideL.dist)}</div><div class="guide-profile-val">${guideEsc(r.distribution)}</div></div>` : "")
         + `</div>`;
+      let infoHtml = "";
       if ((r.aka || []).length) {
-        html += sec(L.guideL.aka, `<div class="guide-chip-links">${r.aka.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
+        infoHtml += sec(L.guideL.aka, `<div class="guide-chip-links">${r.aka.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
       }
-      html += sec(L.guideL.feed, p(r.feed));
-      html += sec(L.guideL.food, `<div class="guide-chip-links">${(r.food || []).map((f) => `<span class="guide-d-badge">${guideEsc(f)}</span>`).join("")}</div>`);
-      html += sec(L.guideL.temper, p(r.temper));
+      infoHtml += sec(L.guideL.feed, p(r.feed));
+      infoHtml += sec(L.guideL.food, `<div class="guide-chip-links">${(r.food || []).map((f) => `<span class="guide-d-badge">${guideEsc(f)}</span>`).join("")}</div>`);
+      infoHtml += sec(L.guideL.temper, p(r.temper));
+      html += infoHtml;
+      let matesHtml = "";
       if ((r.tankMates || []).length) {
         const mateHtml = r.tankMates.map((nm) => {
           const mSp = guideFindSpeciesByName(nm);
           if (mSp) return `<button type="button" class="guide-mate-chip" data-gjump="species" data-gjid="${guideEsc(mSp.id)}">✅ ${guideEsc(nm)}</button>`;
           return `<span class="guide-d-badge">${guideEsc(nm)}</span>`;
         }).join("");
-        html += sec(L.guideL.tankMates, `<div class="guide-mate-chips">${mateHtml}</div>`);
+        matesHtml += sec(L.guideL.tankMates, `<div class="guide-mate-chips">${mateHtml}</div>`);
       } else {
-        html += sec(L.guideL.tankMates, `<p class="guide-section-text">${guideEsc(L.guideL.avoid.includes("주의") ? "단독 사육을 권장해요 — 합사보다 한 마리만 기르는 편이 안전해요." : "Best kept alone — solitary is safest.")}</p>`);
+        matesHtml += sec(L.guideL.tankMates, `<p class="guide-section-text">${guideEsc(L.guideL.avoid.includes("주의") ? "단독 사육을 권장해요 — 합사보다 한 마리만 기르는 편이 안전해요." : "Best kept alone — solitary is safest.")}</p>`);
       }
       if ((r.avoid || []).length) {
         const avHtml = r.avoid.map((a) => {
@@ -6879,14 +7133,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             : `<span class="guide-avoid-name plain">⚠️ ${guideEsc(a.name)}</span>`;
           return `<div class="guide-avoid-item">${nmHtml}<span>${guideEsc(a.reason)}</span></div>`;
         }).join("");
-        html += sec(L.guideL.avoid, `<div class="guide-avoid-list">${avHtml}</div>`);
+        matesHtml += sec(L.guideL.avoid, `<div class="guide-avoid-list">${avHtml}</div>`);
       }
-      html += sec(L.guideL.care, p(r.care));
+      html += `<div id="gd-sec-mates" class="guide-anchor-target">${matesHtml}</div>`;
+      let careHtml = "";
+      careHtml += sec(L.guideL.care, p(r.care));
       if (r.careNotes) {
         const legal = (r.status || []).some((s) => /교란|멸종위기|천연기념물/.test(s));
-        html += sec(L.guideL.careNotes, `<div class="guide-tip-box${legal ? " guide-legal-box" : ""}">${guideEsc(r.careNotes)}</div>`);
+        careHtml += sec(L.guideL.careNotes, `<div class="guide-tip-box${legal ? " guide-legal-box" : ""}">${guideEsc(r.careNotes)}</div>`);
       }
-      if (r.tip) html += `<div class="guide-tip-box"><b>💡 ${guideEsc(L.guideL.tip)}</b><br>${guideEsc(r.tip)}</div>`;
+      if (r.tip) careHtml += `<div class="guide-tip-box"><b>💡 ${guideEsc(L.guideL.tip)}</b><br>${guideEsc(r.tip)}</div>`;
+      html += `<div id="gd-sec-care" class="guide-anchor-target">${careHtml}</div>`;
       const cdList = (r.commonDiseases || []).map((x) => ({ d: guideFind("disease", x.id), note: x.note })).filter((x) => x.d);
       if (cdList.length) {
         const cdHtml = cdList.map(({ d, note }) => {
@@ -6909,6 +7166,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           + dis.map((d) => `<button type="button" class="guide-chip-link" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(d.name)}</button>`).join("")
           + `</div>`);
       }
+      html += guideBuySectionHtml(r, L);
     } else if (cur.type === "disease") {
       emoji = "🩺";
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecDisease)}</span>`
@@ -6937,6 +7195,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       }
     } else if (cur.type === "med") {
       emoji = "💊";
+      const MD = guideDetailTxt(L);
+      html += guideAnchorRowHtml([{ id: "gd-sec-info", label: MD.anchorInfo }, { id: "gd-sec-buy", label: MD.anchorBuy }]);
+      html += `<div id="gd-sec-info" class="guide-anchor-target"></div>`;
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecMed)}</span>`
         + (r.kind ? `<span class="guide-d-badge">${guideEsc(r.kind)}</span>` : "")
         + `</div>`;
@@ -6951,6 +7212,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       }
       html += sec(L.guideL.usage, p(r.usage));
       if (r.caution) html += `<div class="guide-tip-box"><b>⚠️ ${guideEsc(L.guideL.caution)}</b><br>${guideEsc(r.caution)}</div>`;
+      html += guideBuySectionHtml(r, L);
     } else if (cur.type === "term") {
       emoji = TERM_CAT_EMOJI[r.cat] || "📖";
       const catLabel = (L.guideTermCat || {})[r.cat] || "";
@@ -7038,6 +7300,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (body) body.addEventListener("click", (e) => {
       const tb = e.target && e.target.closest ? e.target.closest("[data-tank-toggle]") : null;
       if (tb) { tankToggle(tb.dataset.tankToggle); renderGuideDetail(); return; }
+      const ga = e.target && e.target.closest ? e.target.closest("[data-ganchor]") : null;
+      if (ga) { guideDetailScrollTo(ga.dataset.ganchor); return; }
       const la = e.target && e.target.closest ? e.target.closest("[data-layout-add]") : null;
       if (la) { const lp = la.dataset.layoutAdd.split(":"); openLayoutWithItem(lp[0], lp.slice(1).join(":")); return; }
       const th = e.target && e.target.closest ? e.target.closest("[data-gal-idx]") : null;
@@ -11732,7 +11996,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcFish: "🐟 적정 소형어 수 (참고)",
       calcFishUnit: "마리",
       calcNoteFish: "※ 적정 소형어 수는 실제 물 양 ÷ 2~3L의 단순 계산이에요. 어종 크기·여과력·수초량에 따라 크게 달라져요.",
-      calcNoteWeight: "※ 예상 물 무게는 물 1L = 1kg 기준이에요. 어항 자체(유리·바닥재) 무게는 별도로 더해 주세요.",
+      calcNoteWeight: "※ 예상 물 무게는 물 1L = 1kg 기준이에요.",
+      calcNoteGlass: "※ 유리 무게는 유리 두께 기준 추정치예요. 바닥재·장식 무게는 제외했어요.",
+      calcGlassWeight: "🧊 예상 유리 무게 (추정)",
+      calcGlassWeightSub: "유리 두께 기준 추정치",
+      calcTotalWeight: "🏋️ 총 예상 무게 (추정)",
+      calcTotalWeightSub: "물 + 유리 · 바닥재·장식 제외",
+      calc3dTitle: "수조 미리보기",
+      calc3dAria: (w, d, h) => `수조 미리보기 ${w} × ${d} × ${h} cm`,
+      calc3dInvalid: "규격을 바르게 입력하면 수조 모양이 보여요",
+      calcCopyBtn: "📋 결과 복사",
+      calcCopied: "계산 결과를 복사했어요",
+      calcCopyFail: "복사하지 못했어요. 다시 시도해 주세요.",
+      calcCopySize: "규격",
       calcInvalid: "가로·세로·높이를 1~1000cm 사이 숫자로 입력해 주세요. (유리 두께는 0~5cm)"
     },
     en: {
@@ -11843,7 +12119,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcFish: "🐟 Small fish (rough guide)",
       calcFishUnit: "fish",
       calcNoteFish: "※ Fish count is a simple actual water ÷ 2–3L estimate. It varies a lot with species size, filtration and plants.",
-      calcNoteWeight: "※ Water weight assumes 1L = 1kg. Tank, glass and substrate weight is extra.",
+      calcNoteWeight: "※ Water weight assumes 1L = 1kg.",
+      calcNoteGlass: "※ Glass weight is an estimate based on glass thickness. Substrate and decor weight are not included.",
+      calcGlassWeight: "🧊 Glass weight (est.)",
+      calcGlassWeightSub: "Estimated from glass thickness",
+      calcTotalWeight: "🏋️ Total weight (est.)",
+      calcTotalWeightSub: "Water + glass · excludes substrate/decor",
+      calc3dTitle: "Tank preview",
+      calc3dAria: (w, d, h) => `Tank preview ${w} × ${d} × ${h} cm`,
+      calc3dInvalid: "Enter a valid tank size to see the tank preview",
+      calcCopyBtn: "📋 Copy results",
+      calcCopied: "Results copied",
+      calcCopyFail: "Couldn't copy. Please try again.",
+      calcCopySize: "Tank size",
       calcInvalid: "Enter width, depth and height between 1 and 1000 cm (glass 0–5 cm)."
     }
   };
@@ -12048,7 +12336,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (level === "bad") badge = kind === "other" ? T.badgeOtherMix : kind === "mixed" ? T.badgeMixed : kind === "avoid" ? T.badgeAvoid : kind === "predator" ? T.badgePredator : kind === "ph" ? T.badgePhBad : T.badgeTemp;
     else if (level === "caution") badge = kind === "phNarrow" ? T.badgePh : kind === "tempNarrow" ? T.badgeTempNarrow : kind === "size" ? T.badgeSizeWarn : kind === "temper" ? T.badgeTemperWarn : T.badgeCaution;
     else badge = kind === "mate" ? T.badgeMate : T.badgeGoodRule;
-    return { aType: "species", aId: a.id, aName: a.name, bType: "species", bId: b.id, bName: b.name, level, badge, lines };
+    return { aType: "species", aId: a.id, aName: a.name, bType: "species", bId: b.id, bName: b.name, level, kind, badge, lines };
   }
   function compatAskQuestion() {
     const T = toolsTxt();
@@ -12349,6 +12637,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const coldW = actual * 1.2;
     const heaterOk = CALC_HEATERS.find((x) => x >= coldW);
     const heaterW = heaterOk || 500;
+    // v68: 예상 유리 무게 — 외경 표면적(바닥 1 + 앞뒤 2 + 좌우 2) × 유리 두께 × 2.5g/cm³
+    const glassArea = w * d + 2 * w * h + 2 * d * h;
+    const waterKg = r1(actual);
+    const glassKg = r1((glassArea * g * 2.5) / 1000);
+    const totalKg = r1(waterKg + glassKg);
     return {
       pct,
       total: r1(totalRaw),
@@ -12364,10 +12657,144 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       filterLo: Math.round(actual * 4),
       filterHi: Math.round(actual * 6),
       weight: r1(actual),
+      waterWeight: waterKg,
+      glassArea: r1(glassArea),
+      glassWeight: glassKg,
+      totalWeight: totalKg,
       fishLo: Math.floor(actual / 3),
       fishHi: Math.floor(actual / 2),
       innerW: r1(innerW), innerD: r1(innerD), innerH: r1(innerH), innerL: r1(innerL)
     };
+  }
+  // v68: 실시간 3D 아이소메트릭 수조 미리보기 (순수 SVG · 입력값 비율 그대로)
+  function calcRender3d(c) {
+    const T = toolsTxt();
+    const svg = document.getElementById("calc3dSvg");
+    const dims = document.getElementById("calc3dDims");
+    if (!svg) return;
+    if (!c) {
+      svg.setAttribute("data-valid", "0");
+      svg.setAttribute("aria-label", T.calc3dTitle || "수조 미리보기");
+      svg.innerHTML = `<text id="calc3dEmpty" class="calc3d-empty" x="160" y="108" text-anchor="middle">${guideEsc(T.calc3dInvalid || "")}</text>`;
+      if (dims) dims.textContent = "—";
+      return;
+    }
+    const w = calcState.w, d = calcState.d, h = calcState.h, g = calcState.glass;
+    if (![w, d, h].every((n) => typeof n === "number" && isFinite(n) && n >= 1)) return;
+    const gg = (typeof g === "number" && isFinite(g) && g >= 0) ? g : 0;
+    const VW = 320, VH = 214;
+    const COS = Math.cos(Math.PI / 6);
+    const proj = (x, y, z) => [(x - z) * COS, (x + z) * 0.5 - y];
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    [0, w].forEach((x) => [0, h].forEach((y) => [0, d].forEach((z) => {
+      const q = proj(x, y, z);
+      if (q[0] < minX) minX = q[0]; if (q[0] > maxX) maxX = q[0];
+      if (q[1] < minY) minY = q[1]; if (q[1] > maxY) maxY = q[1];
+    })));
+    const padL = 40, padR = 28, padT = 20, padB = 34;
+    const availW = VW - padL - padR, availH = VH - padT - padB;
+    const bw = (maxX - minX) || 1, bh = (maxY - minY) || 1;
+    const s = Math.min(availW / bw, availH / bh);
+    const ox = padL + (availW - bw * s) / 2 - minX * s;
+    const oy = padT + (availH - bh * s) / 2 - minY * s;
+    const P = (x, y, z) => { const q = proj(x, y, z); return [ox + q[0] * s, oy + q[1] * s]; };
+    const f = (n) => (Math.round(n * 100) / 100).toFixed(2);
+    const pts = (arr) => arr.map((q) => f(q[0]) + "," + f(q[1])).join(" ");
+    const poly = (arr, cls, attrs) => `<polygon class="${cls}" points="${pts(arr)}"${attrs || ""}/>`;
+    const line = (a, b, cls, attrs) => `<line class="${cls}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"${attrs || ""}/>`;
+    const p = (x, y, z) => P(x, y, z);
+    // 물 높이 — 내경 기준, 윗면은 여유있게 90%까지 채움
+    const ih = Math.max(0.01, h - gg);
+    const x0 = gg, x1 = w - gg, z0 = gg, z1 = d - gg, y0 = gg, yw = gg + ih * 0.9;
+    let out = "";
+    // 유리 앞 2면 + 윗면 반투명
+    out += poly([p(0, 0, d), p(w, 0, d), p(w, h, d), p(0, h, d)], "calc3d-glass");
+    out += poly([p(w, 0, 0), p(w, 0, d), p(w, h, d), p(w, h, 0)], "calc3d-glass");
+    out += poly([p(0, h, 0), p(w, h, 0), p(w, h, d), p(0, h, d)], "calc3d-glass");
+    // 물속 채움 (앞쪽 두 내벽 + 수면)
+    out += poly([p(x1, y0, z0), p(x1, y0, z1), p(x1, yw, z1), p(x1, yw, z0)], "calc3d-water-side");
+    out += poly([p(x0, y0, z1), p(x1, y0, z1), p(x1, yw, z1), p(x0, yw, z1)], "calc3d-water-side");
+    out += poly([p(x0, yw, z0), p(x1, yw, z0), p(x1, yw, z1), p(x0, yw, z1)], "calc3d-water-top");
+    // 숨은 모서리 (뒤쪽) 점선
+    out += line(p(0, 0, 0), p(w, 0, 0), "calc3d-back");
+    out += line(p(0, 0, 0), p(0, 0, d), "calc3d-back");
+    out += line(p(0, 0, 0), p(0, h, 0), "calc3d-back");
+    // 보이는 모서리 — 아래 세 변은 치수 계산용 id 포함
+    const wA = p(0, 0, d), wB = p(w, 0, d);
+    const dA = p(w, 0, 0), dB = p(w, 0, d);
+    const hA = p(0, 0, d), hB = p(0, h, d);
+    out += line(wA, wB, "calc3d-edge", " id=\"calc3dEdgeW\"");
+    out += line(dA, dB, "calc3d-edge", " id=\"calc3dEdgeD\"");
+    out += line(hA, hB, "calc3d-edge", " id=\"calc3dEdgeH\"");
+    out += line(p(w, 0, d), p(w, h, d), "calc3d-edge");
+    out += line(p(w, 0, 0), p(w, h, 0), "calc3d-edge");
+    out += line(p(0, h, 0), p(w, h, 0), "calc3d-edge-top");
+    out += line(p(w, h, 0), p(w, h, d), "calc3d-edge-top");
+    out += line(p(w, h, d), p(0, h, d), "calc3d-edge-top");
+    out += line(p(0, h, d), p(0, h, 0), "calc3d-edge-top");
+    // 치수선과 라벨 (가로 · 세로 · 높이)
+    const off = (q, dx, dy) => [q[0] + dx, q[1] + dy];
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const wOffA = off(wA, 0, 13), wOffB = off(wB, 0, 13), wMid = mid(wOffA, wOffB);
+    out += line(wOffA, wOffB, "calc3d-dim");
+    out += `<text class="calc3d-dim-label" id="calc3dLabelW" x="${f(wMid[0])}" y="${f(wMid[1] + 13)}" text-anchor="middle">${guideEsc(toolNum(w))}cm</text>`;
+    const dOffA = off(dA, 9, 10), dOffB = off(dB, 9, 10), dMid = mid(dOffA, dOffB);
+    out += line(dOffA, dOffB, "calc3d-dim");
+    out += `<text class="calc3d-dim-label" id="calc3dLabelD" x="${f(dMid[0] + 4)}" y="${f(dMid[1] + 11)}" text-anchor="start">${guideEsc(toolNum(d))}cm</text>`;
+    const hOffA = off(hA, -13, 0), hOffB = off(hB, -13, 0), hMid = mid(hOffA, hOffB);
+    out += line(hOffA, hOffB, "calc3d-dim");
+    out += `<text class="calc3d-dim-label" id="calc3dLabelH" x="${f(hMid[0] - 4)}" y="${f(hMid[1] + 4)}" text-anchor="end">${guideEsc(toolNum(h))}cm</text>`;
+    svg.setAttribute("data-valid", "1");
+    svg.setAttribute("data-w", String(w)); svg.setAttribute("data-d", String(d)); svg.setAttribute("data-h", String(h));
+    svg.setAttribute("data-scale", String(Math.round(s * 1000) / 1000));
+    svg.setAttribute("aria-label", typeof T.calc3dAria === "function" ? T.calc3dAria(toolNum(w), toolNum(d), toolNum(h)) : (T.calc3dTitle || ""));
+    svg.innerHTML = out;
+    if (dims) dims.textContent = `${toolNum(w)} × ${toolNum(d)} × ${toolNum(h)} cm`;
+  }
+  function calcResultText() {
+    const T = toolsTxt();
+    const c = calcCompute(calcState);
+    if (!c) return "";
+    const actualLabel = calcState.deduct ? T.calcActualDeducted(calcState.deductPct) : T.calcActual;
+    const heater = c.heaterOver ? "500W × 2" : c.heaterW + T.calcHeaterUnit;
+    return [
+      T.calcTitle,
+      `${T.calcCopySize}: ${toolNum(calcState.w)} × ${toolNum(calcState.d)} × ${toolNum(calcState.h)} cm (${T.calcGlass} ${toolNum(calcState.glass)} cm)`,
+      `${T.calcTotal}: ${c.total.toFixed(1)} L`,
+      `${actualLabel}: ${c.actual.toFixed(1)} L`,
+      `${T.calcChange20}: ${c.ch20.toFixed(1)} L`,
+      `${T.calcChange30}: ${c.ch30.toFixed(1)} L`,
+      `${T.calcChange50}: ${c.ch50.toFixed(1)} L`,
+      `${T.calcHeater}: ${heater}`,
+      `${T.calcFilter}: ${c.filterLo}~${c.filterHi} L/h`,
+      `${T.calcWeight}: ${c.weight.toFixed(1)} kg`,
+      `${T.calcGlassWeight}: ${c.glassWeight.toFixed(1)} kg`,
+      `${T.calcTotalWeight}: ${c.totalWeight.toFixed(1)} kg`
+    ].join("\n");
+  }
+  function calcCopyResult() {
+    const T = toolsTxt();
+    const text = calcResultText();
+    if (!text) { showToast(T.calcCopyFail || ""); return; }
+    const done = () => showToast(T.calcCopied || "");
+    const fail = () => showToast(T.calcCopyFail || "");
+    const legacyCopy = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      } catch (e) { fail(); }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, legacyCopy);
+        return;
+      }
+    } catch (e) {}
+    legacyCopy();
   }
   function calcRender() {
     const T = toolsTxt();
@@ -12381,11 +12808,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
     const note = document.getElementById("calcInnerNote");
     const c = calcCompute(calcState);
+    calcRender3d(c);
+    const copyBtn = document.getElementById("btnCalcCopy");
     if (!c) {
       if (note) note.textContent = "";
       res.innerHTML = `<div class="calc-invalid" id="calcInvalid">${guideEsc(T.calcInvalid)}</div>`;
+      if (copyBtn) copyBtn.disabled = true;
       return;
     }
+    if (copyBtn) copyBtn.disabled = false;
     if (note) note.textContent = c.innerL > 0 ? T.calcInnerNote(toolNum(calcState.glass), toolNum(c.innerW), toolNum(c.innerD), toolNum(c.innerH), c.innerL.toFixed(1), c.outerL != null ? c.outerL.toFixed(1) : "") : "";
     const actualLabel = calcState.deduct ? T.calcActualDeducted(calcState.deductPct) : T.calcActual;
     const heaterLine = c.heaterOver ? T.calcHeaterOver : T.calcHeaterNote(c.heaterBaseW, c.heaterColdW);
@@ -12399,11 +12830,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcHeater)}</span><span class="calc-res-v"><b id="calcHeater">${guideEsc(c.heaterOver ? "500W × 2" : c.heaterW + T.calcHeaterUnit)}</b><span class="calc-res-sub" id="calcHeaterNote">${guideEsc(heaterLine)}</span></span></div>`
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcFilter)}</span><span class="calc-res-v"><b id="calcFilter">${c.filterLo}~${c.filterHi}</b> L/h<span class="calc-res-sub">${guideEsc(T.calcFilterSub)}</span></span></div>`
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcWeight)}</span><span class="calc-res-v"><b id="calcWeight">${c.weight.toFixed(1)}</b> kg</span></div>`
+      + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcGlassWeight)}</span><span class="calc-res-v"><b id="calcGlassWeight">${c.glassWeight.toFixed(1)}</b> kg<span class="calc-res-sub">${guideEsc(T.calcGlassWeightSub || "")}</span></span></div>`
+      + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcTotalWeight)}</span><span class="calc-res-v"><b id="calcTotalWeight">${c.totalWeight.toFixed(1)}</b> kg<span class="calc-res-sub">${guideEsc(T.calcTotalWeightSub || "")}</span></span></div>`
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcFish)}</span><span class="calc-res-v"><b id="calcFish">${c.fishLo}~${c.fishHi}</b> ${guideEsc(T.calcFishUnit)}</span></div>`
       + `</div>`
       + `<p class="calc-note">${guideEsc(T.calcBasisNote || "")}</p>`
       + `<p class="calc-note">${guideEsc(T.calcNoteFish)}</p>`
-      + `<p class="calc-note">${guideEsc(T.calcNoteWeight)}</p>`;
+      + `<p class="calc-note">${guideEsc(T.calcNoteWeight)}</p>`
+      + `<p class="calc-note">${guideEsc(T.calcNoteGlass || "")}</p>`;
   }
   function calcSyncInputs() {
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = (typeof v === "number" && isFinite(v)) ? String(v) : ""; };
@@ -12448,6 +12882,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     txt("lblCalcGlass", T.calcGlass);
     txt("lblCalcDeduct", T.calcDeduct);
     txt("lblCalcDeductUnit", T.calcDeductUnit);
+    txt("btnCalcCopy", T.calcCopyBtn);
     const closeBtns = ["btnCloseCompat", "btnCloseCalc"];
     closeBtns.forEach((id) => { const el = document.getElementById(id); if (el) el.setAttribute("aria-label", T.close); });
     const pbox = document.getElementById("calcPresets");
@@ -12505,6 +12940,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (pctEl) pctEl.addEventListener("input", () => { const v = numFrom("calcDeductPct"); calcState.deductPct = isFinite(v) ? Math.max(0, Math.min(40, v)) : 10; calcSave(); calcRender(); });
     const dedEl = document.getElementById("calcDeduct");
     if (dedEl) dedEl.addEventListener("change", () => { calcState.deduct = !!dedEl.checked; calcSave(); calcRender(); });
+    const calcCopyBtn = document.getElementById("btnCalcCopy");
+    if (calcCopyBtn) calcCopyBtn.addEventListener("click", calcCopyResult);
     try { toolsApplyLang(); } catch (e) {}
   }
 
