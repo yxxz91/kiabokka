@@ -3180,16 +3180,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .search-empty-text { font-size: 14px; line-height: 1.5; }
 .search-empty-guide-btn { appearance: none; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); border-radius: 999px; min-height: 40px; padding: 4px 16px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; max-width: 100%; white-space: normal; word-break: keep-all; line-height: 1.4; }
 .search-empty-guide-btn:active { transform: scale(0.97); }
-/* v69: 처음 시작하기 3단계 카드 (닫기 가능한 아담한 칩 스타일) */
-.onboarding-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 7px 10px 9px; margin-bottom: 10px; box-shadow: var(--shadow); }
-.onboarding-card[hidden] { display: none; }
-.onboarding-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.onboarding-title { font-size: 12.5px; font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
-.onboarding-close { appearance: none; border: none; background: transparent; color: var(--ink-muted); font-family: inherit; font-size: 11.5px; font-weight: 700; min-height: 28px; padding: 0 6px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-.onboarding-steps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-.onboarding-step { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink); border-radius: 999px; min-height: 32px; padding: 0 10px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-.onboarding-step:active { transform: scale(0.97); }
-@media (max-width: 420px) { .onboarding-step { font-size: 11px; padding: 0 8px; } }
 /* v69: 미니 어항 물고기 이름 말풍선 — '구피 · 도감 보기 ›' 한 줄 칩 + 빼기 */
 .tank-tip { min-width: 0; max-width: 250px; padding: 6px 8px; }
 .tank-tip-row { display: flex; align-items: center; gap: 5px; justify-content: center; }
@@ -3640,7 +3630,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .welcome-badge { position: absolute; z-index: 2; right: 7%; top: 25%; width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,0.97); box-shadow: 0 12px 24px rgba(3,48,62,0.28); display: inline-flex; align-items: center; justify-content: center; font-size: 33px; line-height: 1; color: #159947; }
 .welcome-step { display: inline-flex; align-items: center; justify-content: center; margin: 18px auto 10px; padding: 5px 13px; border-radius: 999px; background: #dff4f8; color: #08738c; font-family: "Pretendard", sans-serif; font-size: 12px; font-weight: 900; letter-spacing: 0.12em; }
 .welcome-title { font-family: "CookieRun", "Jua", "Gowun Dodum", "Pretendard", sans-serif; margin: 0 0 11px; padding: 0 6px; font-size: 30px; line-height: 1.32; font-weight: 400; letter-spacing: 0; word-spacing: 0.06em; word-break: keep-all; text-wrap: balance; }
-.welcome-body { font-family: "Gowun Dodum", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; margin: 0 auto; max-width: 420px; min-height: 66px; font-size: 20px; line-height: 1.6; font-weight: 400; color: #3d5a66; word-break: keep-all; }
+.welcome-body { font-family: "Gowun Dodum", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; white-space: pre-line; margin: 0 auto; max-width: 420px; min-height: 66px; font-size: 20px; line-height: 1.6; font-weight: 400; color: #3d5a66; word-break: keep-all; }
 .welcome-note { font-family: "Gowun Dodum", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; margin: 10px auto 0; max-width: 100%; font-size: clamp(12px, 3.4vw, 14.5px); line-height: 1.4; font-weight: 700; color: #e87511; white-space: nowrap; }
 .welcome-note-icon { display: inline-block; text-align: center; width: 20px; height: 20px; margin: 0 1px; border: 2px solid rgba(255,255,255,0.9); border-radius: 50%; background: linear-gradient(145deg, #18b7d4, #06758f); color: #ffffff; box-shadow: 0 4px 10px rgba(2,54,70,0.35), inset 0 1px 0 rgba(255,255,255,0.55); font-family: "CookieRun", "Jua", "Pretendard", sans-serif; font-size: 13px; line-height: 17px; vertical-align: middle; transform: translateY(-1px); box-sizing: border-box; }
 .welcome-dots { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 20px 0 18px; }
@@ -3873,18 +3863,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         <div class="mini-tank-quick" id="miniTankQuick" role="group" aria-label="저장한 레이아웃 바로 적용"></div>
       </section>
 
-      <!-- v69: 처음 시작하기 3단계 카드 — 기록이 적거나 가족 링크 첫 접속 때만, 닫으면 kb:hideOnboarding 기억 -->
-      <section class="onboarding-card" id="onboardingCard" aria-label="처음 시작하기" hidden>
-        <div class="onboarding-head">
-          <span class="onboarding-title" id="onboardingTitle">🌱 처음 시작하기</span>
-          <button type="button" class="onboarding-close" id="btnOnboardingClose" aria-label="다시 보지 않기">다시 보지 않기 ✕</button>
-        </div>
-        <div class="onboarding-steps" id="onboardingSteps">
-          <button type="button" class="onboarding-step" data-onboard-step="guide" id="onboardStepGuide">1️⃣ 도감에서 어항 친구 담기</button>
-          <button type="button" class="onboarding-step" data-onboard-step="log" id="onboardStepLog">2️⃣ 어항별·달력에 첫 기록 남기기</button>
-          <button type="button" class="onboarding-step" data-onboard-step="tools" id="onboardStepTools">3️⃣ 도구(합사·계산기·레이아웃) 활용하기</button>
-        </div>
-      </section>
 
       <div id="calendarViewWrap" class="cal-layout">
         <div class="glass-card">
@@ -5195,12 +5173,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       tabTools: "도구",
       tabReport: "리포트",
       tabGuide: "도감",
-      onboardingTitle: "🌱 처음 시작하기",
-      onboardingClose: "다시 보지 않기 ✕",
-      onboardingCloseAria: "다시 보지 않기",
-      onboardingStepGuide: "1️⃣ 도감에서 어항 친구 담기",
-      onboardingStepLog: "2️⃣ 어항별·달력에 첫 기록 남기기",
-      onboardingStepTools: "3️⃣ 도구(합사·계산기·레이아웃) 활용하기",
       guideHeading: "물고기 · 수초 도감",
       guideSearchPlaceholder: "어종·수초·질병·약품 검색",
       guideClear: "지우기",
@@ -5443,12 +5415,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       tabTools: "Tools",
       tabReport: "Report",
       tabGuide: "Guide",
-      onboardingTitle: "🌱 Getting started",
-      onboardingClose: "Hide ✕",
-      onboardingCloseAria: "Hide getting started",
-      onboardingStepGuide: "1️⃣ Add tank friends from the guide",
-      onboardingStepLog: "2️⃣ Write your first log (tanks · calendar)",
-      onboardingStepTools: "3️⃣ Try the tools (mates · calculator · layout)",
       guideHeading: "Fish & Plant Guide",
       guideSearchPlaceholder: "Search fish, plants, diseases, meds",
       guideClear: "Clear",
@@ -6583,19 +6549,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     document.getElementById("guideSearch").placeholder = L.guideSearchPlaceholder;
     document.getElementById("btnGuideClear").textContent = L.guideClear;
     document.getElementById("btnCloseGuideDetail").setAttribute("aria-label", L.close);
-    // v69: 도감 상세 '링크 복사' 버튼 · 처음 시작하기 3단계 카드 문구
+    // v69: 도감 상세 '링크 복사' 버튼 문구
     const gcl = document.getElementById("btnGuideCopyLink");
     if (gcl) { gcl.setAttribute("aria-label", L.guideLinkCopy || "링크 복사"); gcl.setAttribute("title", L.guideLinkCopy || "링크 복사"); }
     const gclLbl = document.getElementById("lblGuideCopyLink");
     if (gclLbl) gclLbl.textContent = L.guideLinkCopy || "링크 복사";
-    const obSet = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
-    obSet("onboardingTitle", L.onboardingTitle);
-    obSet("btnOnboardingClose", L.onboardingClose);
-    obSet("onboardStepGuide", L.onboardingStepGuide);
-    obSet("onboardStepLog", L.onboardingStepLog);
-    obSet("onboardStepTools", L.onboardingStepTools);
-    const obClose = document.getElementById("btnOnboardingClose");
-    if (obClose && L.onboardingCloseAria) obClose.setAttribute("aria-label", L.onboardingCloseAria);
     if (typeof welcomeGuideApplyLang === "function") welcomeGuideApplyLang();
     if (typeof buildGuideChips === "function") buildGuideChips();
     const aiSheetEl = document.getElementById("aiSheetTitle");
@@ -12147,31 +12105,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
   }
 
-  // ===== v69: 처음 시작하기 3단계 카드 =====
-  // 닫으면 kb:hideOnboarding 기억 — 가족 모드(?family=)는 readStorage/writeStorage가 가족 접두어로 키를 분리한다
-  const ONBOARDING_HIDE_KEY = "kb:hideOnboarding";
-  function onboardingHidden() { return readStorage(ONBOARDING_HIDE_KEY) === "1"; }
-  function onboardingShouldShow(records) {
-    if (onboardingHidden()) return false;
-    if (FAMILY_MODE) return true;       // 가족 링크 첫 접속
-    return (records || []).length < 3;  // 기록이 적은 새 사용자
-  }
-  function renderOnboarding(records) {
-    const card = document.getElementById("onboardingCard");
-    if (!card) return;
-    card.hidden = !onboardingShouldShow(records);
-  }
-  function onboardingClose() {
-    writeStorage(ONBOARDING_HIDE_KEY, "1");
-    const card = document.getElementById("onboardingCard");
-    if (card) card.hidden = true;
-  }
-  function onboardingStepClick(step) {
-    if (step === "guide") { switchTab("guide"); return; }
-    if (step === "tools") { switchTab("tools"); return; }
-    if (step === "log") { openSheet(null); return; }
-  }
-
   // ===== v93: 처음 시작 가이드(전체 화면 5페이지) =====
   // 큰 글자·큰 버튼·쉬운 말·한 페이지에 한 가지. v97 확정 문구·히어로 스프라이트·상단 ? 다시 보기.
   // v101: 마지막 페이지에 ? 아이콘으로 가이드 다시 보는 법 안내(작은 주황 문구).
@@ -12183,7 +12116,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const WELCOME_TXT = {
     ko: {
       pages: [
-        { title: "키아보까에 오신 걸 환영해요", body: "어항 관리, 물고기 정보, AI 상담까지 키아보까 하나로." },
+        { title: "키아보까에 오신 걸 환영해요", body: "어항 관리, 물고기 정보, AI 상담까지\n키아보까 하나로." },
         { title: "어항을 만들고 규격을 저장해요", body: "어항 크기를 저장해두면 환수량과 약 투여량을 바로 계산해줘요." },
         { title: "우리 어항 꾸미기", body: "3개의 어항과 레이아웃을 꾸며볼 수 있어요." },
         { title: "합사 체크", body: "물고기 키우기 전 합사 체크도 해볼 수 있어요." },
@@ -12195,7 +12128,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     },
     en: {
       pages: [
-        { title: "Welcome to Kiabokka", body: "Tank care, fish info and AI advice — all in Kiabokka." },
+        { title: "Welcome to Kiabokka", body: "Tank care, fish info and AI advice —\nall in Kiabokka." },
         { title: "Add a tank and save its size", body: "Save your tank size to instantly calculate water changes and medicine doses." },
         { title: "Decorate your tanks", body: "Decorate your 3 tanks and their layouts." },
         { title: "Compatibility check", body: "Check compatibility before bringing home a new fish." },
@@ -12426,7 +12359,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     // v81: 빠른 기록·오늘의 돌봄 문구는 날짜 일지 카드(달력 보기) 안에 있어도 언어 전환·날짜 이동 때 바로 따라오게 항상 갱신
     if (typeof updateQuickHomeStrings === "function") updateQuickHomeStrings();
     const records = loadMergedRecords();
-    if (typeof renderOnboarding === "function") renderOnboarding(records);
     renderHero(records);
     const onCal = activeTab === "calendar";
     // v81: 하위 보기 칩은 달력·다이어리·리포트 3개(검색은 다이어리 안으로 통합)
@@ -12721,13 +12653,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const day = Math.min(Number(String(today).slice(8, 10)) || 1, lastDay);
       dateEl.value = `${viewYear}-${pad(viewMonth)}-${pad(day)}`;
     }
-  });
-  // v69: 처음 시작하기 3단계 카드 — 단계 클릭(이동·기록 모달) + 닫기(다시 보지 않기)
-  const onboardingCardEl = document.getElementById("onboardingCard");
-  if (onboardingCardEl) onboardingCardEl.addEventListener("click", (e) => {
-    const stepBtn = e.target && e.target.closest ? e.target.closest("[data-onboard-step]") : null;
-    if (stepBtn) { onboardingStepClick(stepBtn.dataset.onboardStep); return; }
-    if (e.target && e.target.closest && e.target.closest("#btnOnboardingClose")) onboardingClose();
   });
 
   function shiftSelectedDay(delta) {
@@ -16396,7 +16321,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     try {
       calcState.w = v.w; calcState.d = v.d; calcState.h = v.h; calcState.glass = v.g;
       calcState.deduct = true; calcState.deductPct = 10;
-      calcState.sample = false; // v79: 내 어항 프로필 규격을 불러왔으므로 '예시 규격' 안내 해제
+      calcState.sample = false; calcState.specConfirmed = true; // v79: 내 어항 프로필 규격을 불러왔으므로 '예시 규격' 안내 해제
       calcState.profileTank = ""; // v85: 프로필 시트에서 넘어온 규격은 '내 어항 규격 기준'으로 안내
       calcSave();
     } catch (e) {}
@@ -16413,7 +16338,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       return;
     }
     const vol = Math.round(c.actual * 10) / 10;
-    doseState.vol = vol; doseState.volManual = true;
+    doseState.vol = vol; doseState.volManual = true; doseState.volConfirmed = true; doseState.profileTank = tank;
     try { doseSave(); } catch (e) {}
     openDose();
     showToast(P.doseLoaded(tankLabel(tank), vol));
@@ -16989,7 +16914,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   // v79: 기본값 60×30×36cm·유리 0.5cm는 '예시 규격' — sample=true인 동안 안내 배지를 보여 주고,
   //      사용자가 규격을 직접 고치거나 어항 프로필·레이아웃 규격을 불러오면 sample=false(내 어항 규격 기준)
   const CALC_SAMPLE_W = 60, CALC_SAMPLE_D = 30, CALC_SAMPLE_H = 36;
-  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10, subH: 4, sample: true, profileTank: "" };
+  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10, subH: 4, sample: true, profileTank: "", specConfirmed: false };
+  // v106: 예시 규격(60×30×36) 그대로인데 출처 확인(specConfirmed·프로필)이 없으면 예시 상태로 본다.
+  //      예전 저장값(sample=false로 굳은 경우)도 투여량 숫자 노출로 이어지지 않게 하는 안전 판정.
+  function calcIsSampleDims(st) { const c = st || calcState; return c.w === CALC_SAMPLE_W && c.d === CALC_SAMPLE_D && c.h === CALC_SAMPLE_H; }
+  function calcIsSample() { return calcState.sample !== false || (!calcState.specConfirmed && !calcState.profileTank && calcIsSampleDims()); }
   function calcSave() { writeStorage(CALC_KEY, JSON.stringify(calcState)); }
   function calcLoad() {
     const raw = readStorage(CALC_KEY);
@@ -17006,9 +16935,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (typeof o.deduct === "boolean") calcState.deduct = o.deduct;
       if (pct != null) calcState.deductPct = pct;
       if (subH != null) calcState.subH = subH;
-      // v79: 예시 규격 안내 상태 — 저장값에 sample이 있으면 그대로, 예전(v78 이하) 저장값이면 사용자가 넣은 값으로 본다
+      // v106: 출처 확인 플래그 — 직접 입력·빠른 규격·프로필·레이아웃으로 고른 규격만 true
+      calcState.specConfirmed = o.specConfirmed === true;
+      // v79/v106: 저장값에 sample이 있으면 그대로, 예전 저장값은 예시 규격 그대로일 때만 예시로 본다
       if (typeof o.sample === "boolean") calcState.sample = o.sample;
-      else calcState.sample = false;
+      else calcState.sample = calcIsSampleDims() && !calcState.specConfirmed;
       // v85: 내 어항 프로필 불러오기로 채운 어항 이름(수동으로 규격을 고치면 지운다)
       calcState.profileTank = (typeof o.profileTank === "string") ? o.profileTank : "";
     } catch (e) {}
@@ -17069,7 +17000,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (!el) return;
     if (!c) { el.hidden = true; el.textContent = ""; el.dataset.calcSample = ""; delete el.dataset.calcProfileTank; return; }
     const T = toolsTxt();
-    const sample = calcState.sample !== false;
+    const sample = calcIsSample();
     const pt = String(calcState.profileTank || "");
     const profOk = !!pt && !!tankProfileVol(tankProfileGet(pt));
     // v92: '내 어항 규격 기준' 배지는 실제로 프로필을 불러왔을 때만. 수동·빠른 규격·예전 저장값은 배지를 숨긴다.
@@ -17108,7 +17039,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function calcApplyProfileTank(tank) {
     const T = toolsTxt();
     if (!tank) {
-      calcState.profileTank = ""; calcState.sample = false;
+      // v106: 프로필 선택 해제가 예시 규격을 '내 규격'으로 바꾸지 않게 한다
+      calcState.profileTank = "";
+      calcState.sample = !calcState.specConfirmed && calcIsSampleDims();
       calcSave(); calcRender(); calcRenderProfileSelect();
       return;
     }
@@ -17123,7 +17056,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const gRaw = (prof.glass === "" || prof.glass == null) ? 0.5 : Number(prof.glass);
     calcState.glass = isFinite(gRaw) ? gRaw : 0.5;
     calcState.deduct = true; calcState.deductPct = 10;
-    calcState.sample = false;
+    calcState.sample = false; calcState.specConfirmed = true;
     calcState.profileTank = tank;
     calcSave();
     calcSyncInputs();
@@ -17340,7 +17273,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const DOSE_KEY = "kiabokka_dose_v1";
   const DOSE_DEFAULT_VOL_L = 54.7;
   const DOSE_DROPS_PER_ML = 20;
-  let doseState = { vol: null, volManual: false, baseL: 10, ml: 1, profileTank: "" };
+  let doseState = { vol: null, volManual: false, volConfirmed: false, baseL: 10, ml: 1, profileTank: "" };
   function doseSave() { writeStorage(DOSE_KEY, JSON.stringify(doseState)); }
   function doseLoad() {
     const raw = readStorage(DOSE_KEY);
@@ -17350,7 +17283,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (!o || typeof o !== "object") return;
       const num = (v, lo, hi) => (typeof v === "number" && isFinite(v) && v >= lo && v <= hi ? v : null);
       const vol = num(o.vol, 0, 100000);
-      if (vol != null) { doseState.vol = Number(vol.toFixed(1)); doseState.volManual = !!o.volManual; }
+      if (vol != null) { doseState.vol = Number(vol.toFixed(1)); doseState.volManual = !!o.volManual; doseState.volConfirmed = o.volConfirmed === true; }
       const baseL = num(o.baseL, 0.1, 100000);
       if (baseL != null) doseState.baseL = baseL;
       const ml = num(o.ml, 0, 10000);
@@ -17371,9 +17304,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (doseState.volManual) return (typeof doseState.vol === "number" && isFinite(doseState.vol)) ? doseState.vol : 0;
     return doseCalcWaterL();
   }
-  // v105: 프로필·직접 입력 물양이 아닌 예시 규격 물양을 따라가는 상태인지 한 곳에서 판정한다.
+  // v105/v106: 프로필·직접 입력으로 확인된 물양이 아닌 예시 물양인지 한 곳에서 판정한다.
+  //  - 프로필 물양(유효한 프로필)이면 예시 아님
+  //  - 직접 입력으로 확인(volConfirmed)된 물양이면 예시 아님 (54.7을 직접 넣은 경우 포함)
+  //  - 확인 없이 예시 기본값 54.7L로 굳은 예전 저장값은 예시로 본다 (다시 입력·프로필 불러오면 해제)
+  //  - 용량 계산기 물양을 따라가는 경우 calcIsSample() 판정을 따른다
   function doseIsSample() {
-    return !doseState.volManual && calcState.sample !== false;
+    const pt = String(doseState.profileTank || "");
+    if (pt && tankProfileVol(tankProfileGet(pt))) return false;
+    if (doseState.volManual) {
+      return !doseState.volConfirmed && !pt && doseState.vol === DOSE_DEFAULT_VOL_L;
+    }
+    return calcIsSample();
   }
   function doseCompute(vol, baseL, ml) {
     if (![vol, baseL, ml].every((n) => typeof n === "number" && isFinite(n))) return null;
@@ -17481,7 +17423,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function doseApplyProfileTank(tank) {
     const T = toolsTxt();
     if (!tank) {
-      doseState.profileTank = ""; doseState.volManual = false;
+      doseState.profileTank = ""; doseState.volManual = false; doseState.volConfirmed = false;
       doseSave(); doseSyncInputs(); doseRender(); doseRenderProfileSelect();
       return;
     }
@@ -17492,7 +17434,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       return;
     }
     const vol = Math.round(c.actual * 10) / 10;
-    doseState.vol = vol; doseState.volManual = true; doseState.profileTank = tank;
+    doseState.vol = vol; doseState.volManual = true; doseState.volConfirmed = true; doseState.profileTank = tank;
     doseSave(); doseSyncInputs(); doseRender(); doseRenderProfileSelect();
     showToast(T.doseProfLoaded ? T.doseProfLoaded(tankLabel(tank), vol) : "");
   }
@@ -17501,8 +17443,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const el = document.getElementById("doseSampleNote");
     if (!el) return;
     const T = toolsTxt();
-    const manual = !!doseState.volManual;
     const sample = doseIsSample();
+    const manual = !!doseState.volManual && !sample;
     const pt = String(doseState.profileTank || "");
     const profOk = !!pt && !!tankProfileVol(tankProfileGet(pt));
     // v92: 용량 계산기 물양을 따라가는 경우, 그쪽이 실제 프로필 기준일 때만 같은 배지를 보여 준다.
@@ -17558,7 +17500,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (dv) dv.addEventListener("input", () => {
       const v = numFromDose("doseVol");
       doseState.vol = isFinite(v) ? Math.max(0, v) : 0;
-      doseState.volManual = true;
+      doseState.volManual = true; doseState.volConfirmed = true;
       doseState.profileTank = ""; // v85: 직접 입력하면 '프로필 기준' 배지 해제
       doseSave(); doseRender(); doseRenderProfileSelect();
     });
@@ -17567,7 +17509,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (dps) dps.addEventListener("change", () => { doseApplyProfileTank(dps.value || ""); });
     const fc = document.getElementById("btnDoseFromCalc");
     if (fc) fc.addEventListener("click", () => {
-      doseState.volManual = false;
+      doseState.volManual = false; doseState.volConfirmed = false;
       doseState.profileTank = "";
       doseState.vol = doseCalcWaterL();
       doseSave(); doseSyncInputs(); doseRender(); doseRenderProfileSelect();
@@ -17654,12 +17596,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const recent = [];
     try {
       const c = calcCompute(calcState);
-      if (c && calcState.sample === false) {
+      if (c && !calcIsSample()) {
         recent.push(`<div class="tools-dash-row"><span class="tools-dash-strong">${esc(T.dashCalcLine(`${calcState.w}×${calcState.d}×${calcState.h}cm`, c.actual.toFixed(1), c.ch30.toFixed(1)))}</span><span class="tools-tank-summary-links"><button type="button" class="tools-tip-link" data-dash-open="calc">${esc(T.tankSummaryCalc)}</button></span></div>`);
       }
     } catch (e) {}
     try {
-      if (doseState.volManual || doseState.profileTank) {
+      if ((doseState.volManual || doseState.profileTank) && !doseIsSample()) {
         const vol = doseEffectiveVol();
         const r = doseCompute(vol, doseState.baseL, doseState.ml);
         if (r) recent.push(`<div class="tools-dash-row"><span class="tools-dash-strong">${esc(T.dashDoseLine(Number(vol).toFixed(1), r.total.toFixed(2)))}</span><span class="tools-tank-summary-links"><button type="button" class="tools-tip-link" data-dash-open="dose">${esc(T.tankSummaryDose)}</button></span></div>`);
@@ -17807,12 +17749,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const p = CALC_PRESETS.find((x) => x.id === b.dataset.cpreset);
       if (!p) return;
       calcState.w = p.w; calcState.d = p.d; calcState.h = p.h;
-      calcState.sample = false; // v79: 빠른 규격을 골랐으면 예시 규격 안내 해제
+      calcState.sample = false; calcState.specConfirmed = true; // v79: 빠른 규격을 골랐으면 예시 규격 안내 해제
       calcState.profileTank = ""; // v85: 프로필 기준 해제
       calcSave(); calcSyncInputs(); calcRender(); calcRenderProfileSelect();
     });
     const numFrom = (id) => { const el = document.getElementById(id); if (!el) return NaN; const v = parseFloat(el.value); return isFinite(v) ? v : NaN; };
-    const bindNum = (id, key) => { const el = document.getElementById(id); if (!el) return; el.addEventListener("input", () => { calcState[key] = numFrom(id); calcState.sample = false; calcState.profileTank = ""; calcSave(); calcRender(); calcRenderProfileSelect(); }); };
+    const bindNum = (id, key) => { const el = document.getElementById(id); if (!el) return; el.addEventListener("input", () => { calcState[key] = numFrom(id); calcState.sample = false; calcState.specConfirmed = true; calcState.profileTank = ""; calcSave(); calcRender(); calcRenderProfileSelect(); }); };
     bindNum("calcW", "w"); bindNum("calcD", "d"); bindNum("calcH", "h"); bindNum("calcGlass", "glass");
     // v69: 바닥재 높이 입력(0~12cm) + 빠른 선택 칩
     const subHEl = document.getElementById("calcSubH");
@@ -19305,7 +19247,7 @@ function woodSvgInner(item) {
       const tank = LAYOUT_TANKS.find((x) => x.id === layoutState.tank) || LAYOUT_TANKS[3];
       try {
         calcState.w = tank.w; calcState.d = tank.d; calcState.h = tank.h;
-        calcState.sample = false; // v79: 레이아웃에서 고른 어항 규격을 불러왔으므로 '예시 규격' 안내 해제
+        calcState.sample = false; calcState.specConfirmed = true; // v79: 레이아웃에서 고른 어항 규격을 불러왔으므로 '예시 규격' 안내 해제
         calcState.profileTank = ""; // v85: 직접 고른 규격은 '내 어항 규격 기준'으로 안내
         calcSave(); calcSyncInputs(); calcRender(); calcRenderProfileSelect(); openCalc();
       } catch (err) {}
