@@ -1207,7 +1207,7 @@ body {
 .report-year-label { font-size: 14px; font-weight: 800; color: var(--ink); min-width: 72px; text-align: center; font-variant-numeric: tabular-nums; }
 /* v66: 모든 스크롤 탭(달력·어항별·검색·도구·도감·리포트)이 하단 FAB 도크에 가리지 않게 넉넉한 하단 여백 */
 #panel-calendar, #panel-tanks, #panel-search, #panel-tools, #panel-guide, #panel-report { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
-/* v63: PC 복어(그림+이름표 약 118px)가 '돌봄 항목 관리 6개' 끝줄 위로 겹치던 것 → 알림 탭만 96px → 148px 로 살짝 늘림 */
+/* v63: PC 복어(그림+이름표 약 118px)가 알림 탭 끝줄 위로 겹치지 않게 알림 탭 하단 여백 확보 */
 #panel-alarms { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
 /* v66: 모바일은 하단 도크가 화면 맨 아래 고정 바(약 90px) → body 여백으로 확보하고 탭 여백은 최소 */
 @media (max-width: 599px) {
@@ -2080,19 +2080,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   color: var(--accent-strong); border-radius: 16px; min-height: 46px; font-family: inherit; font-size: 14px; font-weight: 800;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
 }
-.routine-manage { margin-top: 14px; border-top: 1px dashed var(--border-subtle); padding-top: 10px; }
-.routine-manage-summary {
-  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  min-height: 40px; user-select: none;
-}
-.routine-manage-summary::-webkit-details-marker { display: none; }
-.routine-manage-title { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: var(--ink); }
-.routine-manage-meta { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-.routine-manage-count { font-size: 12px; font-weight: 800; color: var(--accent-strong); }
-.routine-manage-chev { font-size: 12px; color: var(--ink-muted); transition: transform 0.15s ease; }
-.routine-manage[open] .routine-manage-chev { transform: rotate(180deg); }
-.routine-manage-body { padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-
 .alarm-push-card { display: flex; flex-direction: column; gap: 10px; }
 .alarm-push-row { display: flex; align-items: center; gap: 12px; }
 .alarm-push-emoji {
@@ -2124,56 +2111,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   .alarm-push-copy { flex-basis: calc(100% - 60px); }
   .alarm-wake-btn { width: 100%; }
 }
-
-.routine-list { display: flex; flex-direction: column; gap: 8px; }
-.routine-row {
-  display: flex; align-items: center; gap: 10px; background: var(--surface-soft);
-  border: 1px solid var(--border-subtle); border-radius: 18px; padding: 10px 10px 10px 12px; min-height: 56px;
-}
-.routine-row.done { background: rgba(0, 130, 154, 0.10); border-color: rgba(0, 130, 154, 0.26); }
-.routine-check {
-  appearance: none; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px;
-  border: 2.5px solid rgba(0, 94, 112, 0.35); background: var(--surface-strong); color: #fff;
-  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
-  transition: transform 0.12s ease, background 0.15s ease;
-}
-.routine-check svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-.routine-row.done .routine-check { background: var(--accent); border-color: var(--accent); }
-.routine-check:active { transform: scale(0.9); }
-.routine-main { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 7px; }
-.routine-emoji { font-size: 19px; flex: 0 0 auto; line-height: 1; }
-.routine-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.routine-row.done .routine-title { color: var(--ink-muted); }
-.routine-edit-btn {
-  appearance: none; border: none; background: transparent; color: var(--ink-muted);
-  width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
-  cursor: pointer; flex: 0 0 auto; padding: 0;
-}
-.routine-edit-btn svg { width: 15px; height: 15px; }
-.routine-meta { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; }
-.routine-done-time { font-size: 11.5px; font-weight: 700; color: var(--accent-strong); white-space: nowrap; }
-.routine-bell {
-  appearance: none; border: none; background: transparent; color: var(--ink-muted);
-  width: 38px; height: 38px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
-  cursor: pointer; padding: 0;
-}
-.routine-bell svg { width: 19px; height: 19px; }
-.routine-bell.has-alarm { color: var(--accent-strong); background: rgba(0, 130, 154, 0.12); }
-.routine-bell:active { transform: scale(0.92); }
-.routine-add-row {
-  appearance: none; width: 100%; border: 1.5px dashed var(--accent); background: var(--surface-strong);
-  color: var(--accent-strong); border-radius: 16px; min-height: 50px; font-family: inherit; font-size: 14px;
-  font-weight: 800; cursor: pointer; padding: 8px 12px; text-align: left;
-}
-.routine-row.editing { flex-wrap: wrap; gap: 8px; }
-.routine-edit-input { flex: 1 1 140px; min-height: 40px; font-size: 14px; }
-.routine-edit-actions { display: flex; gap: 6px; flex: 0 0 auto; }
-.routine-edit-btn2 {
-  appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink);
-  border-radius: 999px; min-height: 36px; padding: 0 12px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
-}
-.routine-edit-btn2.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.routine-edit-btn2.danger { color: #e0707f; }
 
 .alarm-list { display: flex; flex-direction: column; gap: 9px; }
 .alarm-item {
@@ -2323,7 +2260,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 }
 .alarm-emoji-opt.active { border-color: var(--accent); background: rgba(0, 130, 154, 0.16); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .alarm-emoji-opt:active { transform: scale(0.94); }
-.routine-edit-emoji { flex: 1 1 100%; width: 100%; margin-top: 2px; }
 
 /* =====================================================================
    v49: AI 상담 복어 — 물에 둥실둥실 (멈춤 없음!) + 큰 Dongle 이름표 크로스페이드
@@ -2369,7 +2305,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 }
 @media (prefers-color-scheme: light) {
   .alarm-sheet-error { color: #be123c; }
-  .routine-edit-btn2.danger, .alarm-icon-btn.danger, .alarm-time-del { color: #be123c; }
+  .alarm-icon-btn.danger, .alarm-time-del { color: #be123c; }
   .alarm-weekday.sun, .alarm-minical-weekdays span.sun { color: #d1495b; }
   .alarm-weekday.sat, .alarm-minical-weekdays span.sat { color: #2f7ad1; }
 }
@@ -3358,27 +3294,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .taplog-btn.feed { border-color: rgba(11, 120, 142, 0.34); }
 .taplog-btn.water { border-color: rgba(46, 140, 220, 0.34); }
 
-/* ④ 알림 만들기 · 돌봄 항목 관리 — 어항 선택 드롭다운 + [메인항] 배지 */
+/* ④ 알림 만들기 — 어항 선택 드롭다운 + [메인항] 배지 */
 .alarm-tank-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; }
 .alarm-tank-label { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
 .alarm-tank-select { appearance: auto; flex: 1 1 auto; min-width: 0; max-width: 220px; min-height: 36px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 700; padding: 0 8px; }
 .alarm-tank-badge { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #0b5d70; background: rgba(11, 120, 142, 0.10); border: 1px solid rgba(11, 120, 142, 0.22); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
-/* v79: '모든 어항 ▾'이 잘리지 않게 폭을 auto + 최소 92px로 (기존 64px 고정에서 마지막 글자 잘림) */
-.routine-tank-select { appearance: auto; width: auto; min-width: 92px; max-width: 132px; min-height: 28px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--surface-strong); color: var(--ink-muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 0 4px 0 8px; }
-@media (max-width: 600px) {
-  /* v76: 모바일 390px 돌봄 항목 행 — 2줄 컴팩트(1줄: 체크·이모지·전체 제목·수정 / 2줄: 어항 드롭다운·완료 시각·알림) → 제목 잘림 0건 */
-  .routine-row:not(.editing) {
-    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "check main" "meta meta";
-    align-items: center; column-gap: 8px; row-gap: 6px; padding: 9px 10px 9px 12px;
-  }
-  .routine-row:not(.editing) .routine-check { grid-area: check; }
-  .routine-row:not(.editing) .routine-main { grid-area: main; min-width: 0; }
-  .routine-row:not(.editing) .routine-title { flex: 1 1 auto; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.3; }
-  .routine-row:not(.editing) .routine-meta { grid-area: meta; justify-content: flex-start; gap: 6px; min-width: 0; padding-left: 38px; flex-wrap: wrap; }
-  .routine-row:not(.editing) .routine-tank-select { max-width: 132px; min-height: 30px; padding: 0 6px; font-size: 11.5px; }
-}
-.routine-edit-tank { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
-.routine-edit-tank select { flex: 1 1 auto; min-width: 0; max-width: 220px; min-height: 36px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 700; padding: 0 8px; }
 
 /* ===== v74: 수질 수치 기록 · 리포트 수질 추이 그래프 · 어항 프로필 ===== */
 /* ① 기록 모달 — 접이식 🧪 수질 수치 기록 */
@@ -3525,13 +3445,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .tools-dash-row:first-of-type { border-top:0; }
 .tools-dash-strong { color:var(--ink); font-weight:800; }
 .tools-dash-empty { margin:0; font-size:12.5px; font-weight:600; line-height:1.5; color:var(--ink-muted); word-break:keep-all; }
-.tools-dash-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-.tools-dash-pop { appearance:none; width:100%; display:flex; align-items:center; gap:8px; padding:7px 0; border:0; border-top:1px dashed var(--border-subtle); background:transparent; color:var(--ink); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; text-align:left; }
-.tools-dash-pop:first-of-type { border-top:0; }
-.tools-dash-rank { flex:0 0 auto; min-width:28px; text-align:center; padding:2px 6px; border-radius:999px; background:var(--surface-strong); border:1px solid var(--border-subtle); color:var(--accent-strong); font-size:11px; font-weight:800; }
-.tools-dash-pop-sub { margin-left:auto; color:var(--ink-muted); font-size:11.5px; font-weight:600; white-space:nowrap; }
 @media (min-width: 860px) {
-  .tools-dash { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .tools-dash-card { padding: 16px 18px; border-radius: 20px; }
 }
 .guide-en-detail-note { margin: 0 0 12px; padding: 8px 11px; border-radius: 12px; border: 1px dashed var(--border-subtle); background: var(--surface-soft); color: var(--ink-muted); font-size: 12px; font-weight: 600; line-height: 1.45; }
@@ -4020,7 +3934,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             <button type="button" class="tools-tip-link" id="btnTipGuide" title="🌱 가이드 다시 보기"><span id="lblTipGuide">🌱 가이드 다시 보기</span></button>
           </div>
         </div>
-        <!-- v90: 도구 탭 개인화 대시보드 — 최근 계산 · 도감 인기 TOP 5 (자주 쓰는 도구 제거) -->
+        <!-- v113: 도구 탭 개인화 대시보드 — 최근 계산만 표시 (도감 인기 TOP 5 카드 제거) -->
         <div class="tools-dash" id="toolsDash"></div>
       </div>
     </section>
@@ -4127,7 +4041,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       </div>
     </section>
 
-    <!-- 탭: 알림 · 돌봄 루틴 (v45 → v61 통합: '내 알림' 단일 카드 + 접는 '돌봄 항목 관리') -->
+    <!-- 탭: 알림 (v45 → v61 통합 '내 알림' 단일 카드, v114: 돌봄 항목 관리 섹션 제거) -->
     <section class="tab-panel" id="panel-alarms" hidden>
       <div class="alarm-layout">
         <div class="glass-card alarm-push-card" id="alarmPushCard">
@@ -4167,24 +4081,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             </button>
           </div>
 
-          <details class="routine-manage" id="routineManageBox">
-            <summary class="routine-manage-summary" id="routineManageSummary">
-              <span class="routine-manage-title"><span aria-hidden="true">🫧</span><span id="alarmRoutinesHeading">돌봄 항목 관리</span></span>
-              <span class="routine-manage-meta">
-                <span class="card-note" id="alarmToday">12월 31일 (목)</span>
-                <span class="routine-manage-count" id="routineCountNote">0개</span>
-                <span class="routine-manage-chev" aria-hidden="true">▾</span>
-              </span>
-            </summary>
-            <div class="routine-manage-body">
-              <div class="search-bar">
-                <input type="search" class="search-input" id="routineSearch" placeholder="돌봄 항목 검색 · 추가" autocomplete="off">
-                <button type="button" class="circle-btn" id="btnRoutineAdd">+ 추가</button>
-              </div>
-              <div class="routine-list" id="routineList"></div>
-              <div class="alarm-empty" id="routineEmpty" hidden></div>
-            </div>
-          </details>
         </div>
       </div>
     </section>
@@ -5336,7 +5232,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       quickLogUndone: "방금 기록을 지웠어요",
       quickLogTankAria: "빠른 기록 어항 선택",
       quickLogTankSaved: (name) => `빠른 기록 대상: ${name}`,
-      routineAutoLogged: "오늘 일지에 자동 기록했어요",
       tankRenameLegacy: "예전 일지 기록은 예전 이름 그대로 남아요",
       updateReady: "새 업데이트가 있어요",
       updateReload: "새로고침",
@@ -5569,7 +5464,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       quickLogUndone: "Removed that entry",
       quickLogTankAria: "Quick log tank",
       quickLogTankSaved: (name) => `Quick log target: ${name}`,
-      routineAutoLogged: "Auto-logged to today's diary",
       tankRenameLegacy: "Past diary entries keep the old name",
       updateReady: "A new update is ready",
       updateReload: "Refresh",
@@ -5597,27 +5491,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   I18N.en.aiFabAlt = "Ask me?";
   I18N.ko.alarm = {
     tabAlarm: "알림",
-    routinesHeading: "돌봄 항목 관리",
-    routinesCount: (n) => `${n}개`,
-    routineSearchPlaceholder: "돌봄 항목 검색 · 추가",
-    routineAdd: "+ 추가",
     routineAddHint: "만들 루틴 이름을 검색칸에 적어 주세요 🫧",
-    routineAddNoMatch: (q) => `+ "${q}" 루틴으로 새로 넣기`,
     routineExists: "이미 있는 루틴이에요!",
-    routineEmpty: "아직 루틴이 없어요.\n위 검색칸에 할 일을 적어 첫 루틴을 만들어 보세요!",
-    routineSearchEmpty: "찾는 루틴이 없어요.\n검색칸에 새 이름을 적고 + 추가를 눌러 보세요!",
-    routineDone: "돌봄 완료! 🫧",
-    routineUndone: "완료 체크를 풀었어요",
-    routineSaved: "루틴을 저장했어요 ✨",
-    routineDeleted: "루틴을 지웠어요",
     routineAdded: "루틴을 새로 만들었어요 🐟",
-    routineEditAria: "루틴 고치기",
-    routineSave: "저장",
-    routineDelete: "삭제",
-    routineCancel: "취소",
-    routineTitleEmpty: "루틴 이름을 적어 주세요",
-    routineCheckAria: (name) => `${name} 완료 체크`,
-    routineBellAria: (name) => `${name} 알림 설정`,
     alarmsHeading: "내 알림",
     alarmsCount: (n) => `${n}개`,
     alarmsEmpty: "아직 알림이 없어요.\n아래 [+ 알림 추가]를 눌러 첫 알림을 만들어 보세요!",
@@ -5639,8 +5515,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     alarmLog: "기록",
     tankSelectLabel: "어항 선택",
     tankSelectAria: "알림 어항 선택",
-    routineTankAria: (name) => `${name} 어항 선택`,
-    routineTankSaved: (name, tank) => `${name} · ${tank} 어항으로 설정했어요`,
     alarmLogAria: (name) => `${name} 오늘 기록하기`,
     emojiPickerAria: "돌봄 항목 이모지 고르기",
     emojiPickAria: (e) => `이모지 ${e} 고르기`,
@@ -5708,27 +5582,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   };
   I18N.en.alarm = {
     tabAlarm: "Alarms",
-    routinesHeading: "Care items",
-    routinesCount: (n) => `${n}`,
-    routineSearchPlaceholder: "Search or add care",
-    routineAdd: "+ Add",
     routineAddHint: "Type a routine name in the search box first 🫧",
-    routineAddNoMatch: (q) => `+ Add "${q}" as a new routine`,
     routineExists: "That routine already exists!",
-    routineEmpty: "No routines yet.\nType a task in the search box to create your first one!",
-    routineSearchEmpty: "No matching routine.\nType a new name and press + Add!",
-    routineDone: "Care done! 🫧",
-    routineUndone: "Check cleared",
-    routineSaved: "Routine saved ✨",
-    routineDeleted: "Routine deleted",
     routineAdded: "New routine added 🐟",
-    routineEditAria: "Edit routine",
-    routineSave: "Save",
-    routineDelete: "Delete",
-    routineCancel: "Cancel",
-    routineTitleEmpty: "Please enter a routine name",
-    routineCheckAria: (name) => `Mark ${name} done`,
-    routineBellAria: (name) => `Set alarm for ${name}`,
     alarmsHeading: "My Alarms",
     alarmsCount: (n) => `${n}`,
     alarmsEmpty: "No alarms yet.\nTap [+ Add alarm] to create your first one!",
@@ -5750,8 +5606,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     alarmLog: "Log",
     tankSelectLabel: "Tank",
     tankSelectAria: "Select alarm tank",
-    routineTankAria: (name) => `Select tank for ${name}`,
-    routineTankSaved: (name, tank) => `${name} · set to ${tank}`,
     alarmLogAria: (name) => `Log ${name} for today`,
     emojiPickerAria: "Care item emoji",
     emojiPickAria: (e) => `Choose emoji ${e}`,
@@ -6852,7 +6706,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
 
   // ===================================================================
-  // v73: 홈(달력) 1탭 퀵 기록 바 (v107: 홈 오늘의 돌봄 섹션 제거 — 돌봄 항목 관리는 알림 탭 유지)
+  // v73: 홈(달력) 1탭 퀵 기록 바 (v107: 홈 오늘의 돌봄 섹션 제거, v114: 알림 탭 돌봄 항목 관리 섹션 제거)
   // ===================================================================
   const QUICK_LOGS = [
     { id: "feed", btn: "btnTapFeed", cat: "feed", ko: "급여", en: "Feed", ariaKo: "급여 바로 기록", ariaEn: "Log a feeding" },
@@ -13422,8 +13276,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   // v73: 알림·돌봄 항목에 붙인 어항 선택 — 기존 DB 컬럼을 건드리지 않고 localStorage 에만 id→어항 이름으로 매핑한다
   const ALARM_TANKS_KEY = "kb:alarmTanks";
   const ROUTINE_TANKS_KEY = "kb:routineTanks";
-  const ROUTINE_AUTOLOG_KEY = "kb:routineAutoLog";   // 돌봄 체크 시 오늘 일지에 자동 기록 (기본 ON, "0" 이면 끔)
-  const ROUTINE_LOG_MAP_PREFIX = "kb:routineLog:";     // 같은 날 같은 돌봄 항목의 중복 자동 기록 방지
   const tankMapCache = { alarm: null, routine: null };
   function tankMapLoad(cacheKey, storageKey) {
     if (tankMapCache[cacheKey]) return tankMapCache[cacheKey];
@@ -13468,7 +13320,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function routineTankRenameTank(oldName, newName) { tankMapRenameAll(routineTankMap(), routineTankSave, oldName, newName); }
   function alarmTankRemoveTank(name) { tankMapRemoveAll(alarmTankMap(), alarmTankSave, name); tankMapRemoveAll(routineTankMap(), routineTankSave, name); }
   function routineTankRemoveTank(name) { tankMapRemoveAll(routineTankMap(), routineTankSave, name); }
-  function routineAutoLogEnabled() { return readStorage(ROUTINE_AUTOLOG_KEY) !== "0"; }
   const PUSH_SUB_KEY = "kb:push:sub";
   const PUSH_ON_KEY = "kb:push:on";
   const PUSH_SERVER_KEY = "kb:push:server";
@@ -13516,10 +13367,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   let routines = [];
   let routinesSeeded = false;
   let alarms = [];
-  let routineSearchQuery = "";
-  let editingRoutineId = null;
-  let editingRoutineEmoji = null;
-  let editingRoutineTank = null;   // v73: 루틴 고치기 중 고른 어항(저장을 누르면 kb:routineTanks 에 반영)
   let openLogQueryDone = false;
   let alarmDraft = null;
   let editingAlarmId = null;
@@ -13552,16 +13399,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     return `${h < 12 ? "오전" : "오후"} ${hh}:${pad(m)}`;
   }
 
-  function formatAlarmToday(iso) {
-    const [y, m, d] = iso.split("-").map(Number);
-    const dt = new Date(y, m - 1, d);
-    if (lang === "en") {
-      const wks = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      return `${m}/${d} (${wks[dt.getDay()]})`;
-    }
-    const wk = ["일", "월", "화", "수", "목", "금", "토"][dt.getDay()];
-    return `${m}월 ${d}일 (${wk})`;
-  }
 
   function formatDateChip(iso) {
     const [y, m, d] = iso.split("-").map(Number);
@@ -13908,83 +13745,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     renderAlarmPanel();
   }
 
-  // ---------- 돌봄 루틴 ----------
-  // v73: 돌봄 항목 완료 체크 → 오늘 일지에 자동 기록 (끄고 켤 수 있는 토글 kb:routineAutoLog, 기본 ON)
-  //      같은 날 같은 돌봄 항목을 다시 체크해도 기록은 한 번만 남긴다(kb:routineLog:<id>:<date>).
-  function routineAutoLogRecord(r) {
-    if (!r) return null;
-    const date = todayIso();
-    const mapKey = ROUTINE_LOG_MAP_PREFIX + r.id + ":" + date;
-    const prevId = readStorage(mapKey);
-    if (prevId) {
-      const still = loadMergedRecords().some((x) => x && x.id === prevId);
-      if (still) return null;
-    }
-    const tk = routineTankGet(r.id);
-    let tank = tk && validTankName(tk) ? tk : "";
-    if (!tank) { const g = guessLogTanksFromTitle(r.title) || []; tank = g[0] || "전체항"; }
-    if (!validTankName(tank)) tank = "전체항";
-    const id = `add-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-    const entry = { id, date, text: String(r.title || "돌봄"), tanks: [tank], cats: [guessLogCatFromTitle(r.title)] };
-    writeStorage(`kb:add:${id}`, JSON.stringify(entry));
-    writeStorage(mapKey, id);
-    if (typeof pushOneRemote === "function") pushOneRemote(entry, false);
-    return entry;
-  }
-  function toggleRoutineDone(id) {
-    const r = routines.find((x) => x.id === id);
-    if (!r) return;
-    const A = AL();
-    const todayStr = todayIso();
-    let autoLogged = false;
-    if (r.last_done_date === todayStr) {
-      r.last_done_at = null;
-      r.last_done_date = null;
-      showToast(A.routineUndone);
-    } else {
-      const now = new Date();
-      const k = kstFromIso(now.toISOString());
-      r.last_done_at = now.toISOString();
-      r.last_done_date = k ? k.date : todayStr;
-      let logged = null;
-      if (routineAutoLogEnabled()) { try { logged = routineAutoLogRecord(r); } catch (e) { logged = null; } }
-      autoLogged = !!logged;
-      if (autoLogged) showToast(`${A.routineDone} ${(t().routineAutoLogged || "오늘 일지에 자동 기록했어요")}`);
-      else showToast(A.routineDone);
-    }
-    saveRoutinesLocal();
-    pushRoutineRemote(r);
-    renderRoutineList();
-    if (autoLogged) renderAll();
-  }
+  // ---------- 돌봄 루틴 (알림 만들기에서 고르는 카탈로그, v114: 관리 섹션 제거) ----------
 
-  function addRoutineFromText(text) {
-    const A = AL();
-    const title = String(text || "").trim().replace(/\s+/g, " ").slice(0, 30);
-    if (!title) { showToast(A.routineAddHint); return; }
-    const dup = routines.find((r) => r.title === title);
-    if (dup) {
-      routineSearchQuery = "";
-      const inp = document.getElementById("routineSearch");
-      if (inp) inp.value = "";
-      renderRoutineList();
-      showToast(A.routineExists);
-      return;
-    }
-    const r = normalizeRoutineRow({
-      id: `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
-      title, emoji: guessRoutineEmoji(title), category: "care", sort_order: routines.length,
-      last_done_at: null, created_at: new Date().toISOString()
-    });
-    routines.push(r);
-    saveRoutinesLocal();
-    pushRoutineRemote(r);
-    routineSearchQuery = "";
-    const inp = document.getElementById("routineSearch");
-    if (inp) inp.value = "";
-    renderRoutineList();
-    showToast(A.routineAdded);
-  }
 
   // v61: '알림 만들기' 시트 안 '+ 직접 만들기'로 새 돌봄 항목(루틴)을 카탈로그에 추가하고 바로 선택
   function createRoutineFromSheet() {
@@ -14024,61 +13786,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       alarmDraft.newRoutineEmojiManual = false;
     }
     if (inp) inp.value = "";
-    updateRoutineCountNote();
-    renderRoutineList();
     renderAlarmSheet();
     showToast(A.routineAdded);
   }
 
-  function renameRoutine(id, newTitle, newEmoji, newTank) {
-    const A = AL();
-    const r = routines.find((x) => x.id === id);
-    if (!r) return;
-    const title = String(newTitle || "").trim().replace(/\s+/g, " ").slice(0, 30);
-    if (!title) { showToast(A.routineTitleEmpty); return; }
-    r.title = title;
-    // v62: 이모지 선택 줄에서 고른 이모지가 있으면 함께 저장, 없으면 기존 이모지 유지
-    const em = newEmoji || editingRoutineEmoji || r.emoji || guessRoutineEmoji(title);
-    if (em) r.emoji = em;
-    if (!r.emoji) r.emoji = guessRoutineEmoji(title);
-    // v73: 어항 선택도 함께 저장 (전체항이면 매핑을 지운다)
-    if (newTank !== undefined) routineTankSet(id, newTank === "전체항" ? "" : newTank);
-    // 이 루틴에 붙은 알림 제목·이모지도 함께 바뀐다
-    alarms.forEach((a) => {
-      if (a.routine_id === id) { a.title = title; a.emoji = r.emoji; pushAlarmRemote(a); }
-    });
-    saveRoutinesLocal();
-    saveAlarmsLocal();
-    pushRoutineRemote(r);
-    editingRoutineId = null;
-    editingRoutineEmoji = null;
-    editingRoutineTank = null;
-    renderAlarmPanel();
-    showToast(A.routineSaved);
-  }
-
-  function deleteRoutine(id) {
-    const A = AL();
-    routines = routines.filter((r) => r.id !== id);
-    const attached = alarms.filter((a) => a.routine_id === id);
-    alarms = alarms.filter((a) => a.routine_id !== id);
-    attached.forEach((a) => alarmTankSet(a.id, ""));
-    routineTankSet(id, "");
-    saveRoutinesLocal();
-    saveAlarmsLocal();
-    deleteRoutineRemote(id);
-    attached.forEach((a) => deleteAlarmRemote(a.id));
-    editingRoutineId = null;
-    editingRoutineEmoji = null;
-    editingRoutineTank = null;
-    renderAlarmPanel();
-    showToast(A.routineDeleted);
-  }
-
-  function updateRoutineCountNote() {
-    const el = document.getElementById("routineCountNote");
-    if (el) el.textContent = AL().routinesCount(routines.length);
-  }
 
   // v73: 돌봄 항목에 붙일 어항 선택 드롭다운 (전체항 · 메인항 … 사용자 추가 어항) — kb:routineTanks 에만 저장
   function buildRoutineTankOptions(sel, current) {
@@ -14094,167 +13805,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     sel.value = cur;
     if (sel.value !== cur) sel.value = "전체항";
     return sel;
-  }
-  function renderRoutineList() {
-    const A = AL();
-    const wrap = document.getElementById("routineList");
-    const empty = document.getElementById("routineEmpty");
-    updateRoutineCountNote();
-    if (!wrap) return;
-    wrap.innerHTML = "";
-    const q = routineSearchQuery.trim();
-    const ql = q.toLowerCase();
-    const todayStr = todayIso();
-
-    if (!routines.length) {
-      if (empty) { empty.hidden = false; empty.textContent = A.routineEmpty; }
-      return;
-    }
-    if (empty) empty.hidden = true;
-
-    const list = routines.filter((r) => !ql || String(r.title || "").toLowerCase().includes(ql) || String(routineDisplayTitle(r) || "").toLowerCase().includes(ql) || String(r.emoji || "").includes(q));
-
-    if (!list.length) {
-      if (q) {
-        const addRow = document.createElement("button");
-        addRow.type = "button";
-        addRow.className = "routine-add-row";
-        addRow.id = "routineAddFromSearch";
-        addRow.textContent = A.routineAddNoMatch(q);
-        addRow.addEventListener("click", () => addRoutineFromText(q));
-        wrap.appendChild(addRow);
-      } else if (empty) {
-        empty.hidden = false;
-        empty.textContent = A.routineSearchEmpty;
-      }
-      return;
-    }
-
-    list.forEach((r) => {
-      const isDoneToday = r.last_done_date === todayStr;
-      const editing = editingRoutineId === r.id;
-      const row = document.createElement("div");
-      row.className = "routine-row" + (isDoneToday ? " done" : "") + (editing ? " editing" : "");
-      row.dataset.id = r.id;
-
-      const check = document.createElement("button");
-      check.type = "button";
-      check.className = "routine-check";
-      check.setAttribute("aria-pressed", isDoneToday ? "true" : "false");
-      check.setAttribute("aria-label", A.routineCheckAria(routineDisplayTitle(r)));
-      check.innerHTML = isDoneToday ? '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>' : "";
-      if (!editing) check.addEventListener("click", () => toggleRoutineDone(r.id));
-      row.appendChild(check);
-
-      if (editing) {
-        const input = document.createElement("input");
-        input.type = "text";
-        input.className = "routine-edit-input field-input";
-        input.value = r.title;
-        input.maxLength = 30;
-        input.setAttribute("aria-label", A.routineEditAria);
-        input.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") { e.preventDefault(); renameRoutine(r.id, input.value, editingRoutineEmoji, editingRoutineTank); }
-          else if (e.key === "Escape") { editingRoutineId = null; editingRoutineEmoji = null; editingRoutineTank = null; renderRoutineList(); }
-        });
-        const actions = document.createElement("div");
-        actions.className = "routine-edit-actions";
-        const saveBtn = document.createElement("button");
-        saveBtn.type = "button";
-        saveBtn.className = "routine-edit-btn2 primary routine-save-btn";
-        saveBtn.textContent = A.routineSave;
-        saveBtn.addEventListener("click", () => renameRoutine(r.id, input.value, editingRoutineEmoji, editingRoutineTank));
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "routine-edit-btn2 danger routine-del-btn";
-        delBtn.textContent = A.routineDelete;
-        delBtn.addEventListener("click", () => deleteRoutine(r.id));
-        const cancelBtn = document.createElement("button");
-        cancelBtn.type = "button";
-        cancelBtn.className = "routine-edit-btn2 routine-cancel-btn";
-        cancelBtn.textContent = A.routineCancel;
-        cancelBtn.addEventListener("click", () => { editingRoutineId = null; editingRoutineEmoji = null; editingRoutineTank = null; renderRoutineList(); });
-        actions.append(saveBtn, delBtn, cancelBtn);
-        // v62: 루틴 이름 고칠 때 이모지도 함께 바꿀 수 있는 작은 선택 줄
-        const emojiBox = document.createElement("div");
-        emojiBox.className = "alarm-emoji-picker routine-edit-emoji";
-        emojiBox.setAttribute("role", "group");
-        buildRoutineEmojiPicker(emojiBox, editingRoutineEmoji || r.emoji || guessRoutineEmoji(r.title), (em) => { editingRoutineEmoji = em; });
-        // v73: 어항 선택 드롭다운 — 저장을 누르면 함께 저장된다
-        const tankRow = document.createElement("label");
-        tankRow.className = "routine-edit-tank";
-        const tankLbl = document.createElement("span");
-        tankLbl.textContent = (A.tankSelectLabel || "어항 선택");
-        const tankSel = document.createElement("select");
-        tankSel.className = "routine-edit-tank-select";
-        tankSel.dataset.routineTankEdit = r.id;
-        tankSel.setAttribute("aria-label", (A.routineTankAria || ((n) => `${n} 어항 선택`))(routineDisplayTitle(r)));
-        buildRoutineTankOptions(tankSel, editingRoutineTank || routineTankGet(r.id) || "전체항");
-        tankSel.addEventListener("change", () => { editingRoutineTank = tankSel.value; });
-        tankRow.append(tankLbl, tankSel);
-        row.append(input, actions, emojiBox, tankRow);
-        wrap.appendChild(row);
-        return;
-      }
-
-      const main = document.createElement("div");
-      main.className = "routine-main";
-      const emoji = document.createElement("span");
-      emoji.className = "routine-emoji";
-      emoji.setAttribute("aria-hidden", "true");
-      emoji.textContent = r.emoji || "🐟";
-      const titleEl = document.createElement("span");
-      titleEl.className = "routine-title";
-      titleEl.textContent = routineDisplayTitle(r);
-      const editBtn = document.createElement("button");
-      editBtn.type = "button";
-      editBtn.className = "routine-edit-btn";
-      editBtn.setAttribute("aria-label", A.routineEditAria);
-      editBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>';
-      editBtn.addEventListener("click", () => {
-        editingRoutineId = r.id;
-        editingRoutineEmoji = r.emoji || null;
-        editingRoutineTank = routineTankGet(r.id) || "전체항";
-        renderRoutineList();
-        const inp = wrap.querySelector(".routine-edit-input");
-        if (inp) inp.focus();
-      });
-      main.append(emoji, titleEl, editBtn);
-      row.appendChild(main);
-
-      const meta = document.createElement("div");
-      meta.className = "routine-meta";
-      if (isDoneToday && r.last_done_at) {
-        const k = kstFromIso(r.last_done_at);
-        const tm = document.createElement("span");
-        tm.className = "routine-done-time";
-        tm.textContent = "✓ " + (k ? formatClockTime(k.time) : "");
-        meta.appendChild(tm);
-      }
-      const hasAlarm = alarms.some((a) => a.routine_id === r.id);
-      // v73: 돌봄 항목에 붙은 어항 선택 드롭다운 — 바꾸면 바로 kb:routineTanks 에 저장
-      const rTankSel = document.createElement("select");
-      rTankSel.className = "routine-tank-select";
-      rTankSel.dataset.routineTank = r.id;
-      rTankSel.setAttribute("aria-label", (A.routineTankAria || ((n) => `${n} 어항 선택`))(routineDisplayTitle(r)));
-      buildRoutineTankOptions(rTankSel, routineTankGet(r.id) || "전체항");
-      rTankSel.addEventListener("change", () => {
-        routineTankSet(r.id, rTankSel.value);
-        const msg = (A.routineTankSaved || ((name, tk) => `${name} · ${tk}`))(routineDisplayTitle(r), tankLabel(rTankSel.value === "전체항" ? "전체항" : rTankSel.value));
-        showToast(msg);
-          });
-      meta.appendChild(rTankSel);
-      const bell = document.createElement("button");
-      bell.type = "button";
-      bell.className = "routine-bell" + (hasAlarm ? " has-alarm" : "");
-      bell.setAttribute("aria-label", A.routineBellAria(routineDisplayTitle(r)));
-      bell.setAttribute("aria-pressed", hasAlarm ? "true" : "false");
-      bell.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>';
-      bell.addEventListener("click", () => openAlarmSheetForRoutine(r.id));
-      meta.appendChild(bell);
-      row.appendChild(meta);
-      wrap.appendChild(row);
-    });
   }
 
   // ---------- 알림 목록 ----------
@@ -14935,22 +14485,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const L = t();
     const A = L.alarm;
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-    set("alarmRoutinesHeading", A.routinesHeading);
     set("alarmListHeading", A.alarmsHeading);
     set("alarmAddLabel", A.alarmAdd);
     set("alarmAddEmptyLabel", A.alarmAdd);
-    set("alarmToday", formatAlarmToday(todayIso()));
-    const rs = document.getElementById("routineSearch");
-    if (rs) rs.placeholder = A.routineSearchPlaceholder;
-    set("btnRoutineAdd", A.routineAdd);
-    updateRoutineCountNote();
     if (alarmDraft) renderAlarmSheet();
   }
 
   function renderAlarmPanel() {
     applyAlarmStrings();
     renderAlarmPushCard();
-    renderRoutineList();
     renderAlarmList();
   }
 
@@ -14959,21 +14502,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (wake) wake.addEventListener("click", wakeAlarmPush);
     const test = document.getElementById("btnAlarmTest");
     if (test) test.addEventListener("click", sendTestPush);
-
-    const rs = document.getElementById("routineSearch");
-    if (rs) {
-      rs.addEventListener("input", () => { routineSearchQuery = rs.value || ""; renderRoutineList(); });
-      rs.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") { e.preventDefault(); addRoutineFromText(rs.value); }
-      });
-    }
-    const addBtn = document.getElementById("btnRoutineAdd");
-    if (addBtn) addBtn.addEventListener("click", () => {
-      const inp = document.getElementById("routineSearch");
-      const v = inp ? inp.value : "";
-      if (String(v || "").trim()) addRoutineFromText(v);
-      else { if (inp) inp.focus(); showToast(AL().routineAddHint); }
-    });
 
     const openNewAlarm = () => openAlarmSheet(null, routines[0] ? routines[0].id : null);
     const addAlarm = document.getElementById("btnAddAlarm");
@@ -15216,8 +14744,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       dashCalcLine: (dims, vol, ch) => `용량 ${dims} · 실제 물양 약 ${vol}L · 30% 환수 약 ${ch}L`,
       dashDoseLine: (vol, ml) => `투여량 물양 ${vol}L 기준 · 약 ${ml}ml`,
       dashCompatLine: (names) => `합사 체크: ${names}`,
-      dashPopTitle: "🔥 도감 인기 TOP 5",
-      dashPopMore: "인기 TOP 50 전체 보기",
       doseTitle: "💧 투여량 계산기",
       doseIntro: "제품 라벨에 적힌 ‘L당 몇 ml’ 숫자를 그대로 넣으면 내 어항 물양에 맞는 투입량을 계산해 드려요. 특정 약품의 용량을 미리 정해 두지 않은 범용 계산기예요.",
       doseVolLabel: "내 어항 실제 물양 (L)",
@@ -15417,8 +14943,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       dashCalcLine: (dims, vol, ch) => `Volume ${dims} · actual ≈ ${vol}L · 30% change ≈ ${ch}L`,
       dashDoseLine: (vol, ml) => `Dosage for ${vol}L · about ${ml} ml`,
       dashCompatLine: (names) => `Tank mates: ${names}`,
-      dashPopTitle: "🔥 Guide Popular TOP 5",
-      dashPopMore: "See the full TOP 50",
       doseTitle: "💧 Dosage Calculator",
       doseIntro: "Type the ‘ml per L’ from the product label and we work out the dose for your tank volume. A generic calculator — no product doses are pre-set.",
       doseVolLabel: "Your tank's actual water volume (L)",
@@ -17474,7 +16998,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }));
   }
 
-  // v90: 도구 탭 개인화 대시보드 — 최근 계산 · 도감 인기 TOP 5만 표시 (가짜 데이터 없음)
+  // v113: 도구 탭 개인화 대시보드 — 최근 계산만 표시 (도감 인기 TOP 5 카드 제거, 가짜 데이터 없음)
   function renderToolsDash() {
     const box = document.getElementById("toolsDash");
     if (!box) return;
@@ -17504,32 +17028,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const recentHtml = `<div class="tools-dash-card"><div class="tools-dash-head">${esc(T.dashRecentTitle)}</div>`
       + (recent.length ? recent.join("") : `<p class="tools-dash-empty">${esc(T.dashRecentEmpty)}</p>`)
       + `</div>`;
-    // ② 도감 인기 TOP 5 — popularRank 실제 데이터, 누르면 상세
-    let popHtml = "";
-    try {
-      const top = (GUIDE.species || []).filter((r) => r.popular && r.popularRank).sort((a, b) => a.popularRank - b.popularRank).slice(0, 5);
-      if (top.length) {
-        popHtml = `<div class="tools-dash-card"><div class="tools-dash-head">${esc(T.dashPopTitle)}</div>`
-          + top.map((r) => `<button type="button" class="tools-dash-pop" data-dash-pop="${esc(r.id)}"><span class="tools-dash-rank">${r.popularRank}</span><span>${esc(lang === "en" ? (r.en || r.name) : r.name)}</span><span class="tools-dash-pop-sub">${esc(r.temp || "")}</span></button>`).join("")
-          + `<div class="tools-dash-links"><button type="button" class="tools-tip-link" data-dash-go="top50">${esc(T.tipTop50)}</button></div></div>`;
-      }
-    } catch (e) {}
-    box.innerHTML = recentHtml + popHtml;
+    box.innerHTML = recentHtml;
     box.querySelectorAll("[data-dash-open]").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.dashOpen;
       if (id === "compat") openCompat();
       else if (id === "calc") openCalc();
       else if (id === "dose") openDose();
       else if (id === "layout") { const lb = document.getElementById("btnOpenLayout"); if (lb) lb.click(); }
-    }));
-    box.querySelectorAll("[data-dash-go]").forEach((b) => b.addEventListener("click", () => {
-      const go = b.dataset.dashGo;
-      if (go === "top50") { const tb = document.getElementById("btnTipTop50"); if (tb) tb.click(); }
-      else switchTab(go);
-    }));
-    box.querySelectorAll("[data-dash-pop]").forEach((b) => b.addEventListener("click", () => {
-      switchTab("guide");
-      try { openGuideDetail("species", b.dataset.dashPop); } catch (e) {}
     }));
   }
   function toolsApplyLang() {
