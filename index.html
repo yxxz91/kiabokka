@@ -1324,8 +1324,9 @@ body {
   margin-top: -10px;
   padding: 2px 9px 3px;
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
+  /* v71: 라이트·다크 모드 모두에서 항상 선명한 흰 글자(대비 5.2:1) — 배경을 고정 짙은 청록으로 */
+  background: #00778c;
+  color: #ffffff;
   border: 1.5px solid rgba(255, 255, 255, 0.86);
   box-shadow: 0 3px 8px rgba(0, 62, 78, 0.30);
   font-size: 11px;
@@ -2321,14 +2322,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   grid-area: 1 / 1;
   display: block;
   white-space: nowrap;
-  transition: opacity 0.7s cubic-bezier(.4, 0, .2, 1), transform 0.7s cubic-bezier(.4, 0, .2, 1);
-  will-change: opacity, transform;
+  color: #ffffff;
+  transition: none;
 }
-/* v66: 두 문구가 동시에 겹쳐 보이지 않도록 'fade-out(0.7s) → 텍스트 교체 → fade-in(0.7s)' 순차 전환(transition-delay) */
-.ai-fab-label .ai-fab-lbl-a { opacity: 1; transform: translateY(0); position: relative; top: -1.4px; transition-delay: 0.7s, 0.7s; }
-.ai-fab-label .ai-fab-lbl-b { opacity: 0; transform: translateY(5px); position: relative; top: 1.6px; transition-delay: 0s, 0s; }
-.ai-fab-label.show-b .ai-fab-lbl-a { opacity: 0; transform: translateY(-5px); transition-delay: 0s, 0s; }
-.ai-fab-label.show-b .ai-fab-lbl-b { opacity: 1; transform: translateY(0); transition-delay: 0.7s, 0.7s; }
+/* v71: 전환 순간 글자가 사라지거나 흐려지는 빈 프레임 제거 — 두 문구를 겹쳐 두고 opacity를 즉시 맞바꿔 항상 선명한 흰 글자 한 문구가 보인다 (opacity 0인 순간 0건) */
+.ai-fab-label .ai-fab-lbl-a { opacity: 1; transform: translateY(0); position: relative; top: -1.4px; transition: none; }
+.ai-fab-label .ai-fab-lbl-b { opacity: 0; transform: translateY(0); position: relative; top: 1.6px; transition: none; }
+.ai-fab-label.show-b .ai-fab-lbl-a { opacity: 0; transition: none; }
+.ai-fab-label.show-b .ai-fab-lbl-b { opacity: 1; transition: none; }
 @media (max-width: 599px) {
   .ai-fab-label { font-size: 24px; min-width: 62px; padding: 4px 11px 1px; margin-top: -13px; }
 }
@@ -3018,20 +3019,20 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .family-tank-add-btn:hover { background: #ffffff; }
 .family-tank-hint { font-size: 12px; color: var(--ink-muted); }
 .family-tank-editor { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; padding: 8px 10px; border-radius: 14px; background: var(--surface-soft); }
-.family-tank-input { flex: 1 1 150px; min-width: 0; min-height: 38px; border: 1px solid rgba(10, 74, 92, 0.16); border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 14px; background: #fff; color: var(--ink); }
+.family-tank-input { flex: 1 1 150px; min-width: 0; min-height: 38px; border: 1px solid rgba(10, 74, 92, 0.16); border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 14px; background: #fff; color: #0b3c46; }
 .family-tank-save-btn { appearance: none; border: none; background: #0b788e; color: #fff; border-radius: 12px; min-height: 38px; padding: 0 14px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-.family-tank-cancel-btn { appearance: none; border: 1px solid rgba(10, 74, 92, 0.16); background: #fff; color: var(--ink); border-radius: 12px; min-height: 38px; padding: 0 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.family-tank-cancel-btn { appearance: none; border: 1px solid rgba(10, 74, 92, 0.16); background: #fff; color: #0b3c46; border-radius: 12px; min-height: 38px; padding: 0 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .family-tank-tools { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
-.family-tank-mini-btn { appearance: none; border: 1px solid rgba(10, 74, 92, 0.14); background: #fff; color: var(--ink); border-radius: 999px; min-height: 28px; padding: 0 8px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.family-tank-mini-btn { appearance: none; border: 1px solid rgba(10, 74, 92, 0.14); background: #fff; color: #0b3c46; border-radius: 999px; min-height: 28px; padding: 0 8px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .family-tank-mini-btn.danger { color: #b42318; }
 .family-status-box { background: var(--surface-soft); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; display: grid; gap: 6px; }
 .family-status-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
 .family-status-label { font-weight: 800; color: var(--ink-muted); min-width: 62px; }
-.family-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: #fff; border-radius: 8px; padding: 2px 8px; letter-spacing: 0.03em; }
+.family-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: #fff; color: #0b3c46; border-radius: 8px; padding: 2px 8px; letter-spacing: 0.03em; font-weight: 700; }
 .family-status-text { font-size: 13px; color: var(--ink); flex: 1 1 200px; line-height: 1.45; }
 .family-help { font-size: 12.5px; line-height: 1.55; color: var(--ink-muted); margin: 0 0 10px; }
 .family-link-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-.family-link-input { flex: 1 1 auto; min-width: 0; min-height: 38px; border: 1px solid rgba(10, 74, 92, 0.16); border-radius: 12px; padding: 0 10px; font-family: inherit; font-size: 12px; background: #fff; color: var(--ink); }
+.family-link-input { flex: 1 1 auto; min-width: 0; min-height: 38px; border: 1px solid rgba(10, 74, 92, 0.16); border-radius: 12px; padding: 0 10px; font-family: inherit; font-size: 12px; background: #fff; color: #0b3c46; }
 @media (max-width: 599px) {
   .top-actions .family-pill { min-height: 32px; padding: 0 7px; font-size: 11px; gap: 4px; }
   .family-tank-mini-btn { min-height: 30px; }
@@ -3169,6 +3170,27 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .dose-drops-k { color: var(--ink-muted); font-weight: 800; word-break: keep-all; }
 .dose-drops-v { font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
 .dose-safety { color: var(--c-warn); font-weight: 800; }
+
+/* ===== v71 추가 스타일 ===== */
+/* 1) 모바일에서 '+ 기록하기'가 없는 탭(기록 검색·도구·도감·리포트·알림)은 흰 하단 바를 없애고 AI 버튼만 우측 하단 단독 플로팅 */
+@media (max-width: 599px) {
+  html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab-dock {
+    left: auto;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: flex-end;
+    column-gap: 0;
+    padding: 0;
+    background: transparent;
+    border-top: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab-dock .m-date-nav { display: none; }
+  html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab-dock .ai-fab-mobile { justify-self: auto; }
+  html:not([data-tab="calendar"]):not([data-tab="tanks"]) body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
 
 </style>
 </head>
@@ -3457,7 +3479,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
         <div class="search-bar">
           <input type="search" class="search-input" id="searchInput" placeholder="예: 익크, 백점병, 출산, 당근">
-          <button type="button" class="circle-btn" id="btnClearSearch">지우기</button>
+          <button type="button" class="circle-btn" id="btnClearSearch" hidden>지우기</button>
         </div>
 
         <div class="chip-scroll" id="searchCatChips"></div>
@@ -3535,7 +3557,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
         <div class="search-bar">
           <input type="search" class="search-input" id="guideSearch" placeholder="어종·수초·질병·약품 검색" autocomplete="off">
-          <button type="button" class="circle-btn" id="btnGuideClear">지우기</button>
+          <button type="button" class="circle-btn" id="btnGuideClear" hidden>지우기</button>
         </div>
 
         <div class="chip-scroll guide-cats" id="guideCatChips"></div>
@@ -4093,7 +4115,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       <div class="ai-input-row">
         <button type="button" class="ai-attach-btn" id="btnAiAttach" aria-label="사진 첨부" title="사진 첨부">📷</button>
         <input type="file" id="aiPhotoInput" accept="image/*" multiple hidden>
-        <textarea class="field-textarea ai-input" id="aiInput" rows="1" placeholder="예: 구피가 백점병인데 어떻게 해?" maxlength="1000"></textarea>
+        <textarea class="field-textarea ai-input" id="aiInput" rows="1" placeholder="예: 구피 백점병 대처법" maxlength="1000"></textarea>
         <button type="button" class="ai-send-btn" id="btnAiSend">전송</button>
       </div>
       <p class="ai-footer" id="aiFooter">AI 조언은 참고용이에요. 약품은 꼭 제품 라벨과 전문가 지침을 확인하세요.</p>
@@ -4544,7 +4566,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       aiSheetTitle: "🐠 AI 어항 상담",
       aiClear: "대화 지우기",
       aiNotice: "질문·사진·어항 기록이 AI(Google Gemini)로 전송돼요. 얼굴·개인정보는 피해 주세요.",
-      aiPlaceholder: "예: 구피가 백점병인데 어떻게 해?",
+      aiPlaceholder: "예: 구피 백점병 대처법",
       aiSend: "전송",
       aiSending: "생각 중…",
       aiFooter: "AI 조언은 참고용이에요. 약품은 꼭 제품 라벨과 전문가 지침을 확인하세요.",
@@ -4761,7 +4783,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       aiSheetTitle: "🐠 Tank AI Chat",
       aiClear: "Clear chat",
       aiNotice: "Your questions, photos, tank logs and guide excerpts are sent to AI (Google Gemini). Please avoid faces or personal info in photos.",
-      aiPlaceholder: "e.g., My guppy has white spots — what should I do?",
+      aiPlaceholder: "e.g. Guppy white spots?",
       aiSend: "Send",
       aiSending: "Thinking…",
       aiFooter: "AI advice is for reference only. Always follow product labels and expert guidance for medications.",
@@ -5219,6 +5241,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   let pendingGuideDeepLink = null;   // v69: 첫 진입 딥링크(#guide/species/guppy) — 앱 초기화 뒤 상세를 연다
   function tabHashUrl(tab) {
     return location.pathname + location.search + (tab && tab !== "calendar" ? "#" + tab : "");
+  }
+  // v71: 남아 있는 도감 상세 딥링크 해시를 현재 탭 해시로 정리 — 히스토리 항목은 그대로 두고 주소만 맞춘다(?family 쿼리 보존)
+  function guideHashSyncTab(tab) {
+    try {
+      const want = tabHashUrl(tab || activeTab);
+      if (want !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", want);
+    } catch (e) {}
   }
   let calMode = readStorage("kb:calmode") === "diary" ? "diary" : "calendar";
   let searchCat = "all";
@@ -6155,8 +6184,20 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   function saveHiddenTanks() { writeStorage(TANK_HIDDEN_KEY, JSON.stringify(Array.from(searchTankHidden || []))); }
 
+  // v71: 검색어가 비어 있을 때는 '지우기' 버튼을 숨기고 입력했을 때만 보이게
+  function updateSearchClearVisibility() {
+    const inp = document.getElementById("searchInput");
+    const btn = document.getElementById("btnClearSearch");
+    if (btn) btn.hidden = !(inp && inp.value && inp.value.trim().length > 0);
+  }
+  function updateGuideClearVisibility() {
+    const inp = document.getElementById("guideSearch");
+    const btn = document.getElementById("btnGuideClear");
+    if (btn) btn.hidden = !(inp && inp.value && inp.value.trim().length > 0);
+  }
   function renderSearch(records) {
     const L = t();
+    updateSearchClearVisibility();
     // v70: '전체항' 칩은 숨김 — '전체'가 모든 어항(전체항 태그 기록 포함)을 보여 주므로 검색 상태도 '전체'로 맞춘다
     if (searchTank === "전체항") searchTank = "전체";
     const catWrap = document.getElementById("searchCatChips");
@@ -6598,6 +6639,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const GUIDE_TERMS = (window.GUIDE_TERMS && Array.isArray(window.GUIDE_TERMS.terms))
     ? window.GUIDE_TERMS
     : { cats: [], terms: [] };
+  // v71: 도감 어종 통합 별칭 — 앵무새시클리드(parrot)와 혈앵무(bloodparrot)는 같은 어종이라
+  // 예전 ID(bloodparrot)를 딥링크·저장된 어항·합사 기록에서 만나면 parrot으로 안전하게 잇는다
+  const GUIDE_SPECIES_ALIAS = { bloodparrot: "parrot" };
   const PLANTS = (window.PLANTS_DATA && Array.isArray(window.PLANTS_DATA.plants)) ? window.PLANTS_DATA.plants : [];
   const HARD = (window.HARDSCAPE_DATA && typeof window.HARDSCAPE_DATA === "object") ? window.HARDSCAPE_DATA : { rocks: [], woods: [], substrates: [] };
   const HARD_ALL = [].concat(Array.isArray(HARD.rocks) ? HARD.rocks : [], Array.isArray(HARD.woods) ? HARD.woods : [], Array.isArray(HARD.substrates) ? HARD.substrates : []);
@@ -6699,6 +6743,22 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   function guideEsc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+  // v71: '다른 이름' 칩 — 자기 이름(name/term)과 같거나 중복(대소문자·공백 무시)인 값은 걸러서 표시
+  function guideAkaList(item, extra) {
+    const selfKey = (v) => String(v == null ? "" : v).trim().toLowerCase().replace(/\s+/g, " ");
+    const own = selfKey(item && (item.name || item.term));
+    const seen = {};
+    const out = [];
+    (extra || []).concat((item && (item.aka || item.aliases || [])) || []).forEach((a) => {
+      const s = String(a == null ? "" : a).trim();
+      if (!s) return;
+      const k = selfKey(s);
+      if (k === own || seen[k]) return;
+      seen[k] = true;
+      out.push(s);
+    });
+    return out;
   }
   function guideText(v) {
     if (v == null) return "";
@@ -7127,6 +7187,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const note = document.getElementById("guideCountNote");
     if (!wrap) return;
     updateGuideChips();
+    updateGuideClearVisibility();
     const q = guideQuery.trim();
     // v69: 검색 중에는 중복 항목(용어 '백점병' = 질병 '백점병')을 제외하고 질병을 대표로 보여 준다
     const matched = GUIDE_INDEX.filter(guideMatches).filter((it) => !(q && guideSearchExcluded(it)));
@@ -7213,7 +7274,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function guideFind(type, id) {
     if (type === "rock" || type === "wood" || type === "substrate") { const h = HARD_BY_ID[id]; return h && h.kind === type ? h : null; }
     const list = type === "species" ? GUIDE.species : type === "plant" ? PLANTS : type === "disease" ? GUIDE.diseases : type === "med" ? GUIDE.meds : type === "term" ? GUIDE_TERMS.terms : GUIDE.basics;
-    return (list || []).find((x) => x.id === id) || null;
+    let hit = (list || []).find((x) => x.id === id) || null;
+    // v71: 통합된 예전 어종 ID(예: bloodparrot)로 찾으면 대표 항목(parrot)으로 폴백
+    if (!hit && type === "species") {
+      const canon = GUIDE_SPECIES_ALIAS[id];
+      if (canon) hit = (list || []).find((x) => x.id === canon) || null;
+    }
+    return hit;
   }
   function guideFindDiseaseByName(name) {
     const n = String(name || "").trim();
@@ -7293,6 +7360,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function openGuideDetail(type, id, fromJump) {
     const item = guideFind(type, id);
     if (!item) return;
+    // v71: 통합 어종의 예전 ID로 열어도 상세·해시는 대표 ID(parrot)로 통일
+    if (type === "species" && item.id) id = item.id;
     if (!fromJump || !guideDetailStack.length) guideDetailStack = [{ type, id }];
     else guideDetailStack.push({ type, id });
     guideGalleryIdx = 0;
@@ -7311,6 +7380,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (fromPop !== true) kbReleaseBack();
     bd.hidden = true;
     guideDetailStack = [];
+    // v71: 상세를 닫으면 남아 있던 딥링크 해시(#guide/<type>/<id>)를 현재 탭 해시로 정리 (?family 쿼리 보존)
+    guideHashSyncTab(activeTab);
   }
 
   // v68: 도감 상세 앵커 칩 · 3칸 요약 카드 · 새우 합사 배지 · 구매처 검색
@@ -7334,7 +7405,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function guideBuySectionHtml(r, L) {
     const D = guideDetailTxt(L);
     const q = encodeURIComponent(String((r && r.name) || ""));
-    const naver = `https://search.shopping.naver.com/search/all?query=${q}`;
+    // v71: 예전 네이버쇼핑 검색 주소는 로그인 화면으로 리다이렉트됨 → 로그인 없이 200 OK로 바로 열리는 네이버 검색 주소로 교체
+    const naver = `https://search.naver.com/search.naver?query=${q}`;
     const coupang = `https://www.coupang.com/np/search?q=${q}`;
     return `<div class="guide-section guide-buy-section" id="gd-sec-buy">`
       + `<div class="guide-section-title">${guideEsc(D.buyTitle || "🛒 구매처")}</div>`
@@ -7462,7 +7534,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         + `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size)}</div></div>`
         + `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(L.guideL.origin)}</div><div class="guide-profile-val">${guideEsc(r.origin)}</div></div>`
         + `</div>`;
-      if ((r.aka || []).length) html += sec(L.guideL.aka, `<div class="guide-chip-links">${r.aka.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
+      const akaL = guideAkaList(r);
+      if (akaL.length) html += sec(L.guideL.aka, `<div class="guide-chip-links">${akaL.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
       html += `<div id="gd-sec-care" class="guide-anchor-target">`;
       html += sec(L.guideL.planting, p(r.planting));
       html += sec(L.guideL.care, p(r.care));
@@ -7514,7 +7587,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         html += sec(HT.depthTip, p(r.depthTip));
       }
       if (r.caution) html += sec(L.guideL.caution, `<div class="guide-tip-box">⚠️ ${guideEsc(r.caution)}</div>`);
-      if ((r.aka || []).length) html += sec(L.guideL.aka, `<div class="guide-chip-links">${r.aka.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
+      const akaL = guideAkaList(r);
+      if (akaL.length) html += sec(L.guideL.aka, `<div class="guide-chip-links">${akaL.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
       if (r.tags && r.tags.length) html += sec(L.guideL.tags || "태그", `<div class="guide-chip-links">${r.tags.map((a) => `<span class="guide-d-badge">#${guideEsc(a)}</span>`).join("")}</div>`);
       html += guideBuySectionHtml(r, L);
     } else if (cur.type === "species") {
@@ -7555,8 +7629,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         + (r.distribution ? `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(L.guideL.dist)}</div><div class="guide-profile-val">${guideEsc(r.distribution)}</div></div>` : "")
         + `</div>`;
       let infoHtml = "";
-      if ((r.aka || []).length) {
-        infoHtml += sec(L.guideL.aka, `<div class="guide-chip-links">${r.aka.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
+      const akaL = guideAkaList(r);
+      if (akaL.length) {
+        infoHtml += sec(L.guideL.aka, `<div class="guide-chip-links">${akaL.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
       }
       infoHtml += sec(L.guideL.feed, p(r.feed));
       infoHtml += sec(L.guideL.food, `<div class="guide-chip-links">${(r.food || []).map((f) => `<span class="guide-d-badge">${guideEsc(f)}</span>`).join("")}</div>`);
@@ -7670,8 +7745,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         + `</div>`;
       html += `<p class="guide-section-text guide-term-short">${guideEsc(r.short)}</p>`;
       html += `<div class="guide-tip-box guide-term-detail"><b>📖 ${guideEsc(L.guideL.termMeaning)}</b><br>${guideEsc(r.detail)}</div>`;
-      if ((r.aliases || []).length) {
-        html += sec(L.guideL.termAliases, `<div class="guide-chip-links">${r.aliases.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
+      const aliasL = guideAkaList(r);
+      if (aliasL.length) {
+        html += sec(L.guideL.termAliases, `<div class="guide-chip-links">${aliasL.map((a) => `<span class="guide-d-badge">${guideEsc(a)}</span>`).join("")}</div>`);
       }
       const rel = (r.related || []).map((id) => guideFind("term", id)).filter(Boolean);
       if (rel.length) {
@@ -8242,13 +8318,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const TANK_MAX = 15;
   const TANK_DEFAULT = FAMILY_MODE ? [] : ["greenpuffer", "guppy"]; // v63: 가족 모드는 빈 '우리 어항'으로 시작
   // 실제 그림 스프라이트가 있는 어종 → images/tank-sprites/{id}.png 를 불러옵니다.
-  // v48: 전 어종 일러스트 261종(도감 262종 중 크레스티드 게코 루미 제외) — 256×256 투명 PNG
+  // v48: 전 어종 일러스트(도감 어종 중 크레스티드 게코 루미 제외) — 256×256 투명 PNG · v71: 혈앵무 중복 통합으로 260종
   // 새 그림을 추가할 때: PNG를 images/tank-sprites/에 넣고 여기 id만 추가하세요. 스프라이트는 sw.js 런타임 캐시로 받아서 ASSETS에 넣지 않습니다.
   const TANK_SPRITES = new Set([
     "albinocory", "allangnuchi", "amano", "ancistrus", "anemone", "angelfish", "apisto", "applesnail",
     "arowana", "azuredamsel", "baemjangeo", "balloonmolly", "banggai", "beodeulchi", "beodeulgae", "beodeulmaechi",
     "betta", "beullugil", "bichir", "bicolorblenny", "bicolordottyback", "bingeo", "blackaxilchromis", "blackneon",
-    "blackphantom", "blackwidow", "bleedingheart", "blenny", "bloodparrot", "bluedevil", "bluetang", "bronzecory",
+    "blackphantom", "blackwidow", "bleedingheart", "blenny", "bluedevil", "bluetang", "bronzecory",
     "buanjonggae", "bungeo", "cardinal", "chambungeo", "chamdukjeonggae", "chamgalgyeoni", "chamjonggae", "chamjunggogi",
     "chammaja", "chammolgae", "chamswiri", "cherrybarb", "cherryshrimp", "chromis", "cleanershrimp", "cleanerwrasse",
     "clownfish", "clownloach", "clownpleco", "clowntrigger", "comet", "congo", "copperband", "coralbeauty",
@@ -8320,7 +8396,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     [/goldfish|oranda|ranchu|ryukin/i, "gold"]
   ];
 
-  function tankSpecies(id) { return TANK_SPECIES[id] || null; }
+  function tankSpecies(id) { return TANK_SPECIES[id] || TANK_SPECIES[GUIDE_SPECIES_ALIAS[id]] || null; }
   function tankHash(str) {
     let h = 2166136261;
     const s = String(str || "");
@@ -8545,8 +8621,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function tankNormalize(arr) {
     const out = [];
     if (!Array.isArray(arr)) return out;
-    for (const id of arr) {
-      if (typeof id !== "string") continue;
+    for (const id0 of arr) {
+      if (typeof id0 !== "string") continue;
+      // v71: 통합된 예전 어종 ID(bloodparrot)는 대표 ID(parrot)로 바꿔 저장
+      const id = GUIDE_SPECIES_ALIAS[id0] || id0;
       if (!tankSpecies(id)) continue;
       if (out.indexOf(id) !== -1) continue;
       out.push(id);
@@ -9816,6 +9894,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (!opts.fromHistory && !opts.noHistory && tab !== currentHistoryTab) {
       currentHistoryTab = tab;
       try { history.pushState({ kbTab: tab }, "", tabHashUrl(tab)); } catch (e) {}
+    } else {
+      currentHistoryTab = tab;
+      // v71: 탭을 옮겼는데 이전 도감 상세 딥링크 해시(#guide/species/…)가 남아 있으면 현재 탭 해시로 정리
+      guideHashSyncTab(tab);
     }
     if (tab === "calendar" && typeof tankOnShow === "function") tankOnShow();
     renderAll();
@@ -10116,9 +10198,16 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
   }
   window.addEventListener("popstate", (ev) => {
-    if (kbPopIgnore > 0) { kbPopIgnore--; return; }
+    if (kbPopIgnore > 0) {
+      kbPopIgnore--;
+      // v71: 모달을 닫으려고 history.back() 한 항목에 딥링크 해시가 남아 있으면 현재 탭 해시로 정리 → 나중에 다른 창을 닫을 때 예전 상세가 다시 열리지 않게
+      if (guideParseDeepHash(location.hash)) guideHashSyncTab(activeTab);
+      return;
+    }
     const fn = kbBackStack.pop();
     if (fn) { fn(true); return; }
+    // v71: 해시가 도감 상세 딥링크(#guide/<type>/<id>)면 여기서 탭을 calendar로 추측하지 않고 hashchange(handleAlarmHash)에 맡긴다
+    if (guideParseDeepHash(location.hash)) return;
     // v66: 모달이 없을 때 브라우저 뒤로가기 → 앱 밖으로 나가지 않고 이전 탭으로
     const st = (ev && ev.state !== undefined ? ev.state : null) || history.state || null;
     let tab = st && st.kbTab ? st.kbTab : null;
@@ -12792,7 +12881,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           let type = "species", id = String(x || "");
           if (id.indexOf(":") !== -1) { const p = id.split(":"); type = p[0]; id = p.slice(1).join(":"); }
           if (type !== "species" && type !== "plant") return;
-          if (!guideFind(type, id)) return;
+          const ref = guideFind(type, id);
+          if (!ref) return;
+          // v71: 통합된 예전 어종 ID(bloodparrot)는 대표 ID(parrot)로 바꿔 불러온다
+          if (ref.id) id = ref.id;
           if (out.length >= COMPAT_MAX) return;
           if (out.some((o) => o.type === type && o.id === id)) return;
           out.push({ type, id });
