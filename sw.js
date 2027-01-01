@@ -1,4 +1,5 @@
-const CACHE_NAME = "kiabokka-pwa-v85";
+const CACHE_NAME = "kiabokka-pwa-v86";
+// v86: ① PC 도구 탭 카드 2×2 크게 + '내 어항 요약' 카드(프로필 규격·실제 물양·30% 환수량·계산기/투여량 연결) ② 어항 카드 1개일 때 '＋ 새 어항 추가' 점선 카드 ③ EN 도감 상세 본문 번역 1차(guide-en-data.js 신규 — 인기 TOP 50 어종 + 질병 20 + 약품 48 상세 본문, TOP 50 외 어종 210 + 수초 105 영어 한 줄 요약, 미번역 상세 안내 한 줄). KO 원본 데이터·DB 스키마·Edge Function·data.js 변경 없음. 새 정적 자산 guide-en-data.js를 ASSETS에 추가.
 // v85: 모바일 390×844 달력 인라인 '빠른 기록' 줄의 어항 드롭다운 '모든 어항 ▾' 잘림 수정 — .day-quick flex-wrap: wrap + #tapLogTankSelect min-width 88px·width auto·flex-shrink 0, 모바일 max-width 82px 제한 제거. DB 스키마·Edge Function·데이터 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v85로 올림.
 // v84: ① 다이어리 검색창·필터를 맨 위로, 월 헤더(2027년 1월 < >)는 그 아래로 — 검색어/필터 활성 시 월 헤더 자동 숨김(전체 기간 검색임을 명확히) ② 서비스워커 업데이트 적용(kbApplyUpdate) 강제 리로드 지연 600ms → 2500ms(캐시 교체 전 새로고침으로 같은 버전 토스트가 반복되는 현상 방지). DB 스키마·Edge Function·데이터 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v84로 올림.
 // v83: 루미 카드 마지막 밥·급여 오늘 판별 정확화 — 한 일지에 어항 급여와 루미 상태가 섞여 있어도("엔젤피쉬항 냉짱 급여 루미는 건강함") 루미가 대상인 밥 기록만 인정("루미 밥 잘먹음" · "루미 귀뚜라미 급여" · "루미 슈퍼푸드" · 빠른 기록 루미 급여). DB 스키마·Edge Function·데이터 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v83으로 올림.
@@ -89,6 +90,7 @@ const ASSETS = [
   "./plants-data.js",
   "./hardscape-data.js",
   "./terms-data.js",
+  "./guide-en-data.js",
   "./manifest.webmanifest",
   "./lumi.png",
   "./fish.png",
