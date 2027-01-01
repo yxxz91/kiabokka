@@ -2529,6 +2529,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
 .mini-tank-tools { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
+/* v77: 우리 어항 [1][2][3] — 제목 바로 옆 컴팩트 알약 버튼(헤드 한 줄 유지) */
+.mini-tank-head-left { display: flex; align-items: center; gap: 5px; min-width: 0; pointer-events: none; }
+.mini-tank-slots { display: inline-flex; align-items: center; gap: 3px; pointer-events: auto; }
+.mini-tank-slot {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; min-width: 26px; height: 26px; padding: 0;
+  border-radius: 999px; border: 1px solid rgba(190, 246, 255, 0.5); background: rgba(4, 44, 58, 0.5); color: #f2fdff;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; line-height: 1; cursor: pointer; white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 30, 40, 0.35); -webkit-tap-highlight-color: transparent;
+}
+.mini-tank-slot:active { transform: scale(0.94); }
+.mini-tank-slot.active { background: #eafcff; color: #084b5e; border-color: #eafcff; text-shadow: none; box-shadow: 0 0 0 1.5px rgba(234, 252, 255, 0.45); }
+.mini-tank-compact-slot { font-size: 11.5px; font-weight: 800; color: #eafcff; background: rgba(4, 44, 58, 0.5); border: 1px solid rgba(180, 244, 255, 0.3); border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
 .mini-tank-badge {
   color: #eafcff; font-size: 12px; font-weight: 800; background: rgba(4, 44, 58, 0.5);
   border: 1px solid rgba(180, 244, 255, 0.32); border-radius: 999px; padding: 5px 10px; white-space: nowrap;
@@ -2591,6 +2603,24 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 }
 .tank-manage-empty { padding: 18px 8px; text-align: center; font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
 .tank-manage-add { width: 100%; margin-top: 10px; }
+/* v77: 관리 시트 — 현재 어항 별명 입력칸 + 같은 종 묶음 [-] [N] [+] [×] */
+.tank-manage-name-row { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.tank-manage-name-lbl { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
+.tank-manage-name-input {
+  flex: 1 1 auto; min-width: 0; height: 38px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--border-subtle);
+  background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800;
+}
+.tank-manage-name-input::placeholder { color: var(--ink-muted); opacity: 0.75; font-weight: 700; }
+.tank-manage-name-input:focus { outline: none; border-color: var(--accent); }
+.tank-manage-qty { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.tank-manage-step {
+  appearance: none; width: 30px; height: 30px; padding: 0; border-radius: 999px; border: 1px solid var(--border-subtle);
+  background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 900; line-height: 1; cursor: pointer;
+}
+.tank-manage-step:active { transform: scale(0.94); }
+.tank-manage-step:disabled { opacity: 0.38; cursor: default; }
+.tank-manage-count { min-width: 20px; text-align: center; font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.tank-manage-mult { margin-left: 4px; font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
 
 /* 접힘 상태 */
 .mini-tank.collapsed .tank-glass, .mini-tank.collapsed .mini-tank-foot, .mini-tank.collapsed .mini-tank-quick { display: none; }
@@ -2625,6 +2655,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 }
 .guide-tank-btn.in .gtb-plus { display: none; }
 .guide-tank-btn.in .gtb-check { display: block; }
+/* v77: 같은 종 여러 마리 — 지금 담긴 마릿수 배지(클릭하면 +1마리) */
+.guide-tank-btn .gtb-count {
+  position: absolute; top: -6px; right: -6px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 999px;
+  background: #ff8a3d; color: #ffffff; font-size: 10px; font-weight: 900; line-height: 16px; text-align: center; box-shadow: 0 1px 4px rgba(150, 70, 0, 0.35);
+}
 
 /* 도감 상세 시트: 상단 알약 버튼 */
 .guide-tank-pill-row { margin: 0 0 12px; }
@@ -3150,6 +3185,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .mini-tank.collapsed .mini-tank-head { display: none; }
 .mini-tank-compact-main { display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0, 30, 40, 0.35); }
 .mini-tank-compact-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(190, 246, 255, 0.5); background: rgba(4, 44, 58, 0.55); color: #f2fdff; font-size: 12px; font-weight: 800; white-space: nowrap; }
+/* v77: 모바일 390px에서도 헤드 한 줄(제목 + [1][2][3] + 관리·배지·접기) — 간격만 살짝 줄임 */
+@media (max-width: 600px) {
+  .mini-tank-head { gap: 4px; }
+  .mini-tank-head-left { gap: 3px; }
+  .mini-tank-title { font-size: 12px; padding: 4px 8px 4px 7px; gap: 3px; }
+  .mini-tank-slot { width: 26px; min-width: 26px; height: 26px; font-size: 11.5px; }
+  .mini-tank-tools { gap: 4px; }
+  .mini-tank-badge { font-size: 11px; padding: 4px 6px; }
+  .mini-tank-toggle { min-height: 28px; padding: 0 7px; font-size: 11.5px; }
+  .mini-tank-chev { width: 12px; height: 12px; }
+}
 /* 5) PC 넓은 화면(1240px~): 960px 본문 바깥 오른쪽 여백으로 도크를 세로 배치 → 본문·버튼을 절대 가리지 않음 */
 @media (min-width: 1240px) {
   .fab-dock { right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); flex-direction: column; align-items: flex-end; gap: 8px; }
@@ -3267,9 +3313,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .today-care-summary::-webkit-details-marker { display: none; }
 .today-care-title { font-size: 13px; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; }
 .today-care-count { font-size: 11.5px; font-weight: 800; color: var(--accent-strong); background: var(--surface-soft); border-radius: 999px; padding: 1px 8px; }
-.today-care-chev { color: var(--ink-muted); font-size: 12px; transition: transform 0.15s ease; }
+.today-care-chev { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: 0 0 auto; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink-muted); font-size: 12px; line-height: 1; transition: transform 0.15s ease; }
 .today-care[open] .today-care-chev { transform: rotate(180deg); }
 .today-care-body { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.today-care[open] .today-care-body { animation: todayCareIn 0.18s ease; }
+@keyframes todayCareIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 .today-care-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
 .today-care-chip { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink); border-radius: 999px; min-height: 32px; padding: 0 10px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .today-care-chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -3485,11 +3533,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       <section class="mini-tank" id="miniTank" aria-label="우리 어항">
         <!-- v70: 접힘 상태(모바일 기본 접힘 포함) 한 줄 컴팩트 배너 — 누르면 펼치기 -->
         <button type="button" class="mini-tank-compact" id="miniTankCompact" aria-expanded="false" aria-controls="tankGlass" hidden>
-          <span class="mini-tank-compact-main"><span aria-hidden="true">🐟</span><span id="miniTankCompactTitle">우리 어항</span><span aria-hidden="true"> · </span><span id="miniTankCompactCount">0마리</span></span>
+          <span class="mini-tank-compact-main"><span aria-hidden="true">🐟</span><span id="miniTankCompactTitle">우리 어항</span><span class="mini-tank-compact-slot" id="miniTankCompactSlot">[1]</span><span aria-hidden="true"> · </span><span id="miniTankCompactCount">0마리</span></span>
           <span class="mini-tank-compact-btn" id="miniTankCompactBtn">펼치기 ⌄</span>
         </button>
         <div class="mini-tank-head">
-          <div class="mini-tank-title"><span aria-hidden="true">🐠</span><span id="miniTankTitle">우리 어항</span></div>
+          <div class="mini-tank-head-left">
+            <div class="mini-tank-title"><span aria-hidden="true">🐠</span><span id="miniTankTitle">우리 어항</span></div>
+            <!-- v77: 우리 어항 [1] [2] [3] — 어항 슬롯 3개(하단 '레이아웃' 슬롯과 독립) -->
+            <div class="mini-tank-slots" id="miniTankSlots" role="group" aria-label="우리 어항 선택">
+              <button type="button" class="mini-tank-slot active" data-tank-slot="1" aria-pressed="true" aria-label="1번 어항" title="1번 어항">1</button>
+              <button type="button" class="mini-tank-slot" data-tank-slot="2" aria-pressed="false" aria-label="2번 어항" title="2번 어항">2</button>
+              <button type="button" class="mini-tank-slot" data-tank-slot="3" aria-pressed="false" aria-label="3번 어항" title="3번 어항">3</button>
+            </div>
+          </div>
           <div class="mini-tank-tools">
             <button type="button" class="mini-tank-toggle mini-tank-manage" id="btnTankManage" aria-label="물고기 관리" title="물고기 관리">관리</button>
             <span class="mini-tank-badge" id="miniTankBadge" aria-live="polite">2 / 15</span>
@@ -3547,7 +3603,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <div class="tank-glass-shine" aria-hidden="true"></div>
         </div>
         <div class="mini-tank-foot">
-          <span class="mini-tank-note" id="miniTankNote">어종당 1마리 · 최대 15마리</span>
+          <span class="mini-tank-note" id="miniTankNote">같은 종도 OK · 최대 15마리</span>
           <div class="mini-tank-foot-actions">
             <button type="button" class="mini-tank-goto mini-tank-deco" id="btnTankLayout" aria-label="어항 레이아웃 꾸미기 열기">🎨 레이아웃 꾸미기</button>
             <button type="button" class="mini-tank-goto" id="btnTankGoGuide">+ 도감에서 담기</button>
@@ -3582,7 +3638,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             <button type="button" class="taplog-btn water" id="btnTapWater30" data-quick="water30" aria-label="30% 환수 바로 기록"><span aria-hidden="true">💧</span><span id="lblTapWater30">30% 환수</span></button>
             <button type="button" class="taplog-btn water" id="btnTapTopoff" data-quick="topoff" aria-label="물보충 바로 기록"><span aria-hidden="true">💦</span><span id="lblTapTopoff">물보충</span></button>
           </div>
-          <details class="today-care" id="todayCareBox" open>
+          <!-- v77: 오늘의 돌봄은 기본 접힘(한 줄 헤더) — 누르면 칩·자동 기록 펼침, 상태는 kb:careCollapsed 에 기억 -->
+          <details class="today-care" id="todayCareBox">
             <summary class="today-care-summary" id="todayCareSummary">
               <span class="today-care-title"><span aria-hidden="true">🫧</span><span id="todayCareTitle">오늘의 돌봄</span><span class="today-care-count" id="todayCareCount">0/0</span></span>
               <span class="today-care-chev" aria-hidden="true">▾</span>
@@ -4361,6 +4418,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         </button>
       </div>
       <p class="tank-manage-note" id="tankManageNote"></p>
+      <!-- v77: 현재 선택된 어항([1]/[2]/[3])의 별명 변경 -->
+      <div class="tank-manage-name-row">
+        <label class="tank-manage-name-lbl" id="tankManageNameLbl" for="tankNameInput">어항 이름</label>
+        <input type="text" class="tank-manage-name-input" id="tankNameInput" maxlength="16" placeholder="1번 어항" autocomplete="off">
+      </div>
       <div class="tank-manage-list" id="tankManageList"></div>
       <button type="button" class="outline-btn tank-manage-add" id="btnTankManageGuide">+ 도감에서 담기</button>
     </div>
@@ -5499,7 +5561,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   I18N.ko.tank = {
     aria: "우리 미니 어항",
     title: "우리 어항",
-    note: "어종당 1마리 · 최대 15마리",
+    note: "같은 종도 OK · 최대 15마리",
     collapse: "접기",
     expand: "펼치기",
     goGuide: "+ 도감에서 담기",
@@ -5530,12 +5592,27 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     quickApplied: (n) => `'${n}' 레이아웃을 우리 어항에 적용했어요`,
     quickReset: "기본 어항으로 되돌렸어요",
     compactCount: (n) => `${n}마리`,
-    compactExpand: "펼치기 ⌄"
+    compactExpand: "펼치기 ⌄",
+    // v77: 우리 어항 [1][2][3] 슬롯 · 별명 · 같은 종 여러 마리
+    slotsAria: "우리 어항 선택",
+    slotDefaultName: (n) => `${n}번 어항`,
+    slotAria: (n, name, cnt) => `${name} · 어항 ${n} · ${cnt}마리`,
+    slotSwitch: (n, name) => `지금 보는 어항 · ${name}`,
+    nameLabel: "어항 이름",
+    nameSaved: (name) => `어항 이름 저장 · '${name}'`,
+    addMorePill: (n) => `+ 1마리 더 담기 (현재 ${n}마리)`,
+    addMoreAria: (name, n) => `${name} 1마리 더 담기 (현재 ${n}마리)`,
+    manageIncAria: (name) => `${name} 1마리 늘리기`,
+    manageDecAria: (name) => `${name} 1마리 줄이기`,
+    manageRemoveAllAria: (name) => `${name} 모두 빼기`,
+    removeAllTitle: "전부 빼기",
+    removedAll: (name) => `'${name}' 모두 뺐어요`,
+    manageCountShort: (n) => `${n}마리`
   };
   I18N.en.tank = {
     aria: "My mini tank",
     title: "My Tank",
-    note: "1 per species · up to 15",
+    note: "Duplicates OK · Max 15",
     collapse: "Collapse",
     expand: "Expand",
     goGuide: "+ Add from Guide",
@@ -5566,7 +5643,21 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     quickApplied: (n) => `Applied '${n}' to my tank`,
     quickReset: "Restored the default tank",
     compactCount: (n) => `${n} fish`,
-    compactExpand: "Expand ⌄"
+    compactExpand: "Expand ⌄",
+    slotsAria: "Choose my tank",
+    slotDefaultName: (n) => `Tank ${n}`,
+    slotAria: (n, name, cnt) => `${name} · Tank ${n} · ${cnt} fish`,
+    slotSwitch: (n, name) => `Now viewing · ${name}`,
+    nameLabel: "Tank name",
+    nameSaved: (name) => `Tank name saved · '${name}'`,
+    addMorePill: (n) => `+ Add 1 more (now ${n})`,
+    addMoreAria: (name, n) => `Add 1 more ${name} (now ${n})`,
+    manageIncAria: (name) => `Add one ${name}`,
+    manageDecAria: (name) => `Remove one ${name}`,
+    manageRemoveAllAria: (name) => `Remove all ${name}`,
+    removeAllTitle: "Remove all",
+    removedAll: (name) => `Removed all ${name}`,
+    manageCountShort: (n) => `${n} fish`
   };
 
   function pad(n) { return String(n).padStart(2, "0"); }
@@ -6461,6 +6552,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     { id: "topoff", btn: "btnTapTopoff", cat: "water", ko: "물보충", en: "Top-off", ariaKo: "물보충 바로 기록", ariaEn: "Log a top-off" }
   ];
   function quickLogDef(id) { return QUICK_LOGS.find((x) => x.id === id) || null; }
+  // v77: '오늘의 돌봄' 접힘 상태 — 저장값이 없으면 기본 접힘(true), "0" 이면 펼침
+  const CARE_COLLAPSED_KEY = "kb:careCollapsed";
+  function todayCareCollapsed() { return readStorage(CARE_COLLAPSED_KEY) !== "0"; }
+  function applyTodayCareCollapsed() {
+    const box = document.getElementById("todayCareBox");
+    if (!box) return;
+    box.open = !todayCareCollapsed();
+  }
   // 직전에 기록한(선택한) 어항, 그게 없으면 전체항
   function quickLogTank() {
     const tanks = activeTanks();
@@ -6580,6 +6679,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     updateQuickHomeStrings();
   }
   function initQuickHome() {
+    // v77: 오늘의 돌봄 기본 접힘(한 줄 헤더) + 펼침/접힘을 kb:careCollapsed 에 기억
+    const careBox = document.getElementById("todayCareBox");
+    if (careBox) {
+      applyTodayCareCollapsed();
+      careBox.addEventListener("toggle", () => {
+        writeStorage(CARE_COLLAPSED_KEY, careBox.open ? "0" : "1");
+      });
+    }
     const btns = document.getElementById("tapLogBtns");
     if (btns) btns.addEventListener("click", (e) => {
       const b = e.target && e.target.closest ? e.target.closest("[data-quick]") : null;
@@ -8469,7 +8576,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const results = document.getElementById("guideResults");
     if (results) results.addEventListener("click", (e) => {
       const tb = e.target && e.target.closest ? e.target.closest("[data-tank-toggle]") : null;
-      if (tb) { tankToggle(tb.dataset.tankToggle); return; }
+      if (tb) { tankAddOne(tb.dataset.tankToggle); return; } // v77: 담기 버튼 = +1마리 더 담기(같은 종 OK)
       const b = e.target && e.target.closest ? e.target.closest(".guide-item") : null;
       if (!b) return;
       openGuideDetail(b.dataset.gtype, b.dataset.gid);
@@ -8489,7 +8596,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const body = document.getElementById("guideDetailBody");
     if (body) body.addEventListener("click", (e) => {
       const tb = e.target && e.target.closest ? e.target.closest("[data-tank-toggle]") : null;
-      if (tb) { tankToggle(tb.dataset.tankToggle); renderGuideDetail(); return; }
+      if (tb) { tankAddOne(tb.dataset.tankToggle); renderGuideDetail(); return; } // v77: 상세 알약 = +1마리 더 담기
       const ga = e.target && e.target.closest ? e.target.closest("[data-ganchor]") : null;
       if (ga) { guideDetailScrollTo(ga.dataset.ganchor); return; }
       const la = e.target && e.target.closest ? e.target.closest("[data-layout-add]") : null;
@@ -8976,6 +9083,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   const TANK_MAX = 15;
   const TANK_DEFAULT = FAMILY_MODE ? [] : ["greenpuffer", "guppy"]; // v63: 가족 모드는 빈 '우리 어항'으로 시작
+  // v77: 우리 어항 [1][2][3] 슬롯 — [1]은 기존 myTank(kiabokka_my_tank_v1 · 클라우드 fish_ids 그대로, 100% 보존)
+  //      [2]·[3] 물고기 목록 · 세 어항의 별명 · 선택된 번호는 kb:miniTanks3 (가족 모드는 readStorage/writeStorage 접두어로 분리)
+  const MINI_TANKS3_KEY = "kb:miniTanks3";
+  // v77: 어종별 수심층 3구역 — 미니 어항 CSS top 구간(약 14~34% / 35~64% / 66~80%)
+  const TANK_ZONE_RANGE = { top: [0.14, 0.34], mid: [0.35, 0.64], bottom: [0.66, 0.80] };
   // 실제 그림 스프라이트가 있는 어종 → images/tank-sprites/{id}.png 를 불러옵니다.
   // v48: 전 어종 일러스트(도감 어종 중 크레스티드 게코 루미 제외) — 256×256 투명 PNG · v71: 혈앵무 중복 통합으로 260종
   // 새 그림을 추가할 때: PNG를 images/tank-sprites/에 넣고 여기 id만 추가하세요. 스프라이트는 sw.js 런타임 캐시로 받아서 ASSETS에 넣지 않습니다.
@@ -9254,6 +9366,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   // ── 상태 ──
   let myTank = [];
+  let tankActive = 1;                      // v77: 지금 보고 있는 어항 번호(1·2·3)
+  let tankSlots3 = { 2: [], 3: [] };       // v77: [2]·[3]번 어항 물고기 목록
+  let tankNames = { 1: "", 2: "", 3: "" }; // v77: 어항 별명(빈 값이면 '1번 어항' 기본 이름)
+  let tankTipIdx = -1;                     // v77: 말풍선을 연 물고기 인스턴스 번호(같은 종 여러 마리 구분)
   let tankCollapsed = false;
   let tankBuiltKey = "";
   let tankTipId = null;
@@ -9285,12 +9401,60 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       // v71: 통합된 예전 어종 ID(bloodparrot)는 대표 ID(parrot)로 바꿔 저장
       const id = GUIDE_SPECIES_ALIAS[id0] || id0;
       if (!tankSpecies(id)) continue;
-      if (out.indexOf(id) !== -1) continue;
+      // v77: 같은 종 여러 마리 허용 — 중복을 지우지 않고, 최대 15마리까지만 유지
       out.push(id);
       if (out.length >= TANK_MAX) break;
     }
     return out;
   }
+
+  // ===== v77: 우리 어항 [1][2][3] 슬롯 도우미 =====
+  function tankSlotIdx(v) { const n = Number(v); return (n === 1 || n === 2 || n === 3) ? n : 1; }
+  function tankSlotList(n) { return n === 1 ? myTank : tankSlots3[n]; }
+  function tankCur() { return tankSlotList(tankActive); }
+  function tankSlotsLoad() {
+    let obj = null;
+    try { obj = JSON.parse(readStorage(MINI_TANKS3_KEY) || "null"); } catch (e) { obj = null; }
+    if (!obj || typeof obj !== "object") {
+      tankActive = 1; tankSlots3 = { 2: [], 3: [] }; tankNames = { 1: "", 2: "", 3: "" };
+      return;
+    }
+    tankActive = tankSlotIdx(obj.active);
+    const sl = (obj.slots && typeof obj.slots === "object") ? obj.slots : {};
+    tankSlots3 = { 2: tankNormalize(sl[2]), 3: tankNormalize(sl[3]) };
+    const nm = (obj.names && typeof obj.names === "object") ? obj.names : {};
+    const cleanName = (v) => (typeof v === "string" ? v.trim().slice(0, 16) : "");
+    tankNames = { 1: cleanName(nm[1]), 2: cleanName(nm[2]), 3: cleanName(nm[3]) };
+  }
+  function tankSlotsSave() {
+    writeStorage(MINI_TANKS3_KEY, JSON.stringify({
+      v: 1, active: tankActive,
+      names: { 1: tankNames[1] || "", 2: tankNames[2] || "", 3: tankNames[3] || "" },
+      slots: { 2: tankSlots3[2] || [], 3: tankSlots3[3] || [] }
+    }));
+  }
+  function tankDefaultName(n) {
+    const L = t().tank;
+    return (L && typeof L.slotDefaultName === "function") ? L.slotDefaultName(n) : `${n}번 어항`;
+  }
+  function tankNameOf(n) {
+    const v = String(tankNames[n] || "").trim();
+    return v || tankDefaultName(n);
+  }
+  function tankHasCustomName(n) { return !!String(tankNames[n] || "").trim(); }
+  function tankSpName(id) {
+    const sp = tankSpecies(id);
+    if (!sp) return "";
+    return lang === "en" ? (sp.en || sp.name) : sp.name;
+  }
+  function tankCountIn(list, id) { let n = 0; for (const x of list) if (x === id) n++; return n; }
+  function tankCount(id) { return tankCountIn(tankCur(), id); }
+  function tankPersistCur() {
+    // [1]번 어항만 기존처럼 클라우드(kiabokka_my_tank)와 동기화 — [2]·[3]은 이 기기 localStorage
+    if (tankActive === 1) { tankSave(); scheduleMyTankPush(); }
+    tankSlotsSave();
+  }
+
   function tankLoad() {
     const raw = readStorage(MY_TANK_KEY);
     if (raw == null) {
@@ -9303,6 +9467,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const clean = JSON.stringify(myTank);
       if (clean !== raw) writeStorage(MY_TANK_KEY, clean);
     }
+    tankSlotsLoad(); // v77: [2]·[3]번 물고기 + 별명 + 마지막에 보던 어항 번호
     // v70: 저장값 우선 — 없을 때만 옛 키(이전 버전 저장값) 확인 → 그것도 없으면 모바일(≤640px)은 기본 접힘, 데스크톱은 펼침
     const savedC = readStorage(TANK_COLLAPSED_KEY);
     if (savedC === "1" || savedC === "0") {
@@ -9314,34 +9479,58 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
   }
   function tankSave() { writeStorage(MY_TANK_KEY, JSON.stringify(myTank)); }
-  function tankHas(id) { return myTank.indexOf(id) !== -1; }
+  function tankHas(id) { return tankCur().indexOf(id) !== -1; }
 
-  function tankToggle(id, silent) {
+  // v77: 도감 카드/상세에서 담기 = 항상 +1마리(같은 종 여러 마리 OK) — 15마리 가득 차면 토스트 안내
+  function tankAddOne(id, silent) {
     const sp = tankSpecies(id);
     if (!sp) return false;
     const L = t().tank;
-    const idx = myTank.indexOf(id);
-    if (idx !== -1) {
-      myTank.splice(idx, 1);
-      tankSave();
-      scheduleMyTankPush(); // v50: 빼기 즉시 클라우드로
-      if (tankTipId === id) tankCloseTip(false);
-      tankRenderTank();
-      tankSyncButtons();
-      if (!silent) showToast(L.removed);
-      return true;
-    }
-    if (myTank.length >= TANK_MAX) {
+    const list = tankCur();
+    if (list.length >= TANK_MAX) {
       showToast(L.full);
       return false;
     }
-    myTank.push(id);
-    tankSave();
-    scheduleMyTankPush(); // v50: 담기 즉시 클라우드로
+    list.push(id);
+    tankPersistCur(); // v50: 담기 즉시 저장(+ [1]번은 클라우드로)
     tankRenderTank();
     tankSyncButtons();
-    if (!silent) showToast(L.added(myTank.length));
+    if (!silent) showToast(L.added(list.length));
     return true;
+  }
+  // v77: 1마리만 빼기 (물고기 말풍선 '빼기' → 누른 그 1마리 · 관리 [-])
+  function tankRemoveOne(id, silent) {
+    const list = tankCur();
+    const idx = list.indexOf(id);
+    if (idx === -1) return false;
+    const L = t().tank;
+    list.splice(idx, 1);
+    if (tankTipId === id) tankCloseTip(false);
+    tankPersistCur();
+    tankRenderTank();
+    tankSyncButtons();
+    if (!silent) showToast(L.removed);
+    return true;
+  }
+  // v77: 같은 종 전부 빼기 (관리 [×])
+  function tankRemoveAll(id, silent) {
+    const list = tankCur();
+    const n = tankCountIn(list, id);
+    if (!n) return false;
+    const L = t().tank;
+    for (let i = list.length - 1; i >= 0; i--) if (list[i] === id) list.splice(i, 1);
+    if (tankTipId === id) tankCloseTip(false);
+    tankPersistCur();
+    tankRenderTank();
+    tankSyncButtons();
+    if (!silent) showToast(n > 1 && typeof L.removedAll === "function" ? L.removedAll(tankSpName(id)) : L.removed);
+    return true;
+  }
+  // 예전 이름 유지(담김 → 빼기 / 없으면 담기) — 도감 버튼은 v77부터 tankAddOne(+1마리)을 쓴다
+  function tankToggle(id, silent) {
+    const sp = tankSpecies(id);
+    if (!sp) return false;
+    return tankHas(id) ? tankRemoveOne(id, silent) : tankAddOne(id, silent);
   }
 
   function tankBaseFishSize() {
@@ -9359,15 +9548,46 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     return { W, H };
   }
 
+  // v77: 어종별 진짜 수심층 — top(상층·수면 근처) / mid(중층) / bottom(하층·바닥)
+  //   tags·이름·영문명·설명 키워드로 260종을 자동 분류한다.
+  //   · bottom: 코리도라스 계열 전체 · 안시 · 비파/플레코 · 오토싱 · 로치 · 새우 · 달팽이 · 바닥성 국내 담수어(미꾸리·종개·망둑·동사리·드렁허리 등)
+  //   · top: 구피 · 엔들러 · 하프빅(수면) · 제브라다니오 · 베타 · 아로와나 · 송사리 · 백운산 + 해수 상중층 소형어
+  //   · mid: 테트라 · 플래티 · 몰리 · 소드테일 · 엔젤 · 디스커스 · 오스카 · 시클리드 · 구라미 · 금붕어 · 수마트라 등
+  function getFishSwimZone(sp) {
+    if (!sp) return "mid";
+    const id = String(sp.id || "").toLowerCase();
+    const name = `${sp.name || ""} ${sp.en || ""} ${sp.sci || ""} ${id}`.toLowerCase();
+    const tags = " " + (sp.tags || []).join(" ") + " ";
+    // ① 해수어: 산호·암초 사이를 나는 상·중층 어류 vs 바닥·청소 생물
+    if (sp.cat === "marine") {
+      if (/바닥/.test(tags) || /(goby|blenny|seahorse|mandarin|dragonet|shrimp|snail|hermit|turbo|crab)/.test(id) || /고비|블레니|해마|만다린|쉬림프|스네일|헤밋|터보/.test(name)) return "bottom";
+      if (/군영/.test(tags) || /damsel|chromis$|anthias|clownfish|perculaclown|maroonclown|firefish|pajama|bluedevil/.test(id) || /댐셀|크로미스|안시아스|흰동가리|퍼큘라클라운|마룬클라운|파이어피시|파자마/.test(name)) return "top";
+      return "mid";
+    }
+    // ② 하층(바닥 모래 위 66~80%)
+    if (/(^| )(바닥|바닥성|코리|새우|달팽이)( |$)/.test(tags) && !/시클리드/.test(tags)) return "bottom";
+    if (/청소/.test(tags)) return "bottom";
+    if (/코리|안시|비파|플레코|오토싱|로치|새우|달팽이|스네일|쉬림프|미꾸리|미꾸라지|종개|망둑|동사리|둑중개|드렁허리|메기|장어|가오리|비치르|퉁가리|자가사리|퉁사리|미유기|algaeater/.test(name)) return "bottom";
+    // ③ 상층(수면 아래 14~34%)
+    if (/수면/.test(tags)) return "top";
+    if (/구피|엔들러|하프빅|다니오|베타|아로와나|송사리|백운산|guppy|endler|halfbeak|danio|betta|arowana|whitecloud/.test(name)) return "top";
+    // ④ 그 밖은 중층(35~64%)
+    return "mid";
+  }
+  // v77: 물고기 중심의 홈 높이(px) — 수심층 레인 + 잔물결, 유리 밖으로 나가지 않게 클램프
+  function tankHomeCy(f, tSec, H, w) {
+    const wave = Math.sin(tSec * f.bobFreq + f.phase);
+    const y = H * f.laneY + wave * f.bobAmp * H;
+    return Math.max(w * 0.42, Math.min(H - w * 0.34, y));
+  }
+
   function tankLayout(tSec) {
     const { W, H } = tankDims();
-    const laneY = [0.22, 0.49, 0.73];
     const t = tSec || 0;
     for (const f of tankEls) {
       const w = parseFloat(f.el.style.width) || tankBaseFishSize();
       const cx = (typeof f.freeCx === "number") ? f.freeCx : w / 2 + f.x * Math.max(1, W - w);
-      const wave = Math.sin(t * f.bobFreq + f.phase);
-      const homeCy = H * laneY[f.lane] + wave * f.bobAmp * H;
+      const homeCy = tankHomeCy(f, t, H, w);
       const cy = (typeof f.freeCy === "number") ? f.freeCy : homeCy;
       f.cx = cx; f.cy = cy;
       const tilt = Math.cos(t * f.bobFreq + f.phase) * 3.5 + (f.tilt || 0);
@@ -9375,7 +9595,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       let pop = 1;
       if (f.popAge >= 0 && f.popAge < TANK_POP_DUR) pop = 1 + 0.12 * Math.sin((f.popAge / TANK_POP_DUR) * Math.PI);
       if (f.inner) f.inner.style.transform = `scaleX(${f.dir}) rotate(${tilt.toFixed(1)}deg) scale(${pop.toFixed(3)})`;
-      if (tankTipId === f.id) tankPlaceTip(f, cx, cy);
+      if (tankTipId === f.id && (tankTipIdx === -1 || f.uidx === tankTipIdx)) tankPlaceTip(f, cx, cy);
     }
   }
 
@@ -9387,7 +9607,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const tx = Math.max(half, Math.min(W - half, cx));
     tip.classList.remove("below");
     let topY = cy - 12;
-    if (f.lane === 0 || cy < 100) { tip.classList.add("below"); topY = cy + 12; }
+    if (f.zone === "top" || cy < 100) { tip.classList.add("below"); topY = cy + 12; }
     tip.style.left = tx.toFixed(1) + "px";
     tip.style.top = topY.toFixed(1) + "px";
   }
@@ -9515,14 +9735,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   function tankStepFish(tSec, dt) {
     const { W, H } = tankDims();
-    const laneY = [0.22, 0.49, 0.73];
     for (const f of tankEls) {
       if (f.popAge >= 0) { f.popAge += dt; if (f.popAge >= TANK_POP_DUR) f.popAge = -1; }
       const w = parseFloat(f.el.style.width) || tankBaseFishSize();
       const span = Math.max(1, W - w);
       const v = f.speed * (W / 390);
-      const wave = Math.sin(tSec * f.bobFreq + f.phase);
-      const homeCy = H * laneY[f.lane] + wave * f.bobAmp * H;
+      const homeCy = tankHomeCy(f, tSec, H, w);
 
       if (f.chase && !f.chase.alive) { f.chase = null; f.mode = "return"; }
 
@@ -9608,42 +9826,68 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const badge = document.getElementById("miniTankBadge");
     if (!layer) return;
     const L = t().tank;
-    if (badge) badge.textContent = `${myTank.length} / ${TANK_MAX}`;
+    const list = tankCur(); // v77: 지금 선택된 어항([1]·[2]·[3])의 물고기 목록
+    if (badge) badge.textContent = `${list.length} / ${TANK_MAX}`;
     const cmpC = document.getElementById("miniTankCompactCount");
-    if (cmpC) cmpC.textContent = L.compactCount ? L.compactCount(myTank.length) : `${myTank.length}마리`;
-    if (empty) { empty.hidden = myTank.length > 0; empty.textContent = L.empty; }
+    if (cmpC) cmpC.textContent = L.compactCount ? L.compactCount(list.length) : `${list.length}마리`;
+    if (empty) { empty.hidden = list.length > 0; empty.textContent = L.empty; }
+    if (typeof tankApplySlots === "function") tankApplySlots();
     if (tankManageIsOpen()) tankRenderManageList();
-    const key = myTank.join("|");
+    const key = tankActive + "#" + list.join("|");
     if (tankBuiltKey === key) return;
     if (tankTipId) tankCloseTip(false);
     tankBuiltKey = key;
     if (typeof tankClearFoods === "function") tankClearFoods();
     tankEls = [];
     const baseW = tankBaseFishSize();
-    const n = myTank.length;
-    const cols = Math.max(1, Math.ceil(n / 3));
-    const params = [];
-    myTank.forEach((id, i) => {
+    // v77: 어종별 수심층(top/mid/bottom)으로 나눈 뒤, 층 안에서 세로 레인을 균등 분산
+    //      + 가로 시작 위치(황금비)·속도·박자·지연(--swim-delay/--swim-dur)을 서로 어긋나게 배치해 겹침을 줄인다
+    const zoneGroups = { top: [], mid: [], bottom: [] };
+    list.forEach((id, i) => {
       const sp = tankSpecies(id);
       if (!sp) return;
-      const lane = i % 3;
-      const col = Math.floor(i / 3);
-      const rnd = tankRand(tankHash(id + ":" + i));
-      const depth = lane === 0 ? 0.9 : lane === 2 ? 1.06 : 1;
-      const x = Math.min(0.94, Math.max(0.06, (col + 0.5 + (rnd() - 0.5) * 0.24) / cols));
+      zoneGroups[getFishSwimZone(sp)].push(i);
+    });
+    const laneInfo = {};
+    Object.keys(TANK_ZONE_RANGE).forEach((zone) => {
+      const idxs = zoneGroups[zone];
+      const n = idxs.length;
+      if (!n) return;
+      const lo = TANK_ZONE_RANGE[zone][0], hi = TANK_ZONE_RANGE[zone][1];
+      const span = hi - lo;
+      const step = n > 1 ? span / (n - 1) : span;
+      idxs.forEach((listIdx, k) => {
+        const pos = n === 1 ? 0.5 : k / (n - 1);
+        laneInfo[listIdx] = { zone, lane: k, zoneCount: n, laneY: lo + span * pos, laneGap: step };
+      });
+    });
+    const params = [];
+    list.forEach((id, i) => {
+      const sp = tankSpecies(id);
+      if (!sp) return;
+      const info = laneInfo[i] || { zone: "mid", lane: 0, zoneCount: 1, laneY: 0.495, laneGap: 0.29 };
+      const rnd = tankRand(tankHash(id + ":" + i + ":" + tankActive));
+      const depth = info.zone === "bottom" ? 1.04 : info.zone === "top" ? 0.92 : 1;
+      // 가로 시작 위치: 황금비(0.618)로 레인마다 크게 어긋나게 + 약간의 지터 → 같은 층 물고기끼리 다니는 길이 겹치지 않는다
+      const x = Math.max(0.06, Math.min(0.94, 0.06 + 0.88 * ((info.lane * 0.6180339887 + rnd() * 0.18) % 1)));
       const dir = rnd() < 0.5 ? -1 : 1;
-      const speed = 24 + rnd() * 20;
-      const bobAmp = 0.028 + rnd() * 0.032;
-      const bobFreq = 0.7 + rnd() * 0.9;
+      const speed = 22 + rnd() * 22; // px/s (@390px) — 물고기마다 속도를 어긋나게
+      const bobAmp = Math.min(0.026 + rnd() * 0.03, Math.max(0.010, info.laneGap * 0.34)); // 옆 레인을 넘지 않을 만큼만 상하로
+      const bobFreq = 0.65 + rnd() * 0.85;
       const phase = rnd() * Math.PI * 2;
-      params.push({ id, sp, lane, depth, x, dir, speed, bobAmp, bobFreq, phase });
+      const swimDur = 10 + rnd() * 10;
+      const swimDelay = -(rnd() * 12);
+      params.push({ id, sp, zone: info.zone, lane: info.lane, laneY: info.laneY, seq: i, depth, x, dir, speed, bobAmp, bobFreq, phase, swimDur, swimDelay });
     });
     let html = "";
     for (const p of params) {
       const kind = tankFishKind(p.sp);
       const w = Math.round(baseW * p.depth);
       const isSprite = TANK_SPRITES.has(p.id);
-      html += `<button type="button" class="tank-fish ${isSprite ? "tank-fish-sprite" : "tank-fish-vector"}" data-tank-id="${guideEsc(p.id)}" data-tank-kind="${kind}" data-tank-lane="${p.lane}" aria-label="${guideEsc(p.sp.name)}" title="${guideEsc(p.sp.name)}" style="width:${w}px;height:${w}px">`
+      const nm = lang === "en" ? (p.sp.en || p.sp.name) : p.sp.name;
+      const cnt = tankCountIn(list, p.id);
+      const ttl = cnt > 1 ? `${nm} · ${cnt}${lang === "en" ? "" : "마리"}` : nm;
+      html += `<button type="button" class="tank-fish ${isSprite ? "tank-fish-sprite" : "tank-fish-vector"}" data-tank-id="${guideEsc(p.id)}" data-tank-kind="${kind}" data-tank-zone="${p.zone}" data-tank-lane="${p.lane}" data-tank-idx="${p.seq}" aria-label="${guideEsc(nm)}" title="${guideEsc(ttl)}" style="width:${w}px;height:${w}px;--swim-x:${(p.x * 100).toFixed(1)}%;--swim-dur:${p.swimDur.toFixed(2)}s;--swim-delay:${p.swimDelay.toFixed(2)}s;--lane-y:${(p.laneY * 100).toFixed(1)}%">`
         + `<span class="tank-fish-inner">${isSprite ? `<img src="images/tank-sprites/${guideEsc(p.id)}.png?v=75" alt="" draggable="false" decoding="async">` : tankVectorSvg(p.sp, kind)}</span></button>`;
     }
     layer.innerHTML = html;
@@ -9658,47 +9902,65 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       }
       el.addEventListener("click", (ev) => {
         if (ev && ev.stopPropagation) ev.stopPropagation();
-        tankFishClick(p.id);
+        tankFishClick(p.id, p.seq);
       });
-      tankEls.push({ id: p.id, el, inner, x: p.x, dir: p.dir, speed: p.speed, lane: p.lane, bobAmp: p.bobAmp, bobFreq: p.bobFreq, phase: p.phase, depth: p.depth, mode: "home", chase: null, popAge: -1, tilt: 0, cx: NaN, cy: NaN });
+      tankEls.push({ id: p.id, uidx: p.seq, el, inner, x: p.x, dir: p.dir, speed: p.speed, zone: p.zone, lane: p.lane, laneY: p.laneY, bobAmp: p.bobAmp, bobFreq: p.bobFreq, phase: p.phase, depth: p.depth, mode: "home", chase: null, popAge: -1, tilt: 0, cx: NaN, cy: NaN });
     });
     tankMeasure();
     tankLayout((typeof performance !== "undefined" && performance.now ? performance.now() : Date.now()) / 1000);
     tankStart();
   }
 
-  // 도감 목록 카드용 미니 어항 + (+ / ✓) 아이콘 버튼
+  // 도감 목록 카드용 미니 어항 + (+ / ✓) 아이콘 버튼 — v77: 이미 담은 어종이면 '담김 N' 배지, 클릭 시 +1마리 더 담기
   function guideTankBtnHtml(id, L) {
     const tt = (L && L.tank) || t().tank;
-    const inT = tankHas(id);
-    const label = inT ? tt.removeAria : tt.addAria;
-    return `<button type="button" class="guide-tank-btn${inT ? " in" : ""}" data-tank-toggle="${guideEsc(id)}" aria-pressed="${inT ? "true" : "false"}" aria-label="${guideEsc(label)}" title="${guideEsc(label)}">`
+    const cnt = tankCount(id);
+    const inT = cnt > 0;
+    const nm = tankSpName(id);
+    const label = inT && typeof tt.addMoreAria === "function" ? tt.addMoreAria(nm, cnt) : (inT ? tt.removeAria : tt.addAria);
+    return `<button type="button" class="guide-tank-btn${inT ? " in" : ""}" data-tank-toggle="${guideEsc(id)}" data-tank-count="${cnt}" aria-pressed="${inT ? "true" : "false"}" aria-label="${guideEsc(label)}" title="${guideEsc(label)}">`
       + `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">`
       + `<rect class="gtb-frame" x="2.6" y="4.4" width="18.8" height="15.2" rx="4.6"/>`
       + `<path class="gtb-plus" d="M12 8.2v7.6M8.2 12h7.6"/>`
       + `<path class="gtb-check" d="M8.1 12.2l2.6 2.7 5.3-5.6"/>`
-      + `</svg></button>`;
+      + `</svg>`
+      + (inT ? `<span class="gtb-count">${cnt}</span>` : "")
+      + `</button>`;
   }
-  // 도감 상세 시트 상단 알약 버튼
+  // 도감 상세 시트 상단 알약 버튼 — v77: 담김 N이면 '+ 1마리 더 담기 (현재 N마리)'
   function guideTankPillHtml(id, L) {
     const tt = (L && L.tank) || t().tank;
-    const inT = tankHas(id);
-    return `<button type="button" class="guide-tank-pill${inT ? " in" : ""}" data-tank-toggle="${guideEsc(id)}" data-tank-pill="1" aria-pressed="${inT ? "true" : "false"}">${inT ? `✓ ${guideEsc(tt.inBtn)}` : `+ ${guideEsc(tt.addBtn)}`}</button>`;
+    const cnt = tankCount(id);
+    const inT = cnt > 0;
+    const nm = tankSpName(id);
+    const label = inT && typeof tt.addMoreAria === "function" ? tt.addMoreAria(nm, cnt) : (inT ? tt.removeAria : tt.addBtn);
+    const txt = inT ? (typeof tt.addMorePill === "function" ? tt.addMorePill(cnt) : `✓ ${tt.inBtn}`) : `+ ${tt.addBtn}`;
+    return `<button type="button" class="guide-tank-pill${inT ? " in" : ""}" data-tank-toggle="${guideEsc(id)}" data-tank-pill="1" data-tank-count="${cnt}" aria-pressed="${inT ? "true" : "false"}" aria-label="${guideEsc(label)}" title="${guideEsc(label)}">${guideEsc(txt)}</button>`;
   }
 
   function tankSyncButtons() {
     const L = t().tank;
     document.querySelectorAll("[data-tank-toggle]").forEach((b) => {
       const id = b.dataset.tankToggle;
-      const inT = tankHas(id);
+      const cnt = tankCount(id);
+      const inT = cnt > 0;
+      const nm = tankSpName(id);
+      const label = inT && typeof L.addMoreAria === "function" ? L.addMoreAria(nm, cnt) : (inT ? L.removeAria : L.addAria);
       b.classList.toggle("in", inT);
       b.setAttribute("aria-pressed", inT ? "true" : "false");
+      b.setAttribute("data-tank-count", String(cnt));
+      b.setAttribute("aria-label", label);
+      b.setAttribute("title", label);
       if (b.hasAttribute("data-tank-pill")) {
-        b.textContent = inT ? `✓ ${L.inBtn}` : `+ ${L.addBtn}`;
+        b.textContent = inT ? (typeof L.addMorePill === "function" ? L.addMorePill(cnt) : `✓ ${L.inBtn}`) : `+ ${L.addBtn}`;
       } else {
-        const label = inT ? L.removeAria : L.addAria;
-        b.setAttribute("aria-label", label);
-        b.setAttribute("title", label);
+        let badge = b.querySelector(".gtb-count");
+        if (inT) {
+          if (!badge) { badge = document.createElement("span"); badge.className = "gtb-count"; b.appendChild(badge); }
+          badge.textContent = String(cnt);
+        } else if (badge && badge.parentNode) {
+          badge.parentNode.removeChild(badge);
+        }
       }
     });
   }
@@ -9720,12 +9982,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (cmp) {
       cmp.hidden = !tankCollapsed;
       cmp.setAttribute("aria-expanded", tankCollapsed ? "false" : "true");
-      cmp.setAttribute("aria-label", `${L.title} · ${(L.compactCount ? L.compactCount(myTank.length) : `${myTank.length}마리`)} ${L.expand}`);
+      cmp.setAttribute("aria-label", `${L.title} · ${tankNameOf(tankActive)} · ${(L.compactCount ? L.compactCount(tankCur().length) : `${tankCur().length}마리`)} ${L.expand}`);
     }
     const cmpT = document.getElementById("miniTankCompactTitle");
     if (cmpT) cmpT.textContent = L.title;
     const cmpC = document.getElementById("miniTankCompactCount");
-    if (cmpC) cmpC.textContent = L.compactCount ? L.compactCount(myTank.length) : `${myTank.length}마리`;
+    if (cmpC) cmpC.textContent = L.compactCount ? L.compactCount(tankCur().length) : `${tankCur().length}마리`;
     const cmpB = document.getElementById("miniTankCompactBtn");
     if (cmpB) cmpB.textContent = L.compactExpand || L.expand;
   }
@@ -9775,12 +10037,63 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (tr) tr.textContent = L.remove;
     tankApplyCollapsed();
     const badge = document.getElementById("miniTankBadge");
-    if (badge) badge.textContent = `${myTank.length} / ${TANK_MAX}`;
+    if (badge) badge.textContent = `${tankCur().length} / ${TANK_MAX}`;
     const empty = document.getElementById("tankEmpty");
-    if (empty) empty.hidden = myTank.length > 0;
+    if (empty) empty.hidden = tankCur().length > 0;
+    tankApplySlots(); // v77: [1][2][3] 버튼·별명·접힘 배너 슬롯 표시
     tankSyncButtons();
     if (typeof tankRenderQuickChips === "function") tankRenderQuickChips();
     if (tankManageIsOpen()) tankRenderManageList();
+  }
+
+  // ===== v77: 우리 어항 [1][2][3] 슬롯 버튼 상태 · 별명 툴팁/aria-label · 접힘 배너 슬롯 =====
+  function tankApplySlots() {
+    const L = t().tank;
+    const box = document.getElementById("miniTankSlots");
+    if (box) {
+      box.setAttribute("aria-label", L.slotsAria || "우리 어항 선택");
+      box.querySelectorAll("[data-tank-slot]").forEach((b) => {
+        const n = Number(b.dataset.tankSlot);
+        const on = n === tankActive;
+        const nm = tankNameOf(n);
+        const cnt = tankSlotList(n).length;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        const lbl = typeof L.slotAria === "function" ? L.slotAria(n, nm, cnt) : `${nm} (${cnt}마리)`;
+        b.setAttribute("aria-label", lbl);
+        b.setAttribute("title", lbl);
+      });
+    }
+    const cslot = document.getElementById("miniTankCompactSlot");
+    if (cslot) cslot.textContent = tankHasCustomName(tankActive) ? `[${tankActive}] ${tankNameOf(tankActive)}` : `[${tankActive}]`;
+    const inp = document.getElementById("tankNameInput");
+    if (inp) {
+      inp.placeholder = tankDefaultName(tankActive);
+      if (document.activeElement !== inp) inp.value = String(tankNames[tankActive] || "");
+    }
+    const lblEl = document.getElementById("tankManageNameLbl");
+    if (lblEl) lblEl.textContent = L.nameLabel || "어항 이름";
+  }
+  function tankSetActive(n, silent) {
+    const next = tankSlotIdx(n);
+    if (next === tankActive) return false;
+    const L = t().tank;
+    if (tankTipId) tankCloseTip(false);
+    tankActive = next;
+    tankSlotsSave();
+    tankRenderTank();
+    tankApplySlots();
+    tankSyncButtons();
+    if (tankManageIsOpen()) tankRenderManageList();
+    if (!silent) showToast(typeof L.slotSwitch === "function" ? L.slotSwitch(next, tankNameOf(next)) : `${tankNameOf(next)}`);
+    return true;
+  }
+  function tankSetName(name, fromChange) {
+    const v = String(name == null ? "" : name).trim().slice(0, 16);
+    tankNames[tankActive] = v;
+    tankSlotsSave();
+    tankApplySlots();
+    if (fromChange) showToast(typeof t().tank.nameSaved === "function" ? t().tank.nameSaved(tankNameOf(tankActive)) : tankNameOf(tankActive));
   }
 
   // ===== v58: 물고기 간편 관리 시트 =====
@@ -9792,21 +10105,43 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const box = document.getElementById("tankManageList");
     if (!box) return;
     const L = t().tank;
+    const list = tankCur();
     const note = document.getElementById("tankManageNote");
-    if (note) note.textContent = L.manageCount(myTank.length);
-    if (!myTank.length) {
+    if (note) note.textContent = L.manageCount(list.length);
+    // v77: 현재 선택된 어항의 별명 입력칸 — 입력 중이 아니면 저장값으로 맞춘다
+    const inp = document.getElementById("tankNameInput");
+    if (inp) {
+      inp.placeholder = tankDefaultName(tankActive);
+      if (document.activeElement !== inp) inp.value = String(tankNames[tankActive] || "");
+    }
+    const lblEl = document.getElementById("tankManageNameLbl");
+    if (lblEl) lblEl.textContent = L.nameLabel || "어항 이름";
+    if (!list.length) {
       box.innerHTML = `<div class="tank-manage-empty">${guideEsc(L.manageEmpty)}</div>`;
       return;
     }
-    box.innerHTML = myTank.map((id) => {
+    // v77: 같은 종을 한 줄로 묶고 [-][N][+][×] 로 마릿수 조절 (첫 등장 순서 유지)
+    const order = [];
+    const counts = {};
+    list.forEach((id) => { if (!(id in counts)) { counts[id] = 0; order.push(id); } counts[id]++; });
+    box.innerHTML = order.map((id) => {
       const sp = tankSpecies(id);
       if (!sp) return "";
+      const n = counts[id];
       const emoji = GUIDE_CAT_EMOJI[sp.cat] || "🐟";
       const nm = lang === "en" ? (sp.en || sp.name) : sp.name;
+      const decAria = typeof (L.manageDecAria || L.manageRemoveAria) === "function" ? (L.manageDecAria ? L.manageDecAria(nm) : L.manageRemoveAria(nm)) : L.remove;
+      const incAria = typeof L.manageIncAria === "function" ? L.manageIncAria(nm) : `${nm} +1`;
+      const allAria = typeof L.manageRemoveAllAria === "function" ? L.manageRemoveAllAria(nm) : L.manageRemoveAria(nm);
       return `<div class="tank-manage-row" data-manage-id="${guideEsc(id)}">`
         + `<span class="tank-manage-emoji" aria-hidden="true">${emoji}</span>`
-        + `<span class="tank-manage-name">${guideEsc(nm)}</span>`
-        + `<button type="button" class="tank-manage-x" data-manage-remove="${guideEsc(id)}" aria-label="${guideEsc(L.manageRemoveAria(nm))}" title="${guideEsc(L.remove)}">×</button>`
+        + `<span class="tank-manage-name">${guideEsc(nm)}${n > 1 ? `<span class="tank-manage-mult">×${n}</span>` : ""}</span>`
+        + `<div class="tank-manage-qty">`
+        + `<button type="button" class="tank-manage-step" data-manage-dec="${guideEsc(id)}" aria-label="${guideEsc(decAria)}" title="-1"${n <= 1 ? " disabled" : ""}>−</button>`
+        + `<span class="tank-manage-count" data-manage-count="${guideEsc(id)}" aria-label="${guideEsc(L.manageCountShort ? L.manageCountShort(n) : `${n}마리`)}">${n}</span>`
+        + `<button type="button" class="tank-manage-step" data-manage-inc="${guideEsc(id)}" aria-label="${guideEsc(incAria)}" title="+1">+</button>`
+        + `</div>`
+        + `<button type="button" class="tank-manage-x" data-manage-remove="${guideEsc(id)}" aria-label="${guideEsc(allAria)}" title="${guideEsc(L.removeAllTitle || L.remove)}">×</button>`
         + `</div>`;
     }).join("");
   }
@@ -9882,26 +10217,28 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (tankTipId === id) tankCloseTip(false);
     }, TANK_TIP_MS);
   }
-  function tankFishClick(id) {
-    if (tankTipId === id) { tankCloseTip(false); return; }
-    tankOpenTip(id);
+  function tankFishClick(id, idx) {
+    const ix = (typeof idx === "number") ? idx : -1;
+    if (tankTipId === id && tankTipIdx === ix) { tankCloseTip(false); return; }
+    tankOpenTip(id, ix);
   }
-  function tankOpenTip(id) {
+  function tankOpenTip(id, idx) {
     const tip = document.getElementById("tankFishTip");
     const sp = tankSpecies(id);
     if (!tip || !sp) return;
     if (!tankTipId) kbPushBack(() => tankCloseTip(true));
     tankTipId = id;
-    tankEls.forEach((f) => { if (f.el) f.el.classList.toggle("is-active", f.id === id); });
+    tankTipIdx = (typeof idx === "number") ? idx : -1; // v77: 같은 종 여러 마리 중 누른 그 1마리만 표시
+    tankEls.forEach((f) => { if (f.el) f.el.classList.toggle("is-active", f.id === id && (tankTipIdx === -1 || f.uidx === tankTipIdx)); });
     const nameEl = document.getElementById("tankFishTipName");
     if (nameEl) nameEl.textContent = `${GUIDE_CAT_EMOJI[sp.cat] || "🐟"} ${sp.name}`;
     const { W, H } = tankDims();
-    const f = tankEls.find((x) => x.id === id);
+    const f = tankEls.find((x) => x.id === id && (tankTipIdx === -1 || x.uidx === tankTipIdx)) || tankEls.find((x) => x.id === id);
     tip.hidden = false;
     if (f) {
       const w = parseFloat(f.el.style.width) || tankBaseFishSize();
       const cx = w / 2 + f.x * Math.max(1, W - w);
-      const cy = H * ([0.22, 0.49, 0.73][f.lane] || 0.5);
+      const cy = H * (f.laneY || 0.5);
       tankPlaceTip(f, cx, cy);
     } else {
       const half = 92;
@@ -9917,6 +10254,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     tankClearTipTimer();
     if (tip) tip.hidden = true;
     tankTipId = null;
+    tankTipIdx = -1;
     tankEls.forEach((f) => { if (f.el) f.el.classList.remove("is-active"); });
     if (fromPop !== true) kbReleaseBack();
   }
@@ -9927,6 +10265,21 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     // v70: 컴팩트 배너를 누르면 펼치기
     const cmp = document.getElementById("miniTankCompact");
     if (cmp) cmp.addEventListener("click", () => tankSetCollapsed(false));
+    // v77: 우리 어항 [1][2][3] 슬롯 버튼
+    const slb = document.getElementById("miniTankSlots");
+    if (slb) slb.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-tank-slot]") : null;
+      if (!b) return;
+      if (e && e.stopPropagation) e.stopPropagation();
+      tankSetActive(Number(b.dataset.tankSlot));
+    });
+    // v77: 관리 시트 어항 별명 입력칸 (입력 중 바로 저장 · change/Enter 때 토스트)
+    const nameInp = document.getElementById("tankNameInput");
+    if (nameInp) {
+      nameInp.addEventListener("input", () => { tankNames[tankActive] = String(nameInp.value || "").trim().slice(0, 16); tankSlotsSave(); tankApplySlots(); });
+      nameInp.addEventListener("change", () => { tankSetName(nameInp.value, true); nameInp.value = String(tankNames[tankActive] || ""); });
+      nameInp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); if (nameInp.blur) nameInp.blur(); else tankSetName(nameInp.value, true); } });
+    }
     const go = document.getElementById("btnTankGoGuide");
     if (go) go.addEventListener("click", (e) => { if (e && e.stopPropagation) e.stopPropagation(); switchTab("guide"); });
     // v58: 우리 어항 안 버튼·원터치 레이아웃 칩·물고기 간편 관리 (사료 주기 클릭과 충돌하지 않게 stopPropagation)
@@ -9944,10 +10297,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (mb) {
       mb.addEventListener("click", (e) => {
         if (e.target && e.target.id === "tankManageBackdrop") { tankCloseManage(); return; }
+        // v77: 관리 시트 — [+] 1마리 늘리기 · [-] 1마리 줄이기 · [×] 같은 종 전부 빼기
+        const inc = e.target && e.target.closest ? e.target.closest("[data-manage-inc]") : null;
+        if (inc) { const id = inc.dataset.manageInc; if (id) tankAddOne(id); return; }
+        const dec = e.target && e.target.closest ? e.target.closest("[data-manage-dec]") : null;
+        if (dec) { const id = dec.dataset.manageDec; if (id && tankCount(id) > 1) tankRemoveOne(id); return; }
         const rm = e.target && e.target.closest ? e.target.closest("[data-manage-remove]") : null;
         if (rm) {
           const id = rm.dataset.manageRemove;
-          if (id) tankToggle(id);
+          if (id) tankRemoveAll(id);
           tankRenderManageList();
         }
       });
@@ -9985,7 +10343,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (tr) tr.addEventListener("click", (e) => {
       if (e && e.stopPropagation) e.stopPropagation();
       const id = tankTipId;
-      if (id) tankToggle(id);
+      // v77: 말풍선 '빼기'는 누른 그 1마리만 제거(같은 종이 여러 마리면 그중 1마리)
+      if (id) tankRemoveOne(id);
     });
     // v76: Esc 닫기는 공통 핸들러 하나로 통일(말풍선 → 열린 시트 순서)
     // v69: 말풍선 바깥(어항 밖 포함)을 누르면 이름 말풍선이 닫힌다
@@ -10463,14 +10822,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (tankEditSeq === seq0) {
         if (Array.isArray(rows) && rows.length > 0) {
           if (FAMILY_MODE) familyCloudOk();
-          // 클라우드 행이 있으면 클라우드 우선 → 정규화(있는 id만·중복 제거·최대 15마리) 후 로컬에 반영
+          // 클라우드 행이 있으면 클라우드 우선 → 정규화(있는 id만·v77 같은 종 여러 마리 유지·최고 15마리) 후 로컬([1]번 어항)에 반영
           const cloud = tankNormalize(rows[0] && rows[0].fish_ids);
           if (JSON.stringify(cloud) !== JSON.stringify(myTank)) {
             myTank = cloud;
             tankSave();
-            if (tankTipId && !tankHas(tankTipId)) tankCloseTip(false);
-            tankRenderTank();
-            tankSyncButtons();
+            if (tankActive === 1) {
+              if (tankTipId && !tankHas(tankTipId)) tankCloseTip(false);
+              tankRenderTank();
+              tankSyncButtons();
+            } else if (typeof tankApplySlots === "function") {
+              tankApplySlots(); // 다른 어항을 보고 있으면 [1]번 버튼 마릿수·툴팁만 갱신
+            }
           }
           // v58: 같은 행에 레이아웃 컬럼이 실려 있으면 적용 레이아웃·저장 슬롯도 맞춘다
           if (withLayout && seqL0 === layoutEditSeq) tankReconcileCloudLayout(rows[0]);
@@ -14950,7 +15313,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   function compatLoadTank() {
     const T = toolsTxt();
-    const src = (typeof myTank !== "undefined" && Array.isArray(myTank)) ? myTank : [];
+    // v77: 지금 보고 있는 우리 어항([1]·[2]·[3])의 물고기로 채운다
+    const src = (typeof tankCur === "function") ? tankCur() : ((typeof myTank !== "undefined" && Array.isArray(myTank)) ? myTank : []);
     const ids = [];
     src.forEach((id) => {
       if (!COMPAT_SPECIES_BY_ID[id]) return;
@@ -16547,7 +16911,7 @@ function woodSvgInner(item) {
     const on = !!layoutState.fish;
     layer.hidden = !on;
     if (!on) { layer.innerHTML = ""; return; }
-    const ids = (typeof myTank !== "undefined" && Array.isArray(myTank)) ? myTank : [];
+    const ids = (typeof tankCur === "function") ? tankCur() : ((typeof myTank !== "undefined" && Array.isArray(myTank)) ? myTank : []);
     const T = layoutTxt();
     const html = ids.map((id, i) => {
       const sp = guideFind("species", id);
