@@ -5,9 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>키아보까</title>
 <meta name="theme-color" content="#0b788e">
+<!-- v116: 앱 내 화면 테마(자동/라이트/다크) — 첫 페인트 전에 저장값(kb:theme)을 읽어 깜빡임 없이 적용 -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("kb:theme");
+    if (t !== "light" && t !== "dark") t = "auto";
+    if (t === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", t);
+    var dark = t === "dark" || (t === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", dark ? "#071d26" : "#0b788e");
+  } catch (e) {}
+})();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="키아보까">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=116">
 <link rel="icon" href="icon-192-r3.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/dongle-title.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,12 +39,13 @@
   font-display: swap;
 }
 </style>
-<script src="data.js"></script>
-<script src="guide-data.js"></script>
-<script src="plants-data.js"></script>
-<script src="hardscape-data.js"></script>
-<script src="terms-data.js"></script>
-<script src="guide-en-data.js"></script>
+<!-- v116: 데이터 스크립트에 버전 쿼리(?v=116)를 붙여 HTTP/CDN 캐시에 옛 guide-data.js 등이 남지 않게 한다(파일 내용·경로는 그대로) -->
+<script src="data.js?v=116"></script>
+<script src="guide-data.js?v=116"></script>
+<script src="plants-data.js?v=116"></script>
+<script src="hardscape-data.js?v=116"></script>
+<script src="terms-data.js?v=116"></script>
+<script src="guide-en-data.js?v=116"></script>
 <style>
 /*
   세 가지 시각 콘셉트:
@@ -103,7 +118,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg-top: #061820;
     --bg-mid: #092530;
     --bg-bot: #05161e;
@@ -140,6 +156,44 @@
     --c-warn: #ffd166;
     --c-bad: #ff9aa2;
   }
+}
+/* v116: 앱에서 다크를 강제(data-theme="dark")했을 때도 같은 다크 변수 적용 — 라이트 강제(data-theme="light")는 위 media 에서 제외됨 */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-top: #061820;
+  --bg-mid: #092530;
+  --bg-bot: #05161e;
+  --surface: rgba(12, 42, 55, 0.88);
+  --surface-strong: rgba(17, 56, 72, 0.96);
+  --surface-soft: rgba(9, 34, 45, 0.82);
+  --border: rgba(130, 224, 240, 0.15);
+  --border-subtle: rgba(145, 228, 242, 0.14);
+  --ink: #eaf9fc;
+  --ink-muted: #9fd0dc;
+  --accent: #38c5d9;
+  --accent-strong: #72deec;
+  --accent-ink: #042029;
+  --tank-top: #0a5a6e;
+  --tank-mid: #074152;
+  --tank-bot: #042834;
+  --bubble-color: rgba(140, 232, 245, 0.28);
+  --c-water: #7dd3fc;
+  --c-water-bg: rgba(56, 189, 248, 0.17);
+  --c-clean: #5eead4;
+  --c-clean-bg: rgba(45, 212, 191, 0.16);
+  --c-feed: #fcd34d;
+  --c-feed-bg: rgba(251, 191, 36, 0.17);
+  --c-health: #fda4af;
+  --c-health-bg: rgba(251, 113, 133, 0.18);
+  --c-bio: #c4b5fd;
+  --c-bio-bg: rgba(167, 139, 250, 0.18);
+  --c-note: #cbd5e1;
+  --c-note-bg: rgba(148, 163, 184, 0.17);
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  --c-good: #6fe0b0;
+  --c-warn: #ffd166;
+  --c-bad: #ff9aa2;
 }
 
 * {
@@ -1029,8 +1083,9 @@ body {
 .tank-ago.old { background: rgba(217, 119, 6, 0.14); color: #b45309; border-color: rgba(217, 119, 6, 0.3); }
 .tank-ago-src { font-size: 10.5px; font-weight: 700; opacity: 0.82; }
 @media (prefers-color-scheme: dark) {
-  .tank-ago.old { background: rgba(251, 146, 60, 0.16); color: #fdba74; border-color: rgba(251, 146, 60, 0.36); }
+  :root:not([data-theme="light"]) .tank-ago.old { background: rgba(251, 146, 60, 0.16); color: #fdba74; border-color: rgba(251, 146, 60, 0.36); }
 }
+:root[data-theme="dark"] .tank-ago.old { background: rgba(251, 146, 60, 0.16); color: #fdba74; border-color: rgba(251, 146, 60, 0.36); }
 
 .tank-last-note {
   margin: 0;
@@ -2308,11 +2363,16 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   .ai-fab-label { font-size: 24px; min-width: 62px; padding: 4px 11px 1px; margin-top: -13px; }
 }
 @media (prefers-color-scheme: light) {
-  .alarm-sheet-error { color: #be123c; }
-  .alarm-icon-btn.danger, .alarm-time-del { color: #be123c; }
-  .alarm-weekday.sun, .alarm-minical-weekdays span.sun { color: #d1495b; }
-  .alarm-weekday.sat, .alarm-minical-weekdays span.sat { color: #2f7ad1; }
+  :root:not([data-theme="dark"]) .alarm-sheet-error { color: #be123c; }
+  :root:not([data-theme="dark"]) .alarm-icon-btn.danger, :root:not([data-theme="dark"]) .alarm-time-del { color: #be123c; }
+  :root:not([data-theme="dark"]) .alarm-weekday.sun, :root:not([data-theme="dark"]) .alarm-minical-weekdays span.sun { color: #d1495b; }
+  :root:not([data-theme="dark"]) .alarm-weekday.sat, :root:not([data-theme="dark"]) .alarm-minical-weekdays span.sat { color: #2f7ad1; }
 }
+/* v116: 기기가 다크여도 라이트 강제 시 같은 라이트 보정색 적용 */
+:root[data-theme="light"] .alarm-sheet-error { color: #be123c; }
+:root[data-theme="light"] .alarm-icon-btn.danger, :root[data-theme="light"] .alarm-time-del { color: #be123c; }
+:root[data-theme="light"] .alarm-weekday.sun, :root[data-theme="light"] .alarm-minical-weekdays span.sun { color: #d1495b; }
+:root[data-theme="light"] .alarm-weekday.sat, :root[data-theme="light"] .alarm-minical-weekdays span.sat { color: #2f7ad1; }
 
 /* =====================================================================
    v46: 메인 화면 미니 어항 (움직이는 푸른 물 사각 유리 수조) + 도감 어항에 담기
@@ -2484,10 +2544,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 }
 .tank-tip-btn.ghost { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border-subtle); }
 @media (prefers-color-scheme: dark) {
-  .tank-tip { background: #0f3a48; color: #eaf9fc; border-color: rgba(145, 228, 242, 0.25); }
-  .tank-tip::after { background: #0f3a48; border-color: rgba(145, 228, 242, 0.25); }
-  .tank-tip-btn.ghost { background: rgba(9, 34, 45, 0.8); color: #eaf9fc; border-color: rgba(145, 228, 242, 0.25); }
+  :root:not([data-theme="light"]) .tank-tip { background: #0f3a48; color: #eaf9fc; border-color: rgba(145, 228, 242, 0.25); }
+  :root:not([data-theme="light"]) .tank-tip::after { background: #0f3a48; border-color: rgba(145, 228, 242, 0.25); }
+  :root:not([data-theme="light"]) .tank-tip-btn.ghost { background: rgba(9, 34, 45, 0.8); color: #eaf9fc; border-color: rgba(145, 228, 242, 0.25); }
 }
+:root[data-theme="dark"] .tank-tip { background: #0f3a48; color: #eaf9fc; border-color: rgba(145, 228, 242, 0.25); }
+:root[data-theme="dark"] .tank-tip::after { background: #0f3a48; border-color: rgba(145, 228, 242, 0.25); }
+:root[data-theme="dark"] .tank-tip-btn.ghost { background: rgba(9, 34, 45, 0.8); color: #eaf9fc; border-color: rgba(145, 228, 242, 0.25); }
 
 /* 어항 상단 오버레이(제목·마릿수 배지·접기) */
 .mini-tank-head {
@@ -3130,7 +3193,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .tank-tip-go { appearance: none; border: none; background: transparent; color: inherit; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; padding: 2px 4px; border-radius: 999px; min-height: 32px; max-width: 190px; min-width: 0; }
 .tank-tip-go .tank-tip-name { margin-bottom: 0; font-size: 13px; font-weight: 800; }
 .tank-tip-go-lbl { font-size: 12px; font-weight: 800; color: #0b7f99; white-space: nowrap; }
-@media (prefers-color-scheme: dark) { .tank-tip-go-lbl { color: #7fe6f5; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tank-tip-go-lbl { color: #7fe6f5; } }
+:root[data-theme="dark"] .tank-tip-go-lbl { color: #7fe6f5; }
 .tank-tip .tank-tip-btn { min-height: 30px; padding: 5px 10px; }
 /* v69: 도감 상세 '🔗 링크 복사' 버튼 */
 .guide-link-btn { appearance: none; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--accent-strong); border-radius: 999px; min-height: 34px; padding: 0 9px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -3567,6 +3631,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   .welcome-btn.next.start { padding: 14px 18px; font-size: 17.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .welcome-track { transition: none; } }
+/* v116: 설정(연동) 시트 안 화면 테마 3단 세그먼트 (자동 / 라이트 / 다크) */
+.theme-sec { margin: 2px 0 12px; }
+.theme-sec .form-label { display: block; margin-bottom: 6px; }
+.theme-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--surface-soft); }
+.theme-chip { appearance: none; -webkit-appearance: none; border: 1px solid transparent; background: transparent; color: var(--ink-muted); border-radius: 10px; min-height: 38px; padding: 0 8px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.theme-chip.active { background: var(--surface-strong); color: var(--accent-strong); border-color: var(--border); box-shadow: var(--shadow); }
+.theme-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -4211,6 +4282,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         <button type="button" class="circle-btn" id="btnCloseSync" aria-label="Close">
           <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
+      </div>
+      <!-- v116: 앱 내 화면 테마 전환 (자동 / 라이트 / 다크) — 설정(연동) 시트 안 -->
+      <div class="theme-sec" id="themeSec">
+        <div class="form-label" id="themeSecLabel">화면 테마</div>
+        <div class="theme-seg" id="themeSeg" role="group" aria-labelledby="themeSecLabel">
+          <button type="button" class="theme-chip active" data-theme-set="auto" aria-pressed="true">자동</button>
+          <button type="button" class="theme-chip" data-theme-set="light" aria-pressed="false">라이트</button>
+          <button type="button" class="theme-chip" data-theme-set="dark" aria-pressed="false">다크</button>
+        </div>
       </div>
       <div class="sync-tip" id="syncTip">
         무료 Supabase 프로젝트의 <b>Project URL</b>과 <b>anon key</b>를 입력하면 PC와 휴대폰의 기록이 자동으로 맞춰져요. 같은 두 줄을 양쪽 기기에 한 번씩만 넣어 주시면 끝!
@@ -5224,6 +5304,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       formPlaceholder: "예: 30% 환수, 물 맑고 밥 잘 먹음",
       save: "일지에 저장하기",
       cancel: "취소",
+      edit: "수정",
       del: "삭제",
       toastSaved: "새 기록을 저장했어요 🫧",
       toastEdited: "일지를 수정했어요!",
@@ -5239,6 +5320,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       tankRenameLegacy: "예전 일지 기록은 예전 이름 그대로 남아요",
       updateReady: "새 업데이트가 있어요",
       updateReload: "새로고침",
+      themeLabel: "화면 테마",
+      themeAuto: "자동",
+      themeLight: "라이트",
+      themeDark: "다크",
+      themeSaved: (n) => `화면 테마: ${n}`,
       mascotMsg: ["뽀글뽀글! 오늘도 물멍 좋은 날 🫧", "키아보까가 일지 잘 지키고 있어요!", "물고기들 밥은 챙기셨나요?"],
       cats: {
         water: "환수·물보충",
@@ -5456,6 +5542,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       formPlaceholder: "e.g., 30% water change, fish look active",
       save: "Save Entry",
       cancel: "Cancel",
+      edit: "Edit",
       del: "Delete",
       toastSaved: "Saved to Kiabokka 🫧",
       toastEdited: "Entry updated!",
@@ -5471,6 +5558,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       tankRenameLegacy: "Past diary entries keep the old name",
       updateReady: "A new update is ready",
       updateReload: "Refresh",
+      themeLabel: "Screen theme",
+      themeAuto: "Auto",
+      themeLight: "Light",
+      themeDark: "Dark",
+      themeSaved: (n) => `Screen theme: ${n}`,
       mascotMsg: ["Blub blub! Crystal clear today 🫧", "Kiabokka is watching your tanks!", "Have the little swimmers eaten?"],
       cats: {
         water: "Water",
@@ -6434,6 +6526,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (typeof updateSyncStatusUI === "function") updateSyncStatusUI();
     if (typeof updateFamilyBadge === "function") updateFamilyBadge();
     if (typeof applyAriaLabels === "function") applyAriaLabels();
+    // v116: 화면 테마 세그먼트 KO/EN 문구
+    if (typeof applyThemeStrings === "function") applyThemeStrings();
     // v74: 수질 수치 입력·리포트 그래프·어항 프로필 시트의 KO/EN 문구
     if (typeof applyV74Lang === "function") applyV74Lang();
   }
@@ -6578,14 +6672,16 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const eBtn = document.createElement("button");
       eBtn.type = "button";
       eBtn.className = "mini-btn";
-      eBtn.setAttribute("aria-label", "Edit");
+      eBtn.setAttribute("aria-label", L.edit || (lang === "en" ? "Edit" : "수정"));
+      eBtn.title = L.edit || (lang === "en" ? "Edit" : "수정");
       eBtn.innerHTML = `<svg class="glyph" style="width:14px;height:14px" aria-hidden="true"><use href="#glyph-pencil"></use></svg>`;
       eBtn.addEventListener("click", () => openSheet(rec));
 
       const xBtn = document.createElement("button");
       xBtn.type = "button";
       xBtn.className = "mini-btn";
-      xBtn.setAttribute("aria-label", "Delete");
+      xBtn.setAttribute("aria-label", L.del || (lang === "en" ? "Delete" : "삭제"));
+      xBtn.title = L.del || (lang === "en" ? "Delete" : "삭제");
       xBtn.innerHTML = `<svg class="glyph" style="width:14px;height:14px" aria-hidden="true"><use href="#glyph-trash"></use></svg>`;
       xBtn.addEventListener("click", () => { confirmDeleteId = rec.id; renderAll(); });
       actions.append(eBtn, xBtn);
@@ -6947,7 +7043,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
       if (tank === "루미") {
         mini.appendChild(makeMini(L.lumiFeed, lastFeed, 10));
-        const lumiCount = directRecs.filter((r) => isLumiFeedRecord(r)).length;
+        // v116: 카드 상단 '기록 N건'(directRecs.length)과 같은 기준 — 루미 태그가 붙은 전체 기록 수(사진·건강 메모 포함)
+        //       마지막 밥·급여 오늘·최근 날짜만 isLumiFeedRecord(밥 기록)를 쓰고, 누적 기록은 전체 기록 수로 통일
+        const lumiCount = directRecs.length;
         mini.innerHTML += `<div class="tank-mini-stat"><div class="tank-mini-label">${L.lumiCount}</div><div class="tank-mini-val">${lumiCount}</div></div>`;
         mini.innerHTML += `<div class="tank-mini-stat"><div class="tank-mini-label">${L.lumiRecent}</div><div class="tank-mini-val">${lastFeed ? lastFeed.date.slice(5).replace("-", "/") : "-"}</div></div>`;
       } else {
@@ -9129,10 +9227,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         { icon: "🫧", label: PD.quickCo2, val: guideValEn(r.co2) },
         { icon: "📍", label: PD.quickZone, val: zL }
       ]);
+      // v116(A안): 위 3칸 요약 카드(💡 광량 · 🫧 CO₂ · 📍 위치)와 중복되는 칸은 아래 표에서 뺀다 — 수온·pH·성장속도·크기·원산지는 그대로
       html += `<div class="guide-profile">`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.zone)}</div><div class="guide-profile-val">${guideEsc(zL)}</div></div>`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.light)}</div><div class="guide-profile-val">${guideEsc(guideValEn(r.light))}</div></div>`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.co2)}</div><div class="guide-profile-val">${guideEsc(guideValEn(r.co2))}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(r.temp)}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(r.ph)}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.growth)}</div><div class="guide-profile-val">${guideEsc(guideValEn(r.growth))}</div></div>`
@@ -9229,11 +9325,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         { icon: "📏", label: SD.quickSize, val: r.size }
       ]);
       html += guideShrimpBadgeHtml(r, L);
+      // v116(A안): 위 3칸 요약 카드(🌡️ 수온 · 💧 pH · 📏 크기)와 중복되는 칸은 아래 표에서 뺀다 — 최소 수조·서식지는 그대로
       html += `<div class="guide-profile">`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(r.temp)}</div></div>`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(r.ph)}</div></div>`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.tank)}</div><div class="guide-profile-val">${guideEsc(r.tank)}</div></div>`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size)}</div></div>`
+        + `<div class="guide-profile-cell${r.distribution ? "" : " wide"}"><div class="guide-profile-label">${guideEsc(L.guideL.tank)}</div><div class="guide-profile-val">${guideEsc(r.tank)}</div></div>`
         + (r.distribution ? `<div class="guide-profile-cell wide"><div class="guide-profile-label">${guideEsc(L.guideL.dist)}</div><div class="guide-profile-val">${guideEsc(r.distribution)}</div></div>` : "")
         + `</div>`;
       let infoHtml = "";
@@ -13202,6 +13296,66 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     syEl.hidden = true;
   }
 
+  // ===== v116: 앱 내 화면 테마 (자동 / 라이트 / 다크) — 설정(연동) 시트 안 =====
+  // 저장 키: localStorage 'kb:theme' ("auto" | "light" | "dark", 기본 auto)
+  //  · auto  → <html data-theme> 제거 (기기 prefers-color-scheme 을 따름)
+  //  · light → <html data-theme="light"> (기기가 다크여도 강제 라이트)
+  //  · dark  → <html data-theme="dark">  (기기가 라이트여도 강제 다크)
+  const THEME_KEY = "kb:theme";
+  function themeRead() {
+    try { const v = localStorage.getItem(THEME_KEY); return v === "light" || v === "dark" ? v : "auto"; } catch (e) { return "auto"; }
+  }
+  function themeSystemDark() {
+    try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; }
+  }
+  function themeLabelOf(mode, L) {
+    return mode === "light" ? (L.themeLight || "라이트") : mode === "dark" ? (L.themeDark || "다크") : (L.themeAuto || "자동");
+  }
+  function applyTheme(mode, opts) {
+    opts = opts || {};
+    const m = mode === "light" || mode === "dark" ? mode : "auto";
+    const root = document.documentElement;
+    if (m === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", m);
+    // theme-color 메타: 지금 실제로 어두운 화면이면 어두운 색
+    const darkNow = m === "dark" || (m === "auto" && themeSystemDark());
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", darkNow ? "#071d26" : "#0b788e");
+    document.querySelectorAll("#themeSeg [data-theme-set]").forEach((b) => {
+      const on = b.dataset.themeSet === m;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (!opts.silent) {
+      try { localStorage.setItem(THEME_KEY, m); } catch (e) {}
+      const L = t();
+      try { showToast(typeof L.themeSaved === "function" ? L.themeSaved(themeLabelOf(m, L)) : ""); } catch (e) {}
+    }
+  }
+  function applyThemeStrings() {
+    const L = t();
+    const lab = document.getElementById("themeSecLabel");
+    if (lab) lab.textContent = L.themeLabel || "화면 테마";
+    document.querySelectorAll("#themeSeg [data-theme-set]").forEach((b) => { b.textContent = themeLabelOf(b.dataset.themeSet, L); });
+    applyTheme(themeRead(), { silent: true });
+  }
+  (function bindTheme() {
+    const seg = document.getElementById("themeSeg");
+    if (seg) seg.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-theme-set]") : null;
+      if (!b) return;
+      applyTheme(b.dataset.themeSet);
+    });
+    // 기기 테마가 바뀌면 auto 상태의 theme-color 메타도 따라 갱신
+    try {
+      const mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq) {
+        const onMq = () => { if (themeRead() === "auto") applyTheme("auto", { silent: true }); };
+        if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+      }
+    } catch (e) {}
+    applyTheme(themeRead(), { silent: true });
+  })();
+
   // Sync sheet bindings
   document.getElementById("btnSyncOpen").addEventListener("click", () => {
     document.getElementById("syncUrl").value = readStorage(SYNC_URL_KEY) || DEFAULT_SB_URL;
@@ -13286,7 +13440,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       try {
-        const p = navigator.serviceWorker.register("./sw.js");
+        // v116: updateViaCache:'none' — sw.js 자체를 브라우저 HTTP 캐시 없이 확인해 새 버전 감지를 앞당긴다
+        const p = navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
         if (p && p.then) p.then((reg) => watchServiceWorkerUpdate(reg)).catch(() => {});
       } catch (e) {}
       // 이전에 이미 새 워커가 기다리고 있던 경우도 잡는다

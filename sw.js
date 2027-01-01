@@ -1,4 +1,5 @@
-const CACHE_NAME = "kiabokka-pwa-v115";
+const CACHE_NAME = "kiabokka-pwa-v116";
+// v116: 캐시 갱신 안전장치 — ① install 프리캐시는 cache:"reload" 유지(브라우저 HTTP 캐시 무시하고 새로 받음) ② index.html 의 데이터 스크립트·manifest 에 버전 쿼리(?v=116) ③ fetch 에서 핵심 코드/데이터(index.html·data.js·guide-data.js·guide-en-data.js·plants-data.js·hardscape-data.js·terms-data.js·manifest)는 네트워크 우선 + cache:"no-cache" 재검증(성공 시 현재 캐시 갱신, 오프라인은 ignoreSearch 캐시 폴백) ④ register 에 updateViaCache:"none"(index.html) → 버전 업 시 옛 guide-data.js(261어종·혈앵무 등) 잔존 방지. updatefound 토스트·SKIP_WAITING·오프라인 폴백 흐름 유지. DB 스키마·Edge Function·data.js 변경 없음.
 // v113: 도구 탭 '도감 인기 TOP 5' 카드 제거(관련 렌더링·스타일·KO/EN 문구 정리). 최근 계산·내 어항 요약 카드 유지, DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v113으로 올림.
 // v111: 어항 카드 이름 옆 '직접 N건' 표기를 '기록 N건'으로 변경(EN 숫자만 → 'Records N'). 집계 기준·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v111로 올림.
 // v110: '어항별' 탭 이름을 '어항'으로 변경(탭·제목·안내 문구·manifest·용어 설명, EN Tanks→Tank) + 실제 어항 카드에 우리 어항 슬롯·마릿수 연동 표시와 합사체크 바로가기가 없음을 재확인·유지. 내부 해시 라우트(#tanks)·변수명·저장값·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v110으로 올림.
@@ -143,11 +144,14 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // v116: 핵심 데이터 파일(버전 쿼리 ?v=116 로 요청돼도 pathname 으로 판별) — 네트워크 우선 + 재검증
+  const isCoreData = url.origin === self.location.origin && /\/(data|guide-data|guide-en-data|plants-data|hardscape-data|terms-data)\.js$/.test(url.pathname);
   const netFirst =
     req.mode === "navigate" ||
     url.pathname.endsWith("manifest.webmanifest") ||
     url.pathname.endsWith("index.html") ||
-    url.pathname === "/";
+    url.pathname === "/" ||
+    isCoreData;
 
   // v48: 어종 스프라이트 / v51: 수초 사진 / v53: 돌·유목·바닥재 사진 / v54: 수초 일러스트 PNG / v55: 돌·유목 일러스트 PNG — 캐시 우선(cache-first) + 첫 요청 시 런타임 캐시 저장
   if (url.origin === self.location.origin && (url.pathname.indexOf(SPRITE_PATH) !== -1 || url.pathname.indexOf(PLANT_IMG_PATH) !== -1 || url.pathname.indexOf(HARD_IMG_PATH) !== -1 || url.pathname.indexOf(PLANT_SPRITE_PATH) !== -1 || url.pathname.indexOf(HARD_SPRITE_PATH) !== -1)) {
@@ -169,24 +173,35 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (netFirst) {
+    // v116: 데이터·manifest·index.html 도 HTTP 캐시에 묶이지 않도록 cache:"no-cache"로 서버에 매번 재검증한다.
+    //       (navigate 요청은 브라우저 기본 fetch 그대로, 그 외 핵심 파일만 재검증 옵션을 준다)
+    const isDocNav = req.mode === "navigate";
+    let netFetch;
+    try { netFetch = isDocNav ? fetch(req) : fetch(req, { cache: "no-cache" }); }
+    catch (e) { netFetch = fetch(req); }
     event.respondWith(
-      fetch(req)
+      netFetch
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+            // v116: 핵심 데이터는 버전 쿼리를 뺀 같은 주소로 저장해 install 프리캐시 항목을 최신본으로 교체한다
+            let key = req;
+            try { if (isCoreData) key = new URL(url.pathname, url.origin).href; } catch (e) { key = req; }
+            caches.open(CACHE_NAME).then((cache) => cache.put(key, copy));
           }
           return res;
         })
         .catch(() =>
-          caches.match(req).then((c) => c || caches.match("./index.html"))
+          caches.match(req, { ignoreSearch: true }).then((c) =>
+            c || (isDocNav || url.pathname.endsWith("index.html") || url.pathname === "/" ? caches.match("./index.html") : Response.error())
+          )
         )
     );
     return;
   }
 
   event.respondWith(
-    caches.match(req).then((cached) =>
+    caches.match(req, { ignoreSearch: true }).then((cached) =>
       cached ||
       fetch(req).then((res) => {
         if (res && res.status === 200 && res.type === "basic") {

@@ -1,7 +1,7 @@
 {
   "name": "키아보까",
   "short_name": "키아보까",
-  "description": "어항 월별 일지 · 루미 기록 · 달력/다이어리 · 검색 · 리포트",
+  "description": "어항 월별 일지 · 루미 기록 · 달력/다이어리 · 리포트",
   "start_url": "./index.html?app=kiabokka-r1",
   "scope": "./",
   "display": "standalone",
