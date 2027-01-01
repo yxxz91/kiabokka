@@ -880,10 +880,11 @@ body {
   gap: 6px;
   margin-top: 10px;
 }
+/* v66: 검색 카드 첨부 사진 위아래 청록 여백 띠 제거 — 칸을 꽉 채워 자름 */
 .entry-photo-sm {
   width: 100%;
   aspect-ratio: 1 / 1;
-  object-fit: contain;
+  object-fit: cover;
   background: #0a5265;
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
@@ -1077,6 +1078,8 @@ body {
 .hs-wrap > .hs-scroll { flex: 1 1 auto; min-width: 0; }
 .hs-wrap > .hs-btn { display: none; }
 .hs-wrap.hs-overflow > .hs-btn { display: inline-flex; }
+/* v66: 가로 스크롤이 넘칠 때 좌우 가장자리 페이드로 더 있다는 신호 */
+.hs-wrap.hs-overflow > .hs-scroll { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
 .hs-btn {
   flex: 0 0 auto; align-items: center; justify-content: center;
   width: 30px; height: 30px; min-width: 30px; padding: 0; border-radius: 50%;
@@ -1162,8 +1165,14 @@ body {
 .report-bar-fill.bio { background: var(--c-bio); }
 .report-bar-fill.note { background: var(--ink-muted); }
 .report-bar-fill.month { background: linear-gradient(180deg, #35b9cf, #1d86a3); }
-.report-col-label { font-size: 11.5px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.report-chart-months .report-col-label { font-size: 10.5px; font-weight: 600; color: var(--ink-muted); }
+/* v66: 390px에서도 카테고리 라벨(환수·물보충 등)이 잘리지 않게 두 줄 줄바꿈 허용 */
+.report-col-label { font-size: 11.5px; font-weight: 700; line-height: 1.18; white-space: normal; overflow: visible; text-overflow: clip; max-width: 100%; text-align: center; word-break: keep-all; overflow-wrap: normal; min-height: 2.36em; display: flex; align-items: flex-start; justify-content: center; }
+.report-chart-months .report-col-label { font-size: 10.5px; font-weight: 600; color: var(--ink-muted); min-height: 0; }
+@media (max-width: 420px) {
+  .report-chart-cats { gap: 4px; }
+  .report-col-label { font-size: 10.5px; }
+  .report-chart-cats .report-bar-track { max-width: 34px; }
+}
 /* v58: 활동 리포트 제목 옆 총계(기록한 날 · 전체 기록) + 전체 모드 연도 전환 (< 2026년 >) */
 .report-card-head { flex-wrap: wrap; row-gap: 8px; }
 .report-title-block { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
@@ -1182,16 +1191,13 @@ body {
 .report-year-btn:active { transform: scale(0.95); }
 .report-year-btn:disabled { opacity: 0.45; cursor: default; }
 .report-year-label { font-size: 14px; font-weight: 800; color: var(--ink); min-width: 72px; text-align: center; font-variant-numeric: tabular-nums; }
-/* v57: PC 플로팅 기록하기 버튼이 달력/어항별 맨 아래를 가리지 않도록 탭 하단 여백 확보 */
-#panel-calendar, #panel-tanks { padding-bottom: 96px; }
-@media (max-width: 599px) {
-  #panel-calendar, #panel-tanks { padding-bottom: 8px; }
-}
-/* v61: 알림 탭도 PC 플로팅 AI 복어·기록하기 버튼에 맨 아래 '돌봄 항목 관리' 줄이 가리지 않게 같은 여백 */
+/* v66: 모든 스크롤 탭(달력·어항별·검색·도구·도감·리포트)이 하단 FAB 도크에 가리지 않게 넉넉한 하단 여백 */
+#panel-calendar, #panel-tanks, #panel-search, #panel-tools, #panel-guide, #panel-report { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
 /* v63: PC 복어(그림+이름표 약 118px)가 '돌봄 항목 관리 6개' 끝줄 위로 겹치던 것 → 알림 탭만 96px → 148px 로 살짝 늘림 */
-#panel-alarms { padding-bottom: 148px; }
+#panel-alarms { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+/* v66: 모바일은 하단 도크가 화면 맨 아래 고정 바(약 90px) → body 여백으로 확보하고 탭 여백은 최소 */
 @media (max-width: 599px) {
-  #panel-alarms { padding-bottom: 8px; }
+  #panel-calendar, #panel-tanks, #panel-search, #panel-tools, #panel-guide, #panel-report, #panel-alarms { padding-bottom: 8px; }
 }
 /* v56: 검색 탱크 칩 편집 · 사진만 보기 · 사진 격자 감싸기 */
 .search-tank-row { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
@@ -1380,11 +1386,11 @@ body {
     align-items: center;
     column-gap: 6px;
     padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
-    background: var(--surface);
-    border-top: 1px solid var(--border);
+    /* v66: 반투명(--surface)+블러 때문에 뒤 본문이 비쳐 어둡게 보이던 것 → 불투명 표면으로 */
+    background: var(--surface-strong);
+    border-top: 1px solid var(--border-subtle);
     border-radius: 20px 20px 0 0;
     box-shadow: 0 -8px 24px rgba(4, 44, 56, 0.14);
-    backdrop-filter: blur(12px);
   }
   .m-date-nav { display: flex; justify-self: start; max-width: 100%; grid-column: 1; }
   .fab { justify-self: center; padding: 0 18px; grid-column: 2; }
@@ -1409,7 +1415,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   position: fixed;
   inset: 0;
   background: rgba(3, 22, 30, 0.48);
-  z-index: 50;
+  z-index: 70;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1418,6 +1424,13 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
 }
 
 .sheet-backdrop[hidden] { display: none; }
+/* v66: 데스크톱(768px~)에서는 모달을 바텀시트가 아닌 화면 수직 중앙에 */
+@media (min-width: 768px) {
+  .sheet-backdrop { align-items: center; padding: 24px 16px; }
+}
+/* v66: 모달이 열려 있는 동안 하단 FAB 도크(복어·기록하기)가 백드롭 너머로 비치지 않게 숨김 */
+html:has(.sheet-backdrop:not([hidden])) .fab-dock,
+html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden; pointer-events: none; }
 
 .sheet {
   width: 100%;
@@ -1495,11 +1508,12 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 60;
+  z-index: 95;
   white-space: nowrap;
 }
 
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* v66: 토스트를 탭하면 즉시 닫힘 */
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; cursor: pointer; }
 
 .footer-note {
   text-align: center;
@@ -2255,10 +2269,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   transition: opacity 0.7s cubic-bezier(.4, 0, .2, 1), transform 0.7s cubic-bezier(.4, 0, .2, 1);
   will-change: opacity, transform;
 }
-.ai-fab-label .ai-fab-lbl-a { opacity: 1; transform: translateY(0); position: relative; top: -1.4px; }
-.ai-fab-label .ai-fab-lbl-b { opacity: 0; transform: translateY(5px); position: relative; top: 1.6px; }
-.ai-fab-label.show-b .ai-fab-lbl-a { opacity: 0; transform: translateY(-5px); }
-.ai-fab-label.show-b .ai-fab-lbl-b { opacity: 1; transform: translateY(0); }
+/* v66: 두 문구가 동시에 겹쳐 보이지 않도록 'fade-out(0.7s) → 텍스트 교체 → fade-in(0.7s)' 순차 전환(transition-delay) */
+.ai-fab-label .ai-fab-lbl-a { opacity: 1; transform: translateY(0); position: relative; top: -1.4px; transition-delay: 0.7s, 0.7s; }
+.ai-fab-label .ai-fab-lbl-b { opacity: 0; transform: translateY(5px); position: relative; top: 1.6px; transition-delay: 0s, 0s; }
+.ai-fab-label.show-b .ai-fab-lbl-a { opacity: 0; transform: translateY(-5px); transition-delay: 0s, 0s; }
+.ai-fab-label.show-b .ai-fab-lbl-b { opacity: 1; transform: translateY(0); transition-delay: 0.7s, 0.7s; }
 @media (max-width: 599px) {
   .ai-fab-label { font-size: 24px; min-width: 62px; padding: 4px 11px 1px; margin-top: -13px; }
 }
@@ -2944,6 +2959,35 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   .family-tank-mini-btn { min-height: 30px; }
 }
 
+/* ===== v66 추가 스타일 ===== */
+/* 도감 검색 0건 → 필터 초기화 버튼 */
+.guide-empty-actions { margin-top: 10px; display: flex; justify-content: center; }
+.guide-reset-btn { appearance: none; border: 1px solid var(--accent); background: var(--surface-strong); color: var(--accent-strong); border-radius: 999px; min-height: 38px; padding: 0 16px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.guide-reset-btn:active { transform: scale(0.97); }
+.guide-prone-note { margin: 8px 0 0; }
+/* 검색 '더 보기' 버튼 */
+.search-more-btn { appearance: none; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 10px 0 4px; min-height: 46px; border-radius: 14px; border: 1px dashed var(--accent); background: var(--surface-strong); color: var(--accent-strong); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+.search-more-btn:active { transform: scale(0.985); }
+/* 어항별 '+ 이 어항 기록' 빠른 버튼 */
+.tank-card-actions { display: flex; gap: 6px; margin-top: 8px; }
+.tank-card-actions .tank-card-btn { flex: 1 1 auto; min-width: 0; }
+.tank-card-actions .tank-card-log { flex: 0 0 auto; white-space: nowrap; padding: 0 12px; font-weight: 800; }
+/* 레이아웃 실행취소 버튼 */
+.layout-undo-btn { appearance: none; margin-left: auto; margin-right: 6px; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--accent-strong); border-radius: 999px; min-height: 34px; padding: 0 12px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.layout-undo-btn:disabled { opacity: 0.4; cursor: default; }
+.layout-undo-btn:active:not(:disabled) { transform: scale(0.96); }
+/* 레이아웃 주 버튼 안 단색 물고기 아이콘 */
+.layout-action-btn .glyph { width: 17px; height: 17px; vertical-align: -3px; margin-right: 3px; }
+/* 계산기 '바닥재·장식 빼기' 줄바꿈 방지 */
+.calc-check { white-space: nowrap; }
+.calc-check > span { white-space: nowrap; }
+@media (max-width: 420px) {
+  .calc-check { font-size: 11px; gap: 4px; padding: 6px 6px; }
+  .calc-pct-input { width: 40px; flex: 0 0 40px; }
+}
+/* 도감 상단 필터 칩 활성 항목 자동 스크롤용 */
+.guide-cats, .guide-subchips, .guide-plantsub { scroll-behavior: smooth; }
+
 </style>
 </head>
 <body>
@@ -2963,6 +3007,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   <symbol id="glyph-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
   <symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
   <symbol id="glyph-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2.1 2.1 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></symbol>
+  <!-- v66: 어항 꾸미기 주 버튼 위 파란 물고기 이모지 대신 단색(currentColor) 물고기 아이콘 -->
+  <symbol id="glyph-fish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c2.6-4 6-6 9.6-6 3 0 5.4 1.3 7 3.5L21.5 7v10l-2.4-2.5c-1.6 2.2-4 3.5-7 3.5-3.6 0-7-2-9.6-6z"/><circle cx="8.6" cy="11" r="1" fill="currentColor" stroke="none"/></symbol>
 </svg>
   <div class="wrap">
     <!-- 수조 히어로 -->
@@ -3116,7 +3162,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       </section>
 
       <div id="viewModeRow" style="display:flex; justify-content:flex-end; margin-bottom:10px;">
-        <div class="chip-wrap" role="group" aria-label="View mode">
+        <div class="chip-wrap" role="group" aria-label="View mode" data-aria-key="viewMode">
           <button type="button" class="chip active" id="btnModeCal">달력 보기</button>
           <button type="button" class="chip" id="btnModeDiary">다이어리 보기</button>
         </div>
@@ -3624,6 +3670,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     <div class="sheet guide-sheet layout-sheet" role="dialog" aria-modal="true" aria-labelledby="layoutTitle">
       <div class="sheet-head">
         <h2 class="sheet-title" id="layoutTitle">🎨 어항 레이아웃 꾸미기</h2>
+        <button type="button" class="layout-undo-btn" id="btnLayoutUndo" disabled>↩ 실행취소</button>
         <button type="button" class="circle-btn" id="btnCloseLayout" aria-label="닫기">
           <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
@@ -3690,11 +3737,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         <div class="layout-impact" id="layoutImpact" data-impact-level="neu"></div>
 
         <div class="layout-actions">
-          <button type="button" class="layout-action-btn" id="btnLayoutFish" aria-pressed="false">🐟 우리 어항 물고기 미리보기</button>
+          <button type="button" class="layout-action-btn" id="btnLayoutFish" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-fish"></use></svg><span id="lblLayoutFish">우리 어항 물고기 미리보기</span></button>
           <button type="button" class="layout-action-btn" id="btnLayoutPng">⬇️ PNG로 저장</button>
         </div>
         <div class="layout-actions layout-actions-apply">
-          <button type="button" class="layout-action-btn apply" id="btnLayoutApplyTank">🐠 우리 어항에 적용</button>
+          <button type="button" class="layout-action-btn apply" id="btnLayoutApplyTank"><svg class="glyph" aria-hidden="true"><use href="#glyph-fish"></use></svg><span id="lblLayoutApplyTank">우리 어항에 적용</span></button>
           <button type="button" class="layout-action-btn" id="btnLayoutApplyReset">기본 어항으로 되돌리기</button>
         </div>
 
@@ -3764,7 +3811,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       <div class="ai-input-row">
         <button type="button" class="ai-attach-btn" id="btnAiAttach" aria-label="사진 첨부" title="사진 첨부">📷</button>
         <input type="file" id="aiPhotoInput" accept="image/*" multiple hidden>
-        <textarea class="field-textarea ai-input" id="aiInput" rows="1" placeholder="예: 구피가 백점병인데 어떻게 해?" maxlength="500"></textarea>
+        <textarea class="field-textarea ai-input" id="aiInput" rows="1" placeholder="예: 구피가 백점병인데 어떻게 해?" maxlength="1000"></textarea>
         <button type="button" class="ai-send-btn" id="btnAiSend">전송</button>
       </div>
       <p class="ai-footer" id="aiFooter">AI 조언은 참고용이에요. 약품은 꼭 제품 라벨과 전문가 지침을 확인하세요.</p>
@@ -4145,6 +4192,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       guideFishAll: "전체",
       guideFresh: "담수어",
       guideNative: "국내 담수어",
+      guideNativePlant: "국내 자생 수초",
       guidePopular: "인기 TOP 30",
       guideMarine: "해수어",
       guideDisease: "질병·치료",
@@ -4164,6 +4212,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       guideSecTerm: "초보자 용어사전",
       guideTermCat: { basic: "기본", water: "수질", feed: "먹이", equip: "장비", health: "질병·치료", breed: "번식" },
       guideEmpty: "검색 결과가 없어요.\n다른 낱말이나 필터로 찾아보세요.",
+      guideResetFilters: "필터 초기화",
       guideDisclaimer: "참고용 기본 상식이에요. 약품 용량·사용법은 제품 라벨과 수의사·전문가 지침을 따라요.",
       guideSecSpecies: "어종",
       guideSecDisease: "질병·치료",
@@ -4221,6 +4270,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       lumiCount: "누적 기록",
       lumiRecent: "최근 날짜",
       viewTankAll: "기록 모두 보기",
+      tankLogHere: "+ 이 어항 기록",
       /* v59: 어항별 카드 마지막 환수·청소 '며칠 전' 배지 */
       agoWater: "환수",
       agoClean: "청소",
@@ -4239,6 +4289,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       all: "전체",
       noResults: "조건에 맞는 기록이 없어요.",
       moreHint: (n) => `최신 ${n}건을 표시했어요. 필터나 검색어로 더 좁혀 보세요.`,
+      showMore: (n) => `더 보기 (남은 ${n}건)`,
       reportHeading: "활동 리포트",
       scopeMonth: "선택 달",
       scopeAll: "전체",
@@ -4317,6 +4368,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       guideFishAll: "All",
       guideFresh: "Freshwater",
       guideNative: "Korean Native",
+      guideNativePlant: "Korean Native Plant",
       guidePopular: "Popular Top 30",
       guideMarine: "Marine",
       guideDisease: "Diseases",
@@ -4336,6 +4388,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       guideSecTerm: "Beginner Glossary",
       guideTermCat: { basic: "Basics", water: "Water", feed: "Feeding", equip: "Equipment", health: "Health", breed: "Breeding" },
       guideEmpty: "No results.\nTry another keyword or filter.",
+      guideResetFilters: "Reset filters",
       guideDisclaimer: "Reference guide only. Follow product labels and expert/vet guidance for any medication dosage.",
       guideSecSpecies: "Fish",
       guideSecDisease: "Diseases & Treatment",
@@ -4393,6 +4446,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       lumiCount: "Total",
       lumiRecent: "Last Date",
       viewTankAll: "View records",
+      tankLogHere: "+ Log here",
       /* v59: tank card badges — last water change / cleaning */
       agoWater: "Water",
       agoClean: "Clean",
@@ -4411,6 +4465,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       all: "All",
       noResults: "No matching entries found.",
       moreHint: (n) => `Showing latest ${n} entries. Narrow down with search or filters.`,
+      showMore: (n) => `Show more (${n} left)`,
       reportHeading: "Activity Report",
       scopeMonth: "Month",
       scopeAll: "All",
@@ -4786,17 +4841,28 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   let viewMonth = initM;
   let selectedDate = today;
   let activeTab = "calendar";
+  // v66: URL 해시 탭 라우팅 — ?family=<code> 쿼리는 보존, 해시만 #guide 처럼 바꿔 뒤로가기를 지원
+  const TAB_HASHES = ["calendar", "tanks", "search", "tools", "guide", "report", "alarms"];
+  let currentHistoryTab = "calendar";
+  function tabHashUrl(tab) {
+    return location.pathname + location.search + (tab && tab !== "calendar" ? "#" + tab : "");
+  }
   let calMode = readStorage("kb:calmode") === "diary" ? "diary" : "calendar";
   let searchCat = "all";
   let searchTank = "전체";
   let searchPhotoOnly = false;      // v56: 검색 탭 '사진만 보기' 칩
   let searchTankEditMode = false;   // v56: 검색 탱크 칩 편집 모드
   let searchTankHidden = null;      // v56: 숨긴 탱크 칩 이름 Set (localStorage kb:searchtankhidden)
+  // v66: 기록 검색 더 보기 — 처음 80건만 그리고 버튼으로 이어서 탐색
+  const SEARCH_PAGE = 80;
+  let searchVisibleCount = SEARCH_PAGE;
+  let searchSig = "";
   let reportScope = "month";
   let reportYear = null;        // v58: 전체 모드 월별 그래프에서 보고 있는 연도 (null = 아직 안 골랐음 → 기록의 최신 연도)
   let confirmDeleteId = null;
   let editingId = null;
   let formSelectedTanks = new Set(["전체항"]);
+  let lastPickedTank = null; // v66: 기록창에서 마지막으로 새로 고른 어항 — 다음 새 기록의 기본 어항으로 기억
   let formSelectedCats = new Set();
   let formPhotos = [];
   const CAT_KEYS = ["water", "clean", "feed", "health", "bio", "note"];
@@ -4905,13 +4971,27 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     return cats;
   }
 
+  // v66: 토스트는 약 2.2초 뒤 사라지고, 탭하면 바로 닫힌다
+  const TOAST_MS = 2200;
+  function hideToast() {
+    const el = document.getElementById("toast");
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    if (el) el.classList.remove("show");
+  }
   function showToast(msg) {
     const el = document.getElementById("toast");
+    if (!el) return;
     el.textContent = msg;
     el.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+    toastTimer = setTimeout(() => { el.classList.remove("show"); toastTimer = null; }, TOAST_MS);
   }
+  (function bindToastDismiss() {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.addEventListener("click", hideToast);
+    el.addEventListener("touchend", (e) => { if (el.classList.contains("show")) { e.preventDefault(); hideToast(); } }, { passive: false });
+  })();
 
   // ===================================================================
   // v60: 가로 스크롤 칩·버튼 줄 공통 UX
@@ -5198,6 +5278,64 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     if (typeof toolsApplyLang === "function") toolsApplyLang();
     if (typeof hscrollRefreshLabels === "function") hscrollRefreshLabels();
     if (FAMILY_MODE && typeof familyApplyStrings === "function") familyApplyStrings();
+    // v66: 언어 전환 때도 상단 클라우드·가족 배지 문구와 aria-label을 바로 갱신
+    if (typeof updateSyncStatusUI === "function") updateSyncStatusUI();
+    if (typeof updateFamilyBadge === "function") updateFamilyBadge();
+    if (typeof applyAriaLabels === "function") applyAriaLabels();
+  }
+
+  // v66: KO/EN에 따라 달라지는 정적 aria-label·placeholder (KO에서 영어 aria-label이 섞여 있던 것 통일)
+  const ARIA_TXT = {
+    "#btnSyncOpen": ["클라우드 연동", "Cloud sync"],
+    "#langToggle": ["언어 바꾸기", "Switch language"],
+    ".nav-tabs": ["탭 메뉴", "Navigation"],
+    ".tank-hero": ["키아보까 요약", "Kiabokka summary"],
+    "#mascot": ["키아보까 마스코트", "Kiabokka mascot"],
+    "#mascotLumi": ["마스코트", "Mascot"],
+    "[data-aria-key='viewMode']": ["보기 방식", "View mode"],
+    "#btnPrevMonth": ["이전 달", "Previous month"],
+    "#btnNextMonth": ["다음 달", "Next month"],
+    "#btnDiaryPrev": ["이전 달", "Previous month"],
+    "#btnDiaryNext": ["다음 달", "Next month"],
+    "#btnPrevDay": ["이전 날", "Previous day"],
+    "#btnNextDay": ["다음 날", "Next day"],
+    "#btnPrevDayM": ["이전 날", "Previous day"],
+    "#btnNextDayM": ["다음 날", "Next day"],
+    "#btnCloseSheet": ["닫기", "Close"],
+    "#btnCloseSync": ["닫기", "Close"],
+    "#btnReportYearPrev": ["이전 연도", "Previous year"],
+    "#btnReportYearNext": ["다음 연도", "Next year"],
+    "#photoZoomOut": ["축소", "Zoom out"],
+    "#photoZoomReset": ["원래 크기", "Reset zoom"],
+    "#photoZoomIn": ["확대", "Zoom in"],
+    "#photoViewerPrev": ["이전 사진", "Previous photo"],
+    "#photoViewerNext": ["다음 사진", "Next photo"],
+    "#calcDeductPct": ["차감 비율", "Deduction percent"],
+    "[data-layout-act='sizeDown']": ["작게", "Smaller"],
+    "[data-layout-act='sizeUp']": ["크게", "Larger"],
+    "#familyBadge": ["가족 공유", "Family sharing"],
+    "#familyTankNameInput": ["새 어항 이름", "New tank name"],
+    "#alarmNewRoutineInput": ["새 돌봄 항목 이름", "New care item name"],
+    "#alarmEmojiPicker": ["돌봄 항목 이모지 고르기", "Pick a care item emoji"],
+    ".alarm-mode-tabs": ["알림 방식", "Alarm type"],
+    "#btnAlarmNumMinus": ["줄이기", "Decrease"],
+    "#btnAlarmNumPlus": ["늘리기", "Increase"],
+    "#alarmIntervalNum": ["주기 숫자", "Interval number"],
+    "#btnAlarmCalPrev": ["이전 달", "Previous month"],
+    "#btnAlarmCalNext": ["다음 달", "Next month"]
+  };
+  const PLACEHOLDER_TXT = {
+    "#familyTankNameInput": ["새 어항 이름 (예: 구피항)", "New tank name (e.g. Guppy tank)"],
+    "#alarmNewRoutineInput": ["새 돌봄 항목 이름 (예: 수초 물갈이)", "New care item name (e.g. Plant water change)"]
+  };
+  function applyAriaLabels() {
+    const i = lang === "en" ? 1 : 0;
+    Object.keys(ARIA_TXT).forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => el.setAttribute("aria-label", ARIA_TXT[sel][i]));
+    });
+    Object.keys(PLACEHOLDER_TXT).forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => el.setAttribute("placeholder", PLACEHOLDER_TXT[sel][i]));
+    });
   }
 
   function parsePhotos(rec) {
@@ -5558,6 +5696,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         card.appendChild(lastP);
       }
 
+      const actions = document.createElement("div");
+      actions.className = "tank-card-actions";
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tank-card-btn";
@@ -5567,7 +5707,17 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         searchCat = "all";
         switchTab("search");
       });
-      card.appendChild(btn);
+      // v66: '+ 이 어항 기록' — 이 어항이 자동 선택된 채 기록창이 열린다
+      const logBtn = document.createElement("button");
+      logBtn.type = "button";
+      logBtn.className = "tank-card-btn tank-card-log";
+      logBtn.dataset.tankLog = tank;
+      logBtn.textContent = L.tankLogHere || "+ 이 어항 기록";
+      logBtn.setAttribute("aria-label", `${tankLabel(tank)} ${L.tankLogHere || "+ 이 어항 기록"}`);
+      logBtn.addEventListener("click", () => openSheet(null, { tank }));
+      actions.appendChild(btn);
+      actions.appendChild(logBtn);
+      card.appendChild(actions);
       grid.appendChild(card);
     }
   }
@@ -5707,16 +5857,24 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     listEl.hidden = false;
     listEl.innerHTML = "";
 
-    const slice = filtered.slice(0, 80);
+    // v66: 검색어·필터가 바뀌면 80건부터 다시
+    const sig = [searchCat, searchTank, q, searchPhotoOnly ? "1" : "0"].join("|");
+    if (sig !== searchSig) { searchSig = sig; searchVisibleCount = SEARCH_PAGE; }
+    const slice = filtered.slice(0, searchVisibleCount);
     if (slice.length === 0) {
       listEl.innerHTML = `<div class="empty-box">${L.noResults}</div>`;
       return;
     }
     for (const r of slice) listEl.appendChild(renderEntryCard(r, true));
     if (filtered.length > slice.length) {
-      const more = document.createElement("p");
-      more.className = "footer-note";
-      more.textContent = L.moreHint(slice.length);
+      // v66: 80건 하드 캡 해제 — 더 보기 버튼으로 남은 기록을 끝까지 탐색
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "search-more-btn";
+      more.id = "btnSearchMore";
+      more.dataset.remaining = String(filtered.length - slice.length);
+      more.textContent = (typeof L.showMore === "function" ? L.showMore(filtered.length - slice.length) : `더 보기 (남은 ${filtered.length - slice.length}건)`);
+      more.addEventListener("click", () => { searchVisibleCount += SEARCH_PAGE; renderSearch(loadMergedRecords()); });
       listEl.appendChild(more);
     }
   }
@@ -5785,7 +5943,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
           const pct = Math.round((counts[c] / maxVal) * 100);
           return `<button type="button" class="report-col" data-report-cat="${c}" data-report-count="${counts[c]}" aria-pressed="false" aria-label="${guideEsc(L.cats[c])} ${counts[c]}${L.cntUnit}">`
             + `<span class="report-bar-track" style="--h:${counts[c] ? Math.max(4, pct) : 0}%"><span class="report-val">${counts[c]}${L.cntUnit}</span><span class="report-bar-fill ${c}" style="height:${counts[c] ? Math.max(4, pct) : 0}%"></span></span>`
-            + `<span class="report-col-label">${guideEsc(L.cats[c])}</span></button>`;
+            + `<span class="report-col-label">${guideEsc(L.cats[c]).replace(/·/g, "·<wbr>")}</span></button>`;
         }).join("")
         + `</div>`;
     } else {
@@ -6022,6 +6180,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   const GUIDE_GROUP_OF = { all: "all", fish: "fish", popular: "fish", fresh: "fish", native: "fish", marine: "fish", plant: "plant", rock: "decor", wood: "decor", substrate: "decor", disease: "info", med: "info", basic: "info", term: "info" };
   let guideGroupLast = { fish: "fish", decor: "rock", info: "disease" };
   const GUIDE_NATIVE_LABEL = { ko: "국내 담수어", en: "Korean Native" };
+  const GUIDE_NATIVE_PLANT_LABEL = { ko: "국내 자생 수초", en: "Korean Native Plant" };
+  function guideNativePlantLabel(L) { return (L && L.guideNativePlant) || GUIDE_NATIVE_PLANT_LABEL[lang] || GUIDE_NATIVE_PLANT_LABEL.ko; }
   let guideFilter = "all";
   let guidePlantSub = "all";
   let guideQuery = "";
@@ -6240,6 +6400,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     }
     const dis = document.getElementById("guideDisclaimer");
     if (dis) dis.hidden = !(guideFilter === "disease" || guideFilter === "med");
+    guideScrollActiveChip();
   }
 
   function guideMatches(item) {
@@ -6268,26 +6429,48 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     return tokens.every((tk) => item.hay.indexOf(tk) !== -1);
   }
   function guideScore(item) {
+    // v66: 점수 기반 랭킹 — ① 이름 완전 일치 1000 > ② 별명·영문명·학명 완전 일치 800 >
+    // ③ 이름 시작 일치 500 > ④ 이름 포함 300 > ⑤ 별명·학명 포함 200 > ⑥ 본문 언급 60
     const q = guideQuery.trim().toLowerCase();
     if (!q) return 0;
-    let sc = 0;
-    for (const tk of q.split(/\s+/).filter(Boolean)) {
-      if (item.nameHay.indexOf(tk) !== -1) sc += 20;
-    }
+    const r = item.ref || {};
+    let mainNames, aliasNames;
     if (item.type === "term") {
-      const r = item.ref || {};
-      const names = [r.term, r.en, ...(r.aliases || [])].filter(Boolean).map((x) => String(x).toLowerCase());
-      if (names.indexOf(q) !== -1) sc += 30;
-      else if (names.some((nm) => nm.indexOf(q) === 0)) sc += 8;
+      mainNames = [r.term];
+      aliasNames = [r.en, ...(r.aliases || [])];
+    } else {
+      mainNames = [r.name];
+      aliasNames = [r.en, r.sci, ...(r.aka || [])];
     }
-    return sc;
+    mainNames = mainNames.filter(Boolean).map((x) => String(x).toLowerCase().trim());
+    aliasNames = aliasNames.filter(Boolean).map((x) => String(x).toLowerCase().trim());
+    const scoreOne = (t) => {
+      if (!t) return 0;
+      if (mainNames.indexOf(t) !== -1) return 1000;
+      // 이름 시작 일치와 별명 완전 일치는 같은 800 — 동점이면 짧은 이름 → 유형 순서로 가린다
+      // ('백점' → 이름이 '백점'으로 시작하는 질병 '백점병'이 별명만 '백점'인 용어보다 앞)
+      if (mainNames.some((n) => n.indexOf(t) === 0)) return 800;
+      if (aliasNames.indexOf(t) !== -1) return 800;
+      if (mainNames.some((n) => n.indexOf(t) !== -1)) return 300;
+      if (aliasNames.some((n) => n.indexOf(t) !== -1)) return 200;
+      if (String(item.hay || "").indexOf(t) !== -1) return 60;
+      return 0;
+    };
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const full = scoreOne(q);
+    if (tokens.length <= 1) return full;
+    let sum = 0, min = Infinity;
+    for (const tk of tokens) { const s = scoreOne(tk); sum += s; if (s < min) min = s; }
+    if (min === 0) return full;
+    // 여러 단어 검색: 모든 단어가 이름에 걸린 정도의 평균과 전체 일치(q) 중 큰 값
+    return Math.max(full, Math.round(sum / tokens.length));
   }
 
   function guideCardHtml(item, L) {
     const r = item.ref;
     if (item.type === "plant") {
       const zL = (L.guidePlantZone || {})[r.zone] || r.zone;
-      const domL = r.domestic ? (L.guideNative || GUIDE_NATIVE_LABEL[lang]) : "";
+      const domL = r.domestic ? guideNativePlantLabel(L) : "";
       const subs = [r.en, r.sci].filter(Boolean).join(" · ");
       const tags = [zL, r.level, r.light, r.co2].filter(Boolean).slice(0, 3);
       const thumbHtml = r.image
@@ -6369,6 +6552,28 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}</span></span></button>`;
   }
 
+  function resetGuideFilters() {
+    guideFilter = "all";
+    guidePlantSub = "all";
+    guideQuery = "";
+    guideGroupLast = { fish: "fish", decor: "rock", info: "disease" };
+    const input = document.getElementById("guideSearch");
+    if (input) input.value = "";
+    renderGuide();
+  }
+  function guideScrollActiveChip() {
+    // v66: 가로 스크롤 필터 칩에서 활성 칩이 화면 밖이면 가운데로 자동 스크롤
+    ["guideCatChips", "guideSubChips"].forEach((id) => {
+      const box = document.getElementById(id);
+      if (!box || box.hidden) return;
+      const act = box.querySelector(".chip.active");
+      if (!act) return;
+      const overflow = box.scrollWidth > box.clientWidth + 1;
+      if (overflow && typeof act.scrollIntoView === "function") {
+        try { act.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (e) {}
+      }
+    });
+  }
   function renderGuide() {
     const L = t();
     const wrap = document.getElementById("guideResults");
@@ -6379,7 +6584,9 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const scored = matched.map((it) => ({ it, sc: guideScore(it) }));
     const q = guideQuery.trim();
     if (q) {
-      scored.sort((a, b) => b.sc - a.sc || GUIDE_TYPE_ORDER.indexOf(a.it.type) - GUIDE_TYPE_ORDER.indexOf(b.it.type));
+      // v66: 검색어가 있으면 유형별 묶음을 풀고 점수순으로 정렬 — '백점' → 백점병, '구피' → 구피가 맨 위
+      const nameLen = (x) => { const r = x.it.ref || {}; const nm = String(x.it.type === "term" ? r.term : r.name || "").toLowerCase(); return nm.indexOf(q.toLowerCase()) === 0 ? nm.length : 999; };
+      scored.sort((a, b) => b.sc - a.sc || nameLen(a) - nameLen(b) || GUIDE_TYPE_ORDER.indexOf(a.it.type) - GUIDE_TYPE_ORDER.indexOf(b.it.type));
     } else if (guideFilter === "popular") {
       scored.sort((a, b) => (Number(a.it.ref.popularRank) || 999) - (Number(b.it.ref.popularRank) || 999));
     } else {
@@ -6392,7 +6599,18 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         : L.guideCount((GUIDE.species || []).length, PLANTS.length, otherCount);
     }
     if (!scored.length) {
-      wrap.innerHTML = `<div class="empty-box" style="white-space:pre-line">${guideEsc(L.guideEmpty)}</div>`;
+      const hasFilter = guideFilter !== "all" || guidePlantSub !== "all" || !!q;
+      wrap.innerHTML = `<div class="empty-box" style="white-space:pre-line">${guideEsc(L.guideEmpty)}`
+        + (hasFilter ? `<div class="guide-empty-actions"><button type="button" class="guide-reset-btn" id="btnGuideResetFilters">${guideEsc(L.guideResetFilters || "필터 초기화")}</button></div>` : "")
+        + `</div>`;
+      const rb = wrap.querySelector("#btnGuideResetFilters");
+      if (rb) rb.addEventListener("click", () => resetGuideFilters());
+      return;
+    }
+    if (q) {
+      // 검색 중: 점수순 평면 목록(점수 0이 아닌 항목이 먼저, 본문 언급만 있는 항목도 아래에 이어서)
+      wrap.innerHTML = `<section class="guide-group guide-group-search" data-group="search">`
+        + `<div class="guide-grid">${scored.map((x) => guideCardHtml(x.it, L)).join("")}</div></section>`;
       return;
     }
     const groups = { species: [], plant: [], rock: [], wood: [], substrate: [], disease: [], med: [], basic: [], term: [] };
@@ -6481,7 +6699,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       emoji = "🌿";
       const zL = (L.guidePlantZone || {})[r.zone] || r.zone;
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(zL)}</span>`
-        + (r.domestic ? `<span class="guide-d-badge">🇰🇷 ${guideEsc(L.guideNative || GUIDE_NATIVE_LABEL[lang])}</span>` : "")
+        + (r.domestic ? `<span class="guide-d-badge">🇰🇷 ${guideEsc(guideNativePlantLabel(L))}</span>` : "")
         + `<span class="guide-d-badge">${guideEsc(L.guideL.level)} · ${guideEsc(r.level)}</span>`
         + (r.sci ? `<span class="guide-d-badge">${guideEsc(r.sci)}</span>` : "")
         + (r.aiGenerated ? `<span class="guide-d-badge ai">${guideEsc(L.guideL.aiRefFull || "AI 참고 이미지")}</span>` : "")
@@ -6529,11 +6747,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       html += `<div class="guide-profile">`
         + cell(HT.ph, r.phImpact) + cell(HT.gh, r.ghImpact) + cell(HT.waterEffect, r.waterEffect);
       if (cur.type === "rock") {
-        html += cell(HT.color, r.color) + cell(HT.texture, r.texture) + wide(HT.sizeTip, r.sizeTip);
+        html += cell(HT.color, r.color) + cell(HT.texture, r.texture);
       } else if (cur.type === "wood") {
-        html += cell(HT.tannin, r.tannin) + cell(HT.color, r.color) + cell(HT.texture, r.texture) + wide(HT.sinkTime, r.sinkTime);
+        html += cell(HT.tannin, r.tannin) + cell(HT.color, r.color) + cell(HT.texture, r.texture);
       } else {
-        html += cell(HT.grain, r.grain) + cell(HT.planted, r.planted) + cell(HT.corySafe, r.corySafe) + wide(HT.washTip, r.washTip) + wide(HT.depthTip, r.depthTip);
+        html += cell(HT.grain, r.grain) + cell(HT.planted, r.planted) + cell(HT.corySafe, r.corySafe);
       }
       html += `</div>`;
       html += `<button type="button" class="layout-add-btn" id="btnLayoutPlace" data-layout-add="${cur.type}:${guideEsc(r.id)}">🎨 ${guideEsc(HT.addToLayout)}</button>`;
@@ -6640,11 +6858,15 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
           + meds.map((m) => `<button type="button" class="guide-chip-link" data-gjump="med" data-gjid="${guideEsc(m.id)}">💊 ${guideEsc(m.name)}</button>`).join("")
           + `</div>`);
       }
-      const prone = (GUIDE.species || []).filter((sp) => (sp.commonDiseases || []).some((x) => x.id === r.id));
+      // v66: 질병별 대표 취약 어종(proneIds)이 있으면 그 목록만 + 안내 한 줄(백점병 158종 나열 방지)
+      const prone = (Array.isArray(r.proneIds) && r.proneIds.length)
+        ? r.proneIds.map((id) => guideFind("species", id)).filter(Boolean)
+        : (GUIDE.species || []).filter((sp) => (sp.commonDiseases || []).some((x) => x.id === r.id));
       if (prone.length) {
+        const proneNote = r.proneNote ? `<p class="guide-section-text guide-prone-note">${guideEsc(lang === "en" && r.proneNoteEn ? r.proneNoteEn : r.proneNote)}</p>` : "";
         html += sec(L.guideL.proneSpecies, `<div class="guide-chip-links">`
           + prone.map((sp) => `<button type="button" class="guide-chip-link" data-gjump="species" data-gjid="${guideEsc(sp.id)}">🐟 ${guideEsc(sp.name)}</button>`).join("")
-          + `</div>`);
+          + `</div>` + proneNote);
       }
     } else if (cur.type === "med") {
       emoji = "💊";
@@ -8718,12 +8940,19 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     if (activeTab === "alarms") renderAlarmPanel();
   }
 
-  function switchTab(tab) {
+  function switchTab(tab, opts) {
+    opts = opts || {};
+    if (TAB_HASHES.indexOf(tab) === -1) tab = "calendar";
     if (tab !== "calendar" && typeof tankCloseTip === "function") tankCloseTip(false);
     activeTab = tab;
     document.documentElement.dataset.tab = tab;
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== `panel-${tab}`; });
+    // v66: 탭 전환을 해시 히스토리에 기록 → 브라우저/안드로이드 뒤로가기로 이전 탭 복귀
+    if (!opts.fromHistory && !opts.noHistory && tab !== currentHistoryTab) {
+      currentHistoryTab = tab;
+      try { history.pushState({ kbTab: tab }, "", tabHashUrl(tab)); } catch (e) {}
+    }
     if (tab === "calendar" && typeof tankOnShow === "function") tankOnShow();
     renderAll();
   }
@@ -8739,7 +8968,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       b.textContent = tankLabel(tk);
       b.addEventListener("click", () => {
         if (formSelectedTanks.has(tk)) formSelectedTanks.delete(tk);
-        else formSelectedTanks.add(tk);
+        else { formSelectedTanks.add(tk); lastPickedTank = tk; }
         renderSheetChips();
       });
       tWrap.appendChild(b);
@@ -8779,13 +9008,27 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     }
   }
 
-  function openSheet(recordToEdit) {
+  // v66: 새 일지 기록의 기본 어항 = 직전에 기록한 어항(localStorage kb:lastlogtank, 가족 모드는 prefix로 자동 분리)
+  const LAST_LOG_TANK_KEY = "kb:lastlogtank";
+  function defaultLogTank() {
+    const tanks = activeTanks();
+    const saved = readStorage(LAST_LOG_TANK_KEY);
+    if (saved && saved !== "전체항" && tanks.indexOf(saved) !== -1) return saved;
+    const general = tanks.filter((t) => t !== "전체항" && t !== "루미");
+    if (general.indexOf("메인항") !== -1) return "메인항";
+    return general[0] || tanks.filter((t) => t !== "전체항")[0] || "전체항";
+  }
+
+  function openSheet(recordToEdit, opts) {
+    opts = opts || {};
     const L = t();
     editingId = recordToEdit ? recordToEdit.id : null;
     document.getElementById("sheetTitle").textContent = editingId ? L.sheetEdit : L.sheetNew;
     document.getElementById("formDate").value = recordToEdit ? recordToEdit.date : selectedDate;
     document.getElementById("formText").value = recordToEdit ? recordToEdit.text : "";
-    formSelectedTanks = new Set(recordToEdit ? (recordToEdit.tanks || []) : ["전체항"]);
+    const presetTank = (opts.tank && activeTanks().indexOf(opts.tank) !== -1) ? opts.tank : null;
+    lastPickedTank = null;
+    formSelectedTanks = new Set(recordToEdit ? (recordToEdit.tanks || []) : [presetTank || defaultLogTank()]);
     formSelectedCats = new Set(recordToEdit ? (recordToEdit.cats || []) : []);
     formPhotos = recordToEdit ? parsePhotos(recordToEdit) : [];
     document.getElementById("formPhotoInput").value = "";
@@ -8967,7 +9210,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   let kbPopIgnore = 0;
   function kbPushBack(closeFn) {
     kbBackStack.push(closeFn);
-    try { history.pushState({ kbGuard: kbBackStack.length }, ""); } catch (e) {}
+    // v66: 모달 열림도 히스토리에 기록(현재 탭 해시·쿼리 보존)
+    try { history.pushState({ kbGuard: kbBackStack.length, kbTab: activeTab }, "", tabHashUrl(activeTab)); } catch (e) {}
   }
   function kbReleaseBack() {
     if (!kbBackStack.length) return;
@@ -8977,10 +9221,19 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       history.back();
     }
   }
-  window.addEventListener("popstate", () => {
+  window.addEventListener("popstate", (ev) => {
     if (kbPopIgnore > 0) { kbPopIgnore--; return; }
     const fn = kbBackStack.pop();
-    if (fn) fn(true);
+    if (fn) { fn(true); return; }
+    // v66: 모달이 없을 때 브라우저 뒤로가기 → 앱 밖으로 나가지 않고 이전 탭으로
+    const st = (ev && ev.state !== undefined ? ev.state : null) || history.state || null;
+    let tab = st && st.kbTab ? st.kbTab : null;
+    if (!tab) {
+      const h = String(location.hash || "").replace(/^#/, "");
+      tab = h === "alarm" ? "alarms" : (TAB_HASHES.indexOf(h) !== -1 ? h : "calendar");
+    }
+    currentHistoryTab = tab;
+    if (tab !== activeTab) switchTab(tab, { fromHistory: true, noHistory: true });
   });
 
   (function bindPhotoZoom() {
@@ -9080,6 +9333,12 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const text = document.getElementById("formText").value.trim();
     if (!text) return;
     const tanks = Array.from(new Set([...formSelectedTanks, ...detectTanks(text)]));
+    // v66: 기록한 구체적 어항을 기억(전체항 제외) → 다음 새 기록의 기본 어항
+    const remembered = (lastPickedTank && tanks.indexOf(lastPickedTank) !== -1)
+      ? lastPickedTank
+      : tanks.find((tk) => tk && tk !== "전체항");
+    if (remembered) writeStorage(LAST_LOG_TANK_KEY, remembered);
+    lastPickedTank = null;
     let autoCats = detectCats(text);
     if (formSelectedCats.size > 0) autoCats = autoCats.filter((c) => c !== "note");
     const cats = Array.from(new Set([...formSelectedCats, ...autoCats]));
@@ -11198,7 +11457,20 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
   }
 
   function handleAlarmHash() {
-    if (location.hash === "#alarms" || location.hash === "#alarm") switchTab("alarms");
+    // v66: #alarms/#alarm 뿐 아니라 모든 탭 해시(#guide 등)로 바로 이동
+    const h = String(location.hash || "").replace(/^#/, "");
+    const tab = h === "alarm" ? "alarms" : h;
+    if (TAB_HASHES.indexOf(tab) === -1) return;
+    if (tab !== activeTab) switchTab(tab, { fromHistory: true, noHistory: true });
+    currentHistoryTab = tab;
+  }
+  function initTabRouting() {
+    // v66: 첫 진입 해시에 맞는 탭을 열고 현재 탭을 history 첫 상태로 기록(?family 쿼리 유지)
+    const h = String(location.hash || "").replace(/^#/, "");
+    const tab = h === "alarm" ? "alarms" : (TAB_HASHES.indexOf(h) !== -1 ? h : "calendar");
+    currentHistoryTab = tab;
+    if (tab !== activeTab) switchTab(tab, { fromHistory: true, noHistory: true });
+    try { history.replaceState({ kbTab: tab }, "", tabHashUrl(tab)); } catch (e) {}
   }
 
   function initAlarmModule() {
@@ -11221,6 +11493,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     refreshExistingPushSubscription();
     if (getSyncCfg()) pullAlarmData();
     window.addEventListener("hashchange", handleAlarmHash);
+    if (location.hash === "#alarms" || location.hash === "#alarm") handleAlarmHash();
     if (navigator.serviceWorker && typeof navigator.serviceWorker.addEventListener === "function") {
       navigator.serviceWorker.addEventListener("message", (ev) => {
         if (!ev || !ev.data) return;
@@ -11235,7 +11508,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
         }
       });
     }
-    if (location.hash === "#alarms" || location.hash === "#alarm") switchTab("alarms");
+    if (location.hash === "#alarms" || location.hash === "#alarm") handleAlarmHash();
   }
 
   // ---------- v49: AI 상담 복어 이름표 — 두 문구 크로스페이드 (AI 상담 ↔ 무러보까? / AI Help ↔ Ask me?) ----------
@@ -11361,6 +11634,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       temperPhraseWarn: "영역·지느러미 뜯기 등 주의",
       linePredator: (bigName, bigSize, smallName, smallSize) => `체급·포식 위험 — ${bigName} ${bigSize}cm가 ${smallName} ${smallSize}cm를 먹이로 볼 수 있어요.`,
       lineCautionNote: "아래 주의점을 맞추면 합사할 수 있어요.",
+      lineBadNote: "이 조합은 합사하지 않는 편이 안전해요 — 따로 키워 주세요.",
       aiAskBtn: "💬 이 조합 AI에게 물어보기",
       aiAskQuestion: (names) => `${names.length === 2 ? names[0] + "와 " + names[1] : names.join(", ")} 같이 합사해도 될까요? 주의할 점도 알려 줘.`,
       aiAskAria: (names) => `${names.join(", ")} 조합을 AI에게 물어보기`,
@@ -11373,10 +11647,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       calcGlass: "유리 두께",
       calcDeduct: "바닥재·장식 빼기",
       calcDeductUnit: "%",
-      calcInnerNote: (g, iw, id, ih, l) => `유리 두께 ${g}cm 기준 안쪽 실측 ${iw} × ${id} × ${ih}cm · 안쪽 용량 ${l}L (시판 용량은 보통 바깥 치수 기준이에요)`,
-      calcTotal: "전체 용량",
-      calcActual: "실제 물 양",
-      calcActualDeducted: (pct) => `실제 물 양 (${pct}% 차감)`,
+      calcInnerNote: (g, iw, id, ih, l, outer) => `유리 두께 ${g}cm 기준 내경 ${iw} × ${id} × ${ih}cm · 내경 용량 ${l}L${outer ? ` (외경 기준 ${outer}L)` : ""} — 아래 계산은 모두 내경 기준이에요`,
+      calcTotal: "전체 용량 (내경 기준)",
+      calcActual: "실제 물 양 (내경 기준)",
+      calcActualDeducted: (pct) => `실제 물 양 (내경 기준 · ${pct}% 차감)`,
+      calcBasisNote: "※ 유리 두께를 뺀 내경(안쪽) 용량으로 계산하고, 바닥재·장식 빼기를 켜면 그 비율만큼 뺀 수치로 환수량·히터·여과기를 계산해요.",
       calcChange20: "🔄 환수량 20%",
       calcChange30: "🔄 환수량 30%",
       calcChange50: "🔄 환수량 50%",
@@ -11470,6 +11745,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       temperPhraseWarn: "territorial or may nip fins",
       linePredator: (bigName, bigSize, smallName, smallSize) => `Size / predation risk — ${bigName} ${bigSize}cm may see ${smallName} ${smallSize}cm as food.`,
       lineCautionNote: "They can work together if you cover the cautions below.",
+      lineBadNote: "Best to keep these apart — do not house them together.",
       aiAskBtn: "💬 Ask AI about this mix",
       aiAskQuestion: (names) => `Can ${names.length === 2 ? names[0] + " and " + names[1] : names.join(", ")} live together? Please tell me what to watch out for.`,
       aiAskAria: (names) => `Ask AI about ${names.join(", ")}`,
@@ -11482,10 +11758,11 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       calcGlass: "Glass thickness",
       calcDeduct: "Substrate & decor",
       calcDeductUnit: "%",
-      calcInnerNote: (g, iw, id, ih, l) => `With ${g}cm glass: inner ${iw} × ${id} × ${ih}cm · inner volume ${l}L (retail volumes usually use outside size)`,
-      calcTotal: "Total volume",
-      calcActual: "Actual water",
-      calcActualDeducted: (pct) => `Actual water (−${pct}%)`,
+      calcInnerNote: (g, iw, id, ih, l, outer) => `With ${g}cm glass: inner ${iw} × ${id} × ${ih}cm · inner volume ${l}L${outer ? ` (outside size ${outer}L)` : ""} — all results below use the inner size`,
+      calcTotal: "Total volume (inner)",
+      calcActual: "Actual water (inner)",
+      calcActualDeducted: (pct) => `Actual water (inner · −${pct}%)`,
+      calcBasisNote: "※ Calculated from the inner volume after subtracting glass thickness; with substrate/decor deduction on, water changes, heater and filter use the deducted volume.",
       calcChange20: "🔄 Water change 20%",
       calcChange30: "🔄 Water change 30%",
       calcChange50: "🔄 Water change 50%",
@@ -11670,7 +11947,14 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
               }
               if (reasons.indexOf("temper") !== -1) {
                 const note = (sp, cls) => {
-                  const phrase = lang === "en" ? (cls === "hard" ? T.temperPhraseHard : T.temperPhraseWarn) : compatTemperExcerpt(sp);
+                  let phrase;
+                  if (cls === "hard") phrase = T.temperPhraseHard;
+                  else if (lang === "en") phrase = T.temperPhraseWarn;
+                  else {
+                    phrase = compatTemperExcerpt(sp);
+                    // v66: 발췌문에 '합사는 사실상 어려워요·단독 사육' 같은 단정 문구가 섞이면 🟡 주의 등급과 모순 → 표준 문구로 대체
+                    if (/어려워|불가|단독|못\s?살|먹이로/.test(phrase)) phrase = T.temperPhraseWarn;
+                  }
                   lines.push({ kind: "warn", text: T.lineTemperNote(sp.name, phrase) });
                 };
                 if (aCls === "hard") note(a, "hard");
@@ -11693,6 +11977,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       }
     }
     let badge;
+    if (level === "bad" && T.lineBadNote) lines.push({ kind: "bad", text: T.lineBadNote });
     if (level === "bad") badge = kind === "other" ? T.badgeOtherMix : kind === "mixed" ? T.badgeMixed : kind === "avoid" ? T.badgeAvoid : kind === "predator" ? T.badgePredator : kind === "ph" ? T.badgePhBad : T.badgeTemp;
     else if (level === "caution") badge = kind === "phNarrow" ? T.badgePh : kind === "tempNarrow" ? T.badgeTempNarrow : kind === "size" ? T.badgeSizeWarn : kind === "temper" ? T.badgeTemperWarn : T.badgeCaution;
     else badge = kind === "mate" ? T.badgeMate : T.badgeGoodRule;
@@ -11704,7 +11989,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     if (items.length < 2) return "";
     const names = items.map((x) => x.ref.name);
     const q = typeof T.aiAskQuestion === "function" ? T.aiAskQuestion(names) : "";
-    return String(q || "").slice(0, 490);
+    // v66: 4종에서 잘리던 하드 컷 제거 — 선택된 전체 어종 이름을 빠짐없이 넣는다(AI 입력창 maxlength 1000)
+    return String(q || "");
   }
   function compatAskAi() {
     const q = compatAskQuestion();
@@ -11819,6 +12105,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       .map((it) => `${it.ref.name} (${T.nibbleCount(COMPAT_PLANT_NIBBLE[it.id], COMPAT_PLANTS.length)})`);
     if (pairs.length) {
       const hasBadPair = pairs.some((p) => p.level === "bad");
+      // v66: 그룹에 🔴 조합이 하나라도 있으면 🟡 조합에 '아래 주의점을 맞추면 합사할 수 있어요' 문구가 남지 않게 정리(모순 제거)
+      if (hasBadPair) pairs.forEach((p) => { if (p.level !== "bad" && Array.isArray(p.lines)) p.lines = p.lines.filter((l) => l.text !== T.lineCautionNote); });
       const hasCautionPair = pairs.some((p) => p.level === "caution");
       const anyBad = hasBadPair || hasLegal || hasInvasive;
       const anyCaution = hasCautionPair || hasWatch;
@@ -11982,19 +12270,22 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
     const w = st.w, d = st.d, h = st.h, g = st.glass;
     if (![w, d, h].every((n) => typeof n === "number" && isFinite(n) && n >= 1 && n <= 1000)) return null;
     if (typeof g !== "number" || !isFinite(g) || g < 0 || g > 5) return null;
-    const totalRaw = (w * d * h) / 1000;
-    if (!(totalRaw > 0)) return null;
+    const outerL = (w * d * h) / 1000;
+    if (!(outerL > 0)) return null;
+    // v66: 바닥재·장식 빼기 계산을 외경 부피가 아닌 '유리 두께를 뺀 내경 용량' 기준으로
+    const innerW = w - 2 * g, innerD = d - 2 * g, innerH = h - g;
+    const innerL = (innerW > 0 && innerD > 0 && innerH > 0) ? (innerW * innerD * innerH) / 1000 : 0;
+    const totalRaw = innerL > 0 ? innerL : outerL;
     const pct = st.deduct ? st.deductPct : 0;
     const actual = totalRaw * (1 - pct / 100);
     const r1 = (x) => Math.round(x * 10 + 1e-7) / 10;
     const coldW = actual * 1.2;
     const heaterOk = CALC_HEATERS.find((x) => x >= coldW);
     const heaterW = heaterOk || 500;
-    const innerW = w - 2 * g, innerD = d - 2 * g, innerH = h - g;
-    const innerL = (innerW > 0 && innerD > 0 && innerH > 0) ? (innerW * innerD * innerH) / 1000 : 0;
     return {
       pct,
       total: r1(totalRaw),
+      outerL: r1(outerL),
       actual: r1(actual),
       ch20: r1(actual * 0.2),
       ch30: r1(actual * 0.3),
@@ -12028,7 +12319,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       res.innerHTML = `<div class="calc-invalid" id="calcInvalid">${guideEsc(T.calcInvalid)}</div>`;
       return;
     }
-    if (note) note.textContent = c.innerL > 0 ? T.calcInnerNote(toolNum(calcState.glass), toolNum(c.innerW), toolNum(c.innerD), toolNum(c.innerH), c.innerL.toFixed(1)) : "";
+    if (note) note.textContent = c.innerL > 0 ? T.calcInnerNote(toolNum(calcState.glass), toolNum(c.innerW), toolNum(c.innerD), toolNum(c.innerH), c.innerL.toFixed(1), c.outerL != null ? c.outerL.toFixed(1) : "") : "";
     const actualLabel = calcState.deduct ? T.calcActualDeducted(calcState.deductPct) : T.calcActual;
     const heaterLine = c.heaterOver ? T.calcHeaterOver : T.calcHeaterNote(c.heaterBaseW, c.heaterColdW);
     res.innerHTML = `<div class="calc-result-grid">`
@@ -12043,6 +12334,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcWeight)}</span><span class="calc-res-v"><b id="calcWeight">${c.weight.toFixed(1)}</b> kg</span></div>`
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcFish)}</span><span class="calc-res-v"><b id="calcFish">${c.fishLo}~${c.fishHi}</b> ${guideEsc(T.calcFishUnit)}</span></div>`
       + `</div>`
+      + `<p class="calc-note">${guideEsc(T.calcBasisNote || "")}</p>`
       + `<p class="calc-note">${guideEsc(T.calcNoteFish)}</p>`
       + `<p class="calc-note">${guideEsc(T.calcNoteWeight)}</p>`;
   }
@@ -12240,7 +12532,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       slotEmpty: "저장한 레이아웃이 없어요. 이름을 넣고 저장을 눌러 보세요.",
       slotsFull: "레이아웃은 최대 5개까지 저장할 수 있어요",
       defaultSlotName: (n) => `레이아웃 ${n}`, slotSaved: (n) => `'${n}' 저장했어요`, slotLoaded: (n) => `'${n}' 불러왔어요`,
-      fishOff: "🐟 우리 어항 물고기 미리보기", fishOn: "🐟 우리 어항 물고기 ON",
+      fishOff: "우리 어항 물고기 미리보기", fishOn: "우리 어항 물고기 ON",
       fishEmpty: "우리 어항이 비어 있어요 — 도감에서 물고기를 먼저 담아 주세요",
       png: "⬇️ PNG로 저장", pngSaved: "레이아웃 PNG를 저장했어요", pngFail: "PNG 저장은 휴대폰·PC 브라우저에서 돼요",
       placed: (n) => `🎨 ${n}을(를) 레이아웃에 놓았어요 — 끌어서 옮겨 보세요`,
@@ -12254,7 +12546,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       subSoil: "소일", subSoilGeneral: "일반", subSoilNutrient: "영양계",
       subSea: "해수용", subCoral: "산호사", subAragonite: "아라고나이트",
       subMore: "더 보기", subLess: "접기", subShortBlack: "흑사", subShortWhite: "백사",
-      applyTank: "🐠 우리 어항에 적용", applyTankDone: "우리 어항에 이 레이아웃을 적용했어요",
+      applyTank: "우리 어항에 적용", applyTankDone: "우리 어항에 이 레이아웃을 적용했어요",
+      undo: "↩ 실행취소", undoDone: "한 단계 되돌렸어요",
       resetTank: "기본 어항으로 되돌리기", resetTankDone: "기본 어항으로 되돌렸어요",
       impactNeu: "💧 수질 예상: 중성 유지 — 수질을 크게 바꾸는 돌·바닥재가 없어요.",
       impactAlk: (n) => `💧 수질 예상: 경도·pH가 올라갈 수 있어요 (${n} 포함) — 연수·산성수를 좋아하는 어종은 주의!`,
@@ -12282,7 +12575,7 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       slotEmpty: "No saved layouts yet. Enter a name and tap Save.",
       slotsFull: "You can save up to 5 layouts",
       defaultSlotName: (n) => `Layout ${n}`, slotSaved: (n) => `Saved '${n}'`, slotLoaded: (n) => `Loaded '${n}'`,
-      fishOff: "🐟 Preview my tank fish", fishOn: "🐟 My tank fish ON",
+      fishOff: "Preview my tank fish", fishOn: "My tank fish ON",
       fishEmpty: "Your tank is empty — add fish from the guide first",
       png: "⬇️ Save as PNG", pngSaved: "Layout PNG saved", pngFail: "PNG export works in a phone/PC browser",
       placed: (n) => `🎨 Placed ${n} — drag to move it`,
@@ -12296,7 +12589,8 @@ html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
       subSoil: "Aqua soil", subSoilGeneral: "Standard", subSoilNutrient: "Nutrient",
       subSea: "Marine", subCoral: "Coral sand", subAragonite: "Aragonite",
       subMore: "More", subLess: "Less", subShortBlack: "Black sand", subShortWhite: "White sand",
-      applyTank: "🐠 Apply to my tank", applyTankDone: "Applied this layout to my tank",
+      applyTank: "Apply to my tank", applyTankDone: "Applied this layout to my tank",
+      undo: "↩ Undo", undoDone: "Undone one step",
       resetTank: "Back to default tank", resetTankDone: "Restored the default tank",
       impactNeu: "💧 Water effect: stays neutral — nothing here shifts water chemistry much.",
       impactAlk: (n) => `💧 Water effect: hardness & pH may rise (includes ${n}) — caution for soft/acidic-water fish!`,
@@ -12810,6 +13104,36 @@ function woodSvgInner(item) {
   let layoutPlantSub = "all";
   let layoutUidSeq = 1;
   let layoutDrag = null;
+  // v66: 레이아웃 실행취소(Undo) — 직전 배치 변경을 최대 20단계까지 되돌린다
+  let layoutUndoStack = [];
+  const LAYOUT_UNDO_MAX = 20;
+  let layoutRangeUndo = false;
+  function layoutRenderUndo() {
+    const b = document.getElementById("btnLayoutUndo");
+    if (!b) return;
+    const T = layoutTxt();
+    b.disabled = !layoutUndoStack.length;
+    b.textContent = T.undo || "↩ 실행취소";
+    b.setAttribute("aria-label", T.undo || "↩ 실행취소");
+  }
+  function layoutPushUndoSnapshot(snap) {
+    try {
+      layoutUndoStack.push(snap || layoutSnapshot(layoutState));
+      if (layoutUndoStack.length > LAYOUT_UNDO_MAX) layoutUndoStack.shift();
+    } catch (e) {}
+    layoutRenderUndo();
+  }
+  function layoutPushUndo() { layoutPushUndoSnapshot(layoutSnapshot(layoutState)); }
+  function layoutUndo() {
+    if (!layoutUndoStack.length) return;
+    const prev = layoutUndoStack.pop();
+    layoutState = layoutStateFromCur(prev);
+    layoutSelUid = null;
+    layoutSave();
+    layoutRenderAll();
+    layoutRenderUndo();
+    showToast(layoutTxt().undoDone || "한 단계 되돌렸어요");
+  }
   // v56: 바닥재 — 자주 쓰는 5개(소일은 묶음 카드) 먼저 + 해수용 묶음 + 나머지는 '더 보기' 가로 스크롤
   const LAYOUT_SUB_TOP = ["black-sand", "soil-group", "white-sand", "river-gravel", "planted-sand"];
   const LAYOUT_SUB_GROUPS = {
@@ -12960,6 +13284,7 @@ function woodSvgInner(item) {
     else if (kind === "wood") { baseY = 72; scale = 1.0; }
     else return null;
     const n = layoutState.items.length;
+    layoutPushUndo();
     const it = {
       uid: layoutNewUid(), kind, id,
       x: o.x != null ? o.x : layoutClamp(baseX + ((n % 5) - 2) * 7, 15, 85),
@@ -12975,13 +13300,17 @@ function woodSvgInner(item) {
     return it;
   }
   function layoutSetSubstrate(id) {
-    layoutState.substrateId = (id && HARD_BY_ID[id] && HARD_BY_ID[id].kind === "substrate") ? id : null;
+    const next = (id && HARD_BY_ID[id] && HARD_BY_ID[id].kind === "substrate") ? id : null;
+    if (next === layoutState.substrateId) return;
+    layoutPushUndo();
+    layoutState.substrateId = next;
     layoutSave();
     layoutRenderAll();
   }
   function layoutApplyTemplate(id) {
     const tpl = LAYOUT_TEMPLATES.find((x) => x.id === id);
     if (!tpl) return;
+    layoutPushUndo();
     const st = layoutDefaultState();
     st.tank = tpl.tank; st.bg = tpl.bg; st.substrateId = tpl.substrateId;
     st.terrain = { l: tpl.terrain.l, m: tpl.terrain.m, r: tpl.terrain.r };
@@ -12990,11 +13319,28 @@ function woodSvgInner(item) {
     layoutSelUid = null;
     layoutSave();
     layoutRenderAll();
+    // v66: 템플릿을 눌러도 아래로만 스크롤되지 않고 결과 어항(스테이지)이 보이게 시트를 올린다
+    layoutScrollStageIntoView();
     showToast(layoutTxt().tplLoaded(lang === "en" ? tpl.en : tpl.ko));
+  }
+  function layoutScrollStageIntoView() {
+    const stage = document.getElementById("layoutStage");
+    const sheet = document.querySelector("#layoutBackdrop .layout-sheet");
+    if (!stage || !sheet) return;
+    try {
+      if (typeof stage.getBoundingClientRect !== "function" || typeof sheet.getBoundingClientRect !== "function") return;
+      const sr = stage.getBoundingClientRect(), cr = sheet.getBoundingClientRect();
+      const top = sheet.scrollTop + (sr.top - cr.top) - 10;
+      if (!isFinite(top)) return;
+      const dest = Math.max(0, Math.round(top));
+      if (typeof sheet.scrollTo === "function") { try { sheet.scrollTo({ top: dest, behavior: "smooth" }); return; } catch (e) {} }
+      sheet.scrollTop = dest;
+    } catch (e) {}
   }
   function layoutEditAction(act) {
     const it = layoutState.items.find((x) => x.uid === layoutSelUid);
     if (!it) return;
+    layoutPushUndo();
     if (act === "sizeDown") it.scale = Math.round(layoutClamp(it.scale - 0.1, 0.4, 2.2) * 10) / 10;
     else if (act === "sizeUp") it.scale = Math.round(layoutClamp(it.scale + 0.1, 0.4, 2.2) * 10) / 10;
     else if (act === "flip") it.flip = !it.flip;
@@ -13154,7 +13500,9 @@ function woodSvgInner(item) {
     const fishBtn = document.getElementById("btnLayoutFish");
     if (fishBtn) {
       fishBtn.setAttribute("aria-pressed", layoutState.fish ? "true" : "false");
-      fishBtn.textContent = layoutState.fish ? T.fishOn : T.fishOff;
+      const fl = document.getElementById("lblLayoutFish");
+      if (fl) fl.textContent = layoutState.fish ? T.fishOn : T.fishOff;
+      else fishBtn.textContent = layoutState.fish ? T.fishOn : T.fishOff;
     }
   }
   function layoutRenderPalette() {
@@ -13213,6 +13561,7 @@ function woodSvgInner(item) {
   function layoutLoadSlot(i) {
     const sl = layoutSlots[i];
     if (!sl || !sl.data) return;
+    layoutPushUndo();
     layoutState = layoutStateFromCur(sl.data);
     layoutSelUid = null;
     layoutSave();
@@ -13394,7 +13743,8 @@ function woodSvgInner(item) {
     const rect = stage ? stage.getBoundingClientRect() : { width: 0, height: 0 };
     layoutDrag = {
       uid, startX: Number(e.clientX) || 0, startY: Number(e.clientY) || 0,
-      origX: it.x, origY: it.y, w: rect.width || 300, h: rect.height || 180, moved: false
+      origX: it.x, origY: it.y, w: rect.width || 300, h: rect.height || 180, moved: false,
+      before: layoutSnapshot(layoutState)
     };
     if (e.cancelable) e.preventDefault();
   }
@@ -13414,8 +13764,13 @@ function woodSvgInner(item) {
   function layoutPointerUp() {
     if (!layoutDrag) return;
     const moved = layoutDrag.moved;
+    const before = layoutDrag.before;
     layoutDrag = null;
-    if (moved) { layoutSave(); layoutRenderStage(); layoutRenderEditBar(); }
+    if (moved) {
+      // v66: 드래그로 이동한 경우에만 직전 배치를 실행취소 스택에 쌓는다
+      layoutPushUndoSnapshot(before);
+      layoutSave(); layoutRenderStage(); layoutRenderEditBar();
+    }
   }
 
   // ---------- 이벤트 ----------
@@ -13423,9 +13778,9 @@ function woodSvgInner(item) {
     const t = e.target;
     const closest = (sel) => (t && t.closest ? t.closest(sel) : null);
     const tankBtn = closest("[data-ltank]");
-    if (tankBtn) { layoutState.tank = tankBtn.dataset.ltank; layoutSave(); layoutRenderAll(); return; }
+    if (tankBtn) { if (layoutState.tank !== tankBtn.dataset.ltank) layoutPushUndo(); layoutState.tank = tankBtn.dataset.ltank; layoutSave(); layoutRenderAll(); return; }
     const bgBtn = closest("[data-lbg]");
-    if (bgBtn) { layoutState.bg = bgBtn.dataset.lbg; layoutSave(); layoutRenderAll(); return; }
+    if (bgBtn) { if (layoutState.bg !== bgBtn.dataset.lbg) layoutPushUndo(); layoutState.bg = bgBtn.dataset.lbg; layoutSave(); layoutRenderAll(); return; }
     const subMore = closest("[data-msub-more]");
     if (subMore) { layoutSubMoreOpen = !layoutSubMoreOpen; layoutRenderControls(); return; }
     const subGroup = closest("[data-msub-group]");
@@ -13440,7 +13795,7 @@ function woodSvgInner(item) {
     const trBtn = closest("[data-lterrain]");
     if (trBtn) {
       const p = LAYOUT_TERRAIN_PRESETS.find((x) => x.id === trBtn.dataset.lterrain);
-      if (p) { layoutState.terrain = { l: p.v[0], m: p.v[1], r: p.v[2] }; layoutSave(); layoutRenderAll(); }
+      if (p) { layoutPushUndo(); layoutState.terrain = { l: p.v[0], m: p.v[1], r: p.v[2] }; layoutSave(); layoutRenderAll(); }
       return;
     }
     const tplBtn = closest("[data-ltpl]");
@@ -13476,8 +13831,7 @@ function woodSvgInner(item) {
     }
   }
   function layoutApplyLang() {
-    const T = layoutTxt();
-    const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
+    const T = layoutTxt();    const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
     txt("layoutTitle", T.title);
     txt("lblLayoutTank", T.tankLabel);
     txt("lblLayoutBg", T.bgLabel);
@@ -13494,8 +13848,13 @@ function woodSvgInner(item) {
     txt("lblActDelete", T.actDelete);
     txt("lblActForward", T.actForward);
     txt("lblActBack", T.actBack);
-    txt("btnLayoutApplyTank", T.applyTank);
+    txt("lblLayoutApplyTank", T.applyTank);
     txt("btnLayoutApplyReset", T.resetTank);
+    // v66: 물고기 미리보기 버튼 이름표도 언어 적용(아이콘은 SVG라 그대로)
+    const lf = document.getElementById("lblLayoutFish");
+    if (lf) lf.textContent = layoutState.fish ? T.fishOn : T.fishOff;
+    const undoB = document.getElementById("btnLayoutUndo");
+    if (undoB) { undoB.textContent = T.undo || "↩ 실행취소"; undoB.setAttribute("aria-label", T.undo || "↩ 실행취소"); undoB.disabled = !layoutUndoStack.length; }
     const sn = document.getElementById("layoutSlotName"); if (sn) sn.placeholder = T.slotPlaceholder;
     const ps = document.getElementById("layoutPaletteSearch"); if (ps) ps.placeholder = T.palSearch;
     const closeB = document.getElementById("btnCloseLayout"); if (closeB) closeB.setAttribute("aria-label", T.close);
@@ -13515,6 +13874,8 @@ function woodSvgInner(item) {
         if (!t) return;
         if (t.id === "layoutHL" || t.id === "layoutHM" || t.id === "layoutHR") {
           const v = layoutClamp(Number(t.value) || 0, 0, 28);
+          // v66: 슬라이더는 한 번의 조작(첫 input)만 실행취소 스택에 쌓는다
+          if (!layoutRangeUndo) { layoutPushUndo(); layoutRangeUndo = true; }
           if (t.id === "layoutHL") layoutState.terrain.l = v; else if (t.id === "layoutHM") layoutState.terrain.m = v; else layoutState.terrain.r = v;
           layoutSave(); layoutRenderStage(); layoutRenderControls();
         } else if (t.id === "layoutPaletteSearch") {
@@ -13541,8 +13902,16 @@ function woodSvgInner(item) {
     if (resetTankBtn) resetTankBtn.addEventListener("click", () => { tankResetLayoutSnapshot(); showToast(layoutTxt().resetTankDone); });
     const rst = document.getElementById("btnLayoutReset");
     if (rst) rst.addEventListener("click", () => {
+      layoutPushUndo();
       layoutState = layoutDefaultState(); layoutSelUid = null;
       layoutSave(); layoutRenderAll(); showToast(layoutTxt().resetDone);
+    });
+    const undoBtn = document.getElementById("btnLayoutUndo");
+    if (undoBtn) undoBtn.addEventListener("click", layoutUndo);
+    const bdChange = document.getElementById("layoutBackdrop");
+    if (bdChange) bdChange.addEventListener("change", (e) => {
+      const t = e.target;
+      if (t && (t.id === "layoutHL" || t.id === "layoutHM" || t.id === "layoutHR")) layoutRangeUndo = false;
     });
     const saveB = document.getElementById("btnLayoutSave"); if (saveB) saveB.addEventListener("click", layoutSaveSlot);
     window.__kiabokkaLayout = { state: () => layoutState, svg: layoutBuildSvg, impact: layoutImpactCalc, exportPng: layoutExportPng, spriteDataUrl: plantSpriteDataUrl, spriteCache: plantSpriteUrlCache, hardSpriteDataUrl: hardSpriteDataUrl, hardSpriteCache: hardSpriteUrlCache, hardSvg: (id) => { const h = HARD_BY_ID[id]; return h ? hardSvg(h) : ""; }, applyToTank: tankApplyLayoutSnapshot, resetTank: tankResetLayoutSnapshot, appliedLayout: () => tankAppliedLayout };
@@ -13557,6 +13926,8 @@ function woodSvgInner(item) {
   initTankModule();
   initToolsModule();
   initLayoutModule();
+  // v66: 첫 진입 해시(#guide 등)에 맞는 탭을 열고 현재 탭 상태를 history에 기록
+  initTabRouting();
   // v58: 레이아웃 슬롯(layoutLoad)까지 끝난 뒤 첫 클라우드 pull — 물고기와 레이아웃을 한 번에 맞춘다
   pullMyTankFromCloud(true);
   startAiFabLabelRotation();
