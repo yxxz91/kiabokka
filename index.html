@@ -1614,6 +1614,28 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .guide-item-name { font-size: 14.5px; font-weight: 800; line-height: 1.25; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; word-break: keep-all; }
 .guide-item-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
 .guide-item-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1px; }
+/* v67: 🔥 인기 TOP 50 — 상위 탭 안내 한 줄 + 순위 카드 */
+.guide-rank-note { margin: 2px 2px 10px; font-size: 12px; font-weight: 600; color: var(--ink-muted); line-height: 1.45; word-break: keep-all; }
+.guide-rank-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 700px) { .guide-rank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .guide-rank-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.guide-rank-item { align-items: center; gap: 8px; }
+.guide-rank-badge {
+  position: relative; flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 21px; font-weight: 900; line-height: 1; letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums; border: 1.5px solid transparent;
+}
+.guide-rank-badge.rank-gold { color: #5a3a00; background: linear-gradient(160deg, #fff4c4 0%, #ffd24a 100%); border-color: #e0a400; box-shadow: 0 2px 8px rgba(224, 164, 0, 0.34); }
+.guide-rank-badge.rank-silver { color: #33424f; background: linear-gradient(160deg, #fbfdff 0%, #c8d3df 100%); border-color: #9fb0c1; box-shadow: 0 2px 8px rgba(120, 140, 160, 0.26); }
+.guide-rank-badge.rank-bronze { color: #5c2c0c; background: linear-gradient(160deg, #ffe9d6 0%, #e39a62 100%); border-color: #c2703a; box-shadow: 0 2px 8px rgba(194, 112, 58, 0.28); }
+.guide-rank-badge.rank-teal { color: #00566a; background: linear-gradient(160deg, #eefbfd 0%, #bfeaf1 100%); border-color: #86cfdb; }
+.guide-rank-badge.rank-gold::before { content: "👑"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-size: 13px; line-height: 1; pointer-events: none; }
+.guide-rank-reason { font-size: 11.5px; font-weight: 700; color: var(--accent-strong); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
+@media (max-width: 420px) {
+  .guide-rank-badge { width: 40px; height: 40px; border-radius: 12px; font-size: 19px; }
+  .guide-rank-item .guide-item-thumb { width: 52px; height: 52px; }
+}
 /* v39: 초보자 용어사전 */
 .guide-term-en { font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-left: 4px; letter-spacing: 0; }
 .guide-term-short { font-size: 15px; font-weight: 800; color: var(--ink); margin: 0 0 10px; line-height: 1.5; word-break: keep-all; }
@@ -4193,7 +4215,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideFresh: "담수어",
       guideNative: "국내 담수어",
       guideNativePlant: "국내 자생 수초",
-      guidePopular: "인기 TOP 30",
+      guidePopular: "🔥 인기 TOP 50",
+      guidePopularNote: "국내 수족관·물생활 입문 기준 추천 순위예요.",
+      guideRankAria: (n) => `${n}위`,
       guideMarine: "해수어",
       guideDisease: "질병·치료",
       guideMed: "약품",
@@ -4369,7 +4393,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideFresh: "Freshwater",
       guideNative: "Korean Native",
       guideNativePlant: "Korean Native Plant",
-      guidePopular: "Popular Top 30",
+      guidePopular: "🔥 Popular Top 50",
+      guidePopularNote: "Recommended popularity list based on aquarium hobbyists in Korea.",
+      guideRankAria: (n) => `No. ${n}`,
       guideMarine: "Marine",
       guideDisease: "Diseases",
       guideMed: "Meds",
@@ -6169,15 +6195,16 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const PLANT_SUB_LABELS = { all: "전체", fore: "전경", mid: "중경", back: "후경", epiphyte: "활착", moss: "모스", float: "부상", native: "국내 자생", noco2: "무CO₂" };
   const TERM_CAT_EMOJI = { basic: "📘", water: "💧", feed: "🍤", equip: "🛠️", health: "🩺", breed: "🐣" };
   const GUIDE_TYPE_ORDER = ["species", "plant", "rock", "wood", "substrate", "disease", "med", "basic", "term"];
-  // v56: 도감 필터 2단 — 상위 5개 묶음(전체 / 물고기 / 수초 / 꾸미기 재료 / 정보) + 골랐을 때 펼쳐지는 세부 칩
+  // v56: 도감 필터 2단 — 상위 묶음 + 골랐을 때 펼쳐지는 세부 칩
+  // v67: 🔥 인기 TOP 50을 상위 독립 탭(전체 바로 다음)으로 올리고, 물고기 하위의 인기 칩은 중복이라 제거
   const GUIDE_FILTERS = ["all", "fish", "popular", "fresh", "native", "marine", "plant", "disease", "med", "basic", "term", "rock", "wood", "substrate"];
-  const GUIDE_TOP_GROUPS = ["all", "fish", "plant", "decor", "info"];
+  const GUIDE_TOP_GROUPS = ["all", "popular", "fish", "plant", "decor", "info"];
   const GUIDE_SUB_FILTERS = {
-    fish: ["fish", "popular", "fresh", "native", "marine"],
+    fish: ["fish", "fresh", "native", "marine"],
     decor: ["rock", "wood", "substrate"],
     info: ["disease", "med", "basic", "term"]
   };
-  const GUIDE_GROUP_OF = { all: "all", fish: "fish", popular: "fish", fresh: "fish", native: "fish", marine: "fish", plant: "plant", rock: "decor", wood: "decor", substrate: "decor", disease: "info", med: "info", basic: "info", term: "info" };
+  const GUIDE_GROUP_OF = { all: "all", fish: "fish", popular: "popular", fresh: "fish", native: "fish", marine: "fish", plant: "plant", rock: "decor", wood: "decor", substrate: "decor", disease: "info", med: "info", basic: "info", term: "info" };
   let guideGroupLast = { fish: "fish", decor: "rock", info: "disease" };
   const GUIDE_NATIVE_LABEL = { ko: "국내 담수어", en: "Korean Native" };
   const GUIDE_NATIVE_PLANT_LABEL = { ko: "국내 자생 수초", en: "Korean Native Plant" };
@@ -6324,6 +6351,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   function guideGroupLabel(g, L) {
     if (g === "all") return L.guideAll;
+    if (g === "popular") return L.guidePopular || "🔥 인기 TOP 50";
     if (g === "fish") return L.guideFish || "물고기";
     if (g === "plant") return L.guidePlant || "수초";
     if (g === "decor") return L.guideDecor || "꾸미기 재료";
@@ -6335,7 +6363,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       case "fish": return L.guideFishAll || "전체 물고기";
       case "fresh": return L.guideFresh;
       case "native": return L.guideNative || GUIDE_NATIVE_LABEL[lang] || GUIDE_NATIVE_LABEL.ko;
-      case "popular": return L.guidePopular || "인기 TOP 30";
+      case "popular": return L.guidePopular || "🔥 인기 TOP 50";
       case "marine": return L.guideMarine;
       case "plant": return L.guidePlant || "수초";
       case "rock": return L.guideRock || "돌";
@@ -6353,7 +6381,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (cat) {
       cat.innerHTML = GUIDE_TOP_GROUPS.map((g) => {
         const active = (GUIDE_GROUP_OF[guideFilter] || "all") === g;
-        const legacy = g === "plant" ? ` data-gfilter="plant"` : g === "all" ? ` data-gfilter="all"` : "";
+        const legacy = g === "plant" ? ` data-gfilter="plant"` : g === "all" ? ` data-gfilter="all"` : g === "popular" ? ` data-gfilter="popular"` : "";
         return `<button type="button" class="chip${active ? " active" : ""}" data-ggroup="${g}"${legacy}>${guideEsc(guideGroupLabel(g, L))}</button>`;
       }).join("");
     }
@@ -6373,7 +6401,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     box.innerHTML = keys.map((f) => `<button type="button" class="chip${guideFilter === f ? " active" : ""}" data-gfilter="${f}">${guideEsc(guideFilterLabel(f, L))}</button>`).join("");
   }
   function selectGuideGroup(g) {
-    if (g === "all" || g === "plant") guideFilter = g;
+    if (g === "all" || g === "plant" || g === "popular") guideFilter = g;
     else if (g === "fish" || g === "decor" || g === "info") guideFilter = guideGroupLast[g] || (g === "fish" ? "fish" : g === "decor" ? "rock" : "disease");
     else guideFilter = "all";
     renderGuide();
@@ -6464,6 +6492,38 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (min === 0) return full;
     // 여러 단어 검색: 모든 단어가 이름에 걸린 정도의 평균과 전체 일치(q) 중 큰 값
     return Math.max(full, Math.round(sum / tokens.length));
+  }
+
+  // v67: 🔥 인기 TOP 50 순위 카드 — 큰 순위 번호 배지(1~3위 금·은·동, 4~50위 청록) + 기존 사진·이름·핵심 태그·어항 담기 버튼
+  function guideRankFirstLine(r) {
+    const tip = String(r.tip || "").trim();
+    if (!tip) return "";
+    const m = tip.match(/^.*?[.。!?！？](?:\s|$)/);
+    return (m ? m[0] : tip).trim();
+  }
+  function guideRankCardHtml(item, L) {
+    const r = item.ref;
+    const rank = Number(r.popularRank) || 0;
+    const tone = rank === 1 ? "rank-gold" : rank === 2 ? "rank-silver" : rank === 3 ? "rank-bronze" : "rank-teal";
+    const catL = L.guideCatL[r.cat] || (L.guideCatL && L.guideCatL.fresh) || "";
+    const domL = r.domestic ? (L.guideNative || GUIDE_NATIVE_LABEL[lang]) : "";
+    const tags = [domL || catL, r.level, r.temp].filter(Boolean).slice(0, 3);
+    const stTags = (r.status || []).map((s) => `<span class="guide-tag guide-tag-status">${guideEsc((/교란/.test(s) ? "⚠️ " : /멸종위기|천연기념물/.test(s) ? "🛡️ " : "") + s)}</span>`).join("");
+    const feature = guideRankFirstLine(r);
+    const thumbHtml = r.image
+      ? `<span class="guide-item-thumb"><img src="${guideEsc(r.image)}" alt="${guideEsc(r.name)}" loading="lazy" decoding="async">${r.aiGenerated ? `<span class="guide-ai-badge" aria-hidden="true">${guideEsc(L.guideL.aiRef || "AI 참고")}</span>` : ""}</span>`
+      : `<span class="guide-item-emoji" aria-hidden="true">${GUIDE_CAT_EMOJI[r.cat] || "🐟"}</span>`;
+    const aria = typeof L.guideRankAria === "function" ? L.guideRankAria(rank) : `${rank}위`;
+    return `<div class="guide-card-wrap guide-rank-wrap">`
+      + `<button type="button" class="guide-item guide-rank-item" data-gtype="species" data-gid="${guideEsc(r.id)}" data-rank="${rank}">`
+      + `<span class="guide-rank-badge ${tone}" role="img" aria-label="${guideEsc(aria)}">${rank}</span>`
+      + thumbHtml
+      + `<span class="guide-item-main"><span class="guide-item-name">${guideEsc(r.name)}</span>`
+      + `<span class="guide-item-sub">${guideEsc(r.en || "")}</span>`
+      + (feature ? `<span class="guide-rank-reason">${guideEsc(feature)}</span>` : "")
+      + `<span class="guide-item-tags">${tags.map((tg) => `<span class="guide-tag">${guideEsc(tg)}</span>`).join("")}${stTags}</span></span></button>`
+      + guideTankBtnHtml(r.id, L)
+      + `</div>`;
   }
 
   function guideCardHtml(item, L) {
@@ -6594,7 +6654,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
     if (note) {
       const otherCount = (GUIDE.diseases || []).length + (GUIDE.meds || []).length + (GUIDE.basics || []).length + (GUIDE_TERMS.terms || []).length + HARD_ALL.length;
-      note.textContent = q
+      note.textContent = (q || guideFilter === "popular")
         ? L.guideFound(scored.length)
         : L.guideCount((GUIDE.species || []).length, PLANTS.length, otherCount);
     }
@@ -6611,6 +6671,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       // 검색 중: 점수순 평면 목록(점수 0이 아닌 항목이 먼저, 본문 언급만 있는 항목도 아래에 이어서)
       wrap.innerHTML = `<section class="guide-group guide-group-search" data-group="search">`
         + `<div class="guide-grid">${scored.map((x) => guideCardHtml(x.it, L)).join("")}</div></section>`;
+      return;
+    }
+    if (guideFilter === "popular") {
+      // v67: 🔥 인기 TOP 50 — 1→50위 오름차순 순위 카드(검색어가 있으면 위의 v66 검색 랭킹 평면 목록)
+      wrap.innerHTML = `<p class="guide-rank-note" id="guidePopularNote">${guideEsc(L.guidePopularNote || "")}</p>`
+        + `<section class="guide-group guide-group-rank" data-group="popular">`
+        + `<div class="guide-rank-grid">${scored.map((x) => guideRankCardHtml(x.it, L)).join("")}</div></section>`;
       return;
     }
     const groups = { species: [], plant: [], rock: [], wood: [], substrate: [], disease: [], med: [], basic: [], term: [] };
