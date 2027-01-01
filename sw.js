@@ -1,4 +1,6 @@
-const CACHE_NAME = "kiabokka-pwa-v90";
+const CACHE_NAME = "kiabokka-pwa-v98";
+// v98: 처음 시작 가이드 제목·버튼 폰트를 쿠키런체로 교체(본문 고운돋움 유지, 로딩 실패 시 주아·기존 폰트 폴백), 뒤로/다음 버튼 글자 정중앙 정렬, 마지막 시작하기 버튼 안쪽 여백 확대. KO/EN 문구·디자인·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v98로 올림.
+// v97: 처음 시작 가이드 확정 문구·고급진 히어로 패널(실제 앱 스프라이트)·STEP 칩·우측 상단 X·첫 페이지 뒤로 없음·다음 버튼/다시 보지 않기 간격 확대 + 상단 우측 눈에 띄는 ? 가이드 다시 보기 버튼. 가이드 스프라이트 5장(neontetra·betta·amazonsword·montecarlo·spiderwood)을 ASSETS에 추가해 첫 실행 오프라인에서도 보이게 함. KO/EN·DB 스키마·Edge Function·data.js 변경 없음.
 // v89: 우리 어항 [1][2][3] 슬롯별 적용 레이아웃 분리 — 예전에는 적용 레이아웃이 하나만 저장돼 한 어항에서 레이아웃을 바꾸면 다른 어항도 함께 바뀌던 버그 수정. 새 키 kiabokka_my_tank_layouts_v2에 슬롯별 저장, 예전 단일 레이아웃은 [1]번 어항 것으로 보존해 마이그레이션(예전 키도 [1]번과 동기화 유지). 클라우드 layout_json은 물고기와 같은 규칙으로 [1]번 레이아웃만 동기화, [2]·[3]은 이 기기 전용. KO/EN 화면·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v89로 올림.
 // v88: 도구 탭 개인화 대시보드 — 최근 계산(용량·투여량·합사 저장 상태) · 오늘의 돌봄/알림 요약(실제 routines/alarms) · 자주 쓰는 도구(kb:toolUse 실제 클릭 횟수 순) · 도감 인기 TOP 5 바로가기. 데스크톱 2열, 모바일 1열. 가짜 데이터 없음(없으면 안내 문구). KO 원본 데이터·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v88로 올림.
 // v87: EN 도감 상세 본문 번역 2차 완료 — 어종 나머지 210 + 수초 105 + 재료 49 + 기초 14 + 용어 55, 전 551개 항목 상세 본문 영어 번역 완료(guide-en-data.js 확장, index.html 오버레이에 rock/wood/substrate/basic/term 버킷 추가, 도감 상단 안내 완료 문구로 갱신). KO 원본 데이터·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v87로 올림.
@@ -102,6 +104,11 @@ const ASSETS = [
   "./ai-puffer-icon.png",
   "./images/tank-sprites/guppy.png",
   "./images/tank-sprites/greenpuffer.png",
+  "./images/tank-sprites/neontetra.png",
+  "./images/tank-sprites/betta.png",
+  "./images/plant-sprites/amazonsword.png",
+  "./images/plant-sprites/montecarlo.png",
+  "./images/hardscape-sprites/spiderwood.png",
   "./fonts/dongle-title.woff2",
   "./fonts/dongle-label.woff2",
   "./fonts/OFL-Dongle.txt"
