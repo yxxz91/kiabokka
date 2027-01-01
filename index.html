@@ -3728,11 +3728,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         </div>
 
         <div class="top-actions">
+          <button type="button" class="guide-help-btn" id="btnGuideHelp" aria-label="가이드 다시 보기" title="가이드 다시 보기">?</button>
           <button type="button" class="sync-pill family-pill" id="familyBadge" hidden aria-label="가족 공유">
             <span class="family-pill-dot" id="familyDot" aria-hidden="true"></span>
             <span id="familyBadgeText">가족 모드</span>
           </button>
-          <button type="button" class="guide-help-btn" id="btnGuideHelp" aria-label="가이드 다시 보기" title="가이드 다시 보기">?</button>
           <button type="button" class="sync-pill" id="btnSyncOpen" aria-label="Cloud Sync">
             <span class="sync-dot" id="syncDot"></span>
             <span id="syncText">연동</span>
@@ -12166,9 +12166,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   // ===== v93: 처음 시작 가이드(전체 화면 5페이지) =====
   // 큰 글자·큰 버튼·쉬운 말·한 페이지에 한 가지. v97 확정 문구·히어로 스프라이트·상단 ? 다시 보기.
-  // 처음 온 사람에게만 자동으로 뜨고, 이미 쓰던 사람에게는 갑자기 뜨지 않는다.
-  // '다시 보지 않기'를 체크하고 닫으면 kb:welcomeGuideDone 기억(가족 모드는 접두어로 분리).
-  const WELCOME_GUIDE_KEY = "kb:welcomeGuideDone";
+  // v100: 처음 온 사람뿐 아니라 이미 쓰던 사람에게도, '다시 보지 않기'를 체크하고 닫기 전까지 자동으로 뜬다.
+  // 예전 kb:welcomeGuideDone은 이미 쓰던 사람에게 가이드 없이 조용히 완료로 기록된 값이라 구분할 수 없어,
+  // 명시적으로 체크하고 닫았을 때만 기록되는 새 키 kb:welcomeGuideDontShowV2를 쓴다(가족 모드는 접두어로 분리).
+  const WELCOME_GUIDE_KEY = "kb:welcomeGuideDontShowV2";
   const WELCOME_TXT = {
     ko: {
       pages: [
@@ -12318,14 +12319,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (welcomeReturnFocus && welcomeReturnFocus.focus) { try { welcomeReturnFocus.focus(); } catch (e) {} }
     welcomeReturnFocus = null;
   }
-  // 처음 온 사람인가: 앱이 저절로 만드는 키만 있으면 처음, 그 밖의 기록·설정이 있으면 이미 쓰던 사람
-  function welcomeIsNewUser() {
-    if (readStorage(WELCOME_GUIDE_KEY) === "1") return false;
-    if (onboardingHidden()) return false;
-    const autoKeys = ["kb:alarms", "kb:push:server", "kb:routines", "kb:sync:last",
-      "kb:family:tanks", "kb:family:tanksmeta", "kb:lang",
-      "kiabokka_my_tank_layouts_v2", "kiabokka_my_tank_v1"];
-    return !storageListKeys().some((k) => autoKeys.indexOf(k) === -1);
+  // 자동 표시 여부: '다시 보지 않기'를 체크하고 닫은 기록이 없을 때만 뜬다.
+  // 처음 온 사람과 이미 쓰던 사람 모두 같으며, 체크를 풀고 닫으면 기록이 지워져 다음에도 뜬다.
+  function welcomeGuideShouldAutoShow() {
+    return readStorage(WELCOME_GUIDE_KEY) !== "1";
   }
   function initWelcomeGuide() {
     const ov = document.getElementById("welcomeGuide");
@@ -12364,17 +12361,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       else if (e.key === "ArrowLeft") welcomeGoTo(welcomePage - 1);
     });
     welcomeGuideApplyLang();
-    // 자동 표시: 처음 온 사람만. 도감 딥링크·기록 열기로 바로 들어온 경우엔 이번엔 띄우지 않는다.
+    // 자동 표시: '다시 보지 않기'를 체크하고 닫기 전까지 처음 온 사람·이미 쓰던 사람 모두.
+    // 도감 딥링크·기록 열기로 바로 들어온 경우엔 이번엔 띄우지 않고, 완료로 기억하지도 않는다.
     let deepEntry = false;
     try {
       deepEntry = !!pendingGuideDeepLink || /^#guide\//.test(location.hash || "") || new URLSearchParams(location.search || "").has("openLog");
     } catch (e) {}
     if (deepEntry) return;
-    if (!welcomeIsNewUser()) {
-      // 이미 쓰던 사람: 갑자기 뜨지 않게 조용히 완료로 기억한다
-      if (readStorage(WELCOME_GUIDE_KEY) !== "1") writeStorage(WELCOME_GUIDE_KEY, "1");
-      return;
-    }
+    if (!welcomeGuideShouldAutoShow()) return;
     let reduce = false;
     try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
     setTimeout(() => openWelcomeGuide(null), reduce ? 50 : 700);

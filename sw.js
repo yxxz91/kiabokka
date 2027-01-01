@@ -1,4 +1,5 @@
-const CACHE_NAME = "kiabokka-pwa-v98";
+const CACHE_NAME = "kiabokka-pwa-v100";
+// v100: 처음 시작 가이드 자동 표시 조건 변경 — 이미 쓰던 사람에게도 '다시 보지 않기'를 체크하고 닫기 전까지 자동으로 뜬다. 예전 조용한 완료 기록(kb:welcomeGuideDone)과 구분하기 위해 명시적 체크 전용 새 키(kb:welcomeGuideDontShowV2) 사용, 가족 모드 분리·딥링크 시 이번엔 안 띄우기 유지. 가이드 문구·디자인·? 버튼 위치·KO/EN·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v100으로 올림.
 // v98: 처음 시작 가이드 제목·버튼 폰트를 쿠키런체로 교체(본문 고운돋움 유지, 로딩 실패 시 주아·기존 폰트 폴백), 뒤로/다음 버튼 글자 정중앙 정렬, 마지막 시작하기 버튼 안쪽 여백 확대. KO/EN 문구·디자인·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v98로 올림.
 // v97: 처음 시작 가이드 확정 문구·고급진 히어로 패널(실제 앱 스프라이트)·STEP 칩·우측 상단 X·첫 페이지 뒤로 없음·다음 버튼/다시 보지 않기 간격 확대 + 상단 우측 눈에 띄는 ? 가이드 다시 보기 버튼. 가이드 스프라이트 5장(neontetra·betta·amazonsword·montecarlo·spiderwood)을 ASSETS에 추가해 첫 실행 오프라인에서도 보이게 함. KO/EN·DB 스키마·Edge Function·data.js 변경 없음.
 // v89: 우리 어항 [1][2][3] 슬롯별 적용 레이아웃 분리 — 예전에는 적용 레이아웃이 하나만 저장돼 한 어항에서 레이아웃을 바꾸면 다른 어항도 함께 바뀌던 버그 수정. 새 키 kiabokka_my_tank_layouts_v2에 슬롯별 저장, 예전 단일 레이아웃은 [1]번 어항 것으로 보존해 마이그레이션(예전 키도 [1]번과 동기화 유지). 클라우드 layout_json은 물고기와 같은 규칙으로 [1]번 레이아웃만 동기화, [2]·[3]은 이 기기 전용. KO/EN 화면·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v89로 올림.
