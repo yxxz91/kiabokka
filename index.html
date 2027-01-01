@@ -1601,6 +1601,24 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .guide-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 8px; }
 .guide-group-title { margin: 0; font-family: "Pretendard", sans-serif; font-size: 16px; font-weight: 400; color: var(--ink); display: flex; align-items: center; gap: 6px; }
 .guide-group-count { font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+/* v79: 도감 페이지 나누기(24개씩) — 하단 페이지 바(PC: ‹ 이전 · 1 2 3 … N · 다음 › + 범위, 모바일 390: ‹ 이전 · 1 / N · 다음 › 한 줄) */
+.guide-pager { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 16px 0 4px; padding-top: 12px; border-top: 1px dashed var(--border-subtle); }
+.guide-pager-range { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); text-align: center; word-break: keep-all; }
+.guide-pager-row { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; }
+.guide-pager-btn { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink); border-radius: 999px; min-height: 34px; padding: 0 11px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+.guide-pager-btn:disabled { opacity: 0.4; cursor: default; }
+.guide-pager-nums { display: flex; align-items: center; justify-content: center; gap: 4px; flex: 0 1 auto; min-width: 0; }
+.guide-pager-num { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink-muted); border-radius: 10px; min-width: 34px; height: 34px; padding: 0 7px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.guide-pager-num.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); cursor: default; }
+.guide-pager-dots { color: var(--ink-muted); font-size: 12px; font-weight: 800; padding: 0 1px; user-select: none; }
+.guide-pager-compact { display: none; font-size: 13px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; padding: 0 6px; }
+@media (max-width: 600px) {
+  .guide-pager-nums { display: none; }
+  .guide-pager-compact { display: inline-flex; }
+  .guide-pager-row { gap: 6px; }
+  .guide-pager-btn { min-height: 36px; padding: 0 12px; }
+}
+.guide-cats { scroll-margin-top: 12px; }
 .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 @media (min-width: 460px) { .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 820px) { .guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -2812,6 +2830,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .calc-check { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--ink); background: var(--surface-soft); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 6px 8px; min-height: 42px; cursor: pointer; }
 .calc-check input[type="checkbox"] { width: 16px; height: 16px; flex: 0 0 auto; accent-color: var(--accent); }
 .calc-pct-input { width: 46px; flex: 0 0 46px; min-height: 30px !important; padding: 3px 4px !important; font-size: 13px !important; text-align: center; }
+/* v79: 예시 규격(60×30×36cm) 기준 안내 배지 — 기본 상태에서는 노란 안내, 내 규격/물양을 넣으면 초록 확인으로 전환 */
+.calc-sample-note { display: block; margin: 0 0 10px; padding: 8px 11px; border-radius: 12px; border: 1px solid rgba(168, 107, 0, 0.30); background: rgba(245, 158, 11, 0.12); color: var(--c-warn); font-size: 12px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+.calc-sample-note.is-own { border-color: rgba(28, 138, 95, 0.26); background: rgba(28, 138, 95, 0.10); color: var(--c-good); }
+.calc-sample-note[hidden] { display: none; }
 .calc-inner-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin: 0 0 10px; word-break: keep-all; }
 .calc-invalid { border: 1px solid var(--c-bad); color: var(--c-bad); background: var(--surface-soft); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
 .calc-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
@@ -3331,7 +3353,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .alarm-tank-label { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
 .alarm-tank-select { appearance: auto; flex: 1 1 auto; min-width: 0; max-width: 220px; min-height: 36px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 700; padding: 0 8px; }
 .alarm-tank-badge { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #0b5d70; background: rgba(11, 120, 142, 0.10); border: 1px solid rgba(11, 120, 142, 0.22); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
-.routine-tank-select { appearance: auto; min-height: 28px; max-width: 64px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--surface-strong); color: var(--ink-muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 0 1px; }
+/* v79: '모든 어항 ▾'이 잘리지 않게 폭을 auto + 최소 92px로 (기존 64px 고정에서 마지막 글자 잘림) */
+.routine-tank-select { appearance: auto; width: auto; min-width: 92px; max-width: 132px; min-height: 28px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--surface-strong); color: var(--ink-muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 0 4px 0 8px; }
 @media (max-width: 600px) {
   /* v76: 모바일 390px 돌봄 항목 행 — 2줄 컴팩트(1줄: 체크·이모지·전체 제목·수정 / 2줄: 어항 드롭다운·완료 시각·알림) → 제목 잘림 0건 */
   .routine-row:not(.editing) {
@@ -4171,6 +4194,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
       </div>
+      <!-- v79: 예시 규격(60×30×36cm) 기준 안내 — 실제 어항 규격을 넣거나 프로필을 불러오면 '내 어항 규격 기준'으로 전환 -->
+      <p class="calc-sample-note" id="calcSampleNote" role="status"></p>
       <div class="calc3d-wrap" id="calc3dWrap">
         <svg class="calc3d-svg" id="calc3dSvg" viewBox="0 0 320 210" role="img" aria-label="수조 미리보기"></svg>
         <div class="calc3d-dims" id="calc3dDims"></div>
@@ -4188,12 +4213,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         </div>
       </div>
       <div class="calc-inputs">
-        <label class="calc-field" for="calcW"><span id="lblCalcW">가로 (W)</span><input type="number" class="field-input" id="calcW" inputmode="decimal" min="1" max="1000" step="0.1" value="60"></label>
-        <label class="calc-field" for="calcD"><span id="lblCalcD">세로 (D)</span><input type="number" class="field-input" id="calcD" inputmode="decimal" min="1" max="1000" step="0.1" value="30"></label>
-        <label class="calc-field" for="calcH"><span id="lblCalcH">높이 (H)</span><input type="number" class="field-input" id="calcH" inputmode="decimal" min="1" max="1000" step="0.1" value="36"></label>
+        <!-- v79: 소수점 입력칸은 type=text + inputmode=decimal — number 입력칸의 접근성 트리(float32) 값이 54.70000076293945처럼 길게 읽히던 문제 제거 -->
+        <label class="calc-field" for="calcW"><span id="lblCalcW">가로 (W)</span><input type="text" class="field-input" id="calcW" inputmode="decimal" autocomplete="off" value="60"></label>
+        <label class="calc-field" for="calcD"><span id="lblCalcD">세로 (D)</span><input type="text" class="field-input" id="calcD" inputmode="decimal" autocomplete="off" value="30"></label>
+        <label class="calc-field" for="calcH"><span id="lblCalcH">높이 (H)</span><input type="text" class="field-input" id="calcH" inputmode="decimal" autocomplete="off" value="36"></label>
       </div>
       <div class="calc-row2">
-        <label class="calc-field" for="calcGlass"><span id="lblCalcGlass">유리 두께 (cm)</span><input type="number" class="field-input" id="calcGlass" inputmode="decimal" min="0" max="5" step="0.1" value="0.5"></label>
+        <label class="calc-field" for="calcGlass"><span id="lblCalcGlass">유리 두께 (cm)</span><input type="text" class="field-input" id="calcGlass" inputmode="decimal" autocomplete="off" value="0.5"></label>
         <label class="calc-check" for="calcDeduct">
           <input type="checkbox" id="calcDeduct" checked>
           <span id="lblCalcDeduct">바닥재·장식 빼기</span>
@@ -4228,15 +4254,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
       </div>
+      <!-- v79: 예시 규격(54.7L) 기준 안내 — 물양을 직접 넣거나 내 어항 규격에서 불러오면 '내 어항 물양 기준'으로 전환 -->
+      <p class="calc-sample-note" id="doseSampleNote" role="status"></p>
       <p class="compat-intro" id="doseIntro">제품 라벨에 적힌 ‘L당 몇 ml’ 숫자를 그대로 넣어 내 어항 물양에 맞는 투입량을 계산해 드려요. 특정 약품의 용량을 미리 정해 두지 않은 범용 계산기예요.</p>
       <div class="dose-grid">
-        <label class="calc-field" for="doseVol"><span id="lblDoseVol">내 어항 실제 물양 (L)</span><input type="number" class="field-input" id="doseVol" inputmode="decimal" min="0.1" step="0.1" value="54.7"></label>
+        <!-- v79: 투여량 입력칸은 type=text + inputmode=decimal — 내부 float32 값(54.70000076293945)이 스크린리더 접근성 트리에 새지 않게 -->
+        <label class="calc-field" for="doseVol"><span id="lblDoseVol">내 어항 실제 물양 (L)</span><input type="text" class="field-input" id="doseVol" inputmode="decimal" autocomplete="off" value="54.7"></label>
       </div>
       <button type="button" class="dose-fromcalc-btn" id="btnDoseFromCalc">📏 용량 계산기의 물양 불러오기</button>
       <div class="dose-sec">
         <div class="calc-label" id="lblDoseBase">기준 용량 — 라벨의 ‘몇 L당’</div>
         <div class="dose-row">
-          <input type="number" class="field-input" id="doseBaseL" inputmode="decimal" min="0.1" step="0.1" value="10" aria-label="기준 용량 (L)">
+          <input type="text" class="field-input" id="doseBaseL" inputmode="decimal" autocomplete="off" value="10" aria-label="기준 용량 (L)">
           <span class="dose-unit" id="lblDoseBaseUnit">L당</span>
         </div>
         <div class="calc-subh-chips dose-chips" id="doseBaseChips" role="group" aria-label="기준 용량 빠른 선택">
@@ -4250,7 +4279,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       <div class="dose-sec">
         <div class="calc-label" id="lblDoseMl">권장 투입량 (ml)</div>
         <div class="dose-row">
-          <input type="number" class="field-input" id="doseMl" inputmode="decimal" min="0" step="0.1" value="1" aria-label="권장 투입량 (ml)">
+          <input type="text" class="field-input" id="doseMl" inputmode="decimal" autocomplete="off" value="1" aria-label="권장 투입량 (ml)">
           <span class="dose-unit" id="lblDoseMlUnit">ml</span>
         </div>
         <div class="calc-subh-chips dose-chips" id="doseMlChips" role="group" aria-label="권장 투입량 빠른 선택">
@@ -4923,6 +4952,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideBodyMentionsCount: (n) => `관련 설명에 언급된 항목 (${n}건)`,
       guideNameNone: "이름·별명이 맞는 항목은 없어요.",
       guideDedupeNote: "'백점병' 용어는 질병 도감으로 통합했어요.",
+      /* v79: 도감 페이지 나누기(24개씩) 하단 페이지 바 */
+      guidePagerAria: "도감 페이지",
+      guidePagerPrev: "‹ 이전",
+      guidePagerNext: "다음 ›",
+      guidePagerRange: (from, to, total) => `${from}–${to} / 전체 ${total}개`,
+      guidePagerCompact: (page, pages) => `${page} / ${pages}`,
+      guidePagerPageAria: (n) => `${n}페이지`,
       guideLinkCopy: "링크 복사",
       guideLinkCopied: "링크를 복사했어요",
       guideLinkCopyFail: "복사하지 못했어요. 다시 시도해 주세요.",
@@ -5159,6 +5195,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideBodyMentionsCount: (n) => `Mentioned in descriptions (${n})`,
       guideNameNone: "Nothing matches by name or alias.",
       guideDedupeNote: "The 'White spot (Ich)' term is merged into the disease guide.",
+      guidePagerAria: "Guide pages",
+      guidePagerPrev: "‹ Prev",
+      guidePagerNext: "Next ›",
+      guidePagerRange: (from, to, total) => `${from}–${to} of ${total}`,
+      guidePagerCompact: (page, pages) => `${page} / ${pages}`,
+      guidePagerPageAria: (n) => `Page ${n}`,
       guideLinkCopy: "Copy link",
       guideLinkCopied: "Link copied",
       guideLinkCopyFail: "Couldn't copy. Please try again.",
@@ -7114,6 +7156,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     guideQuery = term;
     guideFilter = "all";
     guidePlantSub = "all";
+    guidePage = 1; // v79: 검색으로 넘어오면 1쪽부터
     renderGuide();
   }
 
@@ -7650,6 +7693,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (g === "all" || g === "plant" || g === "popular") guideFilter = g;
     else if (g === "fish" || g === "decor" || g === "info") guideFilter = guideGroupLast[g] || (g === "fish" ? "fish" : g === "decor" ? "rock" : "disease");
     else guideFilter = "all";
+    guidePage = 1; // v79: 분류를 바꾸면 1쪽부터
     renderGuide();
   }
   function plantSubLabel(k, L) {
@@ -7935,6 +7979,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     guideFilter = "all";
     guidePlantSub = "all";
     guideQuery = "";
+    guidePage = 1; // v79: 필터를 초기화하면 1쪽부터
     guideGroupLast = { fish: "fish", decor: "rock", info: "disease" };
     const input = document.getElementById("guideSearch");
     if (input) input.value = "";
@@ -7952,6 +7997,77 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         try { act.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (e) {}
       }
     });
+  }
+  // v79: 도감 목록 페이지 나누기 — 카드 그리드(2/3/4열)에 떨어지는 24개씩
+  const GUIDE_PAGE_SIZE = 24;
+  let guidePage = 1;
+  function guidePageCount(total) { return Math.max(1, Math.ceil(total / GUIDE_PAGE_SIZE)); }
+  function guidePageInfo(total) {
+    const pages = guidePageCount(total);
+    const p = Math.min(Math.max(1, Math.floor(Number(guidePage)) || 1), pages);
+    return { page: p, pages, from: total ? (p - 1) * GUIDE_PAGE_SIZE + 1 : 0, to: Math.min(p * GUIDE_PAGE_SIZE, total) };
+  }
+  function guidePagerNums(cur, pages) {
+    // 쪽이 많아도 폭이 좁게: 1 … (현재-1 현재 현재+1) … N — 앞쪽이면 1 2 3 …, 뒤쪽이면 … N-2 N-1 N
+    if (pages <= 7) { const all = []; for (let i = 1; i <= pages; i++) all.push(i); return all; }
+    const keep = new Set([1, pages]);
+    for (let i = cur - 1; i <= cur + 1; i++) if (i >= 1 && i <= pages) keep.add(i);
+    if (cur <= 2) keep.add(3);
+    if (cur >= pages - 1) keep.add(pages - 2);
+    const sorted = Array.from(keep).filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+    const out = [];
+    let prev = 0;
+    for (const n of sorted) {
+      if (prev && n - prev > 1) out.push("…");
+      out.push(n);
+      prev = n;
+    }
+    return out;
+  }
+  function guidePagerHtml(pi, total) {
+    const L = t();
+    const range = typeof L.guidePagerRange === "function" ? L.guidePagerRange(pi.from, pi.to, total) : `${pi.from}–${pi.to} / 전체 ${total}개`;
+    const compact = typeof L.guidePagerCompact === "function" ? L.guidePagerCompact(pi.page, pi.pages) : `${pi.page} / ${pi.pages}`;
+    const pageAria = (n) => (typeof L.guidePagerPageAria === "function" ? L.guidePagerPageAria(n) : `${n}페이지`);
+    const aria = L.guidePagerAria || "도감 페이지";
+    const nums = guidePagerNums(pi.page, pi.pages).map((n) => (n === "…"
+      ? `<span class="guide-pager-dots" aria-hidden="true">…</span>`
+      : `<button type="button" class="guide-pager-num${n === pi.page ? " active" : ""}" data-gpage="${n}" aria-label="${guideEsc(pageAria(n))}"${n === pi.page ? ' aria-current="page"' : ""}>${n}</button>`)).join("");
+    return `<nav class="guide-pager" id="guidePager" aria-label="${guideEsc(aria)}">`
+      + `<div class="guide-pager-range" id="guidePagerRange">${guideEsc(range)}</div>`
+      + `<div class="guide-pager-row">`
+      + `<button type="button" class="guide-pager-btn" id="guidePagerPrev" data-gpage="prev"${pi.page <= 1 ? " disabled" : ""}>${guideEsc(L.guidePagerPrev || "‹ 이전")}</button>`
+      + `<div class="guide-pager-nums" role="group" aria-label="${guideEsc(aria)}">${nums}</div>`
+      + `<span class="guide-pager-compact" id="guidePagerCompact">${guideEsc(compact)}</span>`
+      + `<button type="button" class="guide-pager-btn" id="guidePagerNext" data-gpage="next"${pi.page >= pi.pages ? " disabled" : ""}>${guideEsc(L.guidePagerNext || "다음 ›")}</button>`
+      + `</div></nav>`;
+  }
+  function guideScrollToTop() {
+    // v79: 페이지를 넘기면 도감 상단(필터 칩 줄)으로 부드럽게 스크롤
+    const el = document.getElementById("guideCatChips") || document.getElementById("guideResults");
+    if (!el) return;
+    try {
+      if (typeof el.scrollIntoView === "function") {
+        el.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
+        return;
+      }
+    } catch (e) {}
+    try {
+      const r = typeof el.getBoundingClientRect === "function" ? el.getBoundingClientRect() : null;
+      const top = Math.max(0, (r && isFinite(r.top) ? r.top + (window.scrollY || window.pageYOffset || 0) : 0) - 12);
+      window.scrollTo({ top, behavior: "smooth" });
+    } catch (e) {}
+  }
+  function guideGotoPage(target) {
+    const cur = Number(guidePage) || 1;
+    let n;
+    if (target === "prev") n = cur - 1;
+    else if (target === "next") n = cur + 1;
+    else n = parseInt(target, 10);
+    if (!isFinite(n)) return;
+    guidePage = Math.max(1, Math.floor(n));
+    renderGuide();
+    guideScrollToTop();
   }
   function renderGuide() {
     const L = t();
@@ -7988,47 +8104,66 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (rb) rb.addEventListener("click", () => resetGuideFilters());
       return;
     }
+    // v79: 24개씩 페이지 나누기 — 쪽이 범위를 넘으면 마지막 쪽으로 보정
+    const total = scored.length;
+    const pi = guidePageInfo(total);
+    guidePage = pi.page;
+    const pageScored = scored.slice((pi.page - 1) * GUIDE_PAGE_SIZE, pi.page * GUIDE_PAGE_SIZE);
+    const pager = total > GUIDE_PAGE_SIZE ? guidePagerHtml(pi, total) : "";
     if (q) {
       // v69: 검색 결과를 '이름·별명 일치'(상단 고정 노출)와 '관련 설명에 언급된 항목'(하단 접이식)으로 분리
-      const nameHits = scored.filter((x) => guideNameScore(x.it) > 0);
-      const bodyHits = scored.filter((x) => guideNameScore(x.it) <= 0);
+      // v79: 검색도 전체에서 한 번에 찾되, 결과가 24개를 넘으면 두 묶음 전체를 24개씩 페이지로 나눠 보여 준다
+      const nameHitsAll = scored.filter((x) => guideNameScore(x.it) > 0);
+      const bodyHitsAll = scored.filter((x) => guideNameScore(x.it) <= 0);
+      const nameHits = pageScored.filter((x) => guideNameScore(x.it) > 0);
+      const bodyHits = pageScored.filter((x) => guideNameScore(x.it) <= 0);
       const promoted = guideSearchDedupeHit(q, matched);
-      const nameLbl = typeof L.guideNameHitsCount === "function" ? L.guideNameHitsCount(nameHits.length) : `이름·별명 일치 (${nameHits.length}건)`;
-      const bodyLbl = typeof L.guideBodyMentionsCount === "function" ? L.guideBodyMentionsCount(bodyHits.length) : `관련 설명에 언급된 항목 (${bodyHits.length}건)`;
-      let html = `<section class="guide-group guide-group-search guide-group-names" data-group="search-names">`
-        + `<div class="guide-group-head"><h3 class="guide-group-title"><span aria-hidden="true">🎯</span><span id="guideNameHitsTitle">${guideEsc(nameLbl)}</span></h3></div>`
-        + (nameHits.length
-          ? `<div class="guide-grid" id="guideNameHitGrid">${nameHits.map((x) => guideCardHtml(x.it, L)).join("")}</div>`
-          : `<p class="guide-search-none" id="guideNameHitsNone">${guideEsc(L.guideNameNone || "")}</p>`)
-        + (promoted ? `<p class="guide-dedupe-note" id="guideDedupeNote">${guideEsc(L.guideDedupeNote || "")}</p>` : "")
-        + `</section>`;
+      const nameLbl = typeof L.guideNameHitsCount === "function" ? L.guideNameHitsCount(nameHitsAll.length) : `이름·별명 일치 (${nameHitsAll.length}건)`;
+      const bodyLbl = typeof L.guideBodyMentionsCount === "function" ? L.guideBodyMentionsCount(bodyHitsAll.length) : `관련 설명에 언급된 항목 (${bodyHitsAll.length}건)`;
+      let html = "";
+      // 이 쪽에 이름 일치가 있거나 이름 일치가 전체 0건이면 제목을 기존처럼 보여 준다.
+      // 이름 일치가 앞 쪽에 다 나와 이 쪽에 없으면 제목 없이 관련 설명 묶음만 보여 준다.
+      if (nameHits.length || nameHitsAll.length === 0) {
+        html += `<section class="guide-group guide-group-search guide-group-names" data-group="search-names">`
+          + `<div class="guide-group-head"><h3 class="guide-group-title"><span aria-hidden="true">🎯</span><span id="guideNameHitsTitle">${guideEsc(nameLbl)}</span></h3></div>`
+          + (nameHits.length
+            ? `<div class="guide-grid" id="guideNameHitGrid">${nameHits.map((x) => guideCardHtml(x.it, L)).join("")}</div>`
+            : `<p class="guide-search-none" id="guideNameHitsNone">${guideEsc(L.guideNameNone || "")}</p>`)
+          + (promoted ? `<p class="guide-dedupe-note" id="guideDedupeNote">${guideEsc(L.guideDedupeNote || "")}</p>` : "")
+          + `</section>`;
+      }
       if (bodyHits.length) {
-        // 이름·별명 일치가 0건이면 자동으로 펼침(open) — 그 외에는 기본 접힘
+        // 이 쪽에 이름·별명 일치가 없으면 자동으로 펼침(open) — 그 외에는 기본 접힘
         const openAttr = nameHits.length === 0 ? " open" : "";
         html += `<details class="guide-mentions" id="guideMentions"${openAttr}>`
           + `<summary class="guide-mentions-summary"><span class="guide-mentions-title"><span aria-hidden="true">📝</span><span id="guideBodyMentionsTitle">${guideEsc(bodyLbl)}</span></span><span class="guide-mentions-chev" aria-hidden="true">▾</span></summary>`
           + `<div class="guide-grid" id="guideMentionGrid">${bodyHits.map((x) => guideCardHtml(x.it, L)).join("")}</div>`
           + `</details>`;
       }
-      wrap.innerHTML = html;
+      wrap.innerHTML = html + pager;
       return;
     }
     if (guideFilter === "popular") {
       // v67: 🔥 인기 TOP 50 — 1→50위 오름차순 순위 카드(검색어가 있으면 위의 v66 검색 랭킹 평면 목록)
+      // v79: 24개씩 — 1〜24위(1쪽) · 25〜48위(2쪽) · 49〜50위(3쪽), 순위 배지는 popularRank 그대로
       wrap.innerHTML = `<p class="guide-rank-note" id="guidePopularNote">${guideEsc(L.guidePopularNote || "")}</p>`
         + `<section class="guide-group guide-group-rank" data-group="popular">`
-        + `<div class="guide-rank-grid">${scored.map((x) => guideRankCardHtml(x.it, L)).join("")}</div></section>`;
+        + `<div class="guide-rank-grid">${pageScored.map((x) => guideRankCardHtml(x.it, L)).join("")}</div></section>`
+        + pager;
       return;
     }
     if (guideFilter === "plant" && guidePlantSub === "popular") {
       // v68: 🌿 인기 수초 TOP 20 — v67 인기 TOP 50과 같은 금/은/동/청록 순위 카드 재사용
       wrap.innerHTML = `<p class="guide-rank-note" id="guidePlantPopularNote">${guideEsc(L.guidePlantPopularNote || "")}</p>`
         + `<section class="guide-group guide-group-rank" data-group="plant-popular">`
-        + `<div class="guide-rank-grid">${scored.map((x) => guideRankCardHtml(x.it, L)).join("")}</div></section>`;
+        + `<div class="guide-rank-grid">${pageScored.map((x) => guideRankCardHtml(x.it, L)).join("")}</div></section>`
+        + pager;
       return;
     }
+    const totalsByType = {};
+    for (const x of scored) totalsByType[x.it.type] = (totalsByType[x.it.type] || 0) + 1;
     const groups = { species: [], plant: [], rock: [], wood: [], substrate: [], disease: [], med: [], basic: [], term: [] };
-    for (const x of scored) groups[x.it.type].push(x.it);
+    for (const x of pageScored) groups[x.it.type].push(x.it);
     let html = "";
     for (const tp of GUIDE_TYPE_ORDER) {
       const arr = groups[tp];
@@ -8037,10 +8172,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const emoji = tp === "species" ? "🐟" : tp === "plant" ? "🌿" : tp === "rock" ? "🪨" : tp === "wood" ? "🪵" : tp === "substrate" ? "🏖️" : GUIDE_TYPE_EMOJI[tp];
       html += `<section class="guide-group" data-group="${tp}">`
         + `<div class="guide-group-head"><h3 class="guide-group-title"><span aria-hidden="true">${emoji}</span>${guideEsc(title)}</h3>`
-        + `<span class="guide-group-count">${arr.length}${lang === "en" ? "" : "개"}</span></div>`
+        + `<span class="guide-group-count">${totalsByType[tp] || arr.length}${lang === "en" ? "" : "개"}</span></div>`
         + `<div class="guide-grid">${arr.map((it) => guideCardHtml(it, L)).join("")}</div></section>`;
     }
-    wrap.innerHTML = html;
+    wrap.innerHTML = html + pager;
   }
 
   function guideFind(type, id) {
@@ -8548,9 +8683,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   (function bindGuide() {
     const input = document.getElementById("guideSearch");
-    if (input) input.addEventListener("input", () => { guideQuery = input.value || ""; renderGuide(); });
+    if (input) input.addEventListener("input", () => { guideQuery = input.value || ""; guidePage = 1; renderGuide(); });
     const clear = document.getElementById("btnGuideClear");
-    if (clear) clear.addEventListener("click", () => { guideQuery = ""; if (input) input.value = ""; renderGuide(); });
+    if (clear) clear.addEventListener("click", () => { guideQuery = ""; guidePage = 1; if (input) input.value = ""; renderGuide(); });
     const cat = document.getElementById("guideCatChips");
     if (cat) cat.addEventListener("click", (e) => {
       const g = e.target && e.target.closest ? e.target.closest("[data-ggroup]") : null;
@@ -8558,6 +8693,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const b = e.target && e.target.closest ? e.target.closest("[data-gfilter]") : null;
       if (!b) return;
       guideFilter = b.dataset.gfilter;
+      guidePage = 1;
       renderGuide();
     });
     const subc = document.getElementById("guideSubChips");
@@ -8567,6 +8703,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideFilter = b.dataset.gfilter;
       const grp = GUIDE_GROUP_OF[guideFilter];
       if (grp && GUIDE_SUB_FILTERS[grp]) guideGroupLast[grp] = guideFilter;
+      guidePage = 1;
       renderGuide();
     });
     const psub = document.getElementById("guidePlantSubChips");
@@ -8574,10 +8711,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const b = e.target && e.target.closest ? e.target.closest("[data-gplantsub]") : null;
       if (!b) return;
       guidePlantSub = b.dataset.gplantsub;
+      guidePage = 1;
       renderGuide();
     });
     const results = document.getElementById("guideResults");
     if (results) results.addEventListener("click", (e) => {
+      // v79: 페이지 바 버튼(‹ 이전 · 쪽 번호 · 다음 ›)
+      const pg = e.target && e.target.closest ? e.target.closest("[data-gpage]") : null;
+      if (pg) { if (!pg.disabled) guideGotoPage(pg.dataset.gpage); return; }
       const tb = e.target && e.target.closest ? e.target.closest("[data-tank-toggle]") : null;
       if (tb) { tankAddOne(tb.dataset.tankToggle); return; } // v77: 담기 버튼 = +1마리 더 담기(같은 종 OK)
       const b = e.target && e.target.closest ? e.target.closest(".guide-item") : null;
@@ -13940,6 +14081,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       doseVolLabel: "내 어항 실제 물양 (L)",
       doseFromCalc: "📏 용량 계산기의 물양 불러오기",
       doseVolLoaded: "용량 계산기의 물양을 불러왔어요",
+      /* v79: 계산기 예시 규격(기본 60×30×36cm · 54.7L) 안내 — 내 규격·물양을 넣으면 확인 배지로 전환 */
+      calcSampleNotice: "💡 예시 규격(60×30×36cm) 기준이에요 — 실제 어항 크기를 입력해 주세요",
+      calcOwnTankNotice: "✅ 내 어항 규격 기준",
+      doseOwnVolumeNotice: "✅ 내 어항 물양 기준",
       doseBaseLabel: "기준 용량 — 라벨의 ‘몇 L당’",
       doseBaseUnit: "L당",
       doseMlLabel: "권장 투입량 (ml)",
@@ -14096,6 +14241,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       doseVolLabel: "Your tank's actual water volume (L)",
       doseFromCalc: "📏 Load volume from the volume calculator",
       doseVolLoaded: "Loaded the water volume from the volume calculator",
+      calcSampleNotice: "💡 Using sample size (60×30×36cm) — enter your actual tank size",
+      calcOwnTankNotice: "✅ Based on your tank size",
+      doseOwnVolumeNotice: "✅ Based on your tank volume",
       doseBaseLabel: "Label basis — per how many L",
       doseBaseUnit: "L",
       doseMlLabel: "Recommended dose (ml)",
@@ -14793,6 +14941,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     try {
       calcState.w = v.w; calcState.d = v.d; calcState.h = v.h; calcState.glass = v.g;
       calcState.deduct = true; calcState.deductPct = 10;
+      calcState.sample = false; // v79: 내 어항 프로필 규격을 불러왔으므로 '예시 규격' 안내 해제
       calcSave();
     } catch (e) {}
     tankProfileClose();
@@ -15349,7 +15498,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
 
   // ---------- 📏 어항 용량 · 환수량 계산기 ----------
-  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10, subH: 4 };
+  // v79: 기본값 60×30×36cm·유리 0.5cm는 '예시 규격' — sample=true인 동안 안내 배지를 보여 주고,
+  //      사용자가 규격을 직접 고치거나 어항 프로필·레이아웃 규격을 불러오면 sample=false(내 어항 규격 기준)
+  const CALC_SAMPLE_W = 60, CALC_SAMPLE_D = 30, CALC_SAMPLE_H = 36;
+  let calcState = { w: 60, d: 30, h: 36, glass: 0.5, deduct: true, deductPct: 10, subH: 4, sample: true };
   function calcSave() { writeStorage(CALC_KEY, JSON.stringify(calcState)); }
   function calcLoad() {
     const raw = readStorage(CALC_KEY);
@@ -15366,6 +15518,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (typeof o.deduct === "boolean") calcState.deduct = o.deduct;
       if (pct != null) calcState.deductPct = pct;
       if (subH != null) calcState.subH = subH;
+      // v79: 예시 규격 안내 상태 — 저장값에 sample이 있으면 그대로, 예전(v78 이하) 저장값이면 사용자가 넣은 값으로 본다
+      if (typeof o.sample === "boolean") calcState.sample = o.sample;
+      else calcState.sample = false;
     } catch (e) {}
   }
   function calcCompute(st) {
@@ -15417,6 +15572,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       innerW: r1(innerW), innerD: r1(innerD), innerH: r1(innerH), innerL: r1(innerL),
       subH, subL: r1(subRaw), subBags
     };
+  }
+  // v79: 용량 계산기 상단 예시 규격 안내 — 기본 상태·내 규격 상태를 한 곳에서 갱신
+  function calcUpdateSampleNote(c) {
+    const el = document.getElementById("calcSampleNote");
+    if (!el) return;
+    if (!c) { el.hidden = true; el.textContent = ""; el.dataset.calcSample = ""; return; }
+    const T = toolsTxt();
+    const sample = calcState.sample !== false;
+    el.hidden = false;
+    el.textContent = sample ? (T.calcSampleNotice || "") : (T.calcOwnTankNotice || "");
+    el.classList.toggle("is-sample", sample);
+    el.classList.toggle("is-own", !sample);
+    el.dataset.calcSample = sample ? "1" : "0";
   }
   // v68: 실시간 3D 아이소메트릭 수조 미리보기 (순수 SVG · 입력값 비율 그대로)
   function calcRender3d(c) {
@@ -15561,6 +15729,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
     const note = document.getElementById("calcInnerNote");
     const c = calcCompute(calcState);
+    calcUpdateSampleNote(c);
     calcRender3d(c);
     const copyBtn = document.getElementById("btnCalcCopy");
     if (!c) {
@@ -15598,7 +15767,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     document.querySelectorAll("#calcSubHQuick .calc-subh-chip").forEach((b) => b.classList.toggle("active", (Number(b.dataset.csubh) || 0) === c.subH));
   }
   function calcSyncInputs() {
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = (typeof v === "number" && isFinite(v)) ? String(v) : ""; };
+    // v79: type=text 입력칸 — 내부 부동소수점 꼬리가 보이지 않게 반올림해 문자열로 세팅
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = (typeof v === "number" && isFinite(v)) ? String(Number(v.toFixed(3))) : ""; };
     set("calcW", calcState.w); set("calcD", calcState.d); set("calcH", calcState.h);
     set("calcGlass", calcState.glass); set("calcDeductPct", calcState.deductPct);
     set("calcSubH", (typeof calcState.subH === "number" && isFinite(calcState.subH)) ? calcState.subH : 4);
@@ -15703,6 +15873,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const T = toolsTxt();
     const res = document.getElementById("doseResult");
     if (!res) return;
+    doseUpdateSampleNote();
     document.querySelectorAll("#doseBaseChips .calc-subh-chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.doseBase) === doseState.baseL));
     document.querySelectorAll("#doseMlChips .calc-subh-chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.doseMl) === doseState.ml));
     const copyBtn = document.getElementById("btnDoseCopy");
@@ -15723,14 +15894,28 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       + `<p class="calc-note" id="doseDropsNoteTxt">${guideEsc(T.doseDropsNote)}</p>`
       + `<p class="calc-note dose-safety" id="doseSafetyTxt">${guideEsc(T.doseSafety)}</p>`;
   }
+  // v79: 투여량 계산기 상단 기준 안내 — ① 예시 규격(54.7L) ② 내 어항 규격 ③ 내 어항 물양(직접 입력·프로필)
+  function doseUpdateSampleNote() {
+    const el = document.getElementById("doseSampleNote");
+    if (!el) return;
+    const T = toolsTxt();
+    const manual = !!doseState.volManual;
+    const sample = !manual && calcState.sample !== false;
+    el.hidden = false;
+    el.textContent = manual ? (T.doseOwnVolumeNotice || "") : sample ? (T.calcSampleNotice || "") : (T.calcOwnTankNotice || "");
+    el.classList.toggle("is-sample", sample);
+    el.classList.toggle("is-own", !sample);
+    el.dataset.doseSample = sample ? "1" : "0";
+  }
   function doseSyncInputs() {
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = (typeof v === "number" && isFinite(v)) ? String(v) : ""; };
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = (typeof v === "number" && isFinite(v)) ? String(Number(v.toFixed(3))) : ""; };
     // v76: 54.70000076293945 같은 부동소수점 노출 정리 — 소수 첫째 자리로 반올림해 표시
+    // v79: 입력칸이 type=text + inputmode=decimal이라 value·접근성 값 모두 깔끔한 문자열("54.7")로 유지된다
     const volRaw = doseEffectiveVol();
     const volClean = (typeof volRaw === "number" && isFinite(volRaw)) ? Number(volRaw.toFixed(1)) : 0;
     set("doseVol", volClean);
-    const baseEl = document.getElementById("doseBaseL"); if (baseEl) baseEl.value = (typeof doseState.baseL === "number" && isFinite(doseState.baseL)) ? String(doseState.baseL) : "";
-    const mlEl = document.getElementById("doseMl"); if (mlEl) mlEl.value = (typeof doseState.ml === "number" && isFinite(doseState.ml)) ? String(doseState.ml) : "";
+    const baseEl = document.getElementById("doseBaseL"); if (baseEl) baseEl.value = (typeof doseState.baseL === "number" && isFinite(doseState.baseL)) ? String(Number(doseState.baseL.toFixed(3))) : "";
+    const mlEl = document.getElementById("doseMl"); if (mlEl) mlEl.value = (typeof doseState.ml === "number" && isFinite(doseState.ml)) ? String(Number(doseState.ml.toFixed(3))) : "";
   }
   function openDose() {
     const bd = document.getElementById("doseBackdrop");
@@ -15895,10 +16080,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const p = CALC_PRESETS.find((x) => x.id === b.dataset.cpreset);
       if (!p) return;
       calcState.w = p.w; calcState.d = p.d; calcState.h = p.h;
+      calcState.sample = false; // v79: 빠른 규격을 골랐으면 예시 규격 안내 해제
       calcSave(); calcSyncInputs(); calcRender();
     });
     const numFrom = (id) => { const el = document.getElementById(id); if (!el) return NaN; const v = parseFloat(el.value); return isFinite(v) ? v : NaN; };
-    const bindNum = (id, key) => { const el = document.getElementById(id); if (!el) return; el.addEventListener("input", () => { calcState[key] = numFrom(id); calcSave(); calcRender(); }); };
+    const bindNum = (id, key) => { const el = document.getElementById(id); if (!el) return; el.addEventListener("input", () => { calcState[key] = numFrom(id); calcState.sample = false; calcSave(); calcRender(); }); };
     bindNum("calcW", "w"); bindNum("calcD", "d"); bindNum("calcH", "h"); bindNum("calcGlass", "glass");
     // v69: 바닥재 높이 입력(0~12cm) + 빠른 선택 칩
     const subHEl = document.getElementById("calcSubH");
@@ -17311,6 +17497,7 @@ function woodSvgInner(item) {
       const tank = LAYOUT_TANKS.find((x) => x.id === layoutState.tank) || LAYOUT_TANKS[3];
       try {
         calcState.w = tank.w; calcState.d = tank.d; calcState.h = tank.h;
+        calcState.sample = false; // v79: 레이아웃에서 고른 어항 규격을 불러왔으므로 '예시 규격' 안내 해제
         calcSave(); calcSyncInputs(); calcRender(); openCalc();
       } catch (err) {}
       return;
