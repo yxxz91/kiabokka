@@ -3288,6 +3288,80 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .routine-edit-tank { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
 .routine-edit-tank select { flex: 1 1 auto; min-width: 0; max-width: 220px; min-height: 36px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 700; padding: 0 8px; }
 
+/* ===== v74: 수질 수치 기록 · 리포트 수질 추이 그래프 · 어항 프로필 ===== */
+/* ① 기록 모달 — 접이식 🧪 수질 수치 기록 */
+.water-details { margin: 0 0 12px; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--surface-soft); overflow: hidden; }
+.water-details-summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; min-height: 42px; font-size: 13.5px; font-weight: 800; color: var(--accent-strong); }
+.water-details-summary::-webkit-details-marker { display: none; }
+.water-details-chev { color: var(--ink-muted); font-size: 12px; transition: transform 0.15s ease; }
+.water-details[open] .water-details-chev { transform: rotate(180deg); }
+.water-details-body { padding: 2px 12px 12px; }
+.water-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.water-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+.water-field .field-input { padding: 8px 9px; min-height: 40px; font-size: 14px; font-weight: 700; text-align: center; }
+.water-hint { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-muted); word-break: keep-all; }
+@media (min-width: 600px) { .water-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ② 일지 카드 수질 칩 배지 */
+.water-chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.water-chip { display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--border-subtle); border-radius: 999px; padding: 2px 8px; background: var(--surface-soft); color: var(--accent-strong); font-size: 11.5px; font-weight: 800; line-height: 1.45; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.water-chip.warn { background: var(--c-health-bg); color: var(--c-health); border-color: rgba(198, 47, 61, 0.34); }
+
+/* ③ 리포트 — 📈 수질 추이 그래프 카드 */
+.cal-layout { grid-auto-flow: dense; }
+.water-chart-card { grid-column: 1 / -1; }
+.water-chart-filters { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.water-chart-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.water-chart-chip { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink); border-radius: 999px; min-height: 32px; padding: 0 11px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.water-chart-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.water-chart-chip:active { transform: scale(0.97); }
+.water-warn-badge { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 8px; padding: 7px 10px; border: 1px solid rgba(198, 47, 61, 0.34); border-radius: 12px; background: var(--c-health-bg); color: var(--c-health); font-size: 12.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+.water-warn-badge[hidden] { display: none !important; }
+.water-empty { padding: 18px 10px; border: 1px dashed var(--border-subtle); border-radius: 14px; background: var(--surface-soft); color: var(--ink-muted); font-size: 13px; font-weight: 700; line-height: 1.6; text-align: center; white-space: pre-line; }
+.water-chart-svg { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border-subtle); }
+.water-chart-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.water-stat { min-width: 0; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-soft); padding: 8px 6px; text-align: center; }
+.water-stat-label { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+.water-stat-val { margin-top: 2px; font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; word-break: keep-all; }
+.water-stat-sub { margin-top: 1px; font-size: 10.5px; font-weight: 700; color: var(--ink-muted); }
+.wc-grid { stroke: var(--border-subtle); stroke-width: 1; }
+.wc-axis-label { font-size: 10.5px; font-weight: 700; fill: var(--ink-muted); font-family: "Pretendard", sans-serif; }
+.wc-line { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.wc-area { fill: var(--accent); opacity: 0.10; stroke: none; }
+.wc-dot { fill: var(--surface-strong); stroke: var(--accent); stroke-width: 2.2; }
+.wc-dot-last { fill: var(--accent); stroke: var(--surface-strong); stroke-width: 2; }
+.wc-value { font-size: 11px; font-weight: 800; fill: var(--accent-strong); font-family: "Pretendard", sans-serif; }
+
+/* ④ 어항별 — 프로필 요약 · 작은 연결 버튼(프로필 · 투여량 계산 · 리포트) */
+.tank-profile-summary { display: flex; flex-direction: column; gap: 5px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-soft); padding: 8px 10px; font-size: 12px; font-weight: 700; color: var(--ink); }
+.tank-profile-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; line-height: 1.45; }
+.tank-profile-vol { font-weight: 800; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.tank-dday-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 1px 8px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tank-type-badge { display: inline-flex; align-items: center; border: 1px solid var(--border-subtle); border-radius: 999px; padding: 1px 8px; background: var(--surface-strong); color: var(--ink-muted); font-size: 11px; font-weight: 800; white-space: nowrap; }
+.tank-profile-memo { font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--ink-muted); white-space: pre-line; word-break: break-word; }
+.tank-card-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.tank-mini-pill { appearance: none; border: 1px solid var(--border-subtle); border-radius: 999px; min-height: 34px; padding: 0 11px; background: var(--surface-soft); color: var(--accent-strong); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.tank-mini-pill:hover { border-color: var(--accent); }
+.tank-mini-pill:active { transform: scale(0.97); }
+
+/* ⑤ ⚙️ 어항 프로필 편집 시트 */
+.prof-sec { margin-bottom: 12px; }
+.prof-label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 800; color: var(--ink-muted); }
+.prof-dims { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.prof-dims .water-field { gap: 3px; }
+.prof-dims .prof-field-lbl { font-size: 11px; font-weight: 700; color: var(--ink-muted); text-align: center; }
+.prof-dims .field-input { padding: 8px 4px; min-height: 42px; font-size: 14px; font-weight: 800; text-align: center; }
+.prof-preview { margin-top: 8px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-soft); padding: 8px 10px; font-size: 12.5px; font-weight: 800; line-height: 1.5; color: var(--accent-strong); word-break: keep-all; }
+.prof-type-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.prof-type-chip { appearance: none; border: 1px solid var(--border-subtle); border-radius: 999px; min-height: 36px; padding: 0 14px; background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.prof-type-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.prof-error { margin: 4px 0 8px; font-size: 12px; font-weight: 800; color: var(--c-bad); word-break: keep-all; }
+.prof-error[hidden] { display: none !important; }
+.prof-actions { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px; }
+.prof-actions .primary-btn, .prof-actions .outline-btn { min-height: 46px; margin: 0; }
+#btnProfClear { width: 100%; min-height: 40px; margin-top: 8px; }
+#btnProfClear[hidden] { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -3719,6 +3793,20 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           </div>
         </div>
 
+        <!-- v74: 📈 수질 추이 그래프 — 어항 필터 · 항목 칩 · 순수 SVG 꺾은선 -->
+        <div class="glass-card water-chart-card" id="waterChartCard">
+          <div class="card-head">
+            <h2 class="card-title"><span id="waterChartHeading">📈 수질 추이 그래프</span></h2>
+            <span class="card-note" id="waterChartNote"></span>
+          </div>
+          <div class="water-chart-filters">
+            <div class="water-chart-chips" id="waterChartTankChips" role="group" aria-label="어항 필터"></div>
+            <div class="water-chart-chips" id="waterChartMetricChips" role="group" aria-label="수질 항목 선택"></div>
+          </div>
+          <div class="water-warn-badge" id="waterWarnBadge" role="status" hidden></div>
+          <div id="waterChartBody"></div>
+        </div>
+
         <div class="glass-card">
           <div class="card-head">
             <h2 class="card-title">
@@ -3898,6 +3986,25 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <div id="formPhotoCount" class="photo-count-note" hidden></div>
           <div id="formPhotoPreview" class="photo-preview" hidden></div>
         </div>
+        <!-- v74: 접이식 🧪 수질 수치 기록 (선택) — 빈 칸은 저장하지 않는다 -->
+        <details class="water-details" id="formWaterDetails">
+          <summary class="water-details-summary" id="formWaterSummary">
+            <span id="lblFormWater">🧪 수질 수치 기록 (선택)</span>
+            <span class="water-details-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="water-details-body">
+            <div class="water-grid">
+              <label class="water-field" for="formWaterTemp"><span id="lblWaterTemp">수온 (℃)</span><input type="number" class="field-input" id="formWaterTemp" inputmode="decimal" step="0.1" min="0" max="50" placeholder="25.5" autocomplete="off"></label>
+              <label class="water-field" for="formWaterPh"><span id="lblWaterPh">pH</span><input type="number" class="field-input" id="formWaterPh" inputmode="decimal" step="0.1" min="0" max="14" placeholder="7.0" autocomplete="off"></label>
+              <label class="water-field" for="formWaterNh3"><span id="lblWaterNh3">암모니아 NH3/4 (ppm)</span><input type="number" class="field-input" id="formWaterNh3" inputmode="decimal" step="0.01" min="0" max="1000" placeholder="0" autocomplete="off"></label>
+              <label class="water-field" for="formWaterNo2"><span id="lblWaterNo2">아질산 NO2 (ppm)</span><input type="number" class="field-input" id="formWaterNo2" inputmode="decimal" step="0.01" min="0" max="1000" placeholder="0" autocomplete="off"></label>
+              <label class="water-field" for="formWaterNo3"><span id="lblWaterNo3">질산염 NO3 (ppm)</span><input type="number" class="field-input" id="formWaterNo3" inputmode="decimal" step="0.1" min="0" max="2000" placeholder="20" autocomplete="off"></label>
+              <label class="water-field" for="formWaterTds"><span id="lblWaterTds">TDS (ppm)</span><input type="number" class="field-input" id="formWaterTds" inputmode="decimal" step="1" min="0" max="20000" placeholder="180" autocomplete="off"></label>
+              <label class="water-field" for="formWaterSg"><span id="lblWaterSg">비중 (해수)</span><input type="number" class="field-input" id="formWaterSg" inputmode="decimal" step="0.001" min="0.9" max="1.1" placeholder="1.024" autocomplete="off"></label>
+            </div>
+            <p class="water-hint" id="lblWaterHint">빈 칸은 저장하지 않아요 · NO2·NH3가 0보다 크면 리포트에 주의 배지가 떠요.</p>
+          </div>
+        </details>
         <button type="submit" class="primary-btn" id="btnSubmitForm">저장하기</button>
       </form>
     </div>
@@ -4082,6 +4189,50 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       </div>
       <div class="dose-result" id="doseResult"></div>
       <div class="calc-copy-row"><button type="button" class="calc-copy-btn" id="btnDoseCopy">📋 결과 복사</button></div>
+    </div>
+  </div>
+
+  <!-- v74: ⚙️ 어항 프로필 편집 시트 — 규격(실제 물양·30% 환수 자동) · 세팅일 D+ · 유형 · 생물/장비 메모 (kb:tankProfiles) -->
+  <div class="sheet-backdrop" id="tankProfileBackdrop" hidden>
+    <div class="sheet guide-sheet prof-sheet" role="dialog" aria-modal="true" aria-labelledby="profTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="profTitle">⚙️ 어항 프로필</h2>
+        <button type="button" class="circle-btn" id="btnCloseProfile" aria-label="닫기">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="prof-sec">
+        <span class="prof-label" id="lblProfDims">어항 규격 — 가로 × 세로 × 높이 (cm) · 유리 두께</span>
+        <div class="prof-dims">
+          <label class="water-field" for="profW"><span class="prof-field-lbl" id="lblProfW">가로</span><input type="number" class="field-input" id="profW" inputmode="decimal" min="1" max="1000" step="0.1" placeholder="60" autocomplete="off"></label>
+          <label class="water-field" for="profD"><span class="prof-field-lbl" id="lblProfD">세로</span><input type="number" class="field-input" id="profD" inputmode="decimal" min="1" max="1000" step="0.1" placeholder="30" autocomplete="off"></label>
+          <label class="water-field" for="profH"><span class="prof-field-lbl" id="lblProfH">높이</span><input type="number" class="field-input" id="profH" inputmode="decimal" min="1" max="1000" step="0.1" placeholder="36" autocomplete="off"></label>
+          <label class="water-field" for="profGlass"><span class="prof-field-lbl" id="lblProfGlass">유리</span><input type="number" class="field-input" id="profGlass" inputmode="decimal" min="0" max="5" step="0.1" placeholder="0.5" autocomplete="off"></label>
+        </div>
+        <div class="prof-preview" id="profPreview"></div>
+      </div>
+      <div class="prof-sec">
+        <label class="prof-label" for="profStartDate" id="lblProfStart">세팅일</label>
+        <input type="date" class="field-input" id="profStartDate">
+      </div>
+      <div class="prof-sec">
+        <span class="prof-label" id="lblProfType">유형</span>
+        <div class="prof-type-chips" id="profTypeChips" role="group" aria-label="어항 유형">
+          <button type="button" class="prof-type-chip active" data-prof-type="담수">담수</button>
+          <button type="button" class="prof-type-chip" data-prof-type="해수">해수</button>
+          <button type="button" class="prof-type-chip" data-prof-type="기수">기수</button>
+        </div>
+      </div>
+      <div class="prof-sec">
+        <label class="prof-label" for="profMemo" id="lblProfMemo">생물 · 장비 메모</label>
+        <textarea class="field-textarea" id="profMemo" maxlength="200" placeholder="예: 구피 10, 코리 4 / 스펀지 여과기 2개"></textarea>
+      </div>
+      <p class="prof-error" id="profError" hidden></p>
+      <div class="prof-actions">
+        <button type="button" class="primary-btn" id="btnProfSave">💾 저장</button>
+        <button type="button" class="outline-btn" id="btnProfCalc">📏 용량 계산기</button>
+      </div>
+      <button type="button" class="mini-btn" id="btnProfClear" hidden>프로필 지우기</button>
     </div>
   </div>
 
@@ -6004,6 +6155,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (typeof updateSyncStatusUI === "function") updateSyncStatusUI();
     if (typeof updateFamilyBadge === "function") updateFamilyBadge();
     if (typeof applyAriaLabels === "function") applyAriaLabels();
+    // v74: 수질 수치 입력·리포트 그래프·어항 프로필 시트의 KO/EN 문구
+    if (typeof applyV74Lang === "function") applyV74Lang();
   }
 
   // v66: KO/EN에 따라 달라지는 정적 aria-label·placeholder (KO에서 영어 aria-label이 섞여 있던 것 통일)
@@ -6136,6 +6289,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         }
         confirmDeleteId = null;
         if (typeof pushOneRemote === "function") pushOneRemote(rec, true);
+        // v74: 기록을 지우면 그 기록의 수질 수치(kb:waterParams)도 함께 정리
+        if (typeof waterParamDelete === "function") waterParamDelete(rec.id);
         renderAll();
         showToast(L.toastDeleted);
       });
@@ -6162,6 +6317,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     p.className = "entry-text";
     p.textContent = rec.text;
     card.append(top, p);
+    // v74: 수질 수치가 저장된 기록이면 작은 칩 배지(🌡️ 25.5℃ · pH 7.0 · NO2 0.25 ⚠️)
+    const waterChips = waterChipsForRecord(rec);
+    if (waterChips) card.appendChild(waterChips);
     const photoList = parsePhotos(rec);
     if (photoList.length === 1) {
       const img = document.createElement("img");
@@ -6540,6 +6698,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         card.appendChild(lastP);
       }
 
+      // v74: 어항 프로필 요약(규격→실제 물양·30% 환수량 · 세팅일 D+ · 유형 · 생물/장비 메모)
+      if (tank !== "전체항" && tank !== "루미") {
+        const profBox = buildTankProfileSummary(tank);
+        if (profBox) card.appendChild(profBox);
+      }
+
       const actions = document.createElement("div");
       actions.className = "tank-card-actions";
       const btn = document.createElement("button");
@@ -6563,6 +6727,36 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       actions.appendChild(btn);
       actions.appendChild(logBtn);
       card.appendChild(actions);
+      // v74: ⚙️ 프로필 · 💧 이 어항 투여량 계산 · 📊 리포트(달력>리포트 수질 그래프) — 전체항·루미 제외
+      if (tank !== "전체항" && tank !== "루미") {
+        const P = v74T();
+        const links = document.createElement("div");
+        links.className = "tank-card-links";
+        const profBtn = document.createElement("button");
+        profBtn.type = "button";
+        profBtn.className = "tank-mini-pill tank-prof-open";
+        profBtn.dataset.tankProf = tank;
+        profBtn.textContent = P.profPill;
+        profBtn.setAttribute("aria-label", P.profPillAria(tankLabel(tank)));
+        profBtn.addEventListener("click", () => tankProfileOpen(tank));
+        const doseBtn = document.createElement("button");
+        doseBtn.type = "button";
+        doseBtn.className = "tank-mini-pill tank-dose-open";
+        doseBtn.dataset.tankDose = tank;
+        doseBtn.textContent = P.dosePill;
+        doseBtn.setAttribute("aria-label", P.dosePillAria(tankLabel(tank)));
+        doseBtn.title = P.dosePillAria(tankLabel(tank));
+        doseBtn.addEventListener("click", () => openTankDose(tank));
+        const repBtn = document.createElement("button");
+        repBtn.type = "button";
+        repBtn.className = "tank-mini-pill tank-report-open";
+        repBtn.dataset.tankReport = tank;
+        repBtn.textContent = P.reportPill;
+        repBtn.setAttribute("aria-label", P.reportPillAria(tankLabel(tank)));
+        repBtn.addEventListener("click", () => openTankReport(tank));
+        links.append(profBtn, doseBtn, repBtn);
+        card.appendChild(links);
+      }
       grid.appendChild(card);
     }
   }
@@ -6880,6 +7074,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (jsonA.dataset.url) URL.revokeObjectURL(jsonA.dataset.url);
     csvA.href = csvA.dataset.url = URL.createObjectURL(csvBlob);
     jsonA.href = jsonA.dataset.url = URL.createObjectURL(jsonBlob);
+    // v74: 📈 수질 추이 그래프(어항 필터 · 항목 칩 · SVG 꺾은선)
+    if (typeof renderWaterChart === "function") renderWaterChart(records);
   }
 
   function renderDiaryView(records) {
@@ -10445,6 +10641,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     document.getElementById("formPhotoInput").value = "";
     renderPhotoPreview();
     renderSheetChips();
+    // v74: 수질 수치 입력칸 — 수정 모드면 저장된 값 채우고 접이식 펼침, 새 기록이면 비우고 접기
+    if (typeof waterFormReset === "function") waterFormReset(recordToEdit);
     const sbEl = document.getElementById("sheetBackdrop");
     if (sbEl.hidden) {
       sbEl.hidden = false;
@@ -10809,17 +11007,21 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       cats = detectCats(text);
     }
     const photo = serializePhotos(formPhotos);
+    // v74: 수질 수치(선택) — 입력한 항목만 kb:waterParams 에 함께 저장한다(기존 기록 스키마는 그대로)
+    const waterParams = (typeof waterFormRead === "function") ? waterFormRead() : null;
 
     if (editingId) {
       const updated = { id: editingId, date, text, tanks, cats, photo };
       if (editingId.startsWith("add-")) writeStorage(`kb:add:${editingId}`, JSON.stringify(updated));
       else writeStorage(`kb:edit:${editingId}`, JSON.stringify(updated));
+      if (typeof waterParamSet === "function") waterParamSet(editingId, waterParams, updated);
       pushOneRemote(updated, false);
       showToast(L.toastEdited);
     } else {
       const id = `add-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
       const newEntry = { id, date, text, tanks, cats, photo };
       writeStorage(`kb:add:${id}`, JSON.stringify(newEntry));
+      if (typeof waterParamSet === "function") waterParamSet(id, waterParams, newEntry);
       pushOneRemote(newEntry, false);
       selectedDate = date;
       const [y, m] = date.split("-").map(Number);
@@ -11118,10 +11320,28 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function tankMapsRename(oldName, newName) {
     if (typeof alarmTankRenameTank === "function") alarmTankRenameTank(oldName, newName);
     if (typeof routineTankRenameTank === "function") routineTankRenameTank(oldName, newName);
+    // v74: 수질 수치의 어항(kb:waterParams[].tank) · 어항 프로필(kb:tankProfiles) 이름 따라가기
+    try {
+      const all = tankProfileLoad();
+      if (all[oldName]) { all[newName] = all[oldName]; delete all[oldName]; tankProfileSaveAll(all); }
+      const wp = waterParamLoad();
+      let changed = false;
+      for (const id of Object.keys(wp)) {
+        if (wp[id] && typeof wp[id] === "object" && wp[id].tank === oldName) { wp[id].tank = newName; changed = true; }
+      }
+      if (changed) waterParamSave(wp);
+      if (waterChartTank === oldName) waterChartTank = newName;
+    } catch (e) {}
   }
   function tankMapsDelete(name) {
     if (typeof alarmTankRemoveTank === "function") alarmTankRemoveTank(name);
     if (typeof routineTankRemoveTank === "function") routineTankRemoveTank(name);
+    // v74: 지운 어항의 프로필은 정리하고, 수질 그래프 필터는 '전체'로 되돌린다
+    try {
+      const all = tankProfileLoad();
+      if (all[name]) { delete all[name]; tankProfileSaveAll(all); }
+      if (waterChartTank === name) { waterChartTank = "전체"; waterMetricPinned = false; }
+    } catch (e) {}
   }
   function familyTankOpenEditor(mode) {
     const F = FAMILY_I18N[lang];
@@ -13602,6 +13822,628 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   };
   function toolsTxt() { return TOOLS_TXT[lang] || TOOLS_TXT.ko; }
   function toolNum(n) { return String(Math.round(Number(n) * 100) / 100); }
+
+  // ===================================================================
+  // v74: 수질 수치(kb:waterParams) · 어항 프로필(kb:tankProfiles) · 리포트 📈 수질 추이 그래프
+  //   - DB 스키마·Edge Function 무변경. 새 상태는 기존 localStorage 안전 키에만(가족 모드는 prefix 자동 분리)
+  // ===================================================================
+  const WATER_PARAMS_KEY = "kb:waterParams";
+  const TANK_PROFILES_KEY = "kb:tankProfiles";
+  const WATER_KEYS = ["temp", "ph", "nh3", "no2", "no3", "tds", "sg"];
+  const WATER_INPUT_IDS = { temp: "formWaterTemp", ph: "formWaterPh", nh3: "formWaterNh3", no2: "formWaterNo2", no3: "formWaterNo3", tds: "formWaterTds", sg: "formWaterSg" };
+  const WATER_RANGES = { temp: [0, 50], ph: [0, 14], nh3: [0, 1000], no2: [0, 1000], no3: [0, 2000], tds: [0, 20000], sg: [0.9, 1.1] };
+  const WATER_METRICS = [
+    { key: "temp" }, { key: "ph" }, { key: "no2" }, { key: "no3" }, { key: "tds" }, { key: "nh3" }, { key: "sg" }
+  ];
+  const TANK_WATER_TYPES = ["담수", "해수", "기수"];
+  const TANK_WATER_TYPE_EN = { "담수": "Freshwater", "해수": "Saltwater", "기수": "Brackish" };
+  let waterChartTank = "전체";
+  let waterMetric = null;
+  let waterMetricPinned = false;
+  let profTankName = null;
+  let profWaterType = "담수";
+
+  const V74_I18N = {
+    ko: {
+      formWaterTitle: "🧪 수질 수치 기록 (선택)",
+      wTemp: "수온 (℃)", wPh: "pH", wNh3: "암모니아 NH3/4 (ppm)", wNo2: "아질산 NO2 (ppm)", wNo3: "질산염 NO3 (ppm)", wTds: "TDS (ppm)", wSg: "비중 (해수)",
+      formWaterHint: "빈 칸은 저장하지 않아요 · NO2·NH3가 0보다 크면 리포트에 주의 배지가 떠요.",
+      chartTitle: "📈 수질 추이 그래프",
+      chartNote: (n) => `수질 기록 ${n}건`,
+      all: "전체",
+      tankFilterAria: "어항 필터",
+      metricAria: "수질 항목 선택",
+      metricName: { temp: "수온", ph: "pH", no2: "NO2", no3: "NO3", tds: "TDS", nh3: "NH3", sg: "비중" },
+      emptyChart: "기록 작성에서 수질 수치를 남기면\n여기에 변화 그래프가 그려져요!",
+      warnBadge: (s) => `⚠️ 주의 수치 — ${s}`,
+      warnNo2: (v, md) => `아질산(NO2) ${v} ppm (${md})`,
+      warnNh3: (v, md) => `암모니아(NH3/4) ${v} ppm (${md})`,
+      statLatest: "최근값", statMin: "최소", statMax: "최대",
+      statDate: (md) => `${md} 기록`,
+      chartAria: (m) => `${m} 수질 추이 그래프`,
+      chipSg: "비중",
+      profPill: "⚙️ 프로필",
+      dosePill: "💧 투여량 계산",
+      reportPill: "📊 리포트",
+      profPillAria: (tank) => `${tank} 어항 프로필 설정`,
+      dosePillAria: (tank) => `${tank} 이 어항 투여량 계산`,
+      reportPillAria: (tank) => `${tank} 수질 리포트 보기`,
+      profTitle: (tank) => `⚙️ ${tank} 프로필`,
+      profDimsLabel: "어항 규격 — 가로 × 세로 × 높이 (cm) · 유리 두께",
+      profW: "가로", profD: "세로", profH: "높이", profGlass: "유리",
+      profPreviewEmpty: "가로·세로·높이를 넣으면 실제 물양과 30% 환수량을 자동 계산해요",
+      profPreview: (inner, actual, ch30) => `내경 ${inner}L → 실제 물양 ${actual}L · 30% 환수 ${ch30}L`,
+      profStart: "세팅일",
+      profType: "유형",
+      profMemo: "생물 · 장비 메모",
+      profMemoPh: "예: 구피 10, 코리 4 / 스펀지 여과기 2개",
+      profSave: "💾 저장",
+      profCalc: "📏 용량 계산기",
+      profClear: "프로필 지우기",
+      profDimErr: "가로·세로·높이는 1~1000 사이 숫자로 모두 넣어 주세요.",
+      profGlassErr: "유리 두께는 0~5 사이 숫자로 넣어 주세요.",
+      profDateErr: "세팅일을 다시 확인해 주세요.",
+      profSaved: (tank) => `${tank} 프로필을 저장했어요`,
+      profCleared: (tank) => `${tank} 프로필을 지웠어요`,
+      profNeedDims: (tank) => `${tank} 규격을 먼저 넣어 주세요`,
+      doseLoaded: (tank, vol) => `${tank} 실제 물양 ${vol}L를 불러왔어요`,
+      dday: (d) => (d >= 0 ? `세팅 D+${d}일` : `세팅 D${d}일`),
+      volLine: (actual, ch30) => `${actual}L · 30% 환수 ${ch30}L`,
+      typeLabel: (v) => v,
+      close: "닫기"
+    },
+    en: {
+      formWaterTitle: "🧪 Water test values (optional)",
+      wTemp: "Temp (℃)", wPh: "pH", wNh3: "Ammonia NH3/4 (ppm)", wNo2: "Nitrite NO2 (ppm)", wNo3: "Nitrate NO3 (ppm)", wTds: "TDS (ppm)", wSg: "Salinity SG",
+      formWaterHint: "Blank fields are not saved · NO2 or NH3 above 0 shows a warning badge in the report.",
+      chartTitle: "📈 Water trends",
+      chartNote: (n) => `${n} water reading${n === 1 ? "" : "s"}`,
+      all: "All",
+      tankFilterAria: "Tank filter",
+      metricAria: "Choose a water metric",
+      metricName: { temp: "Temp", ph: "pH", no2: "NO2", no3: "NO3", tds: "TDS", nh3: "NH3", sg: "SG" },
+      emptyChart: "Save water test values when you add a log entry\nand a trend chart will appear here!",
+      warnBadge: (s) => `⚠️ Warning — ${s}`,
+      warnNo2: (v, md) => `Nitrite (NO2) ${v} ppm (${md})`,
+      warnNh3: (v, md) => `Ammonia (NH3/4) ${v} ppm (${md})`,
+      statLatest: "Latest", statMin: "Min", statMax: "Max",
+      statDate: (md) => `on ${md}`,
+      chartAria: (m) => `${m} water trend chart`,
+      chipSg: "SG",
+      profPill: "⚙️ Profile",
+      dosePill: "💧 Dose",
+      reportPill: "📊 Report",
+      profPillAria: (tank) => `${tank} tank profile`,
+      dosePillAria: (tank) => `${tank} dose calculator`,
+      reportPillAria: (tank) => `${tank} water report`,
+      profTitle: (tank) => `⚙️ ${tank} profile`,
+      profDimsLabel: "Tank size — W × D × H (cm) · glass",
+      profW: "W", profD: "D", profH: "H", profGlass: "Glass",
+      profPreviewEmpty: "Enter width, depth and height to auto-calculate the real volume and 30% water change.",
+      profPreview: (inner, actual, ch30) => `Inner ${inner}L → real water ${actual}L · 30% change ${ch30}L`,
+      profStart: "Set up date",
+      profType: "Type",
+      profMemo: "Livestock · equipment memo",
+      profMemoPh: "e.g. Guppy 10, Cory 4 / 2 sponge filters",
+      profSave: "💾 Save",
+      profCalc: "📏 Volume calc",
+      profClear: "Clear profile",
+      profDimErr: "Enter width, depth and height as numbers between 1 and 1000.",
+      profGlassErr: "Enter glass thickness between 0 and 5.",
+      profDateErr: "Please check the set up date.",
+      profSaved: (tank) => `Saved ${tank} profile`,
+      profCleared: (tank) => `Cleared ${tank} profile`,
+      profNeedDims: (tank) => `Add ${tank} tank size first`,
+      doseLoaded: (tank, vol) => `Loaded ${tank} real water ${vol}L`,
+      dday: (d) => (d >= 0 ? `Set up D+${d}` : `Set up D${d}`),
+      volLine: (actual, ch30) => `${actual}L · 30% change ${ch30}L`,
+      typeLabel: (v) => TANK_WATER_TYPE_EN[v] || v,
+      close: "Close"
+    }
+  };
+  function v74T() { return V74_I18N[lang] || V74_I18N.ko; }
+  function v74Esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function shortMD(iso) { const s = String(iso || ""); return s.length >= 10 ? `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))}` : s; }
+  function waterNum(v, digits) { const p = Math.pow(10, digits); return String(Math.round(Number(v) * p) / p); }
+  function waterValText(key, v) {
+    if (typeof v !== "number" || !isFinite(v)) return "";
+    if (key === "temp") { const s = waterNum(v, 1); return (/\.\d$/.test(s) ? s : s + ".0") + "℃"; }
+    if (key === "ph") { const s = waterNum(v, 2); return /\d\.\d$/.test(s) ? s : (s.indexOf(".") === -1 ? s + ".0" : s); }
+    if (key === "sg") return (Math.round(v * 1000) / 1000).toFixed(3);
+    if (key === "nh3" || key === "no2") return waterNum(v, 2);
+    return waterNum(v, 1);
+  }
+  // 어항 카드의 수질 칩·그래프는 저장된 기록의 날짜/어항을 우선 쓰고, 저장된 값이 없으면 함께 저장한 date·tank를 쓴다
+  function waterParamLoad() {
+    try { const o = JSON.parse(readStorage(WATER_PARAMS_KEY) || "{}"); return (o && typeof o === "object" && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; }
+  }
+  function waterParamSave(obj) { try { writeStorage(WATER_PARAMS_KEY, JSON.stringify(obj || {})); } catch (e) {} }
+  function waterParamGet(id) { if (!id) return null; const w = waterParamLoad()[id]; return (w && typeof w === "object") ? w : null; }
+  function waterParamDelete(id) { const all = waterParamLoad(); if (!id || !(id in all)) return; delete all[id]; waterParamSave(all); }
+  function waterTankOf(tanks) {
+    const arr = Array.isArray(tanks) ? tanks : [];
+    for (const tk of arr) if (tk && tk !== "전체항" && tk !== "루미") return tk;
+    if (arr.indexOf("전체항") !== -1) return "전체항";
+    return arr[0] || "전체항";
+  }
+  function waterParamSet(recId, params, rec) {
+    if (!recId) return;
+    const all = waterParamLoad();
+    if (!params) { if (recId in all) { delete all[recId]; waterParamSave(all); } return; }
+    all[recId] = Object.assign({ date: (rec && rec.date) || todayIso(), tank: waterTankOf(rec && rec.tanks) }, params);
+    waterParamSave(all);
+  }
+  function waterFormReset(rec) {
+    const wp = rec ? waterParamGet(rec.id) : null;
+    for (const k of WATER_KEYS) {
+      const el = document.getElementById(WATER_INPUT_IDS[k]);
+      if (!el) continue;
+      el.value = (wp && typeof wp[k] === "number") ? String(wp[k]) : "";
+    }
+    const det = document.getElementById("formWaterDetails");
+    if (det) det.open = !!wp;
+  }
+  function waterFormRead() {
+    const out = {};
+    let any = false;
+    for (const k of WATER_KEYS) {
+      const el = document.getElementById(WATER_INPUT_IDS[k]);
+      if (!el) continue;
+      const raw = String(el.value == null ? "" : el.value).trim();
+      if (raw === "") continue;
+      const v = parseFloat(raw);
+      if (!isFinite(v)) continue;
+      const rg = WATER_RANGES[k] || [-Infinity, Infinity];
+      if (v < rg[0] || v > rg[1]) continue;
+      out[k] = Math.round(v * 1000) / 1000;
+      any = true;
+    }
+    return any ? out : null;
+  }
+  function waterChipsForRecord(rec) {
+    const wp = waterParamGet(rec && rec.id);
+    if (!wp) return null;
+    const P = v74T();
+    const row = document.createElement("div");
+    row.className = "water-chip-row";
+    row.dataset.waterChips = rec.id;
+    const add = (key, text, warn) => {
+      const s = document.createElement("span");
+      s.className = "water-chip" + (warn ? " warn" : "");
+      s.dataset.waterChip = key;
+      s.textContent = text;
+      row.appendChild(s);
+    };
+    if (typeof wp.temp === "number") add("temp", `🌡️ ${waterValText("temp", wp.temp)}`, false);
+    if (typeof wp.ph === "number") add("ph", `pH ${waterValText("ph", wp.ph)}`, false);
+    if (typeof wp.nh3 === "number") add("nh3", `NH3 ${waterValText("nh3", wp.nh3)}${wp.nh3 > 0 ? " ⚠️" : ""}`, wp.nh3 > 0);
+    if (typeof wp.no2 === "number") add("no2", `NO2 ${waterValText("no2", wp.no2)}${wp.no2 > 0 ? " ⚠️" : ""}`, wp.no2 > 0);
+    if (typeof wp.no3 === "number") add("no3", `NO3 ${waterValText("no3", wp.no3)}`, false);
+    if (typeof wp.tds === "number") add("tds", `TDS ${waterValText("tds", wp.tds)}`, false);
+    if (typeof wp.sg === "number") add("sg", `${P.chipSg} ${waterValText("sg", wp.sg)}`, false);
+    return row.children.length ? row : null;
+  }
+  // 현재 보고 있는 기록(삭제된 기록 제외)과 kb:waterParams 를 잇는다 — 기록이 지워졌으면 수질 값도 그래프에서 빠진다
+  function waterScopedEntries(records, tankFilter) {
+    const wp = waterParamLoad();
+    const byId = new Map();
+    for (const r of (records || [])) byId.set(r.id, r);
+    const out = [];
+    for (const id of Object.keys(wp)) {
+      const rec = byId.get(id);
+      if (!rec) continue;
+      const w = wp[id];
+      if (!w || typeof w !== "object") continue;
+      const tanks = Array.isArray(rec.tanks) ? rec.tanks : [];
+      if (tankFilter && tankFilter !== "전체") {
+        if (tanks.length) { if (tanks.indexOf(tankFilter) === -1) continue; }
+        else if (w.tank !== tankFilter) continue;
+      }
+      out.push({ id, date: rec.date, w });
+    }
+    out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.id < b.id ? -1 : 1)));
+    return out;
+  }
+  function waterChartTankList(records) {
+    const wp = waterParamLoad();
+    const byId = new Map();
+    for (const r of (records || [])) byId.set(r.id, r);
+    const set = new Set();
+    for (const id of Object.keys(wp)) {
+      const rec = byId.get(id);
+      if (!rec) continue;
+      for (const tk of (rec.tanks || [])) if (tk && tk !== "전체항" && tk !== "루미") set.add(tk);
+    }
+    const ordered = activeTanks().filter((tk) => tk !== "전체항" && tk !== "루미" && set.has(tk));
+    const extras = Array.from(set).filter((tk) => ordered.indexOf(tk) === -1);
+    return ["전체"].concat(ordered, extras);
+  }
+  // 순수 SVG 꺾은선 그래프 (외부 라이브러리 없음)
+  function waterChartSvgHtml(points, metricKey, P) {
+    const W = 640, H = 236, padL = 48, padR = 20, padT = 24, padB = 36;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const vals = points.map((p) => p.value);
+    let min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (min === max) { const pad = Math.abs(max) * 0.02 || 0.5; min -= pad; max += pad; }
+    const range = max - min;
+    const lo = min - range * 0.08, hi = max + range * 0.08;
+    const xOf = (i) => (points.length === 1 ? padL + iw / 2 : padL + (i * iw) / (points.length - 1));
+    const yOf = (v) => padT + ih * (1 - (v - lo) / (hi - lo));
+    const f = (n) => (Math.round(n * 10) / 10).toFixed(1);
+    let svg = `<svg class="water-chart-svg" id="waterChartSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${v74Esc(P.chartAria(P.metricName[metricKey] || metricKey))}" data-water-metric="${v74Esc(metricKey)}">`;
+    const ticks = [max, (max + min) / 2, min];
+    ticks.forEach((tv, idx) => {
+      const y = padT + ih * (idx / 2);
+      svg += `<line class="wc-grid" x1="${padL}" y1="${f(y)}" x2="${padL + iw}" y2="${f(y)}"/>`;
+      svg += `<text class="wc-axis-label" x="${padL - 8}" y="${f(y + 3.5)}" text-anchor="end">${v74Esc(waterValText(metricKey, Math.round(tv * 1000) / 1000))}</text>`;
+    });
+    const coords = points.map((p, i) => [xOf(i), yOf(p.value)]);
+    if (points.length > 1) {
+      const line = coords.map((c, i) => `${i ? "L" : "M"}${f(c[0])} ${f(c[1])}`).join(" ");
+      const base = padT + ih;
+      svg += `<path class="wc-area" d="${line} L${f(coords[coords.length - 1][0])} ${f(base)} L${f(coords[0][0])} ${f(base)} Z"/>`;
+      svg += `<path class="wc-line" d="${line}"/>`;
+    }
+    coords.forEach((c, i) => {
+      const last = i === coords.length - 1;
+      svg += last
+        ? `<circle class="wc-dot wc-dot-last" cx="${f(c[0])}" cy="${f(c[1])}" r="5"/>`
+        : `<circle class="wc-dot" cx="${f(c[0])}" cy="${f(c[1])}" r="4"/>`;
+      if (last) {
+        const anchor = coords.length === 1 ? "middle" : "end";
+        const ly = Math.max(padT + 12, c[1] - 10);
+        svg += `<text class="wc-value" x="${f(c[0] + (anchor === "end" ? -4 : 0))}" y="${f(ly)}" text-anchor="${anchor}">${v74Esc(waterValText(metricKey, points[i].value))}</text>`;
+      }
+    });
+    const n = points.length;
+    let idxs;
+    if (n <= 4) idxs = points.map((p, i) => i);
+    else idxs = [0, Math.round((n - 1) / 3), Math.round(((n - 1) * 2) / 3), n - 1].filter((v, i, a) => a.indexOf(v) === i);
+    idxs.forEach((i) => {
+      const anchor = n === 1 ? "middle" : (i === 0 ? "start" : (i === n - 1 ? "end" : "middle"));
+      svg += `<text class="wc-axis-label" x="${f(xOf(i))}" y="${H - 12}" text-anchor="${anchor}">${v74Esc(shortMD(points[i].date))}</text>`;
+    });
+    svg += `</svg>`;
+    return svg;
+  }
+  function renderWaterChart(records) {
+    const P = v74T();
+    const card = document.getElementById("waterChartCard");
+    if (!card) return;
+    const heading = document.getElementById("waterChartHeading"); if (heading) heading.textContent = P.chartTitle;
+    const tankBox = document.getElementById("waterChartTankChips");
+    const metricBox = document.getElementById("waterChartMetricChips");
+    const warnEl = document.getElementById("waterWarnBadge");
+    const body = document.getElementById("waterChartBody");
+    const noteEl = document.getElementById("waterChartNote");
+    if (!tankBox || !metricBox || !body) return;
+    const tanks = waterChartTankList(records);
+    if (tanks.indexOf(waterChartTank) === -1) { waterChartTank = "전체"; waterMetricPinned = false; }
+    tankBox.setAttribute("aria-label", P.tankFilterAria);
+    tankBox.innerHTML = tanks.map((tk) => {
+      const lab = tk === "전체" ? P.all : tankLabel(tk);
+      const on = tk === waterChartTank;
+      return `<button type="button" class="water-chart-chip${on ? " active" : ""}" data-water-tank="${v74Esc(tk)}" aria-pressed="${on ? "true" : "false"}">${v74Esc(lab)}</button>`;
+    }).join("");
+    const scoped = waterScopedEntries(records, waterChartTank);
+    const hasMetric = (k) => scoped.some((e) => typeof e.w[k] === "number" && isFinite(e.w[k]));
+    if (!waterMetric || (!waterMetricPinned && !hasMetric(waterMetric))) {
+      const m = WATER_METRICS.find((x) => hasMetric(x.key));
+      waterMetric = m ? m.key : "temp";
+    }
+    metricBox.setAttribute("aria-label", P.metricAria);
+    metricBox.innerHTML = WATER_METRICS.map((m) => {
+      const on = m.key === waterMetric;
+      return `<button type="button" class="water-chart-chip${on ? " active" : ""}" data-water-metric="${m.key}" aria-pressed="${on ? "true" : "false"}">${v74Esc(P.metricName[m.key] || m.key)}</button>`;
+    }).join("");
+    if (noteEl) noteEl.textContent = scoped.length ? P.chartNote(scoped.length) : "";
+    if (!scoped.length) {
+      if (warnEl) { warnEl.hidden = true; warnEl.textContent = ""; }
+      body.innerHTML = `<div class="water-empty" id="waterChartEmpty">${v74Esc(P.emptyChart)}</div>`;
+      return;
+    }
+    // 위험 수치 배지 — 현재 어항 필터 범위에서 NO2 > 0 또는 NH3 > 0 (가장 최근 기록)
+    let lastNo2 = null, lastNh3 = null;
+    for (const e of scoped) {
+      if (typeof e.w.no2 === "number" && e.w.no2 > 0) lastNo2 = { v: e.w.no2, date: e.date };
+      if (typeof e.w.nh3 === "number" && e.w.nh3 > 0) lastNh3 = { v: e.w.nh3, date: e.date };
+    }
+    if (warnEl) {
+      const bits = [];
+      if (lastNo2) bits.push(P.warnNo2(waterValText("no2", lastNo2.v), shortMD(lastNo2.date)));
+      if (lastNh3) bits.push(P.warnNh3(waterValText("nh3", lastNh3.v), shortMD(lastNh3.date)));
+      if (bits.length) { warnEl.hidden = false; warnEl.textContent = P.warnBadge(bits.join(" · ")); }
+      else { warnEl.hidden = true; warnEl.textContent = ""; }
+    }
+    const points = scoped
+      .filter((e) => typeof e.w[waterMetric] === "number" && isFinite(e.w[waterMetric]))
+      .map((e) => ({ date: e.date, value: e.w[waterMetric] }));
+    if (!points.length) {
+      body.innerHTML = `<div class="water-empty" id="waterChartEmpty">${v74Esc(P.emptyChart)}</div>`;
+      return;
+    }
+    const vals = points.map((p) => p.value);
+    let minI = 0, maxI = 0;
+    vals.forEach((v, i) => { if (v < vals[minI]) minI = i; if (v > vals[maxI]) maxI = i; });
+    const last = points[points.length - 1];
+    body.innerHTML = waterChartSvgHtml(points, waterMetric, P)
+      + `<div class="water-chart-summary" id="waterChartSummary">`
+      + `<div class="water-stat"><div class="water-stat-label">${v74Esc(P.statLatest)}</div><div class="water-stat-val" id="waterStatLatest">${v74Esc(waterValText(waterMetric, last.value))}</div><div class="water-stat-sub">${v74Esc(P.statDate(shortMD(last.date)))}</div></div>`
+      + `<div class="water-stat"><div class="water-stat-label">${v74Esc(P.statMin)}</div><div class="water-stat-val" id="waterStatMin">${v74Esc(waterValText(waterMetric, vals[minI]))}</div><div class="water-stat-sub">${v74Esc(shortMD(points[minI].date))}</div></div>`
+      + `<div class="water-stat"><div class="water-stat-label">${v74Esc(P.statMax)}</div><div class="water-stat-val" id="waterStatMax">${v74Esc(waterValText(waterMetric, vals[maxI]))}</div><div class="water-stat-sub">${v74Esc(shortMD(points[maxI].date))}</div></div>`
+      + `</div>`;
+  }
+
+  // ---------- v74: 어항 프로필(kb:tankProfiles) ----------
+  function tankProfileLoad() {
+    try { const o = JSON.parse(readStorage(TANK_PROFILES_KEY) || "{}"); return (o && typeof o === "object" && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; }
+  }
+  function tankProfileSaveAll(obj) { try { writeStorage(TANK_PROFILES_KEY, JSON.stringify(obj || {})); } catch (e) {} }
+  function tankProfileGet(name) { const p = tankProfileLoad()[name]; return (p && typeof p === "object") ? p : null; }
+  function tankProfileSet(name, prof) { const all = tankProfileLoad(); if (prof) all[name] = prof; else delete all[name]; tankProfileSaveAll(all); }
+  function tankProfileHasContent(prof) {
+    if (!prof) return false;
+    const dims = prof.w != null && prof.w !== "" && isFinite(Number(prof.w));
+    return dims || !!prof.startDate || !!prof.memo || (!!prof.waterType && prof.waterType !== "담수");
+  }
+  // 어항 프로필 규격 → 용량·환수량 계산기와 같은 공식(내경 · 유리 두께 · 바닥재 10% 빼기 기본값)
+  function tankProfileVol(prof) {
+    if (!prof) return null;
+    const w = Number(prof.w), d = Number(prof.d), h = Number(prof.h);
+    const gRaw = (prof.glass === "" || prof.glass == null) ? 0.5 : Number(prof.glass);
+    const g = isFinite(gRaw) ? gRaw : 0.5;
+    if (![w, d, h].every((n) => isFinite(n))) return null;
+    if (w < 1 || d < 1 || h < 1 || w > 1000 || d > 1000 || h > 1000 || g < 0 || g > 5) return null;
+    try { return calcCompute({ w, d, h, glass: g, deduct: true, deductPct: 10, subH: 0 }); } catch (e) { return null; }
+  }
+  function buildTankProfileSummary(tank) {
+    const P = v74T();
+    const prof = tankProfileGet(tank);
+    if (!prof || !tankProfileHasContent(prof)) return null;
+    const box = document.createElement("div");
+    box.className = "tank-profile-summary";
+    box.dataset.tankProfileSummary = tank;
+    const line = document.createElement("div");
+    line.className = "tank-profile-line";
+    const c = tankProfileVol(prof);
+    if (c) {
+      const dims = document.createElement("span");
+      dims.className = "tank-profile-dims";
+      dims.textContent = `${waterNum(prof.w, 1)}×${waterNum(prof.d, 1)}×${waterNum(prof.h, 1)}cm`;
+      const vol = document.createElement("span");
+      vol.className = "tank-profile-vol";
+      vol.dataset.tankVol = tank;
+      vol.textContent = P.volLine(c.actual.toFixed(1), c.ch30.toFixed(1));
+      line.append(dims, document.createTextNode("·"), vol);
+    }
+    if (prof.startDate) {
+      const dd = diffDays(prof.startDate);
+      if (dd != null && isFinite(dd)) {
+        const b = document.createElement("span");
+        b.className = "tank-dday-badge";
+        b.dataset.tankDday = tank;
+        b.textContent = P.dday(dd);
+        line.append(b);
+      }
+    }
+    if (prof.waterType) {
+      const tb = document.createElement("span");
+      tb.className = "tank-type-badge";
+      tb.dataset.tankType = tank;
+      tb.textContent = P.typeLabel(prof.waterType);
+      line.append(tb);
+    }
+    if (line.childNodes.length) box.appendChild(line);
+    if (prof.memo) {
+      const m = document.createElement("div");
+      m.className = "tank-profile-memo";
+      m.textContent = prof.memo;
+      box.appendChild(m);
+    }
+    return box.childNodes.length ? box : null;
+  }
+  function tankProfileNum(id) {
+    const el = document.getElementById(id);
+    if (!el) return NaN;
+    const s = String(el.value == null ? "" : el.value).trim();
+    if (s === "") return NaN;
+    const n = parseFloat(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function tankProfileReadForm() {
+    const w = tankProfileNum("profW"), d = tankProfileNum("profD"), h = tankProfileNum("profH");
+    const gEl = document.getElementById("profGlass");
+    const gRaw = gEl ? String(gEl.value == null ? "" : gEl.value).trim() : "";
+    const g = gRaw === "" ? 0.5 : parseFloat(gRaw);
+    const okDims = [w, d, h].every((n) => isFinite(n) && n >= 1 && n <= 1000);
+    const okGlass = isFinite(g) && g >= 0 && g <= 5;
+    let vol = null;
+    if (okDims && okGlass) { try { vol = calcCompute({ w, d, h, glass: g, deduct: true, deductPct: 10, subH: 0 }); } catch (e) { vol = null; } }
+    return { w, d, h, g, okDims, okGlass, vol };
+  }
+  function tankProfileRenderType() {
+    const box = document.getElementById("profTypeChips");
+    if (!box) return;
+    box.querySelectorAll(".prof-type-chip").forEach((b) => b.classList.toggle("active", b.dataset.profType === profWaterType));
+  }
+  function tankProfilePreview() {
+    const P = v74T();
+    const el = document.getElementById("profPreview");
+    if (!el) return;
+    const v = tankProfileReadForm();
+    if (!v.vol) { el.textContent = P.profPreviewEmpty; return; }
+    el.textContent = P.profPreview(v.vol.total.toFixed(1), v.vol.actual.toFixed(1), v.vol.ch30.toFixed(1));
+  }
+  function tankProfileApplyStatic() {
+    const P = v74T();
+    const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
+    txt("lblProfDims", P.profDimsLabel); txt("lblProfW", P.profW); txt("lblProfD", P.profD); txt("lblProfH", P.profH); txt("lblProfGlass", P.profGlass);
+    txt("lblProfStart", P.profStart); txt("lblProfType", P.profType); txt("lblProfMemo", P.profMemo);
+    txt("btnProfSave", P.profSave); txt("btnProfCalc", P.profCalc); txt("btnProfClear", P.profClear);
+    const memoEl = document.getElementById("profMemo"); if (memoEl) memoEl.placeholder = P.profMemoPh;
+    const closeB = document.getElementById("btnCloseProfile"); if (closeB) closeB.setAttribute("aria-label", P.close);
+    const chips = document.getElementById("profTypeChips");
+    if (chips) {
+      chips.querySelectorAll(".prof-type-chip").forEach((b) => { if (b.dataset.profType) b.textContent = P.typeLabel(b.dataset.profType); });
+    }
+  }
+  function tankProfileOpen(tank) {
+    const P = v74T();
+    const bd = document.getElementById("tankProfileBackdrop");
+    if (!bd) return;
+    profTankName = tank;
+    const prof = tankProfileGet(tank) || {};
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    set("profW", prof.w != null ? String(prof.w) : "");
+    set("profD", prof.d != null ? String(prof.d) : "");
+    set("profH", prof.h != null ? String(prof.h) : "");
+    set("profGlass", prof.glass != null ? String(prof.glass) : "");
+    set("profStartDate", prof.startDate || "");
+    set("profMemo", prof.memo || "");
+    profWaterType = TANK_WATER_TYPES.indexOf(prof.waterType) !== -1 ? prof.waterType : "담수";
+    const err = document.getElementById("profError"); if (err) { err.hidden = true; err.textContent = ""; }
+    const title = document.getElementById("profTitle"); if (title) title.textContent = P.profTitle(tankLabel(tank));
+    const clearBtn = document.getElementById("btnProfClear"); if (clearBtn) clearBtn.hidden = !tankProfileHasContent(prof);
+    tankProfileApplyStatic();
+    tankProfileRenderType();
+    tankProfilePreview();
+    if (bd.hidden) { bd.hidden = false; kbPushBack(() => tankProfileClose(true)); }
+    const sheet = bd.querySelector(".prof-sheet"); if (sheet) sheet.scrollTop = 0;
+  }
+  function tankProfileClose(fromPop) {
+    const bd = document.getElementById("tankProfileBackdrop");
+    if (!bd || bd.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    bd.hidden = true;
+    profTankName = null;
+  }
+  function tankProfileSaveFromForm() {
+    const P = v74T();
+    const tank = profTankName;
+    if (!tank) return;
+    const err = document.getElementById("profError");
+    const showErr = (msg) => { if (err) { err.hidden = false; err.textContent = msg; } };
+    const v = tankProfileReadForm();
+    const filled = ["profW", "profD", "profH"].filter((id) => { const el = document.getElementById(id); return el && String(el.value == null ? "" : el.value).trim() !== ""; }).length;
+    if (filled > 0 && !v.okDims) { showErr(P.profDimErr); return; }
+    if (filled > 0 && !v.okGlass) { showErr(P.profGlassErr); return; }
+    const dateEl = document.getElementById("profStartDate");
+    const startDate = dateEl ? String(dateEl.value || "").trim() : "";
+    if (startDate && !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) { showErr(P.profDateErr); return; }
+    const memoEl = document.getElementById("profMemo");
+    const memo = memoEl ? String(memoEl.value || "").trim().slice(0, 200) : "";
+    const prof = { waterType: profWaterType };
+    if (filled > 0) { prof.w = v.w; prof.d = v.d; prof.h = v.h; prof.glass = v.g; }
+    if (startDate) prof.startDate = startDate;
+    if (memo) prof.memo = memo;
+    const hasAnything = filled > 0 || !!startDate || !!memo || profWaterType !== "담수";
+    if (hasAnything) { tankProfileSet(tank, prof); showToast(P.profSaved(tankLabel(tank))); }
+    else { tankProfileSet(tank, null); showToast(P.profCleared(tankLabel(tank))); }
+    tankProfileClose();
+    renderAll();
+  }
+  function tankProfileClear() {
+    const P = v74T();
+    const tank = profTankName;
+    if (!tank) return;
+    tankProfileSet(tank, null);
+    showToast(P.profCleared(tankLabel(tank)));
+    tankProfileClose();
+    renderAll();
+  }
+  function tankProfileOpenCalc() {
+    const P = v74T();
+    const v = tankProfileReadForm();
+    const err = document.getElementById("profError");
+    if (!v.okDims || !v.okGlass) {
+      if (err) { err.hidden = false; err.textContent = !v.okDims ? P.profDimErr : P.profGlassErr; }
+      return;
+    }
+    try {
+      calcState.w = v.w; calcState.d = v.d; calcState.h = v.h; calcState.glass = v.g;
+      calcState.deduct = true; calcState.deductPct = 10;
+      calcSave();
+    } catch (e) {}
+    tankProfileClose();
+    openCalc();
+    try { calcSyncInputs(); calcRender(); } catch (e) {}
+  }
+  function openTankDose(tank) {
+    const P = v74T();
+    const c = tankProfileVol(tankProfileGet(tank));
+    if (!c || !(c.actual > 0)) {
+      showToast(P.profNeedDims(tankLabel(tank)));
+      tankProfileOpen(tank);
+      return;
+    }
+    const vol = Math.round(c.actual * 10) / 10;
+    doseState.vol = vol; doseState.volManual = true;
+    try { doseSave(); } catch (e) {}
+    openDose();
+    showToast(P.doseLoaded(tankLabel(tank), vol));
+  }
+  function openTankReport(tank) {
+    waterChartTank = tank;
+    waterMetricPinned = false;
+    switchTab("calendar", { view: "report" });
+    try {
+      const card = document.getElementById("waterChartCard");
+      if (card && card.scrollIntoView) card.scrollIntoView({ block: "start" });
+    } catch (e) {}
+  }
+  function applyV74Lang() {
+    const P = v74T();
+    const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
+    txt("lblFormWater", P.formWaterTitle);
+    txt("lblWaterTemp", P.wTemp); txt("lblWaterPh", P.wPh); txt("lblWaterNh3", P.wNh3); txt("lblWaterNo2", P.wNo2); txt("lblWaterNo3", P.wNo3); txt("lblWaterTds", P.wTds); txt("lblWaterSg", P.wSg);
+    txt("lblWaterHint", P.formWaterHint);
+    txt("waterChartHeading", P.chartTitle);
+    tankProfileApplyStatic();
+    if (typeof tankProfilePreview === "function") tankProfilePreview();
+    if (profTankName) { const title = document.getElementById("profTitle"); if (title) title.textContent = P.profTitle(tankLabel(profTankName)); }
+  }
+  function initWaterProfileModule() {
+    const tankChips = document.getElementById("waterChartTankChips");
+    if (tankChips) tankChips.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-water-tank]") : null;
+      if (!b) return;
+      waterChartTank = b.dataset.waterTank || "전체";
+      waterMetricPinned = false;
+      renderWaterChart(loadMergedRecords());
+    });
+    const metricChips = document.getElementById("waterChartMetricChips");
+    if (metricChips) metricChips.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-water-metric]") : null;
+      if (!b) return;
+      waterMetric = b.dataset.waterMetric || "temp";
+      waterMetricPinned = true;
+      renderWaterChart(loadMergedRecords());
+    });
+    const bd = document.getElementById("tankProfileBackdrop");
+    if (bd) {
+      bd.addEventListener("click", (e) => { if (e.target && e.target.id === "tankProfileBackdrop") tankProfileClose(); });
+      bd.addEventListener("input", (e) => {
+        const t = e.target;
+        if (!t || !t.id) return;
+        if (/^prof(W|D|H|Glass|StartDate|Memo)$/.test(t.id)) {
+          const err = document.getElementById("profError");
+          if (err) err.hidden = true;
+          if (t.id !== "profMemo" && t.id !== "profStartDate") tankProfilePreview();
+        }
+      });
+      bd.addEventListener("click", (e) => {
+        const tp = e.target && e.target.closest ? e.target.closest("[data-prof-type]") : null;
+        if (!tp) return;
+        profWaterType = tp.dataset.profType || "담수";
+        tankProfileRenderType();
+      });
+    }
+    const closeB = document.getElementById("btnCloseProfile"); if (closeB) closeB.addEventListener("click", () => tankProfileClose());
+    const saveB = document.getElementById("btnProfSave"); if (saveB) saveB.addEventListener("click", tankProfileSaveFromForm);
+    const clearB = document.getElementById("btnProfClear"); if (clearB) clearB.addEventListener("click", tankProfileClear);
+    const calcB = document.getElementById("btnProfCalc"); if (calcB) calcB.addEventListener("click", tankProfileOpenCalc);
+    applyV74Lang();
+  }
 
   // ---------- 🤝 합사 체크기 데이터·로직 ----------
   let compatItems = [];
@@ -16134,6 +16976,8 @@ function woodSvgInner(item) {
   initTankModule();
   initToolsModule();
   initLayoutModule();
+  // v74: 수질 추이 그래프 필터 · 어항 프로필 시트 바인딩
+  initWaterProfileModule();
   // v66: 첫 진입 해시(#guide 등)에 맞는 탭을 열고 현재 탭 상태를 history에 기록
   initTabRouting();
   // v58: 레이아웃 슬롯(layoutLoad)까지 끝난 뒤 첫 클라우드 pull — 물고기와 레이아웃을 한 번에 맞춘다
