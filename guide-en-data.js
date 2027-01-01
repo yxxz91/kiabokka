@@ -18514,7 +18514,7 @@ window.GUIDE_EN_DETAIL = {
     "elapsed day count",
     "D-day"
    ],
-   "detail": "The number shown on Kiabokka's 'By tank' screen indicating how many days have passed since the last water change, cleaning, or feeding. The larger the number, the longer it has been left unattended, so compare it with the water-change cycle to judge whether it is time for care.",
+   "detail": "The number shown on Kiabokka's 'Tank' screen indicating how many days have passed since the last water change, cleaning, or feeding. The larger the number, the longer it has been left unattended, so compare it with the water-change cycle to judge whether it is time for care.",
    "short": "The number of days from the last care date to today"
   },
   "fasting": {
