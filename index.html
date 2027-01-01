@@ -8205,11 +8205,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       emoji = GUIDE_CAT_EMOJI[r.cat] || "🐟";
       const catL = L.guideCatL[r.cat] || (L.guideCatL && L.guideCatL.fresh) || "";
       const SD = guideDetailTxt(L);
+      // v75: 생물(어종·새우·달팽이 등)은 쿠팡·네이버에서 파는 대상이 아니므로 구매처 섹션과 앵커 칩을 표시하지 않는다
       html += guideAnchorRowHtml([
         { id: "gd-sec-info", label: SD.anchorInfo },
         { id: "gd-sec-care", label: SD.anchorCare },
-        { id: "gd-sec-mates", label: SD.anchorMates },
-        { id: "gd-sec-buy", label: SD.anchorBuy }
+        { id: "gd-sec-mates", label: SD.anchorMates }
       ]);
       html += `<div id="gd-sec-info" class="guide-anchor-target"></div>`;
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(catL)}</span>`
@@ -8299,7 +8299,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           + dis.map((d) => `<button type="button" class="guide-chip-link" data-gjump="disease" data-gjid="${guideEsc(d.id)}">🩺 ${guideEsc(d.name)}</button>`).join("")
           + `</div>`);
       }
-      html += guideBuySectionHtml(r, L);
+      // v75: 어종 상세에서는 구매처 섹션 제거(수초·돌·유목·바닥재·약품은 유지)
     } else if (cur.type === "disease") {
       emoji = "🩺";
       html += `<div class="guide-d-badges"><span class="guide-d-badge accent">${guideEsc(L.guideSecDisease)}</span>`
@@ -9595,7 +9595,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const w = Math.round(baseW * p.depth);
       const isSprite = TANK_SPRITES.has(p.id);
       html += `<button type="button" class="tank-fish ${isSprite ? "tank-fish-sprite" : "tank-fish-vector"}" data-tank-id="${guideEsc(p.id)}" data-tank-kind="${kind}" data-tank-lane="${p.lane}" aria-label="${guideEsc(p.sp.name)}" title="${guideEsc(p.sp.name)}" style="width:${w}px;height:${w}px">`
-        + `<span class="tank-fish-inner">${isSprite ? `<img src="images/tank-sprites/${guideEsc(p.id)}.png" alt="" draggable="false" decoding="async">` : tankVectorSvg(p.sp, kind)}</span></button>`;
+        + `<span class="tank-fish-inner">${isSprite ? `<img src="images/tank-sprites/${guideEsc(p.id)}.png?v=75" alt="" draggable="false" decoding="async">` : tankVectorSvg(p.sp, kind)}</span></button>`;
     }
     layer.innerHTML = html;
     const nodes = layer.querySelectorAll(".tank-fish");
@@ -16485,7 +16485,7 @@ function woodSvgInner(item) {
       const dur = 11 + ((i * 5) % 9);
       const delay = -((i * 3.3) % 12);
       const w = 10 + ((i * 3) % 5);
-      return `<span class="layout-fish" data-lfish="${guideEsc(id)}" style="top:${top}%;width:${w}%;animation-duration:${dur}s;animation-delay:${delay}s"><img src="images/tank-sprites/${guideEsc(id)}.png" alt="" draggable="false"></span>`;
+      return `<span class="layout-fish" data-lfish="${guideEsc(id)}" style="top:${top}%;width:${w}%;animation-duration:${dur}s;animation-delay:${delay}s"><img src="images/tank-sprites/${guideEsc(id)}.png?v=75" alt="" draggable="false"></span>`;
     }).join("");
     layer.innerHTML = html || `<span class="layout-fish-empty">${guideEsc(T.fishEmpty)}</span>`;
   }
