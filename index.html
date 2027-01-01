@@ -2818,6 +2818,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   .guide-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .guide-tool-btn.guide-tool-wide { grid-column: auto; }
 }
+/* v70: 도구 4개(합사·용량·레이아웃·투여량) — 기본 2x2, 넓은 화면(860px~)에선 4개 한 줄 */
+.guide-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 860px) {
+  #panel-tools .guide-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .guide-tag-water { font-weight: 800; }
 .guide-tag-w-alk { background: rgba(198, 47, 61, 0.14); color: var(--c-bad); }
 .guide-tag-w-neu { background: rgba(28, 138, 95, 0.14); color: var(--c-good); }
@@ -3115,6 +3120,56 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .calc-sub-v { font-weight: 800; text-align: right; word-break: keep-all; }
 @media (max-width: 380px) { .calc-subh-row { grid-template-columns: minmax(0, 1fr); } }
 
+/* ===== v70: 사진 추가 버튼 한국어화 · 가족 문구 범용화 · 도감 헤더 줄바꿈 · 우리 어항 접힘 배너 · 도크 배치 · 투여량 계산기 ===== */
+/* 1) 브라우저 기본 file input 숨김 + 커스텀 '📷 사진 추가' 버튼 */
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; opacity: 0; }
+.photo-add-btn { appearance: none; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; padding: 8px 12px; border: 1.5px dashed var(--accent); border-radius: 14px; background: var(--surface-soft); color: var(--accent-strong); font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.3; cursor: pointer; text-align: center; word-break: keep-all; }
+.photo-add-btn:hover { background: var(--surface-strong); }
+.photo-add-btn:active { transform: scale(0.985); }
+#formPhotoInput:focus-visible + .photo-add-btn { outline: 2px solid var(--accent); outline-offset: 2px; }
+.photo-count-note { margin-top: 6px; font-size: 12px; font-weight: 800; color: var(--accent-strong); }
+.photo-count-note[hidden] { display: none; }
+/* 4) 도감 헤더 — 낱말 중간에서 끊기지 않게(keep-all) · 넘치면 카운트가 통째로 다음 줄로 */
+.card-head.guide-head { flex-wrap: wrap; row-gap: 2px; }
+.guide-head .card-title { word-break: keep-all; white-space: nowrap; flex: 0 0 auto; }
+.guide-head .card-note { white-space: nowrap; word-break: keep-all; margin-left: auto; }
+@media (max-width: 420px) {
+  .guide-head .card-title { font-size: 17px; gap: 5px; }
+  .guide-head .card-note { font-size: 11.5px; }
+}
+/* 4) 모바일 기본 접힘 '우리 어항' 한 줄 컴팩트 배너 */
+.mini-tank-compact { appearance: none; display: none; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; padding: 9px 12px; border: 0; background: transparent; color: #f2fdff; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; text-align: left; }
+.mini-tank-compact[hidden] { display: none; }
+.mini-tank.collapsed .mini-tank-compact { display: flex; }
+.mini-tank.collapsed .mini-tank-head { display: none; }
+.mini-tank-compact-main { display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0, 30, 40, 0.35); }
+.mini-tank-compact-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(190, 246, 255, 0.5); background: rgba(4, 44, 58, 0.55); color: #f2fdff; font-size: 12px; font-weight: 800; white-space: nowrap; }
+/* 5) PC 넓은 화면(1240px~): 960px 본문 바깥 오른쪽 여백으로 도크를 세로 배치 → 본문·버튼을 절대 가리지 않음 */
+@media (min-width: 1240px) {
+  .fab-dock { right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); flex-direction: column; align-items: flex-end; gap: 8px; }
+}
+/* 5) 도크에 가리지 않게 하단 여백 보강(좁은 PC·태블릿) */
+@media (min-width: 600px) {
+  #panel-calendar, #panel-tanks, #panel-search, #panel-tools, #panel-guide, #panel-report { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
+  #panel-alarms { padding-bottom: calc(164px + env(safe-area-inset-bottom)); }
+}
+/* 6) 💧 투여량 계산기 */
+.dose-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 8px; }
+.dose-fromcalc-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 38px; margin: 0 0 10px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-soft); color: var(--accent-strong); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.dose-fromcalc-btn:active { transform: scale(0.985); }
+.dose-sec { margin-bottom: 10px; }
+.dose-row { display: flex; align-items: center; gap: 6px; }
+.dose-row .field-input { flex: 1 1 auto; min-width: 0; }
+.dose-unit { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
+.dose-chips { margin-top: 6px; }
+.dose-result { margin: 4px 0 10px; }
+.dose-res-card { background: linear-gradient(135deg, var(--surface-soft), var(--surface-strong)); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.dose-res-card .calc-res-val { justify-content: flex-start; }
+.dose-drops-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 2px; padding-top: 8px; border-top: 1px dashed var(--border-subtle); font-size: 13px; }
+.dose-drops-k { color: var(--ink-muted); font-weight: 800; word-break: keep-all; }
+.dose-drops-v { font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
+.dose-safety { color: var(--c-warn); font-weight: 800; }
+
 </style>
 </head>
 <body>
@@ -3219,6 +3274,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     <section class="tab-panel" id="panel-calendar">
       <!-- v46: 메인 화면 움직이는 미니 어항 -->
       <section class="mini-tank" id="miniTank" aria-label="우리 어항">
+        <!-- v70: 접힘 상태(모바일 기본 접힘 포함) 한 줄 컴팩트 배너 — 누르면 펼치기 -->
+        <button type="button" class="mini-tank-compact" id="miniTankCompact" aria-expanded="false" aria-controls="tankGlass" hidden>
+          <span class="mini-tank-compact-main"><span aria-hidden="true">🐟</span><span id="miniTankCompactTitle">우리 어항</span><span aria-hidden="true"> · </span><span id="miniTankCompactCount">0마리</span></span>
+          <span class="mini-tank-compact-btn" id="miniTankCompactBtn">펼치기 ⌄</span>
+        </button>
         <div class="mini-tank-head">
           <div class="mini-tank-title"><span aria-hidden="true">🐠</span><span id="miniTankTitle">우리 어항</span></div>
           <div class="mini-tank-tools">
@@ -3443,11 +3503,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
               <span class="guide-tool-sub" id="lblToolCalcSub">L · 환수 · 히터 · 여과기</span>
             </span>
           </button>
-          <button type="button" class="guide-tool-btn guide-tool-wide" id="btnOpenLayout" title="🎨 레이아웃 꾸미기">
+          <button type="button" class="guide-tool-btn" id="btnOpenLayout" title="🎨 레이아웃 꾸미기">
             <span class="guide-tool-emoji" aria-hidden="true">🎨</span>
             <span class="guide-tool-text">
               <span class="guide-tool-name" id="lblToolLayout">레이아웃 꾸미기</span>
               <span class="guide-tool-sub" id="lblToolLayoutSub">돌·유목·수초 배치</span>
+            </span>
+          </button>
+          <!-- v70: 4번째 도구 — 범용 투여량 계산기(라벨 숫자로 계산, 특정 약품 용량 하드코딩 없음) -->
+          <button type="button" class="guide-tool-btn" id="btnOpenDose" title="💧 투여량 계산기">
+            <span class="guide-tool-emoji" aria-hidden="true">💧</span>
+            <span class="guide-tool-text">
+              <span class="guide-tool-name" id="lblToolDose">투여량 계산기</span>
+              <span class="guide-tool-sub" id="lblToolDoseSub">물양·라벨 기준 → ml·방울</span>
             </span>
           </button>
         </div>
@@ -3457,7 +3525,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     <!-- 탭: 물고기 도감 -->
     <section class="tab-panel" id="panel-guide" hidden>
       <div class="glass-card">
-        <div class="card-head">
+        <div class="card-head guide-head">
           <h2 class="card-title">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg>
             <span id="guideHeading">물고기 도감</span>
@@ -3466,7 +3534,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         </div>
 
         <div class="search-bar">
-          <input type="search" class="search-input" id="guideSearch" placeholder="어종·증상·약품·먹이·용어 검색 (예: 구피, 백점, 익크, 냉짱, 물잡이)" autocomplete="off">
+          <input type="search" class="search-input" id="guideSearch" placeholder="어종·수초·질병·약품 검색" autocomplete="off">
           <button type="button" class="circle-btn" id="btnGuideClear">지우기</button>
         </div>
 
@@ -3684,8 +3752,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <textarea class="field-textarea" id="formText" required></textarea>
         </div>
         <div class="form-sec">
-          <label class="form-label" for="formPhotoInput" id="lblFormPhoto">사진 (선택)</label>
-          <input type="file" class="field-input" id="formPhotoInput" accept="image/*" multiple>
+          <span class="form-label" id="lblFormPhoto">사진 (선택)</span>
+          <!-- v70: 브라우저 기본 'Choose Files / No file chosen' 은 숨기고 한국어 커스텀 버튼으로 교체 -->
+          <input type="file" class="visually-hidden photo-file-input" id="formPhotoInput" accept="image/*" multiple tabindex="-1">
+          <label for="formPhotoInput" class="photo-add-btn" id="formPhotoAddBtn"><span id="lblFormPhotoAdd">📷 사진 추가 (여러 장 가능)</span></label>
+          <div id="formPhotoCount" class="photo-count-note" hidden></div>
           <div id="formPhotoPreview" class="photo-preview" hidden></div>
         </div>
         <button type="submit" class="primary-btn" id="btnSubmitForm">저장하기</button>
@@ -3825,6 +3896,53 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       <p class="calc-inner-note" id="calcInnerNote"></p>
       <div class="calc-result" id="calcResult"></div>
       <div class="calc-copy-row"><button type="button" class="calc-copy-btn" id="btnCalcCopy">📋 결과 복사</button></div>
+    </div>
+  </div>
+
+  <!-- v70: 💧 투여량 계산기 시트 — 라벨 숫자를 넣어 내 물양에 맞는 투입량·방울 수를 계산(범용) -->
+  <div class="sheet-backdrop" id="doseBackdrop" hidden>
+    <div class="sheet guide-sheet calc-sheet dose-sheet" role="dialog" aria-modal="true" aria-labelledby="doseTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="doseTitle">💧 투여량 계산기</h2>
+        <button type="button" class="circle-btn" id="btnCloseDose" aria-label="닫기">
+          <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <p class="compat-intro" id="doseIntro">제품 라벨에 적힌 ‘L당 몇 ml’ 숫자를 그대로 넣어 내 어항 물양에 맞는 투입량을 계산해 드려요. 특정 약품의 용량을 미리 정해 두지 않은 범용 계산기예요.</p>
+      <div class="dose-grid">
+        <label class="calc-field" for="doseVol"><span id="lblDoseVol">내 어항 실제 물양 (L)</span><input type="number" class="field-input" id="doseVol" inputmode="decimal" min="0.1" step="0.1" value="54.7"></label>
+      </div>
+      <button type="button" class="dose-fromcalc-btn" id="btnDoseFromCalc">📏 용량 계산기의 물양 불러오기</button>
+      <div class="dose-sec">
+        <div class="calc-label" id="lblDoseBase">기준 용량 — 라벨의 ‘몇 L당’</div>
+        <div class="dose-row">
+          <input type="number" class="field-input" id="doseBaseL" inputmode="decimal" min="0.1" step="0.1" value="10" aria-label="기준 용량 (L)">
+          <span class="dose-unit" id="lblDoseBaseUnit">L당</span>
+        </div>
+        <div class="calc-subh-chips dose-chips" id="doseBaseChips" role="group" aria-label="기준 용량 빠른 선택">
+          <button type="button" class="calc-subh-chip" data-dose-base="1">1L</button>
+          <button type="button" class="calc-subh-chip active" data-dose-base="10">10L</button>
+          <button type="button" class="calc-subh-chip" data-dose-base="20">20L</button>
+          <button type="button" class="calc-subh-chip" data-dose-base="50">50L</button>
+          <button type="button" class="calc-subh-chip" data-dose-base="100">100L</button>
+        </div>
+      </div>
+      <div class="dose-sec">
+        <div class="calc-label" id="lblDoseMl">권장 투입량 (ml)</div>
+        <div class="dose-row">
+          <input type="number" class="field-input" id="doseMl" inputmode="decimal" min="0" step="0.1" value="1" aria-label="권장 투입량 (ml)">
+          <span class="dose-unit" id="lblDoseMlUnit">ml</span>
+        </div>
+        <div class="calc-subh-chips dose-chips" id="doseMlChips" role="group" aria-label="권장 투입량 빠른 선택">
+          <button type="button" class="calc-subh-chip" data-dose-ml="0.5">0.5ml</button>
+          <button type="button" class="calc-subh-chip active" data-dose-ml="1">1ml</button>
+          <button type="button" class="calc-subh-chip" data-dose-ml="2">2ml</button>
+          <button type="button" class="calc-subh-chip" data-dose-ml="5">5ml</button>
+          <button type="button" class="calc-subh-chip" data-dose-ml="10">10ml</button>
+        </div>
+      </div>
+      <div class="dose-result" id="doseResult"></div>
+      <div class="calc-copy-row"><button type="button" class="calc-copy-btn" id="btnDoseCopy">📋 결과 복사</button></div>
     </div>
   </div>
 
@@ -4137,7 +4255,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       sheetTitle: "👨‍👩‍👧 가족 공유",
       codeLabel: "가족 코드",
       statusLabel: "공유 상태",
-      statusShared: "가족 공유 중 — 엄마·아빠 두 분의 기록·어항·돌봄·알림이 서로 맞춰져요",
+      statusShared: "가족 공유 중 — 가족·함께 키우는 분들과 기록·어항·돌봄·알림이 자동으로 맞춰져요",
       statusPending: "가족 공유 준비 중 — 지금은 이 기기에만 저장돼요. 준비가 끝나면 자동으로 함께 맞춰져요.",
       statusLocal: "이 기기에 저장 중 — 연결되면 가족과 함께 맞춰져요",
       helpText: "같은 주소를 여는 가족이면 누구나 이 가족 일지를 함께 보고 기록할 수 있어요. 가족에게만 이 주소를 보내 주세요.",
@@ -4179,7 +4297,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       sheetTitle: "👨‍👩‍👧 Family sharing",
       codeLabel: "Family code",
       statusLabel: "Status",
-      statusShared: "Sharing with family — logs, tanks, care items and alarms stay in sync",
+      statusShared: "Sharing — logs, tanks, care items and alarms sync automatically with family and everyone caring for the tank",
       statusPending: "Family sharing is being set up — saved on this device for now. It will sync automatically once ready.",
       statusLocal: "Saved on this device — will sync with family when connected",
       helpText: "Anyone who opens this same address can read and write this family diary together. Share the address only with your family.",
@@ -4315,6 +4433,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   function activeTanks() { return FAMILY_MODE ? familyTanks.slice() : ACTIVE_TANKS; }
   function allTankFilters() { return FAMILY_MODE ? ["전체"].concat(familyTanks) : ALL_TANK_FILTERS; }
+  // v70: 기록 검색 어항 칩 목록 — '전체항'은 '전체' 칩(모든 어항 합계)과 중복이라 숨긴다. 기존 전체항 데이터는 그대로 조회됨
+  function searchTankFilters() { return allTankFilters().filter((tk) => tk !== "전체항"); }
 
   const TANK_EN = {
     "전체": "All",
@@ -4353,7 +4473,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       onboardingStepLog: "2️⃣ 어항별·달력에 첫 기록 남기기",
       onboardingStepTools: "3️⃣ 도구(합사·계산기·레이아웃) 활용하기",
       guideHeading: "물고기 · 수초 도감",
-      guideSearchPlaceholder: "어종·수초·증상·약품·먹이·용어 검색 (예: 구피, 아누비아스, 백점, 냉짱)",
+      guideSearchPlaceholder: "어종·수초·질병·약품 검색",
       guideClear: "지우기",
       guideAll: "전체",
       guideFish: "물고기",
@@ -4502,6 +4622,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       reportEmptyAdd: "＋ 기록하기",
       backupHeading: "백업 · 점검",
       backupDesc: "기록은 이 기기에 자동 저장돼요. CSV·JSON으로 꺼내 두거나, JSON 백업 파일로 되돌릴 수 있어요.",
+      backupDescCloud: "기록은 클라우드에 자동 동기화돼요. CSV·JSON으로 꺼내 두거나, JSON 백업 파일로 되돌릴 수 있어요.",
       csv: "CSV 받기",
       json: "JSON 받기",
       importBtn: "불러오기 (JSON 복원)",
@@ -4522,6 +4643,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       formCats: "태그 직접 고르기 (자동 태그에 추가)",
       formText: "내용",
       formPhoto: "사진 (여러 장 선택 가능)",
+      formPhotoAdd: "📷 사진 추가 (여러 장 가능)",
+      formPhotoCount: (n) => `선택한 사진 ${n}장`,
+      formPhotoReadFail: "사진을 읽지 못했어요",
       photoRemove: "빼기",
       formPlaceholder: "예: 30% 환수, 물 맑고 밥 잘 먹음",
       save: "일지에 저장하기",
@@ -4566,7 +4690,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       onboardingStepLog: "2️⃣ Write your first log (tanks · calendar)",
       onboardingStepTools: "3️⃣ Try the tools (mates · calculator · layout)",
       guideHeading: "Fish & Plant Guide",
-      guideSearchPlaceholder: "Search fish, plants, symptoms, meds, food, terms (e.g. guppy, anubias, ich, brine)",
+      guideSearchPlaceholder: "Search fish, plants, diseases, meds",
       guideClear: "Clear",
       guideAll: "All",
       guideFish: "Fish",
@@ -4715,6 +4839,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       reportEmptyAdd: "＋ Add log",
       backupHeading: "Backup & Check",
       backupDesc: "Records are saved on this device. Export CSV/JSON or restore from a JSON backup anytime.",
+      backupDescCloud: "Records sync automatically to the cloud. You can still export CSV/JSON or restore from a JSON backup file.",
       csv: "Export CSV",
       json: "Export JSON",
       importBtn: "Import (restore JSON)",
@@ -4735,6 +4860,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       formCats: "Tags (add manually)",
       formText: "Note",
       formPhoto: "Photos (multiple allowed)",
+      formPhotoAdd: "📷 Add photos",
+      formPhotoCount: (n) => `${n} photo${n === 1 ? "" : "s"} selected`,
+      formPhotoReadFail: "Couldn't read the photo",
       photoRemove: "Remove",
       formPlaceholder: "e.g., 30% water change, fish look active",
       save: "Save Entry",
@@ -5011,7 +5139,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     quickDefault: "기본",
     quickHint: "꾸미기에서 저장하면 여기에 바로 떠요",
     quickApplied: (n) => `'${n}' 레이아웃을 우리 어항에 적용했어요`,
-    quickReset: "기본 어항으로 되돌렸어요"
+    quickReset: "기본 어항으로 되돌렸어요",
+    compactCount: (n) => `${n}마리`,
+    compactExpand: "펼치기 ⌄"
   };
   I18N.en.tank = {
     aria: "My mini tank",
@@ -5045,7 +5175,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     quickDefault: "Default",
     quickHint: "Save one in the designer to see it here",
     quickApplied: (n) => `Applied '${n}' to my tank`,
-    quickReset: "Restored the default tank"
+    quickReset: "Restored the default tank",
+    compactCount: (n) => `${n} fish`,
+    compactExpand: "Expand ⌄"
   };
 
   function pad(n) { return String(n).padStart(2, "0"); }
@@ -5431,6 +5563,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     return merged;
   }
 
+  // v70: 리포트 '백업 · 점검' 안내 문구 — 가족 공유 모드이거나 클라우드 동기화가 실제로 돌고 있을 때만 클라우드 문구
+  function backupIsCloudSynced() {
+    if (FAMILY_MODE) return true;
+    if (typeof getSyncCfg !== "function" || !getSyncCfg()) return false;
+    return !!readStorage("kb:sync:last");
+  }
+  function backupDescText() {
+    const L = t();
+    return (backupIsCloudSynced() && L.backupDescCloud) ? L.backupDescCloud : L.backupDesc;
+  }
+
   function applyStaticStrings() {
     const L = t();
     document.documentElement.lang = lang;
@@ -5506,7 +5649,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     document.getElementById("btnScopeMonth").textContent = L.scopeMonth;
     document.getElementById("btnScopeAll").textContent = L.scopeAll;
     document.getElementById("backupHeading").textContent = L.backupHeading;
-    document.getElementById("backupDesc").textContent = L.backupDesc;
+    // v70: 가족 공유·클라우드 동기화 중이면 '클라우드 자동 동기화' 안내, 오프라인/로컬 전용일 때만 '이 기기에 저장' 안내
+    document.getElementById("backupDesc").textContent = backupDescText();
     document.getElementById("lblCsv").textContent = L.csv;
     document.getElementById("lblJson").textContent = L.json;
     document.getElementById("lblImport").textContent = L.importBtn;
@@ -5517,6 +5661,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     document.getElementById("lblFormPresets").textContent = L.formPresets;
     document.getElementById("lblFormCats").textContent = L.formCats;
     document.getElementById("lblFormPhoto").textContent = L.formPhoto;
+    const formPhotoAddLbl = document.getElementById("lblFormPhotoAdd");
+    if (formPhotoAddLbl) formPhotoAddLbl.textContent = L.formPhotoAdd;
+    if (typeof renderPhotoPreview === "function") renderPhotoPreview();
     document.getElementById("lblFormText").textContent = L.formText;
     document.getElementById("formText").placeholder = L.formPlaceholder;
     document.getElementById("btnSubmitForm").textContent = L.save;
@@ -5957,7 +6104,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       btn.className = "tank-card-btn";
       btn.textContent = `${tankLabel(tank)} · ${L.viewTankAll}`;
       btn.addEventListener("click", () => {
-        searchTank = tank;
+        // v70: '전체항' 카드는 '전체'(모든 어항 합계) 필터로 연결
+        searchTank = tank === "전체항" ? "전체" : tank;
         searchCat = "all";
         switchTab("search");
       });
@@ -5980,12 +6128,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const TANK_HIDDEN_KEY = "kb:searchtankhidden";
   function loadHiddenTanks(records) {
     if (searchTankHidden) return searchTankHidden;
+    const avail = searchTankFilters();
     try {
       const raw = readStorage(TANK_HIDDEN_KEY);
       if (raw) {
         const arr = JSON.parse(raw);
         if (Array.isArray(arr)) {
-          searchTankHidden = new Set(arr.filter((x) => typeof x === "string" && x !== "전체" && allTankFilters().indexOf(x) !== -1));
+          searchTankHidden = new Set(arr.filter((x) => typeof x === "string" && x !== "전체" && x !== "전체항" && avail.indexOf(x) !== -1));
           return searchTankHidden;
         }
       }
@@ -5998,9 +6147,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
     const counts = {};
     for (const r of records || []) for (const tk of (r.tanks || [])) counts[tk] = (counts[tk] || 0) + 1;
-    const ranked = allTankFilters().filter((tk) => tk !== "전체" && counts[tk] > 0).sort((a, b) => counts[b] - counts[a]);
+    const ranked = avail.filter((tk) => tk !== "전체" && counts[tk] > 0).sort((a, b) => counts[b] - counts[a]);
     const keep = new Set(["전체"].concat(ranked.slice(0, 5)));
-    searchTankHidden = new Set(allTankFilters().filter((tk) => !keep.has(tk)));
+    searchTankHidden = new Set(avail.filter((tk) => tk !== "전체" && !keep.has(tk)));
     writeStorage(TANK_HIDDEN_KEY, JSON.stringify(Array.from(searchTankHidden)));
     return searchTankHidden;
   }
@@ -6008,6 +6157,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   function renderSearch(records) {
     const L = t();
+    // v70: '전체항' 칩은 숨김 — '전체'가 모든 어항(전체항 태그 기록 포함)을 보여 주므로 검색 상태도 '전체'로 맞춘다
+    if (searchTank === "전체항") searchTank = "전체";
     const catWrap = document.getElementById("searchCatChips");
     catWrap.innerHTML = "";
     for (const key of ["all", "health", "water", "clean", "feed", "bio"]) {
@@ -6031,14 +6182,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const hidden = loadHiddenTanks(records);
     const tWrap = document.getElementById("searchTankChips");
     tWrap.innerHTML = "";
-    for (const tk of allTankFilters()) {
+    for (const tk of searchTankFilters()) {
       if (tk !== "전체" && hidden.has(tk)) continue;
       const b = document.createElement("button");
       b.type = "button";
       b.className = `chip ${searchTank === tk ? "active" : ""}`;
       b.dataset.searchTank = tk;
       b.textContent = tankLabel(tk);
-      if (searchTankEditMode && tk !== "전체") {
+      if (searchTankEditMode && tk !== "전체" && tk !== "전체항") {
         const x = document.createElement("span");
         x.className = "chip-x";
         x.textContent = "×";
@@ -6048,7 +6199,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       }
       b.addEventListener("click", () => {
         if (searchTankEditMode) {
-          if (tk === "전체") { renderSearch(records); return; }
+          if (tk === "전체" || tk === "전체항") { renderSearch(records); return; }
           hidden.add(tk);
           saveHiddenTanks();
           if (searchTank === tk) searchTank = "전체";
@@ -6074,7 +6225,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         lab.className = "search-tank-hidden-label";
         lab.textContent = L.searchTankHiddenLabel;
         hWrap.appendChild(lab);
-        for (const tk of allTankFilters()) {
+        for (const tk of searchTankFilters()) {
           if (tk === "전체" || !hidden.has(tk)) continue;
           const b = document.createElement("button");
           b.type = "button";
@@ -8082,6 +8233,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   // ===== v46: 메인 화면 미니 어항 (움직이는 푸른 물 사각 유리 수조 + 도감 218종 어항에 담기) =====
   const MY_TANK_KEY = "kiabokka_my_tank_v1";
   const MY_TANK_COLLAPSED_KEY = "kiabokka_my_tank_v1_collapsed";
+  // v70: '우리 어항' 접힘 상태 기억(가족 모드는 readStorage/writeStorage 가 kb:fam:<code>: 접두어로 자동 분리)
+  const TANK_COLLAPSED_KEY = "kb:tankCollapsed";
+  const TANK_COLLAPSE_DEFAULT_MAX_W = 640;
+  function tankIsNarrowViewport() {
+    try { return typeof window !== "undefined" && (window.innerWidth || 0) <= TANK_COLLAPSE_DEFAULT_MAX_W; } catch (e) { return false; }
+  }
   const TANK_MAX = 15;
   const TANK_DEFAULT = FAMILY_MODE ? [] : ["greenpuffer", "guppy"]; // v63: 가족 모드는 빈 '우리 어항'으로 시작
   // 실제 그림 스프라이트가 있는 어종 → images/tank-sprites/{id}.png 를 불러옵니다.
@@ -8409,7 +8566,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const clean = JSON.stringify(myTank);
       if (clean !== raw) writeStorage(MY_TANK_KEY, clean);
     }
-    tankCollapsed = readStorage(MY_TANK_COLLAPSED_KEY) === "1";
+    // v70: 저장값 우선 — 없을 때만 옛 키(이전 버전 저장값) 확인 → 그것도 없으면 모바일(≤640px)은 기본 접힘, 데스크톱은 펼침
+    const savedC = readStorage(TANK_COLLAPSED_KEY);
+    if (savedC === "1" || savedC === "0") {
+      tankCollapsed = savedC === "1";
+    } else {
+      const legacyC = readStorage(MY_TANK_COLLAPSED_KEY);
+      if (legacyC === "1" || legacyC === "0") tankCollapsed = legacyC === "1";
+      else tankCollapsed = tankIsNarrowViewport();
+    }
   }
   function tankSave() { writeStorage(MY_TANK_KEY, JSON.stringify(myTank)); }
   function tankHas(id) { return myTank.indexOf(id) !== -1; }
@@ -8707,6 +8872,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (!layer) return;
     const L = t().tank;
     if (badge) badge.textContent = `${myTank.length} / ${TANK_MAX}`;
+    const cmpC = document.getElementById("miniTankCompactCount");
+    if (cmpC) cmpC.textContent = L.compactCount ? L.compactCount(myTank.length) : `${myTank.length}마리`;
     if (empty) { empty.hidden = myTank.length > 0; empty.textContent = L.empty; }
     if (tankManageIsOpen()) tankRenderManageList();
     const key = myTank.join("|");
@@ -8811,11 +8978,24 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       btn.setAttribute("aria-label", tankCollapsed ? L.expand : L.collapse);
     }
     if (lbl) lbl.textContent = tankCollapsed ? L.expand : L.collapse;
+    // v70: 접혔을 때 한 줄 컴팩트 배너(🐟 우리 어항 · N마리 [펼치기 ⌄])
+    const cmp = document.getElementById("miniTankCompact");
+    if (cmp) {
+      cmp.hidden = !tankCollapsed;
+      cmp.setAttribute("aria-expanded", tankCollapsed ? "false" : "true");
+      cmp.setAttribute("aria-label", `${L.title} · ${(L.compactCount ? L.compactCount(myTank.length) : `${myTank.length}마리`)} ${L.expand}`);
+    }
+    const cmpT = document.getElementById("miniTankCompactTitle");
+    if (cmpT) cmpT.textContent = L.title;
+    const cmpC = document.getElementById("miniTankCompactCount");
+    if (cmpC) cmpC.textContent = L.compactCount ? L.compactCount(myTank.length) : `${myTank.length}마리`;
+    const cmpB = document.getElementById("miniTankCompactBtn");
+    if (cmpB) cmpB.textContent = L.compactExpand || L.expand;
   }
 
   function tankSetCollapsed(v) {
     tankCollapsed = !!v;
-    writeStorage(MY_TANK_COLLAPSED_KEY, tankCollapsed ? "1" : "0");
+    writeStorage(TANK_COLLAPSED_KEY, tankCollapsed ? "1" : "0");
     tankApplyCollapsed();
     if (tankCollapsed) {
       if (tankTipId) tankCloseTip(false);
@@ -9007,6 +9187,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function bindTankEvents() {
     const col = document.getElementById("btnTankCollapse");
     if (col) col.addEventListener("click", () => tankSetCollapsed(!tankCollapsed));
+    // v70: 컴팩트 배너를 누르면 펼치기
+    const cmp = document.getElementById("miniTankCompact");
+    if (cmp) cmp.addEventListener("click", () => tankSetCollapsed(false));
     const go = document.getElementById("btnTankGoGuide");
     if (go) go.addEventListener("click", (e) => { if (e && e.stopPropagation) e.stopPropagation(); switchTab("guide"); });
     // v58: 우리 어항 안 버튼·원터치 레이아웃 칩·물고기 간편 관리 (사료 주기 클릭과 충돌하지 않게 stopPropagation)
@@ -9735,6 +9918,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const box = document.getElementById("formPhotoPreview");
     if (!box) return;
     box.innerHTML = "";
+    // v70: 선택한 사진 개수 표시
+    const countEl = document.getElementById("formPhotoCount");
+    if (countEl) {
+      if (formPhotos.length) {
+        countEl.hidden = false;
+        const Lp = t();
+        countEl.textContent = (typeof Lp.formPhotoCount === "function") ? Lp.formPhotoCount(formPhotos.length) : `${formPhotos.length}`;
+      } else {
+        countEl.hidden = true;
+        countEl.textContent = "";
+      }
+    }
     if (!formPhotos.length) { box.hidden = true; return; }
     box.hidden = false;
     formPhotos.forEach((data, idx) => {
@@ -9788,7 +9983,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         const dataUrl = await resizeImageToDataUrl(file, 900, 0.68);
         formPhotos.push(dataUrl);
       } catch (err) {
-        showToast("사진을 읽지 못했어요");
+        showToast(t().formPhotoReadFail || "사진을 읽지 못했어요");
       }
     }
     document.getElementById("formPhotoInput").value = "";
@@ -10214,14 +10409,21 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function updateSyncStatusUI() {
     const cfg = getSyncCfg();
     const note = document.getElementById("syncStatusNote");
+    // v70: 동기화 상태가 바뀌면 리포트 백업 안내 문구(클라우드 ↔ 이 기기)도 바로 맞춘다
+    const refreshBackupDesc = () => {
+      const bd = document.getElementById("backupDesc");
+      if (bd && typeof backupDescText === "function") bd.textContent = backupDescText();
+    };
     if (!cfg) {
       setSyncBadge("", lang === "en" ? "Local" : "기기저장");
       if (note) note.textContent = lang === "en" ? "Not connected yet (saved on this device only)." : "아직 연동 전이에요 (현재 이 기기에만 저장 중)";
+      refreshBackupDesc();
       return;
     }
     const last = readStorage(SYNC_LAST_KEY);
     setSyncBadge("online", lang === "en" ? "Synced" : "연동됨");
     if (note) note.textContent = last ? ((lang === "en" ? "Last sync: " : "마지막 동기화: ") + last) : "";
+    refreshBackupDesc();
   }
 
   // ===================================================================
@@ -12269,6 +12471,34 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       toolCalcSub: "L · 환수 · 히터 · 여과기",
       toolLayoutName: "레이아웃 꾸미기",
       toolLayoutSub: "돌·유목·수초 배치",
+      toolDoseName: "투여량 계산기",
+      toolDoseSub: "물양·라벨 기준 → ml·방울",
+      doseTitle: "💧 투여량 계산기",
+      doseIntro: "제품 라벨에 적힌 ‘L당 몇 ml’ 숫자를 그대로 넣으면 내 어항 물양에 맞는 투입량을 계산해 드려요. 특정 약품의 용량을 미리 정해 두지 않은 범용 계산기예요.",
+      doseVolLabel: "내 어항 실제 물양 (L)",
+      doseFromCalc: "📏 용량 계산기의 물양 불러오기",
+      doseVolLoaded: "용량 계산기의 물양을 불러왔어요",
+      doseBaseLabel: "기준 용량 — 라벨의 ‘몇 L당’",
+      doseBaseUnit: "L당",
+      doseMlLabel: "권장 투입량 (ml)",
+      doseMlUnit: "ml",
+      doseBaseAria: "기준 용량 (L)",
+      doseMlAria: "권장 투입량 (ml)",
+      doseQuickBaseAria: "기준 용량 빠른 선택",
+      doseQuickMlAria: "권장 투입량 빠른 선택",
+      doseResultLabel: "정확한 투입량",
+      doseDropsLabel: "대략 방울 수 참고",
+      doseMlLine: (s) => `약 ${s} ml`,
+      doseDropsLine: (n) => `약 ${n}방울`,
+      doseDropsNote: "방울 수는 1ml ≈ 20방울로 어림한 참고값이에요.",
+      doseSafety: "제품 라벨의 실제 권장량과 새우·달팽이·수초 주의사항을 반드시 먼저 확인하세요.",
+      doseInvalid: "물양·기준 용량·투입량을 0보다 큰 숫자로 입력해 주세요.",
+      doseCopyBtn: "📋 결과 복사",
+      doseCopied: "결과를 복사했어요",
+      doseCopyFail: "복사하지 못했어요. 다시 시도해 주세요.",
+      doseCopyVol: "내 어항 물양",
+      doseCopyBasis: "라벨 기준",
+      doseCopyResult: (s, n) => `정확한 투입량: 약 ${s} ml (대략 ${n}방울)`,
       compatTitle: "🤝 합사 체크기",
       calcTitle: "📏 어항 용량 · 환수량 계산기",
       close: "닫기",
@@ -12397,6 +12627,34 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       toolCalcSub: "L · change · heater · filter",
       toolLayoutName: "Layout Designer",
       toolLayoutSub: "Rocks · wood · plants",
+      toolDoseName: "Dosage Calculator",
+      toolDoseSub: "Tank volume + label → ml · drops",
+      doseTitle: "💧 Dosage Calculator",
+      doseIntro: "Type the ‘ml per L’ from the product label and we work out the dose for your tank volume. A generic calculator — no product doses are pre-set.",
+      doseVolLabel: "Your tank's actual water volume (L)",
+      doseFromCalc: "📏 Load volume from the volume calculator",
+      doseVolLoaded: "Loaded the water volume from the volume calculator",
+      doseBaseLabel: "Label basis — per how many L",
+      doseBaseUnit: "L",
+      doseMlLabel: "Recommended dose (ml)",
+      doseMlUnit: "ml",
+      doseBaseAria: "Label basis (L)",
+      doseMlAria: "Recommended dose (ml)",
+      doseQuickBaseAria: "Quick label basis",
+      doseQuickMlAria: "Quick dose",
+      doseResultLabel: "Exact dose",
+      doseDropsLabel: "Approx. drops",
+      doseMlLine: (s) => `about ${s} ml`,
+      doseDropsLine: (n) => `about ${n} drops`,
+      doseDropsNote: "Drop count is a rough guide based on 1 ml ≈ 20 drops.",
+      doseSafety: "Always check the actual dose on the product label and the cautions for shrimp, snails and plants first.",
+      doseInvalid: "Enter the volume, basis and dose as numbers greater than 0.",
+      doseCopyBtn: "📋 Copy results",
+      doseCopied: "Results copied",
+      doseCopyFail: "Couldn't copy. Please try again.",
+      doseCopyVol: "Tank volume",
+      doseCopyBasis: "Label basis",
+      doseCopyResult: (s, n) => `Exact dose: about ${s} ml (about ${n} drops)`,
       compatTitle: "🤝 Tank Mate Checker",
       calcTitle: "📏 Tank Volume & Water Change Calculator",
       close: "Close",
@@ -13258,6 +13516,186 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (fromPop !== true) kbReleaseBack();
     bd.hidden = true;
   }
+  // ---------- v70: 💧 투여량 계산기 (범용 — 제품 라벨 숫자로 계산, 특정 약품 용량을 미리 정해 두지 않음) ----------
+  const DOSE_KEY = "kiabokka_dose_v1";
+  const DOSE_DEFAULT_VOL_L = 54.7;
+  const DOSE_DROPS_PER_ML = 20;
+  let doseState = { vol: null, volManual: false, baseL: 10, ml: 1 };
+  function doseSave() { writeStorage(DOSE_KEY, JSON.stringify(doseState)); }
+  function doseLoad() {
+    const raw = readStorage(DOSE_KEY);
+    if (!raw) return;
+    try {
+      const o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return;
+      const num = (v, lo, hi) => (typeof v === "number" && isFinite(v) && v >= lo && v <= hi ? v : null);
+      const vol = num(o.vol, 0, 100000);
+      if (vol != null) { doseState.vol = vol; doseState.volManual = !!o.volManual; }
+      const baseL = num(o.baseL, 0.1, 100000);
+      if (baseL != null) doseState.baseL = baseL;
+      const ml = num(o.ml, 0, 10000);
+      if (ml != null) doseState.ml = ml;
+    } catch (e) {}
+  }
+  // 용량·환수량 계산기의 지금 '실제 물 양'(L) — 기본 규격(60×30×36 · 유리 0.5 · 10% 빼기)이면 54.7 L
+  function doseCalcWaterL() {
+    try {
+      const c = calcCompute(calcState);
+      if (c && c.actual > 0) return Math.round(c.actual * 10) / 10;
+    } catch (e) {}
+    return DOSE_DEFAULT_VOL_L;
+  }
+  function doseEffectiveVol() {
+    if (doseState.volManual) return (typeof doseState.vol === "number" && isFinite(doseState.vol)) ? doseState.vol : 0;
+    return doseCalcWaterL();
+  }
+  function doseCompute(vol, baseL, ml) {
+    if (![vol, baseL, ml].every((n) => typeof n === "number" && isFinite(n))) return null;
+    if (!(vol > 0) || !(baseL > 0) || !(ml >= 0)) return null;
+    const total = (vol / baseL) * ml;
+    if (!isFinite(total)) return null;
+    const drops = total * DOSE_DROPS_PER_ML;
+    return { total, drops, dropsN: Math.round(drops) };
+  }
+  function doseResultText() {
+    const T = toolsTxt();
+    const vol = doseEffectiveVol();
+    const r = doseCompute(vol, doseState.baseL, doseState.ml);
+    if (!r) return "";
+    return [
+      T.doseTitle,
+      `${T.doseCopyVol}: ${toolNum(vol)} L`,
+      `${T.doseCopyBasis}: ${toolNum(doseState.baseL)} L → ${toolNum(doseState.ml)} ml`,
+      T.doseCopyResult(r.total.toFixed(2), r.dropsN),
+      `※ ${T.doseDropsNote}`,
+      `※ ${T.doseSafety}`
+    ].join("\n");
+  }
+  function doseCopyResult() {
+    const T = toolsTxt();
+    const text = doseResultText();
+    if (!text) { showToast(T.doseCopyFail || ""); return; }
+    const done = () => showToast(T.doseCopied || "");
+    const fail = () => showToast(T.doseCopyFail || "");
+    const legacyCopy = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      } catch (e) { fail(); }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, legacyCopy);
+        return;
+      }
+    } catch (e) {}
+    legacyCopy();
+  }
+  function doseRender() {
+    const T = toolsTxt();
+    const res = document.getElementById("doseResult");
+    if (!res) return;
+    document.querySelectorAll("#doseBaseChips .calc-subh-chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.doseBase) === doseState.baseL));
+    document.querySelectorAll("#doseMlChips .calc-subh-chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.doseMl) === doseState.ml));
+    const copyBtn = document.getElementById("btnDoseCopy");
+    const vol = doseEffectiveVol();
+    const r = doseCompute(vol, doseState.baseL, doseState.ml);
+    if (!r) {
+      res.innerHTML = `<div class="calc-invalid" id="doseInvalid">${guideEsc(T.doseInvalid)}</div>`;
+      if (copyBtn) copyBtn.disabled = true;
+      return;
+    }
+    if (copyBtn) copyBtn.disabled = false;
+    const mlStr = r.total.toFixed(2);
+    res.innerHTML = `<div class="dose-res-card">`
+      + `<div class="calc-res-label" id="doseResultLabel">${guideEsc(T.doseResultLabel)}</div>`
+      + `<div class="calc-res-val"><span id="doseResultMlLine">${guideEsc(T.doseMlLine(mlStr))}</span></div>`
+      + `<div class="dose-drops-row"><span class="dose-drops-k" id="doseDropsLabel">${guideEsc(T.doseDropsLabel)}</span><span class="dose-drops-v" id="doseResultDropsLine">${guideEsc(T.doseDropsLine(r.dropsN))}</span></div>`
+      + `</div>`
+      + `<p class="calc-note" id="doseDropsNoteTxt">${guideEsc(T.doseDropsNote)}</p>`
+      + `<p class="calc-note dose-safety" id="doseSafetyTxt">${guideEsc(T.doseSafety)}</p>`;
+  }
+  function doseSyncInputs() {
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = (typeof v === "number" && isFinite(v)) ? String(v) : ""; };
+    set("doseVol", doseEffectiveVol());
+    const baseEl = document.getElementById("doseBaseL"); if (baseEl) baseEl.value = (typeof doseState.baseL === "number" && isFinite(doseState.baseL)) ? String(doseState.baseL) : "";
+    const mlEl = document.getElementById("doseMl"); if (mlEl) mlEl.value = (typeof doseState.ml === "number" && isFinite(doseState.ml)) ? String(doseState.ml) : "";
+  }
+  function openDose() {
+    const bd = document.getElementById("doseBackdrop");
+    if (!bd || !bd.hidden) return;
+    bd.hidden = false;
+    kbPushBack(() => closeDose(true));
+    doseSyncInputs();
+    doseRender();
+    const sheet = bd.querySelector(".dose-sheet");
+    if (sheet) sheet.scrollTop = 0;
+  }
+  function closeDose(fromPop) {
+    const bd = document.getElementById("doseBackdrop");
+    if (!bd || bd.hidden) return;
+    if (fromPop !== true) kbReleaseBack();
+    bd.hidden = true;
+  }
+  function initDoseBindings() {
+    doseLoad();
+    const numFromDose = (id) => { const el = document.getElementById(id); if (!el) return NaN; const v = parseFloat(el.value); return isFinite(v) ? v : NaN; };
+    const od = document.getElementById("btnOpenDose");
+    if (od) od.addEventListener("click", openDose);
+    const dbd = document.getElementById("doseBackdrop");
+    if (dbd) dbd.addEventListener("click", (e) => { if (e.target && e.target.id === "doseBackdrop") closeDose(); });
+    const cd = document.getElementById("btnCloseDose");
+    if (cd) cd.addEventListener("click", () => closeDose());
+    const dv = document.getElementById("doseVol");
+    if (dv) dv.addEventListener("input", () => {
+      const v = numFromDose("doseVol");
+      doseState.vol = isFinite(v) ? Math.max(0, v) : 0;
+      doseState.volManual = true;
+      doseSave(); doseRender();
+    });
+    const fc = document.getElementById("btnDoseFromCalc");
+    if (fc) fc.addEventListener("click", () => {
+      doseState.volManual = false;
+      doseState.vol = doseCalcWaterL();
+      doseSave(); doseSyncInputs(); doseRender();
+      showToast(toolsTxt().doseVolLoaded || "");
+    });
+    const dbase = document.getElementById("doseBaseL");
+    if (dbase) dbase.addEventListener("input", () => {
+      const v = numFromDose("doseBaseL");
+      doseState.baseL = isFinite(v) ? Math.max(0, v) : 0;
+      doseSave(); doseRender();
+    });
+    const dml = document.getElementById("doseMl");
+    if (dml) dml.addEventListener("input", () => {
+      const v = numFromDose("doseMl");
+      doseState.ml = isFinite(v) ? Math.max(0, v) : 0;
+      doseSave(); doseRender();
+    });
+    const dbc = document.getElementById("doseBaseChips");
+    if (dbc) dbc.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-dose-base]") : null;
+      if (!b) return;
+      const v = Number(b.dataset.doseBase);
+      doseState.baseL = isFinite(v) && v > 0 ? v : 10;
+      doseSave(); doseSyncInputs(); doseRender();
+    });
+    const dmc = document.getElementById("doseMlChips");
+    if (dmc) dmc.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-dose-ml]") : null;
+      if (!b) return;
+      const v = Number(b.dataset.doseMl);
+      doseState.ml = isFinite(v) && v >= 0 ? v : 1;
+      doseSave(); doseSyncInputs(); doseRender();
+    });
+    const copyBtn = document.getElementById("btnDoseCopy");
+    if (copyBtn) copyBtn.addEventListener("click", doseCopyResult);
+  }
+
   function toolsApplyLang() {
     const T = toolsTxt();
     const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
@@ -13289,6 +13727,25 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (pbox) pbox.innerHTML = CALC_PRESETS.map((p) => `<button type="button" class="calc-preset" data-cpreset="${p.id}">${guideEsc(lang === "en" ? p.en : p.ko)}</button>`).join("");
     compatRender();
     calcRender();
+    // v70: 💧 투여량 계산기 문구
+    txt("lblToolDose", T.toolDoseName);
+    txt("lblToolDoseSub", T.toolDoseSub);
+    txt("doseTitle", T.doseTitle);
+    txt("doseIntro", T.doseIntro);
+    txt("lblDoseVol", T.doseVolLabel);
+    txt("btnDoseFromCalc", T.doseFromCalc);
+    txt("lblDoseBase", T.doseBaseLabel);
+    txt("lblDoseBaseUnit", T.doseBaseUnit);
+    txt("lblDoseMl", T.doseMlLabel);
+    txt("lblDoseMlUnit", T.doseMlUnit);
+    txt("btnDoseCopy", T.doseCopyBtn);
+    const odb = document.getElementById("btnOpenDose"); if (odb) odb.setAttribute("title", T.doseTitle);
+    const dcb = document.getElementById("btnCloseDose"); if (dcb) dcb.setAttribute("aria-label", T.close);
+    const dbe = document.getElementById("doseBaseL"); if (dbe) dbe.setAttribute("aria-label", T.doseBaseAria);
+    const dme = document.getElementById("doseMl"); if (dme) dme.setAttribute("aria-label", T.doseMlAria);
+    const dbc = document.getElementById("doseBaseChips"); if (dbc) dbc.setAttribute("aria-label", T.doseQuickBaseAria);
+    const dmc = document.getElementById("doseMlChips"); if (dmc) dmc.setAttribute("aria-label", T.doseQuickMlAria);
+    if (typeof doseRender === "function") doseRender();
     if (typeof layoutApplyLang === "function") layoutApplyLang();
   }
   function initToolsModule() {
@@ -13357,6 +13814,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (dedEl) dedEl.addEventListener("change", () => { calcState.deduct = !!dedEl.checked; calcSave(); calcRender(); });
     const calcCopyBtn = document.getElementById("btnCalcCopy");
     if (calcCopyBtn) calcCopyBtn.addEventListener("click", calcCopyResult);
+    initDoseBindings();
     try { toolsApplyLang(); } catch (e) {}
   }
 
