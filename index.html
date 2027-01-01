@@ -3112,7 +3112,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .family-tank-input { flex: 1 1 150px; min-width: 0; min-height: 38px; border: 1px solid rgba(10, 74, 92, 0.16); border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 14px; background: #fff; color: #0b3c46; }
 .family-tank-save-btn { appearance: none; border: none; background: #0b788e; color: #fff; border-radius: 12px; min-height: 38px; padding: 0 14px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
 .family-tank-cancel-btn { appearance: none; border: 1px solid rgba(10, 74, 92, 0.16); background: #fff; color: #0b3c46; border-radius: 12px; min-height: 38px; padding: 0 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.family-tank-tools { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.family-tank-tools { display: inline-flex; align-items: center; gap: 14px; margin-left: auto; }
 .family-tank-mini-btn { appearance: none; border: 1px solid rgba(10, 74, 92, 0.14); background: #fff; color: #0b3c46; border-radius: 999px; min-height: 28px; padding: 0 8px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .family-tank-mini-btn.danger { color: #b42318; }
 .family-status-box { background: var(--surface-soft); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; display: grid; gap: 6px; }
@@ -3331,7 +3331,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   .cal-view-chip.chip { min-height: 36px; padding: 0 2px; font-size: 12.5px; }
 }
 
-/* ===== v73: 개인 모드 어항 편집 통합 · 도감 카드 간격 · 토스트 실행 버튼 · 홈 1탭 퀵 기록 · 오늘의 돌봄 · 알림/돌봄 어항 선택 ===== */
+/* ===== v73: 개인 모드 어항 편집 통합 · 도감 카드 간격 · 토스트 실행 버튼 · 홈 1탭 퀵 기록 · 알림/돌봄 어항 선택 ===== */
 /* ① 도감 카드 간격은 위 .guide-card-wrap 규칙에서 직접 수정 (gap 8px · min-width 0 · padding-right 52px) */
 /* ② 토스트 안 실행 버튼(새로고침 · 실행 취소) */
 .toast.has-action { display: inline-flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); white-space: nowrap; }
@@ -3339,7 +3339,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .toast-action { appearance: none; border: 1px solid rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.18); color: #ffffff; border-radius: 999px; min-height: 30px; padding: 0 11px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
 .toast-action:active { transform: scale(0.96); }
 
-/* ③ 홈(달력) 1탭 퀵 기록 + 오늘의 돌봄 컴팩트 카드 */
+/* ③ 홈(달력) 1탭 퀵 기록 카드 */
 .taplog-card { grid-column: 1 / -1; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
 .taplog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 .taplog-title { font-size: 13px; font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
@@ -3353,23 +3353,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .taplog-btn:active { transform: scale(0.97); }
 .taplog-btn.feed { border-color: rgba(11, 120, 142, 0.34); }
 .taplog-btn.water { border-color: rgba(46, 140, 220, 0.34); }
-.today-care { border-top: 1px dashed var(--border-subtle); padding-top: 8px; }
-.today-care-summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
-.today-care-summary::-webkit-details-marker { display: none; }
-.today-care-title { font-size: 13px; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; }
-.today-care-count { font-size: 11.5px; font-weight: 800; color: var(--accent-strong); background: var(--surface-soft); border-radius: 999px; padding: 1px 8px; }
-.today-care-chev { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: 0 0 auto; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--surface-soft); color: var(--ink-muted); font-size: 12px; line-height: 1; transition: transform 0.15s ease; }
-.today-care[open] .today-care-chev { transform: rotate(180deg); }
-.today-care-body { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
-.today-care[open] .today-care-body { animation: todayCareIn 0.18s ease; }
-@keyframes todayCareIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
-.today-care-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
-.today-care-chip { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink); border-radius: 999px; min-height: 32px; padding: 0 10px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-.today-care-chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.today-care-chip:active { transform: scale(0.96); }
-.today-care-empty { font-size: 12px; color: var(--ink-muted); }
-.today-care-autolog { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); cursor: pointer; flex: 0 0 auto; white-space: nowrap; }
-.today-care-autolog input { width: 15px; height: 15px; accent-color: var(--accent); margin: 0; }
 
 /* ④ 알림 만들기 · 돌봄 항목 관리 — 어항 선택 드롭다운 + [메인항] 배지 */
 .alarm-tank-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; }
@@ -3552,7 +3535,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 }
 .guide-en-detail-note { margin: 0 0 12px; padding: 8px 11px; border-radius: 12px; border: 1px dashed var(--border-subtle); background: var(--surface-soft); color: var(--ink-muted); font-size: 12px; font-weight: 600; line-height: 1.45; }
 
-/* ===== v81: 달력 첫 화면 시원 정리 — 다이어리+검색 통합 · 우리 어항 기본 접힘 · 빠른 기록 초슬림 1줄 · 오늘의 돌봄 아래 카드 ===== */
+/* ===== v81: 달력 첫 화면 시원 정리 — 다이어리+검색 통합 · 우리 어항 기본 접힘 · 빠른 기록 초슬림 1줄 ===== */
 /* ① 다이어리 안 검색창 한 줄 + 접힌 [필터 ▾] */
 .diary-head-left { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1 1 auto; }
 .diary-head-left .card-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3581,8 +3564,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .day-quick #tapLogTankSelect { min-width: 88px; width: auto; flex-shrink: 0; }
 .day-quick .taplog-btns { flex: 1 1 auto; min-width: 0; gap: 4px; }
 .day-quick .taplog-btn { min-height: 30px; height: 30px; padding: 0 3px; border-radius: 10px; font-size: 12px; gap: 2px; min-width: 0; }
-.today-care-card { grid-column: 1 / -1; padding: 10px 14px; }
-.today-care-card .today-care { border-top: 0; padding-top: 0; }
 @media (max-width: 599px) {
   .day-quick { gap: 4px; }
   .day-quick-title { display: none; }
@@ -3911,22 +3892,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <div class="entry-list" id="dayEntryList"></div>
         </div>
 
-        <!-- v81: 오늘의 돌봄 — 달력·일지 카드 아래 기본 접힘 한 줄(누르면 칩·자동 기록 펼침, 상태는 kb:careCollapsed 에 기억) -->
-        <section class="glass-card today-care-card" id="todayCareCard">
-          <details class="today-care" id="todayCareBox">
-            <summary class="today-care-summary" id="todayCareSummary">
-              <span class="today-care-title"><span aria-hidden="true">🫧</span><span id="todayCareTitle">오늘의 돌봄</span><span class="today-care-count" id="todayCareCount">0/0</span></span>
-              <span class="today-care-chev" aria-hidden="true">▾</span>
-            </summary>
-            <div class="today-care-body">
-              <div class="today-care-chips" id="todayCareChips" role="group" aria-label="오늘의 돌봄"></div>
-              <label class="today-care-autolog" for="chkRoutineAutoLog">
-                <input type="checkbox" id="chkRoutineAutoLog" checked>
-                <span id="todayCareAutoLogLbl">일지 자동 기록</span>
-              </label>
-            </div>
-          </details>
-        </section>
       </div>
 
       <!-- v81: 다이어리 + 검색 통합 — 맨 위 검색창 한 줄 + 접힌 [필터 ▾], 검색어·필터가 비면 평소 달간 다이어리, 걸리면 그 자리에서 검색 결과 -->
@@ -4054,7 +4019,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             <button type="button" class="tools-tip-link" id="btnTipGuide" title="🌱 가이드 다시 보기"><span id="lblTipGuide">🌱 가이드 다시 보기</span></button>
           </div>
         </div>
-        <!-- v90: 도구 탭 개인화 대시보드 — 최근 계산 · 도감 인기 TOP 5 (오늘의 돌봄·자주 쓰는 도구 제거) -->
+        <!-- v90: 도구 탭 개인화 대시보드 — 최근 계산 · 도감 인기 TOP 5 (자주 쓰는 도구 제거) -->
         <div class="tools-dash" id="toolsDash"></div>
       </div>
     </section>
@@ -5369,7 +5334,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       toastSaved: "새 기록을 저장했어요 🫧",
       toastEdited: "일지를 수정했어요!",
       toastDeleted: "기록을 삭제했어요",
-      // v73: 홈 1탭 퀵 기록 · 오늘의 돌봄 · 업데이트 안내 · 어항 이름 변경 안내
+      // v73: 홈 1탭 퀵 기록 · 업데이트 안내 · 어항 이름 변경 안내
       tapLogLabel: "빠른 기록",
       quickLogAria: "1탭 퀵 기록",
       quickLogDone: (tank, what) => `${tank} · ${what} 기록했어요`,
@@ -5377,12 +5342,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       quickLogUndone: "방금 기록을 지웠어요",
       quickLogTankAria: "빠른 기록 어항 선택",
       quickLogTankSaved: (name) => `빠른 기록 대상: ${name}`,
-      todayCareTitle: "오늘의 돌봄",
-      todayCareAutoLog: "일지 자동 기록",
-      todayCareEmpty: "돌봄 항목이 아직 없어요",
       routineAutoLogged: "오늘 일지에 자동 기록했어요",
-      autoLogOn: "돌봄 체크 → 오늘 일지에 자동 기록할게요",
-      autoLogOff: "일지 자동 기록을 껐어요",
       tankRenameLegacy: "예전 일지 기록은 예전 이름 그대로 남아요",
       updateReady: "새 업데이트가 있어요",
       updateReload: "새로고침",
@@ -5617,12 +5577,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       quickLogUndone: "Removed that entry",
       quickLogTankAria: "Quick log tank",
       quickLogTankSaved: (name) => `Quick log target: ${name}`,
-      todayCareTitle: "Today's Care",
-      todayCareAutoLog: "Auto-log to diary",
-      todayCareEmpty: "No care items yet",
       routineAutoLogged: "Auto-logged to today's diary",
-      autoLogOn: "Care checks will be auto-logged to today's diary",
-      autoLogOff: "Diary auto-log turned off",
       tankRenameLegacy: "Past diary entries keep the old name",
       updateReady: "A new update is ready",
       updateReload: "Refresh",
@@ -6607,6 +6562,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     document.getElementById("lblImport").textContent = L.importBtn;
     
     document.getElementById("fabLabel").textContent = L.fab;
+    // v107: 헤더 가족공유·플로팅(AI 상담/무러보까)·열려 있는 도감 상세를 언어 전환 때 바로 다시 칠한다
+    if (typeof updateFamilyBadge === "function") updateFamilyBadge();
+    if (typeof renderAiFabLabels === "function") renderAiFabLabels();
+    const gdBd = document.getElementById("guideBackdrop");
+    if (gdBd && !gdBd.hidden && typeof renderGuideDetail === "function") renderGuideDetail();
     document.getElementById("lblFormDate").textContent = L.formDate;
     document.getElementById("lblFormTanks").textContent = L.formTanks;
     document.getElementById("lblFormPresets").textContent = L.formPresets;
@@ -6908,11 +6868,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     } else {
       for (const r of dayRecs) listEl.appendChild(renderEntryCard(r, false));
     }
-    if (typeof renderTodayCare === "function") renderTodayCare();
   }
 
   // ===================================================================
-  // v73: 홈(달력) 1탭 퀵 기록 바 + 오늘의 돌봄(돌봄 체크 → 오늘 일지 자동 기록)
+  // v73: 홈(달력) 1탭 퀵 기록 바 (v107: 홈 오늘의 돌봄 섹션 제거 — 돌봄 항목 관리는 알림 탭 유지)
   // ===================================================================
   const QUICK_LOGS = [
     { id: "feed", btn: "btnTapFeed", cat: "feed", ko: "급여", en: "Feed", ariaKo: "급여 바로 기록", ariaEn: "Log a feeding" },
@@ -6920,20 +6879,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     { id: "topoff", btn: "btnTapTopoff", cat: "water", ko: "물보충", en: "Top-off", ariaKo: "물보충 바로 기록", ariaEn: "Log a top-off" }
   ];
   function quickLogDef(id) { return QUICK_LOGS.find((x) => x.id === id) || null; }
-  // v77: '오늘의 돌봄' 접힘 상태 — 저장값이 없으면 기본 접힘(true), "0" 이면 펼침
-  const CARE_COLLAPSED_KEY = "kb:careCollapsed";
-  function todayCareCollapsed() { return readStorage(CARE_COLLAPSED_KEY) !== "0"; }
-  function applyTodayCareCollapsed() {
-    const box = document.getElementById("todayCareBox");
-    if (!box) return;
-    box.open = !todayCareCollapsed();
-  }
-  // 직전에 기록한(선택한) 어항, 그게 없으면 전체항
+  // v107: 직전에 기록한(선택한) 어항이 없으면 '모든 어항'이 아니라 메인항(없으면 첫 실제 어항)을 기본값으로
+  //      — 실수로 전 어항에 기록되는 것을 막는다. 셀렉트에서 '모든 어항'을 직접 고른 경우에만 그 선택을 기억한다.
   function quickLogTank() {
     const tanks = activeTanks();
     const saved = lastPickedTank || readStorage(LAST_LOG_TANK_KEY) || "";
-    if (saved && saved !== "전체항" && tanks.indexOf(saved) !== -1) return saved;
-    return "전체항";
+    if (saved && tanks.indexOf(saved) !== -1) return saved;
+    if (tanks.indexOf("메인항") !== -1) return "메인항";
+    const first = tanks.find((tk) => tk !== "전체항" && tk !== "루미");
+    return first || "전체항";
   }
   function quickLogUndo(entry) {
     if (!entry || !entry.id) return;
@@ -6989,10 +6943,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     set("lblTapFeed", lang === "en" ? "Feed" : "급여");
     set("lblTapWater30", lang === "en" ? "30% WC" : "30% 환수");
     set("lblTapTopoff", lang === "en" ? "Top-off" : "물보충");
-    set("todayCareTitle", L.todayCareTitle || "오늘의 돌봄");
-    set("todayCareAutoLogLbl", L.todayCareAutoLog || "일지 자동 기록");
-    const chk = document.getElementById("chkRoutineAutoLog");
-    if (chk) chk.checked = routineAutoLogEnabled();
     const row = document.getElementById("tapLogBtns");
     if (row) row.setAttribute("aria-label", L.quickLogAria || "1탭 퀵 기록");
     QUICK_LOGS.forEach((q) => {
@@ -7006,55 +6956,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         : (lang === "en" ? selectedDate.slice(5).replace("-", "/") : formatDateChip(selectedDate));
     }
     quickLogTankSelectSync();
-    const ts = document.getElementById("todayCareSummary");
-    if (ts) ts.setAttribute("aria-label", (L.todayCareTitle || "오늘의 돌봄"));
-  }
-  function renderTodayCare() {
-    if (typeof routines === "undefined" || !Array.isArray(routines)) return;
-    const L = t();
-    const wrap = document.getElementById("todayCareChips");
-    if (!wrap) return;
-    const A = AL();
-    const todayStr = todayIso();
-    wrap.innerHTML = "";
-    if (!routines.length) {
-      const e = document.createElement("span");
-      e.className = "today-care-empty";
-      e.textContent = L.todayCareEmpty || (lang === "en" ? "No care items yet" : "돌봄 항목이 아직 없어요");
-      wrap.appendChild(e);
-    }
-    let doneN = 0;
-    routines.forEach((r) => {
-      const done = r.last_done_date === todayStr;
-      if (done) doneN++;
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "today-care-chip" + (done ? " done" : "");
-      b.dataset.todayCare = r.id;
-      b.setAttribute("aria-pressed", done ? "true" : "false");
-      b.setAttribute("aria-label", A.routineCheckAria ? A.routineCheckAria(r.title) : r.title);
-      const em = document.createElement("span");
-      em.setAttribute("aria-hidden", "true");
-      em.textContent = (r.emoji || "🐟") + (done ? " ✓" : "");
-      const tx = document.createElement("span");
-      tx.textContent = r.title;
-      b.append(em, tx);
-      b.addEventListener("click", () => { if (typeof toggleRoutineDone === "function") toggleRoutineDone(r.id); });
-      wrap.appendChild(b);
-    });
-    const cnt = document.getElementById("todayCareCount");
-    if (cnt) cnt.textContent = `${doneN}/${routines.length}`;
-    updateQuickHomeStrings();
   }
   function initQuickHome() {
-    // v77: 오늘의 돌봄 기본 접힘(한 줄 헤더) + 펼침/접힘을 kb:careCollapsed 에 기억
-    const careBox = document.getElementById("todayCareBox");
-    if (careBox) {
-      applyTodayCareCollapsed();
-      careBox.addEventListener("toggle", () => {
-        writeStorage(CARE_COLLAPSED_KEY, careBox.open ? "0" : "1");
-      });
-    }
     const btns = document.getElementById("tapLogBtns");
     if (btns) btns.addEventListener("click", (e) => {
       const b = e.target && e.target.closest ? e.target.closest("[data-quick]") : null;
@@ -7068,12 +6971,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const L = t();
       const msg = (L.quickLogTankSaved || ((name) => `빠른 기록 대상: ${name}`))(tankLabel(tk));
       showToast(msg);
-    });
-    const chk = document.getElementById("chkRoutineAutoLog");
-    if (chk) chk.addEventListener("change", () => {
-      writeStorage(ROUTINE_AUTOLOG_KEY, chk.checked ? "1" : "0");
-      const L = t();
-      showToast(chk.checked ? (L.autoLogOn || "돌봄 체크 → 오늘 일지에 자동 기록할게요") : (L.autoLogOff || "일지 자동 기록을 껐어요"));
     });
     updateQuickHomeStrings();
   }
@@ -12118,7 +12015,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       pages: [
         { title: "키아보까에 오신 걸 환영해요", body: "어항 관리, 물고기 정보, AI 상담까지\n키아보까 하나로." },
         { title: "어항을 만들고 규격을 저장해요", body: "어항 크기를 저장해두면 환수량과 약 투여량을 바로 계산해줘요." },
-        { title: "우리 어항 꾸미기", body: "3개의 어항과 레이아웃을 꾸며볼 수 있어요." },
+        { title: "우리 어항 꾸미기", body: "우리 어항은 가상으로 꾸며보는 공간이에요.\n3개의 어항과 레이아웃을 꾸며볼 수 있어요." },
         { title: "합사 체크", body: "물고기 키우기 전 합사 체크도 해볼 수 있어요." },
         { title: "도감과 알림", body: "물고기·수초 도감을 찾아보고, 알림도 받아요.", notePre: "📌 가이드는 우측 상단", notePost: "에서 다시 볼 수 있어요." }
       ],
@@ -12130,7 +12027,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       pages: [
         { title: "Welcome to Kiabokka", body: "Tank care, fish info and AI advice —\nall in Kiabokka." },
         { title: "Add a tank and save its size", body: "Save your tank size to instantly calculate water changes and medicine doses." },
-        { title: "Decorate your tanks", body: "Decorate your 3 tanks and their layouts." },
+        { title: "Decorate Our Tank", body: "Our Tank is a virtual decorating space.\nDecorate your 3 tanks and their layouts." },
         { title: "Compatibility check", body: "Check compatibility before bringing home a new fish." },
         { title: "Guide & alerts", body: "Browse the fish and plant guide, and get helpful alerts.", notePre: "📌 Reopen this guide from the", notePost: " at top right." }
       ],
@@ -12356,7 +12253,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   function renderAll() {
     applyStaticStrings();
-    // v81: 빠른 기록·오늘의 돌봄 문구는 날짜 일지 카드(달력 보기) 안에 있어도 언어 전환·날짜 이동 때 바로 따라오게 항상 갱신
+    // v81: 빠른 기록 문구는 날짜 일지 카드(달력 보기) 안에 있어도 언어 전환·날짜 이동 때 바로 따라오게 항상 갱신
     if (typeof updateQuickHomeStrings === "function") updateQuickHomeStrings();
     const records = loadMergedRecords();
     renderHero(records);
@@ -12621,6 +12518,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   document.getElementById("langToggle").addEventListener("click", () => {
     lang = lang === "ko" ? "en" : "ko";
     writeStorage("kb:lang", lang);
+    hideToast(); // v107: 이전 언어 토스트가 남아 있지 않게
     renderAll();
     if (!document.getElementById("sheetBackdrop").hidden) renderSheetChips();
     showToast(lang === "en" ? "Switched to English" : "한국어로 바꿨어요");
@@ -14141,7 +14039,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     saveRoutinesLocal();
     pushRoutineRemote(r);
     renderRoutineList();
-    if (typeof renderTodayCare === "function") renderTodayCare();
     if (autoLogged) renderAll();
   }
 
@@ -14241,7 +14138,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     editingRoutineEmoji = null;
     editingRoutineTank = null;
     renderAlarmPanel();
-    if (typeof renderTodayCare === "function") renderTodayCare();
     showToast(A.routineSaved);
   }
 
@@ -14260,7 +14156,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     editingRoutineEmoji = null;
     editingRoutineTank = null;
     renderAlarmPanel();
-    if (typeof renderTodayCare === "function") renderTodayCare();
     showToast(A.routineDeleted);
   }
 
@@ -14431,8 +14326,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         routineTankSet(r.id, rTankSel.value);
         const msg = (A.routineTankSaved || ((name, tk) => `${name} · ${tk}`))(r.title, tankLabel(rTankSel.value === "전체항" ? "전체항" : rTankSel.value));
         showToast(msg);
-        if (typeof renderTodayCare === "function") renderTodayCare();
-      });
+          });
       meta.appendChild(rTankSel);
       const bell = document.createElement("button");
       bell.type = "button";
@@ -15415,6 +15309,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       doseVolLoaded: "용량 계산기의 물양을 불러왔어요",
       /* v79: 계산기 예시 규격(기본 60×30×36cm · 54.7L) 안내 — 내 규격·물양을 넣으면 확인 배지로 전환 */
       calcSampleNotice: "💡 예시 규격(60×30×36cm) 기준이에요 — 실제 어항 크기를 입력해 주세요",
+      calcSampleResultLabel: "⚠️ 예시 상태 — 실제 용량이 아니에요",
+      calcSampleResultNote: "실제 어항 크기를 직접 입력하거나 어항 프로필을 불러오면 용량을 계산해요.",
       calcOwnTankNotice: "✅ 내 어항 규격 기준",
       doseOwnVolumeNotice: "✅ 내 어항 물양 기준",
       /* v85: 도구 탭 계산기 상단 '내 어항 프로필 불러오기' 드롭다운 + 프로필 기준 배지 */
@@ -15608,6 +15504,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       doseFromCalc: "📏 Load volume from the volume calculator",
       doseVolLoaded: "Loaded the water volume from the volume calculator",
       calcSampleNotice: "💡 Using sample size (60×30×36cm) — enter your actual tank size",
+      calcSampleResultLabel: "⚠️ Example only — this is not your tank volume",
+      calcSampleResultNote: "Enter your actual tank size or load a tank profile to calculate the volume.",
       calcOwnTankNotice: "✅ Based on your tank size",
       doseOwnVolumeNotice: "✅ Based on your tank volume",
       calcProfileNotice: (tank) => `✅ Based on [${tank}] profile`,
@@ -17150,6 +17048,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (dims) dims.textContent = `${toolNum(w)} × ${toolNum(d)} × ${toolNum(h)} cm`;
   }
   function calcResultText() {
+    if (calcIsSample()) return ""; // v107: 예시 상태 결과는 복사하지 않는다 (투여량과 같은 기준)
     const T = toolsTxt();
     const c = calcCompute(calcState);
     if (!c) return "";
@@ -17216,6 +17115,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (copyBtn) copyBtn.disabled = true;
       return;
     }
+    // v107: 예시 상태에서는 결과 숫자를 숨기고 복사도 막는다 (투여량 계산기와 같은 기준)
+    if (calcIsSample()) {
+      if (copyBtn) copyBtn.disabled = true;
+      if (note) note.textContent = "";
+      res.dataset.calcSample = "1";
+      res.innerHTML = `<div class="dose-res-card is-sample" role="status">`
+        + `<div class="calc-res-label" id="calcSampleResultLabel">${guideEsc(T.calcSampleResultLabel || T.calcSampleNotice || "")}</div>`
+        + `<div class="calc-res-val"><span id="calcActualVol">—</span><span class="calc-res-unit">L</span></div>`
+        + `<p class="dose-sample-result-note" id="calcSampleResultNote">${guideEsc(T.calcSampleResultNote || "")}</p>`
+        + `</div>`;
+      return;
+    }
+    delete res.dataset.calcSample;
     if (copyBtn) copyBtn.disabled = false;
     if (note) note.textContent = c.innerL > 0 ? T.calcInnerNote(toolNum(calcState.glass), toolNum(c.innerW), toolNum(c.innerD), toolNum(c.innerH), c.innerL.toFixed(1), c.outerL != null ? c.outerL.toFixed(1) : "") : "";
     const actualLabel = calcState.deduct ? T.calcActualDeducted(calcState.deductPct) : T.calcActual;
@@ -18955,7 +18867,14 @@ function woodSvgInner(item) {
     }
     box.innerHTML = html;
   }
+  // v107: 적용 버튼에 대상 슬롯([1]·[2]·[3])을 표시한다
+  function layoutApplyTankLabel() {
+    const el = document.getElementById("lblLayoutApplyTank");
+    if (!el) return;
+    el.textContent = lang === "en" ? `Apply to Our Tank [${layoutDraftSlot}]` : `[${layoutDraftSlot}]번 우리 어항에 적용`;
+  }
   function layoutRenderAll() {
+    layoutApplyTankLabel();
     layoutRenderControls();
     layoutRenderPalette();
     layoutRenderStage();
@@ -19123,6 +19042,15 @@ function woodSvgInner(item) {
     if (!bd) return;
     // v91: 지금 보고 있는 어항 슬롯의 초안을 연다(도구·도감에서 열어도 현재 슬롯 기준)
     layoutDraftSwitchTo(tankActive);
+    // v107: 편집한 적 없는 슬롯은 홈에 적용된 현재 모습에서 시작한다.
+    //       빈 기본값 초안이 굳어 있는데 적용본이 있으면 적용본으로 다시 시작해, 그대로 적용해도 꾸미기가 사라지지 않게 한다.
+    if (!layoutDrafts[layoutDraftSlot]) {
+      layoutState = layoutDraftSeed(layoutDraftSlot);
+    } else if (layoutCanonState(layoutDrafts[layoutDraftSlot]) === layoutCanonState(layoutDefaultState())
+        && layoutCanonState(layoutDraftSeed(layoutDraftSlot)) !== layoutCanonState(layoutDefaultState())) {
+      layoutDrafts[layoutDraftSlot] = null;
+      layoutState = layoutDraftSeed(layoutDraftSlot);
+    }
     if (bd.hidden) {
       bd.hidden = false;
       kbPushBack(() => closeLayoutSheet(true));
@@ -19272,7 +19200,7 @@ function woodSvgInner(item) {
     txt("lblActDelete", T.actDelete);
     txt("lblActForward", T.actForward);
     txt("lblActBack", T.actBack);
-    txt("lblLayoutApplyTank", T.applyTank);
+    layoutApplyTankLabel();
     txt("btnLayoutApplyReset", T.resetTank);
     // v66: 물고기 미리보기 버튼 이름표도 언어 적용(아이콘은 SVG라 그대로)
     const lf = document.getElementById("lblLayoutFish");

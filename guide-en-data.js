@@ -57,7 +57,7 @@ window.GUIDE_EN_DETAIL = {
     },
     {
      "id": "whitepoop",
-     "note": "For intestinal parasites and white, stringy feces, the basic approach is to isolate the fish, fast it, and then use a dewormer."
+     "note": "For intestinal parasites and white, stringy feces, isolate the fish, do not fast it — feed small amounts of easily digested food and use a dewormer as directed on the label."
     },
     {
      "id": "ammonia",
@@ -17400,10 +17400,11 @@ window.GUIDE_EN_DETAIL = {
    "contagious": "Highly contagious. Isolate the fish as soon as you spot it, and keep tools and nets used in the affected tank separate for that tank only.",
    "steps": [
     "① Isolate: Move any fish showing white spots straight to a quarantine tank (or a separate tank). Take extra care with tanks holding fry, shrimp, or snails.",
-    "② Temperature: Raise the temperature gradually into the 28–30°C range (by no more than 1–2°C per hour) to speed up the parasite's life cycle. At the same time, check the upper limit suitable for your tropical fish (usually 28–30°C) and watch for low oxygen; shrimp and cold-water species are sensitive to heat.",
-    "③ Ich treatment: Follow the product label exactly for dose and dosing interval. In general, remove activated carbon and adsorptive filter media before dosing. These products can be fatal to shrimp, snails, plants, and other invertebrates, so always treat in quarantine.",
-    "④ Water changes: In the quarantine tank, do a 30–50% partial water change and clean every 1–2 days, and after treatment use activated carbon to remove residual medication.",
-    "⑤ Judging recovery: Keep observing for about 1 week after all the white spots have disappeared, and fish in other tanks should show no symptoms for 2–3 weeks before you consider them safe."
+    "② Treat the main tank too: Ich may already be spread through the whole main tank, not just the fish showing spots. Do not stop at isolation — watch every fish in the main tank daily, and if spots spread, consider treating the whole main tank. If the main tank holds shrimp, snails, or plants, check the treatment label for invertebrate warnings first.",
+    "③ Temperature: Raise the temperature gradually into the 28–30°C range (by no more than 1–2°C per hour) to speed up the parasite's life cycle. At the same time, check the upper limit suitable for your tropical fish (usually 28–30°C) and watch for low oxygen; shrimp and cold-water species are sensitive to heat.",
+    "④ Ich treatment: Follow the product label exactly for dose and dosing interval. In general, remove activated carbon and adsorptive filter media before dosing. These products can be fatal to shrimp, snails, plants, and other invertebrates, so always treat in quarantine.",
+    "⑤ Water changes: In the quarantine tank, do a 30–50% partial water change and clean every 1–2 days, and after treatment use activated carbon to remove residual medication.",
+    "⑥ Judging recovery: Keep observing for about 1 week after all the white spots have disappeared, and fish in other tanks should show no symptoms for 2–3 weeks before you consider them safe."
    ],
    "prevention": "Quarantine new fish for 2 weeks before adding them, avoid sudden temperature changes, avoid overcrowding and overfeeding, and manage water quality with weekly water changes."
   },
