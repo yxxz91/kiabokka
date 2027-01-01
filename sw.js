@@ -1,4 +1,5 @@
-const CACHE_NAME = "kiabokka-pwa-v87";
+const CACHE_NAME = "kiabokka-pwa-v88";
+// v88: 도구 탭 개인화 대시보드 — 최근 계산(용량·투여량·합사 저장 상태) · 오늘의 돌봄/알림 요약(실제 routines/alarms) · 자주 쓰는 도구(kb:toolUse 실제 클릭 횟수 순) · 도감 인기 TOP 5 바로가기. 데스크톱 2열, 모바일 1열. 가짜 데이터 없음(없으면 안내 문구). KO 원본 데이터·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v88로 올림.
 // v87: EN 도감 상세 본문 번역 2차 완료 — 어종 나머지 210 + 수초 105 + 재료 49 + 기초 14 + 용어 55, 전 551개 항목 상세 본문 영어 번역 완료(guide-en-data.js 확장, index.html 오버레이에 rock/wood/substrate/basic/term 버킷 추가, 도감 상단 안내 완료 문구로 갱신). KO 원본 데이터·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v87로 올림.
 // v86: ① PC 도구 탭 카드 2×2 크게 + '내 어항 요약' 카드(프로필 규격·실제 물양·30% 환수량·계산기/투여량 연결) ② 어항 카드 1개일 때 '＋ 새 어항 추가' 점선 카드 ③ EN 도감 상세 본문 번역 1차(guide-en-data.js 신규 — 인기 TOP 50 어종 + 질병 20 + 약품 48 상세 본문, TOP 50 외 어종 210 + 수초 105 영어 한 줄 요약, 미번역 상세 안내 한 줄). KO 원본 데이터·DB 스키마·Edge Function·data.js 변경 없음. 새 정적 자산 guide-en-data.js를 ASSETS에 추가.
 // v85: 모바일 390×844 달력 인라인 '빠른 기록' 줄의 어항 드롭다운 '모든 어항 ▾' 잘림 수정 — .day-quick flex-wrap: wrap + #tapLogTankSelect min-width 88px·width auto·flex-shrink 0, 모바일 max-width 82px 제한 제거. DB 스키마·Edge Function·데이터 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v85로 올림.

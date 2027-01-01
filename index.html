@@ -3526,6 +3526,22 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .tank-add-dashed:hover { border-color: var(--accent); }
 .tank-add-dashed:active { transform: scale(0.99); }
 .tank-add-dashed-sub { font-size: 12px; font-weight: 600; color: var(--ink-muted); word-break: keep-all; }
+.tools-dash { margin: 12px 0 0; display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+.tools-dash-card { padding: 13px 14px; border-radius: 16px; border: 1px solid var(--border-subtle); background: var(--surface-soft); min-width: 0; }
+.tools-dash-head { display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:800; color:var(--ink); margin:0 0 8px; }
+.tools-dash-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:7px 0; border-top:1px dashed var(--border-subtle); font-size:12.5px; font-weight:600; color:var(--ink-muted); }
+.tools-dash-row:first-of-type { border-top:0; }
+.tools-dash-strong { color:var(--ink); font-weight:800; }
+.tools-dash-empty { margin:0; font-size:12.5px; font-weight:600; line-height:1.5; color:var(--ink-muted); word-break:keep-all; }
+.tools-dash-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.tools-dash-pop { appearance:none; width:100%; display:flex; align-items:center; gap:8px; padding:7px 0; border:0; border-top:1px dashed var(--border-subtle); background:transparent; color:var(--ink); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; text-align:left; }
+.tools-dash-pop:first-of-type { border-top:0; }
+.tools-dash-rank { flex:0 0 auto; min-width:28px; text-align:center; padding:2px 6px; border-radius:999px; background:var(--surface-strong); border:1px solid var(--border-subtle); color:var(--accent-strong); font-size:11px; font-weight:800; }
+.tools-dash-pop-sub { margin-left:auto; color:var(--ink-muted); font-size:11.5px; font-weight:600; white-space:nowrap; }
+@media (min-width: 860px) {
+  .tools-dash { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .tools-dash-card { padding: 16px 18px; border-radius: 20px; }
+}
 .guide-en-detail-note { margin: 0 0 12px; padding: 8px 11px; border-radius: 12px; border: 1px dashed var(--border-subtle); background: var(--surface-soft); color: var(--ink-muted); font-size: 12px; font-weight: 600; line-height: 1.45; }
 
 /* ===== v81: 달력 첫 화면 시원 정리 — 다이어리+검색 통합 · 우리 어항 기본 접힘 · 빠른 기록 초슬림 1줄 · 오늘의 돌봄 아래 카드 ===== */
@@ -3966,6 +3982,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             <button type="button" class="tools-tip-link" id="btnTipTop50" title="🔥 도감 인기 TOP 50"><span id="lblTipTop50">🔥 도감 인기 TOP 50</span></button>
           </div>
         </div>
+        <!-- v88: 도구 탭 개인화 대시보드 — 최근 계산 · 오늘의 돌봄/알림 · 자주 쓰는 도구 · 도감 인기 TOP -->
+        <div class="tools-dash" id="toolsDash"></div>
       </div>
     </section>
 
@@ -12031,7 +12049,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (onCal && calMode === "calendar") renderCalendar(records);
     else if (onCal && calMode === "diary") renderDiaryView(records);
     if (activeTab === "tanks") renderTanks(records);
-    if (activeTab === "tools") { try { renderToolsTankSummary(); } catch (e) {} }
+    if (activeTab === "tools") { try { renderToolsTankSummary(); } catch (e) {} try { renderToolsDash(); } catch (e) {} }
     if (activeTab === "guide") renderGuide();
     if (onCal && calMode === "report") renderReport(records);
     if (activeTab === "alarms") renderAlarmPanel();
@@ -15067,6 +15085,24 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       tankSummaryCalc: "📏 용량 계산기",
       tankSummaryDose: "💧 투여량 계산기",
       tankSummaryProfile: "⚙️ 프로필 저장하기",
+      dashRecentTitle: "🧮 최근 계산",
+      dashRecentEmpty: "아직 저장된 계산이 없어요. 용량·투여량 계산기를 한 번 쓰면 최근 결과가 여기 남아요.",
+      dashCalcLine: (dims, vol, ch) => `용량 ${dims} · 실제 물양 약 ${vol}L · 30% 환수 약 ${ch}L`,
+      dashDoseLine: (vol, ml) => `투여량 물양 ${vol}L 기준 · 약 ${ml}ml`,
+      dashCompatLine: (names) => `합사 체크: ${names}`,
+      dashCareTitle: "🫧 오늘의 돌봄 · 알림",
+      dashCareEmpty: "돌봄 항목이 아직 없어요. 알림 탭에서 돌봄 항목과 알림을 만들 수 있어요.",
+      dashCareDone: (d, t) => `오늘 돌봄 ${d}/${t} 완료`,
+      dashCarePending: (names) => `남은 돌봄: ${names}`,
+      dashCareAllDone: "오늘 돌봄을 모두 마쳤어요 🎉",
+      dashAlarmOn: (n) => `켜진 알림 ${n}개`,
+      dashAlarmNone: "켜진 알림이 없어요",
+      dashGoAlarms: "🔔 알림 탭으로",
+      dashGoCalendar: "📅 달력으로",
+      dashQuickTitle: "⭐ 자주 쓰는 도구",
+      dashQuickNote: "도구를 쓸수록 자주 쓰는 순서로 정렬돼요.",
+      dashPopTitle: "🔥 도감 인기 TOP 5",
+      dashPopMore: "인기 TOP 50 전체 보기",
       doseTitle: "💧 투여량 계산기",
       doseIntro: "제품 라벨에 적힌 ‘L당 몇 ml’ 숫자를 그대로 넣으면 내 어항 물양에 맞는 투입량을 계산해 드려요. 특정 약품의 용량을 미리 정해 두지 않은 범용 계산기예요.",
       doseVolLabel: "내 어항 실제 물양 (L)",
@@ -15252,6 +15288,24 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       tankSummaryCalc: "📏 Volume calculator",
       tankSummaryDose: "💧 Dosage calculator",
       tankSummaryProfile: "⚙️ Save profile",
+      dashRecentTitle: "🧮 Recent calculations",
+      dashRecentEmpty: "No saved calculations yet. Use the volume or dosage calculator once and the latest result will stay here.",
+      dashCalcLine: (dims, vol, ch) => `Volume ${dims} · actual ≈ ${vol}L · 30% change ≈ ${ch}L`,
+      dashDoseLine: (vol, ml) => `Dosage for ${vol}L · about ${ml} ml`,
+      dashCompatLine: (names) => `Tank mates: ${names}`,
+      dashCareTitle: "🫧 Today's care & alarms",
+      dashCareEmpty: "No care items yet. Create care items and alarms in the Alarms tab.",
+      dashCareDone: (d, t) => `Today's care ${d}/${t} done`,
+      dashCarePending: (names) => `Still to do: ${names}`,
+      dashCareAllDone: "All of today's care is done 🎉",
+      dashAlarmOn: (n) => `${n} alarm(s) on`,
+      dashAlarmNone: "No alarms on",
+      dashGoAlarms: "🔔 Go to Alarms",
+      dashGoCalendar: "📅 Go to Calendar",
+      dashQuickTitle: "⭐ Frequently used tools",
+      dashQuickNote: "Tools you use more move to the front.",
+      dashPopTitle: "🔥 Guide Popular TOP 5",
+      dashPopMore: "See the full TOP 50",
       doseTitle: "💧 Dosage Calculator",
       doseIntro: "Type the ‘ml per L’ from the product label and we work out the dose for your tank volume. A generic calculator — no product doses are pre-set.",
       doseVolLabel: "Your tank's actual water volume (L)",
@@ -17098,7 +17152,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     doseLoad();
     const numFromDose = (id) => { const el = document.getElementById(id); if (!el) return NaN; const v = parseFloat(el.value); return isFinite(v) ? v : NaN; };
     const od = document.getElementById("btnOpenDose");
-    if (od) od.addEventListener("click", openDose);
+    if (od) od.addEventListener("click", () => { toolUseBump("dose"); openDose(); });
     const dbd = document.getElementById("doseBackdrop");
     if (dbd) dbd.addEventListener("click", (e) => { if (e.target && e.target.id === "doseBackdrop") closeDose(); });
     const cd = document.getElementById("btnCloseDose");
@@ -17192,6 +17246,110 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       tankProfileOpen(tk);
     }));
   }
+
+  // v88: 도구 탭 개인화 대시보드 — 실제 저장 데이터(계산 상태·돌봄·알림·도구 사용 횟수·도감 인기 순위)만 표시, 가짜 데이터 없음
+  const TOOL_USE_KEY = "kb:toolUse";
+  function toolUseCounts() {
+    try { const o = JSON.parse(readStorage(TOOL_USE_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; }
+  }
+  function toolUseBump(id) {
+    const o = toolUseCounts(); o[id] = (Number(o[id]) || 0) + 1;
+    writeStorage(TOOL_USE_KEY, JSON.stringify(o));
+  }
+  function renderToolsDash() {
+    const box = document.getElementById("toolsDash");
+    if (!box) return;
+    const T = toolsTxt();
+    const esc = guideEsc;
+    // ① 최근 계산 — 저장된 계산 상태가 있을 때만 (예시 규격 상태는 최근 계산으로 치지 않음)
+    const recent = [];
+    try {
+      const c = calcCompute(calcState);
+      if (c && calcState.sample === false) {
+        recent.push(`<div class="tools-dash-row"><span class="tools-dash-strong">${esc(T.dashCalcLine(`${calcState.w}×${calcState.d}×${calcState.h}cm`, c.actual.toFixed(1), c.ch30.toFixed(1)))}</span><span class="tools-tank-summary-links"><button type="button" class="tools-tip-link" data-dash-open="calc">${esc(T.tankSummaryCalc)}</button></span></div>`);
+      }
+    } catch (e) {}
+    try {
+      if (doseState.volManual || doseState.profileTank) {
+        const vol = doseEffectiveVol();
+        const r = doseCompute(vol, doseState.baseL, doseState.ml);
+        if (r) recent.push(`<div class="tools-dash-row"><span class="tools-dash-strong">${esc(T.dashDoseLine(Number(vol).toFixed(1), r.total.toFixed(2)))}</span><span class="tools-tank-summary-links"><button type="button" class="tools-tip-link" data-dash-open="dose">${esc(T.tankSummaryDose)}</button></span></div>`);
+      }
+    } catch (e) {}
+    try {
+      if (Array.isArray(compatItems) && compatItems.length) {
+        const names = compatItems.map((it) => { const ref = guideFind(it.type, it.id); return ref ? (lang === "en" ? (ref.en || ref.name) : ref.name) : it.id; }).join(", ");
+        recent.push(`<div class="tools-dash-row"><span class="tools-dash-strong">${esc(T.dashCompatLine(names))}</span><span class="tools-tank-summary-links"><button type="button" class="tools-tip-link" data-dash-open="compat">${esc(T.tipCompat)}</button></span></div>`);
+      }
+    } catch (e) {}
+    const recentHtml = `<div class="tools-dash-card"><div class="tools-dash-head">${esc(T.dashRecentTitle)}</div>`
+      + (recent.length ? recent.join("") : `<p class="tools-dash-empty">${esc(T.dashRecentEmpty)}</p>`)
+      + `</div>`;
+    // ② 오늘의 돌봄 · 알림 요약 — routines/alarms 실제 데이터
+    let careHtml = "";
+    try {
+      const todayStr = todayIso();
+      const rs = (typeof routines !== "undefined" && Array.isArray(routines)) ? routines : [];
+      const als = (typeof alarms !== "undefined" && Array.isArray(alarms)) ? alarms : [];
+      const onAlarms = als.filter((a) => a.enabled !== false);
+      let body = "";
+      if (!rs.length && !als.length) {
+        body = `<p class="tools-dash-empty">${esc(T.dashCareEmpty)}</p>`;
+      } else {
+        const done = rs.filter((r) => r.last_done_date === todayStr);
+        const pending = rs.filter((r) => r.last_done_date !== todayStr);
+        if (rs.length) {
+          body += `<div class="tools-dash-row"><span class="tools-dash-strong">${esc(T.dashCareDone(done.length, rs.length))}</span></div>`;
+          body += `<div class="tools-dash-row"><span>${esc(pending.length ? T.dashCarePending(pending.slice(0, 4).map((r) => `${r.emoji || "🫧"} ${r.title}`).join(", ") + (pending.length > 4 ? ` +${pending.length - 4}` : "")) : T.dashCareAllDone)}</span></div>`;
+        }
+        body += `<div class="tools-dash-row"><span>${esc(onAlarms.length ? T.dashAlarmOn(onAlarms.length) : T.dashAlarmNone)}</span></div>`;
+        onAlarms.slice(0, 3).forEach((a) => {
+          let sum = ""; try { sum = alarmSummary(a); } catch (e) {}
+          body += `<div class="tools-dash-row"><span>${esc(`${a.emoji || "🔔"} ${a.title}`)}</span><span>${esc(sum)}</span></div>`;
+        });
+      }
+      careHtml = `<div class="tools-dash-card"><div class="tools-dash-head">${esc(T.dashCareTitle)}</div>${body}`
+        + `<div class="tools-dash-links"><button type="button" class="tools-tip-link" data-dash-go="alarms">${esc(T.dashGoAlarms)}</button><button type="button" class="tools-tip-link" data-dash-go="calendar">${esc(T.dashGoCalendar)}</button></div></div>`;
+    } catch (e) { careHtml = ""; }
+    // ③ 자주 쓰는 도구 — 실제 클릭 횟수(kb:toolUse) 순, 기록 없으면 기본 순서 + 안내
+    const counts = toolUseCounts();
+    const toolDefs = [
+      { id: "compat", label: T.tipCompat },
+      { id: "calc", label: T.tankSummaryCalc },
+      { id: "layout", label: `🎨 ${T.toolLayoutName}` },
+      { id: "dose", label: T.tankSummaryDose }
+    ].sort((a, b) => (Number(counts[b.id]) || 0) - (Number(counts[a.id]) || 0));
+    const quickHtml = `<div class="tools-dash-card"><div class="tools-dash-head">${esc(T.dashQuickTitle)}</div>`
+      + `<p class="tools-dash-empty">${esc(T.dashQuickNote)}</p>`
+      + `<div class="tools-dash-links">${toolDefs.map((d) => `<button type="button" class="tools-tip-link" data-dash-open="${d.id}">${esc(d.label)}${counts[d.id] ? ` · ${Number(counts[d.id])}` : ""}</button>`).join("")}</div></div>`;
+    // ④ 도감 인기 TOP 5 — popularRank 실제 데이터, 누르면 상세
+    let popHtml = "";
+    try {
+      const top = (GUIDE.species || []).filter((r) => r.popular && r.popularRank).sort((a, b) => a.popularRank - b.popularRank).slice(0, 5);
+      if (top.length) {
+        popHtml = `<div class="tools-dash-card"><div class="tools-dash-head">${esc(T.dashPopTitle)}</div>`
+          + top.map((r) => `<button type="button" class="tools-dash-pop" data-dash-pop="${esc(r.id)}"><span class="tools-dash-rank">${r.popularRank}</span><span>${esc(lang === "en" ? (r.en || r.name) : r.name)}</span><span class="tools-dash-pop-sub">${esc(r.temp || "")}</span></button>`).join("")
+          + `<div class="tools-dash-links"><button type="button" class="tools-tip-link" data-dash-go="top50">${esc(T.tipTop50)}</button></div></div>`;
+      }
+    } catch (e) {}
+    box.innerHTML = recentHtml + careHtml + quickHtml + popHtml;
+    box.querySelectorAll("[data-dash-open]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.dashOpen; if (id !== "layout") toolUseBump(id); // 레이아웃은 메인 버튼 클릭에서 집계
+      if (id === "compat") openCompat();
+      else if (id === "calc") openCalc();
+      else if (id === "dose") openDose();
+      else if (id === "layout") { const lb = document.getElementById("btnOpenLayout"); if (lb) lb.click(); }
+    }));
+    box.querySelectorAll("[data-dash-go]").forEach((b) => b.addEventListener("click", () => {
+      const go = b.dataset.dashGo;
+      if (go === "top50") { const tb = document.getElementById("btnTipTop50"); if (tb) tb.click(); }
+      else switchTab(go);
+    }));
+    box.querySelectorAll("[data-dash-pop]").forEach((b) => b.addEventListener("click", () => {
+      switchTab("guide");
+      try { openGuideDetail("species", b.dataset.dashPop); } catch (e) {}
+    }));
+  }
   function toolsApplyLang() {
     const T = toolsTxt();
     const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
@@ -17232,7 +17390,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     txt("lblTipProfile", T.tipProfile);
     txt("lblTipCompat", T.tipCompat);
     txt("lblTipTop50", T.tipTop50);
-    try { renderToolsTankSummary(); } catch (e) {}
+    try { renderToolsTankSummary(); } catch (e) {} try { renderToolsDash(); } catch (e) {}
     txt("doseTitle", T.doseTitle);
     txt("doseIntro", T.doseIntro);
     txt("lblDoseVol", T.doseVolLabel);
@@ -17255,9 +17413,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     compatLoad();
     calcLoad();
     const oc = document.getElementById("btnOpenCompat");
-    if (oc) oc.addEventListener("click", openCompat);
+    if (oc) oc.addEventListener("click", () => { toolUseBump("compat"); openCompat(); });
     const ok = document.getElementById("btnOpenCalc");
-    if (ok) ok.addEventListener("click", openCalc);
+    if (ok) ok.addEventListener("click", () => { toolUseBump("calc"); openCalc(); });
     // v85: 용량 계산기 — 내 어항 프로필 불러오기 드롭다운
     const cps = document.getElementById("calcProfileSelect");
     if (cps) cps.addEventListener("change", () => { calcApplyProfileTank(cps.value || ""); });
@@ -18769,7 +18927,7 @@ function woodSvgInner(item) {
   function initLayoutModule() {
     layoutLoad();
     const ob = document.getElementById("btnOpenLayout");
-    if (ob) ob.addEventListener("click", openLayoutSheet);
+    if (ob) ob.addEventListener("click", () => { try { toolUseBump("layout"); } catch (e) {} openLayoutSheet(); });
     const cb = document.getElementById("btnCloseLayout");
     if (cb) cb.addEventListener("click", () => closeLayoutSheet());
     const bd = document.getElementById("layoutBackdrop");
