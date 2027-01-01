@@ -373,7 +373,7 @@ body {
 /* 탭 네비게이션 */
 .nav-tabs {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 5px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1398,13 +1398,13 @@ body {
   .ai-fab-pc { display: none; }
   /* PC와 같은 모양·크기 (배경 원 없이 캐릭터 크게 + 이름표) */
   .ai-fab-mobile { display: inline-flex; justify-self: end; grid-column: 3; }
-  html:not([data-tab="calendar"]) .m-date-nav { visibility: hidden; }
+  html:not([data-tab="calendar"]):not([data-tab="diary"]) .m-date-nav { visibility: hidden; }
   /* 날짜 이동과 '+ 추가'가 하단 바로 옮겨졌으니 모바일에서는 카드 머리 숨김 */
   #dayPanel > .card-head { display: none; }
 }
 
-/* v56: + 기록하기는 달력·어항별 탭에서만 (다른 탭에서는 AI 복어만 남김) */
-html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab { display: none; }
+/* v56: + 기록하기는 달력·어항별 탭에서만 (다른 탭에서는 AI 복어만 남김) · v72: 달력 탭 안 다이어리 보기 포함 */
+html:not([data-tab="calendar"]):not([data-tab="diary"]):not([data-tab="tanks"]) .fab { display: none; }
 
 @media (max-width: 599px) {
   /* v59: 모바일 하단에는 도크(+ 기록하기·AI 복어)만 남는다 → 도크 높이만큼만 여백 */
@@ -1576,9 +1576,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
 /* 물고기 도감 */
 @media (max-width: 560px) {
-  /* v45: 탭 7개(알림 추가) — 4+3 두 줄로 가운데 정렬 (마지막 줄이 어색하게 튀지 않게) */
-  .nav-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-  .tab-btn { flex: 1 1 calc(25% - 4px); min-width: 0; min-height: 40px; font-size: 12px; padding: 0 2px; gap: 4px; }
+  /* v72: 탭 5개 — 모바일 390px에서도 한 줄. 아이콘 위·짧은 라벨 아래(세로)로 터치 영역 확보, 글자 잘림 0 */
+  .nav-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; }
+  .tab-btn { flex-direction: column; gap: 2px; min-width: 0; min-height: 48px; font-size: 11.5px; line-height: 1.1; padding: 4px 1px; }
+  .tab-btn .glyph { width: 16px !important; height: 16px !important; }
 }
 @media (min-width: 600px) {
   .tab-btn { font-size: 13px; }
@@ -3172,9 +3173,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .dose-safety { color: var(--c-warn); font-weight: 800; }
 
 /* ===== v71 추가 스타일 ===== */
-/* 1) 모바일에서 '+ 기록하기'가 없는 탭(기록 검색·도구·도감·리포트·알림)은 흰 하단 바를 없애고 AI 버튼만 우측 하단 단독 플로팅 */
+/* 1) 모바일에서 '+ 기록하기'가 없는 탭(도구·도감·알림 + v72 달력>검색·리포트 보기)은 흰 하단 바를 없애고 AI 버튼만 우측 하단 단독 플로팅 */
 @media (max-width: 599px) {
-  html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab-dock {
+  html:not([data-tab="calendar"]):not([data-tab="diary"]):not([data-tab="tanks"]) .fab-dock {
     left: auto;
     right: 12px;
     bottom: calc(12px + env(safe-area-inset-bottom));
@@ -3187,9 +3188,52 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     border-radius: 0;
     box-shadow: none;
   }
-  html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab-dock .m-date-nav { display: none; }
-  html:not([data-tab="calendar"]):not([data-tab="tanks"]) .fab-dock .ai-fab-mobile { justify-self: auto; }
-  html:not([data-tab="calendar"]):not([data-tab="tanks"]) body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  html:not([data-tab="calendar"]):not([data-tab="diary"]):not([data-tab="tanks"]) .fab-dock .m-date-nav { display: none; }
+  html:not([data-tab="calendar"]):not([data-tab="diary"]):not([data-tab="tanks"]) .fab-dock .ai-fab-mobile { justify-self: auto; }
+  html:not([data-tab="calendar"]):not([data-tab="diary"]):not([data-tab="tanks"]) body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* ===== v72: 7탭 → 5탭 대통합 — 달력 탭 4보기 세그먼트 칩 ===== */
+#viewModeRow { margin-bottom: 10px; }
+#viewModeRow[hidden] { display: none !important; }
+.cal-view-chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 4px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.cal-view-chip.chip {
+  flex: initial;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cal-view-chip.chip.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+@media (max-width: 599px) {
+  .cal-view-chip.chip { min-height: 36px; padding: 0 2px; font-size: 12.5px; }
 }
 
 </style>
@@ -3260,7 +3304,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       <!-- v58: 헤더 슬림화 — 큰 통계 박스 2개(기록한 날·전체 기록) 제거 → 리포트 탭 '활동 리포트' 제목 옆에 작게 표시 -->
     </section>
 
-    <!-- 탭 바 -->
+    <!-- 탭 바 (v72: 7탭 → 5탭 — 검색·리포트는 달력 탭 안 보기로 통합) -->
     <nav class="nav-tabs" aria-label="Navigation">
       <button type="button" class="tab-btn active" data-tab="calendar">
         <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
@@ -3270,10 +3314,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-droplet"></use></svg>
         <span id="tabLblTanks">어항별</span>
       </button>
-      <button type="button" class="tab-btn" data-tab="search">
-        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-search"></use></svg>
-        <span id="tabLblSearch">기록 검색</span>
-      </button>
       <button type="button" class="tab-btn" data-tab="tools">
         <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-tools"></use></svg>
         <span id="tabLblTools">도구</span>
@@ -3282,15 +3322,21 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-book"></use></svg>
         <span id="tabLblGuide">도감</span>
       </button>
-      <button type="button" class="tab-btn" data-tab="report">
-        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
-        <span id="tabLblReport">리포트</span>
-      </button>
       <button type="button" class="tab-btn" data-tab="alarms">
         <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-bell"></use></svg>
         <span id="tabLblAlarm">알림</span>
       </button>
     </nav>
+
+    <!-- v72: 달력 탭 안 4개 보기 전환 — 달력 | 다이어리 | 검색 | 리포트 (달력 탭일 때만 보인다) -->
+    <div id="viewModeRow" hidden>
+      <div class="cal-view-chips" role="group" aria-label="보기 방식" data-aria-key="viewMode">
+        <button type="button" class="chip cal-view-chip active" id="btnModeCal" data-view="calendar">달력</button>
+        <button type="button" class="chip cal-view-chip" id="btnModeDiary" data-view="diary">다이어리</button>
+        <button type="button" class="chip cal-view-chip" id="btnModeSearch" data-view="search">검색</button>
+        <button type="button" class="chip cal-view-chip" id="btnModeReport" data-view="report">리포트</button>
+      </div>
+    </div>
 
     <!-- 탭 1: 달력 / 다이어리 -->
     <section class="tab-panel" id="panel-calendar">
@@ -3383,13 +3429,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         </div>
       </section>
 
-      <div id="viewModeRow" style="display:flex; justify-content: flex-end; margin-bottom:10px;">
-        <div class="chip-wrap" role="group" aria-label="View mode" data-aria-key="viewMode">
-          <button type="button" class="chip active" id="btnModeCal">달력 보기</button>
-          <button type="button" class="chip" id="btnModeDiary">다이어리 보기</button>
-        </div>
-      </div>
-
       <div id="calendarViewWrap" class="cal-layout">
         <div class="glass-card">
           <div class="cal-nav">
@@ -3466,7 +3505,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       </div>
     </section>
 
-    <!-- 탭 3: 검색 -->
+    <!-- v72: 검색 보기 (달력 탭 > 검색) — 마크업·기능은 기존 '기록 검색' 탭 그대로 -->
     <section class="tab-panel" id="panel-search" hidden>
       <div class="glass-card">
         <div class="card-head">
@@ -3568,7 +3607,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       </div>
     </section>
 
-    <!-- 탭 4: 리포트 -->
+    <!-- v72: 리포트 보기 (달력 탭 > 리포트) — 마크업·기능은 기존 리포트 탭 그대로 -->
     <section class="tab-panel" id="panel-report" hidden>
       <div class="cal-layout">
         <div class="glass-card">
@@ -4594,8 +4633,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       close: "닫기",
       goDay: "그날 일지 보기",
       weekdays: ["월", "화", "수", "목", "금", "토", "일"],
-      modeCal: "달력 보기",
-      modeDiary: "다이어리 보기",
+      modeCal: "달력",
+      modeDiary: "다이어리",
+      modeSearch: "검색",
+      modeReport: "리포트",
       emptyMonth: "이 달에는 아직 기록이 없어요.\n오른쪽 아래 버튼으로 첫 기록을 남겨 보세요!",
       addShort: "+ 추가",
       emptyDay: "이 날짜엔 아직 기록이 없어요.\n오른쪽 아래 버튼으로 가볍게 남겨 보세요!",
@@ -4813,6 +4854,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
       modeCal: "Calendar",
       modeDiary: "Diary",
+      modeSearch: "Search",
+      modeReport: "Report",
       emptyMonth: "No entries for this month yet.\nTap the button below to add one!",
       addShort: "+ Add",
       emptyDay: "No entries for this day yet.\nTap the button below to log one!",
@@ -5236,11 +5279,35 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   let selectedDate = today;
   let activeTab = "calendar";
   // v66: URL 해시 탭 라우팅 — ?family=<code> 쿼리는 보존, 해시만 #guide 처럼 바꿔 뒤로가기를 지원
-  const TAB_HASHES = ["calendar", "tanks", "search", "tools", "guide", "report", "alarms"];
+  // v72: 7탭 → 5탭 대통합. 해시로 열 수 있는 화면은 아래 TAB_HASHES 그대로이고, #search·#report·#diary는 달력 탭 안의 보기로 라우팅된다
+  const TAB_HASHES = ["calendar", "diary", "search", "tanks", "tools", "guide", "report", "alarms"];
+  const MAIN_TABS = ["calendar", "tanks", "tools", "guide", "alarms"];   // v72: 상단 메인 탭 5개
+  const CAL_VIEWS = ["calendar", "diary", "search", "report"];            // v72: 달력 탭 안 4개 보기 (calMode)
   let currentHistoryTab = "calendar";
+  let currentHistoryView = "calendar";
   let pendingGuideDeepLink = null;   // v69: 첫 진입 딥링크(#guide/species/guppy) — 앱 초기화 뒤 상세를 연다
-  function tabHashUrl(tab) {
-    return location.pathname + location.search + (tab && tab !== "calendar" ? "#" + tab : "");
+  // v72: 화면(메인 탭 + 달력 탭 보기) ↔ 해시. 달력 보기는 해시 없음, 다이어리·검색·리포트는 #diary·#search·#report
+  function screenHash(tab, view) {
+    if (tab !== "calendar") return "#" + tab;
+    return (view === "diary" || view === "search" || view === "report") ? "#" + view : "";
+  }
+  function screenUrl(tab, view) {
+    return location.pathname + location.search + screenHash(tab, view);
+  }
+  // 해시 → 화면 { tab, view }. 모르는 해시면 null (v71와 같이 무시)
+  function hashToScreen(raw) {
+    const h = String(raw || "").replace(/^#/, "");
+    if (h === "alarm") return { tab: "alarms", view: "alarms" };
+    if (TAB_HASHES.indexOf(h) === -1) return null;
+    // 달력 탭 안 보기로 열리는 해시
+    if (h === "diary" || h === "search" || h === "report") return { tab: "calendar", view: h };
+    if (h === "calendar") return { tab: "calendar", view: "calendar" };
+    return { tab: h, view: h };   // tanks · tools · guide · alarms — 메인 탭
+  }
+  function tabHashUrl(tab, view) {
+    const main = MAIN_TABS.indexOf(tab) !== -1 ? tab : activeTab;
+    const v = main === "calendar" ? (CAL_VIEWS.indexOf(view) !== -1 ? view : calMode) : main;
+    return screenUrl(main, v);
   }
   // v71: 남아 있는 도감 상세 딥링크 해시를 현재 탭 해시로 정리 — 히스토리 항목은 그대로 두고 주소만 맞춘다(?family 쿼리 보존)
   function guideHashSyncTab(tab) {
@@ -5266,6 +5333,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   let formSelectedTanks = new Set(["전체항"]);
   let lastPickedTank = null; // v66: 기록창에서 마지막으로 새로 고른 어항 — 다음 새 기록의 기본 어항으로 기억
   let formSelectedCats = new Set();
+  let formCatsTouched = false;   // v72: 사용자가 태그 칩을 직접 만졌거나 수정 모달을 열었는가 — true면 저장할 때 자동 태그를 다시 붙이지 않는다
   let formPhotos = [];
   const CAT_KEYS = ["water", "clean", "feed", "health", "bio", "note"];
   let toastTimer = null;
@@ -5361,14 +5429,38 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     return found;
   }
 
+  // v72: 자동 태그 키워드 정리 — 오탐 유발어 제거, 영문은 단어 경계로만 맞춘다
+  //   health에서 뺀 것: "상태"(물 상태 좋음) · "틱"(스틱/플라스틱) · "격리"(격리항 청소) · "낙하" · 단순 "비늘"
+  //   feed의 "ate"는 "water" 안에 들어 있어 "water change"에 급여가 붙던 버그 → \bate\b
+  const CAT_RULES = {
+    water: {
+      ko: ["환수", "물보충", "물 보충", "water change", "top-off", "top off"],
+      en: /\bwater\b/
+    },
+    clean: {
+      ko: ["여과기", "여과재", "스펀지", "청소", "세척", "이끼"],
+      en: /\b(filter\w*|rinse\w*|rinsed|rinsing|clean\w*)\b/
+    },
+    feed: {
+      ko: ["냉짱", "브라인", "사료", "밥", "급여"],
+      en: /\b(feed\w*|fed|shrimp|bloodworm\w*|pellet\w*|ate)\b/
+    },
+    health: {
+      ko: ["익크", "백점", "백점병", "곰팡이", "꼬리병", "지느러미 녹음", "마름병", "솔방울병", "복수병", "기생충", "치료", "약욕", "투약", "정량 투여", "부상", "화상", "폐사", "용궁", "죽음", "전멸", "아픔", "병든", "병어"],
+      en: /\b(ich|sick|dead|treat\w*)\b/
+    },
+    bio: {
+      ko: ["출산", "치어", "데려옴", "합사", "나눔", "보냄", "새끼"],
+      en: /\b(fry|birth\w*|born)\b/
+    }
+  };
   function detectCats(text) {
-    const low = text.toLowerCase();
+    const low = String(text || "").toLowerCase();
     const cats = [];
-    if (["환수", "물보충", "물 보충", "water change", "top-off", "top off"].some((k) => low.includes(k))) cats.push("water");
-    if (["여과기", "여과재", "스펀지", "청소", "세척", "이끼", "filter", "rinse", "clean"].some((k) => low.includes(k))) cats.push("clean");
-    if (["냉짱", "브라인", "사료", "밥", "급여", "feed", "shrimp", "bloodworm", "pellet", "ate"].some((k) => low.includes(k))) cats.push("feed");
-    if (["익크", "백점", "곰팡이", "꼬리병", "마름병", "격리", "죽음", "상태", "부상", "화상", "기생충", "틱", "비늘", "전멸", "낙하", "ich", "sick", "dead", "treat"].some((k) => low.includes(k))) cats.push("health");
-    if (["출산", "치어", "데려옴", "합사", "나눔", "보냄", "새끼", "fry", "birth", "born"].some((k) => low.includes(k))) cats.push("bio");
+    for (const key of ["water", "clean", "feed", "health", "bio"]) {
+      const rule = CAT_RULES[key];
+      if (rule.ko.some((k) => low.includes(k)) || rule.en.test(low)) cats.push(key);
+    }
     if (cats.length === 0) cats.push("note");
     return cats;
   }
@@ -5614,9 +5706,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (rtp) rtp.textContent = L.reportTotalsPrefix;
     document.getElementById("tabLblCalendar").textContent = L.tabCalendar;
     document.getElementById("tabLblTanks").textContent = L.tabTanks;
-    document.getElementById("tabLblSearch").textContent = L.tabSearch;
+    // v72: 검색·리포트는 상단 탭 → 달력 탭 안 보기 칩으로 이동 (tabSearch/tabReport 문구는 i18n에 그대로 둠)
     document.getElementById("tabLblTools").textContent = L.tabTools;
-    document.getElementById("tabLblReport").textContent = L.tabReport;
     document.getElementById("tabLblGuide").textContent = L.tabGuide;
     document.getElementById("tabLblAlarm").textContent = L.alarm.tabAlarm;
     document.getElementById("guideHeading").textContent = L.guideHeading;
@@ -5668,6 +5759,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     document.getElementById("btnToday").textContent = L.today;
     document.getElementById("btnModeCal").textContent = L.modeCal;
     document.getElementById("btnModeDiary").textContent = L.modeDiary;
+    if (document.getElementById("btnModeSearch")) document.getElementById("btnModeSearch").textContent = L.modeSearch;
+    if (document.getElementById("btnModeReport")) document.getElementById("btnModeReport").textContent = L.modeReport;
     document.getElementById("btnAddOnSelected").textContent = L.addShort;
     document.getElementById("tanksHeading").textContent = FAMILY_MODE ? FAMILY_I18N[lang].tanksHeading : L.tanksHeading;
     document.getElementById("tanksNote").textContent = L.tanksNote;
@@ -8803,7 +8896,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       alive: true, eaters: []
     });
     // 물고기가 0마리여도 사료가 가라앉도록 rAF 루프를 켠다
-    if (!tankRafId && !tankCollapsed && activeTab === "calendar") tankStart();
+    if (!tankRafId && !tankCollapsed && calTankShown()) tankStart();
   }
   function tankStepFood(nowMs, dt) {
     if (!tankFoods.length) return;
@@ -8915,7 +9008,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   function tankFrame(ts) {
     tankRafId = requestAnimationFrame(tankFrame);
-    if (document.hidden || activeTab !== "calendar" || tankCollapsed) { tankLastTs = ts; return; }
+    if (document.hidden || !calTankShown() || tankCollapsed) { tankLastTs = ts; return; }
     const dt = Math.min(0.05, Math.max(0, (ts - tankLastTs) / 1000));
     tankLastTs = ts;
     tankStepFood(ts, dt);
@@ -9348,7 +9441,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) return;
-      if (activeTab !== "calendar" || tankCollapsed) return;
+      if (!calTankShown() || tankCollapsed) return;
       tankMeasure();
       tankLastTs = tankNowMs();
       if (!tankRafId) tankStart();
@@ -9863,43 +9956,92 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (step === "log") { openSheet(null); return; }
   }
 
+  // ===== v72: 7탭 → 5탭 대통합 — 달력 탭 안 보기 전환 도우미 =====
+  // activeView(): 지금 화면의 이름 — 달력 탭이면 calMode(calendar/diary/search/report), 아니면 메인 탭 이름
+  function activeView() { return activeTab === "calendar" ? calMode : activeTab; }
+  // 달력 탭 아이콘인 미니 어항이 실제로 보이는 화면인가 (달력·다이어리 보기만)
+  function calTankShown() { return activeTab === "calendar" && (calMode === "calendar" || calMode === "diary"); }
+  // 탭 패널 표시 규칙: 달력 탭은 보기에 따라 panel-calendar / panel-search / panel-report 중 하나
+  function panelVisible(id) {
+    if (activeTab === "calendar") {
+      if (id === "panel-calendar") return calMode === "calendar" || calMode === "diary";
+      if (id === "panel-search") return calMode === "search";
+      if (id === "panel-report") return calMode === "report";
+      return false;
+    }
+    return id === `panel-${activeTab}`;
+  }
+  // data-tab(지금 보이는 화면 — CSS·해시 호환) · data-main-tab(상단 5탭 중 어디인가) · 패널 hidden · 보기 칩 표시를 한 곳에서 맞춘다
+  function applyScreen() {
+    document.documentElement.dataset.tab = activeView();
+    document.documentElement.dataset.mainTab = activeTab;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === activeTab));
+    document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = !panelVisible(p.id); });
+    const vm = document.getElementById("viewModeRow");
+    if (vm) vm.hidden = activeTab !== "calendar";
+  }
+  function setCalView(view) {
+    if (CAL_VIEWS.indexOf(view) === -1) return;
+    if (activeTab === "calendar" && calMode === view) return;
+    switchTab("calendar", { view });
+  }
+
   function renderAll() {
     applyStaticStrings();
     const records = loadMergedRecords();
     if (typeof renderOnboarding === "function") renderOnboarding(records);
     renderHero(records);
-    document.getElementById("btnModeCal").classList.toggle("active", calMode === "calendar");
-    document.getElementById("btnModeDiary").classList.toggle("active", calMode === "diary");
-    document.getElementById("calendarViewWrap").hidden = calMode !== "calendar";
-    document.getElementById("diaryViewWrap").hidden = calMode !== "diary";
-    if (calMode === "calendar") renderCalendar(records);
-    else renderDiaryView(records);
+    const onCal = activeTab === "calendar";
+    ["btnModeCal", "btnModeDiary", "btnModeSearch", "btnModeReport"].forEach((id) => {
+      const b = document.getElementById(id);
+      if (b) b.classList.toggle("active", onCal && b.dataset.view === calMode);
+    });
+    document.getElementById("calendarViewWrap").hidden = !(onCal && calMode === "calendar");
+    document.getElementById("diaryViewWrap").hidden = !(onCal && calMode === "diary");
+    if (onCal && calMode === "calendar") renderCalendar(records);
+    else if (onCal && calMode === "diary") renderDiaryView(records);
     if (activeTab === "tanks") renderTanks(records);
-    if (activeTab === "search") renderSearch(records);
-    if (activeTab === "tools") { /* v56: 도구 탭 — 도구 카드 3개는 정적, 시트는 버튼으로 열린다 */ }
+    if (onCal && calMode === "search") renderSearch(records);
+    if (activeTab === "tools") { /* v56: 도구 탭 — 도구 카드 3개는 정적, 시트는 버튼으로 연다 */ }
     if (activeTab === "guide") renderGuide();
-    if (activeTab === "report") renderReport(records);
+    if (onCal && calMode === "report") renderReport(records);
     if (activeTab === "alarms") renderAlarmPanel();
+    applyScreen();
   }
 
   function switchTab(tab, opts) {
     opts = opts || {};
-    if (TAB_HASHES.indexOf(tab) === -1) tab = "calendar";
-    if (tab !== "calendar" && typeof tankCloseTip === "function") tankCloseTip(false);
+    // v72: 예전 호출 호환 — switchTab("search"/"report"/"diary")는 달력 탭 + 그 보기로 라우팅
+    let view = CAL_VIEWS.indexOf(opts.view) !== -1 ? opts.view : null;
+    if (tab === "diary" || tab === "search" || tab === "report") { view = tab; tab = "calendar"; }
+    if (MAIN_TABS.indexOf(tab) === -1) tab = "calendar";
+    if (tab === "calendar") {
+      // 보기를 지정하지 않으면: 이미 달력 탭이면 첫 보기(달력), 다른 탭에서 오면 직전에 보던 다이어리만 기억해 복원
+      if (!view) view = (activeTab === "calendar") ? "calendar" : (calMode === "diary" ? "diary" : "calendar");
+    } else {
+      view = tab;
+    }
+    const leavingTank = !(tab === "calendar" && (view === "calendar" || view === "diary"));
+    if (leavingTank && typeof tankCloseTip === "function") tankCloseTip(false);
     activeTab = tab;
-    document.documentElement.dataset.tab = tab;
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-    document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== `panel-${tab}`; });
-    // v66: 탭 전환을 해시 히스토리에 기록 → 브라우저/안드로이드 뒤로가기로 이전 탭 복귀
-    if (!opts.fromHistory && !opts.noHistory && tab !== currentHistoryTab) {
+    if (tab === "calendar") {
+      calMode = view;
+      // 새로 열었을 때(해시 없음) 달력/다이어리 보기만 기억한다 — 검색·리포트는 해시(#search/#report)로만 연다
+      if (view === "calendar" || view === "diary") writeStorage("kb:calmode", view);
+    }
+    // v66: 화면 전환을 해시 히스토리에 기록 → 브라우저/안드로이드 뒤로가기로 이전 화면 복귀 (v72: 보기 전환도 기록)
+    if (!opts.fromHistory && !opts.noHistory && (tab !== currentHistoryTab || view !== currentHistoryView)) {
       currentHistoryTab = tab;
-      try { history.pushState({ kbTab: tab }, "", tabHashUrl(tab)); } catch (e) {}
+      currentHistoryView = view;
+      try { history.pushState({ kbTab: tab, kbView: view }, "", screenUrl(tab, view)); } catch (e) {}
     } else {
       currentHistoryTab = tab;
+      currentHistoryView = view;
       // v71: 탭을 옮겼는데 이전 도감 상세 딥링크 해시(#guide/species/…)가 남아 있으면 현재 탭 해시로 정리
       guideHashSyncTab(tab);
     }
-    if (tab === "calendar" && typeof tankOnShow === "function") tankOnShow();
+    if (tab === "calendar" && (view === "calendar" || view === "diary") && typeof tankOnShow === "function") tankOnShow();
+    applyScreen();
     renderAll();
   }
 
@@ -9928,6 +10070,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       b.className = `chip ${formSelectedCats.has(ck) ? "active" : ""}`;
       b.textContent = L.cats[ck];
       b.addEventListener("click", () => {
+        formCatsTouched = true;   // v72: 태그를 직접 만지면 자동 태그를 다시 합치지 않는다
         if (formSelectedCats.has(ck)) formSelectedCats.delete(ck);
         else formSelectedCats.add(ck);
         renderSheetChips();
@@ -9976,6 +10119,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     lastPickedTank = null;
     formSelectedTanks = new Set(recordToEdit ? (recordToEdit.tanks || []) : [presetTank || defaultLogTank()]);
     formSelectedCats = new Set(recordToEdit ? (recordToEdit.cats || []) : []);
+    formCatsTouched = !!recordToEdit;   // v72: 수정 모드에서는 사용자가 고른 태그를 그대로 쓴다(자동 태그 재부착 금지)
     formPhotos = recordToEdit ? parsePhotos(recordToEdit) : [];
     document.getElementById("formPhotoInput").value = "";
     renderPhotoPreview();
@@ -10111,8 +10255,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   document.getElementById("btnNextMonth").addEventListener("click", () => { viewMonth++; if (viewMonth > 12) { viewMonth = 1; viewYear++; } renderAll(); });
   document.getElementById("btnDiaryPrev").addEventListener("click", () => { viewMonth--; if (viewMonth < 1) { viewMonth = 12; viewYear--; } renderAll(); });
   document.getElementById("btnDiaryNext").addEventListener("click", () => { viewMonth++; if (viewMonth > 12) { viewMonth = 1; viewYear++; } renderAll(); });
-  document.getElementById("btnModeCal").addEventListener("click", () => { calMode = "calendar"; writeStorage("kb:calmode", "calendar"); renderAll(); });
-  document.getElementById("btnModeDiary").addEventListener("click", () => { calMode = "diary"; writeStorage("kb:calmode", "diary"); renderAll(); });
+  document.getElementById("btnModeCal").addEventListener("click", () => setCalView("calendar"));
+  document.getElementById("btnModeDiary").addEventListener("click", () => setCalView("diary"));
+  const btnModeSearchEl = document.getElementById("btnModeSearch");
+  if (btnModeSearchEl) btnModeSearchEl.addEventListener("click", () => setCalView("search"));
+  const btnModeReportEl = document.getElementById("btnModeReport");
+  if (btnModeReportEl) btnModeReportEl.addEventListener("click", () => setCalView("report"));
   document.getElementById("btnToday").addEventListener("click", () => {
     const [y, m] = today.split("-").map(Number);
     viewYear = y; viewMonth = m; selectedDate = today; renderAll();
@@ -10187,7 +10335,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function kbPushBack(closeFn) {
     kbBackStack.push(closeFn);
     // v66: 모달 열림도 히스토리에 기록(현재 탭 해시·쿼리 보존)
-    try { history.pushState({ kbGuard: kbBackStack.length, kbTab: activeTab }, "", tabHashUrl(activeTab)); } catch (e) {}
+    try { history.pushState({ kbGuard: kbBackStack.length, kbTab: activeTab, kbView: activeView() }, "", tabHashUrl(activeTab)); } catch (e) {}
   }
   function kbReleaseBack() {
     if (!kbBackStack.length) return;
@@ -10210,13 +10358,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (guideParseDeepHash(location.hash)) return;
     // v66: 모달이 없을 때 브라우저 뒤로가기 → 앱 밖으로 나가지 않고 이전 탭으로
     const st = (ev && ev.state !== undefined ? ev.state : null) || history.state || null;
-    let tab = st && st.kbTab ? st.kbTab : null;
-    if (!tab) {
-      const h = String(location.hash || "").replace(/^#/, "");
-      tab = h === "alarm" ? "alarms" : (TAB_HASHES.indexOf(h) !== -1 ? h : "calendar");
+    let sc = null;
+    if (st && st.kbTab && MAIN_TABS.indexOf(st.kbTab) !== -1) {
+      const sv = (st.kbTab === "calendar" && CAL_VIEWS.indexOf(st.kbView) !== -1) ? st.kbView : (st.kbTab === "calendar" ? "calendar" : st.kbTab);
+      sc = { tab: st.kbTab, view: sv };
     }
-    currentHistoryTab = tab;
-    if (tab !== activeTab) switchTab(tab, { fromHistory: true, noHistory: true });
+    if (!sc) sc = hashToScreen(location.hash) || { tab: "calendar", view: "calendar" };
+    currentHistoryTab = sc.tab;
+    currentHistoryView = sc.view;
+    if (sc.tab !== activeTab || (sc.tab === "calendar" && sc.view !== calMode)) switchTab(sc.tab, { fromHistory: true, noHistory: true, view: sc.view });
   });
 
   (function bindPhotoZoom() {
@@ -10322,9 +10472,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       : tanks.find((tk) => tk && tk !== "전체항");
     if (remembered) writeStorage(LAST_LOG_TANK_KEY, remembered);
     lastPickedTank = null;
-    let autoCats = detectCats(text);
-    if (formSelectedCats.size > 0) autoCats = autoCats.filter((c) => c !== "note");
-    const cats = Array.from(new Set([...formSelectedCats, ...autoCats]));
+    // v72: 자동 태그 — 새 기록을 쓰면서 태그 칩을 한 번도 건드리지 않았을 때만 detectCats 적용.
+    //      수정 모드(editingId)이거나 사용자가 태그를 직접 만졌으면 자동 태그를 다시 합치지 않고 고른 태그만 저장한다(전부 껐으면 note)
+    let cats;
+    if (editingId || formCatsTouched || formSelectedCats.size > 0) {
+      cats = Array.from(new Set(formSelectedCats));
+      if (cats.length === 0) cats = ["note"];
+    } else {
+      cats = detectCats(text);
+    }
     const photo = serializePhotos(formPhotos);
 
     if (editingId) {
@@ -12449,23 +12605,26 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function handleAlarmHash() {
     // v66: #alarms/#alarm 뿐 아니라 모든 탭 해시(#guide 등)로 바로 이동
     // v69: #guide/<type>/<id> 딥링크면 도감 탭 + 해당 상세 모달을 연다
+    // v72: #search·#report·#diary는 달력 탭 안의 해당 보기로, #calendar는 달력 보기로
     const deep = guideParseDeepHash(location.hash);
     if (deep) { openGuideDeepLink(deep); return; }
-    const h = String(location.hash || "").replace(/^#/, "");
-    const tab = h === "alarm" ? "alarms" : h;
-    if (TAB_HASHES.indexOf(tab) === -1) return;
-    if (tab !== activeTab) switchTab(tab, { fromHistory: true, noHistory: true });
-    currentHistoryTab = tab;
+    const sc = hashToScreen(location.hash);
+    if (!sc) return;
+    currentHistoryTab = sc.tab;
+    currentHistoryView = sc.view;
+    if (sc.tab !== activeTab || (sc.tab === "calendar" && sc.view !== calMode)) switchTab(sc.tab, { fromHistory: true, noHistory: true, view: sc.view });
   }
   function initTabRouting() {
     // v66: 첫 진입 해시에 맞는 탭을 열고 현재 탭을 history 첫 상태로 기록(?family 쿼리 유지)
     // v69: #guide/<type>/<id> 딥링크면 도감 탭을 연 뒤(주소는 #guide로 정리) 초기화 뒤 상세 모달을 연다
+    // v72: 해시가 없으면 달력 탭 — 직전에 보던 다이어리 보기는 그대로 복원(v71과 동일), 검색·리포트는 해시로만 연다
     const deep = guideParseDeepHash(location.hash);
-    const h = String(location.hash || "").replace(/^#/, "");
-    const tab = deep ? "guide" : (h === "alarm" ? "alarms" : (TAB_HASHES.indexOf(h) !== -1 ? h : "calendar"));
-    currentHistoryTab = tab;
-    if (tab !== activeTab) switchTab(tab, { fromHistory: true, noHistory: true });
-    try { history.replaceState({ kbTab: tab }, "", tabHashUrl(tab)); } catch (e) {}
+    let sc = deep ? { tab: "guide", view: "guide" } : hashToScreen(location.hash);
+    if (!sc) sc = { tab: "calendar", view: calMode === "diary" ? "diary" : "calendar" };
+    currentHistoryTab = sc.tab;
+    currentHistoryView = sc.view;
+    if (sc.tab !== activeTab || (sc.tab === "calendar" && sc.view !== calMode)) switchTab(sc.tab, { fromHistory: true, noHistory: true, view: sc.view });
+    try { history.replaceState({ kbTab: sc.tab, kbView: sc.view }, "", screenUrl(sc.tab, sc.view)); } catch (e) {}
     if (deep) pendingGuideDeepLink = deep;
   }
 
