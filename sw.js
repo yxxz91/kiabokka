@@ -1,4 +1,5 @@
-const CACHE_NAME = "kiabokka-pwa-v72";
+const CACHE_NAME = "kiabokka-pwa-v73";
+// v73: ① 개인 모드에도 어항 편집 통합(＋ 어항 추가·이름 바꾸기·삭제 → localStorage kb:personalTanks, 기록은 그대로) ② 도감 카드 긴 이름↔[+] 간격 ③ 새 버전 자동 안내 토스트(updatefound→installed→"새 업데이트가 있어요"+새로고침, SKIP_WAITING 메시지) ④ 기록 모달 Esc 닫기 + 합사 체크기 빈 '지우기' 숨김 ⑤ 가로 스크롤 칩 클릭/탭 100% 전달(6px 이상 움직였을 때만 드래그 캡처) ⑥ 홈 달력 1탭 퀵 기록(급여·30% 환수·물보충 + 실행 취소 토스트) + 오늘의 돌봄 접이식 줄(체크→오늘 일지 자동 기록 토글) ⑦ 알림 만들기·돌봄 항목 관리에 어항 선택 드롭다운(kb:alarmTanks·kb:routineTanks) + [메인항] 배지. DB 스키마·Edge Function·데이터 변경 없음. 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v73으로 올림.
 // v71: ① 가족 공유 코드·링크 글자 색 #0b3c46 명시(라이트·다크 대비 12:1) ② 모바일 '+ 기록하기' 없는 5개 탭 빈 흰 하단 바 제거 → AI 버튼 단독 플로팅 ③ AI 상담↔무러보까? 즉시 전환(빈 프레임 0·항상 흰 글자 #fff) + AI 입력 placeholder 간결화 ④ 도감 상세 딥링크 해시를 탭 이동·모달 닫기 때 현재 탭 해시로 정리(?family 보존·재열림 차단) ⑤ 앵무새시클리드↔혈앵무 중복 통합(261→260·옛 ID parrot 폴백) + 전체 데이터 배열 중복 전수 정리·'다른 이름' 자기 이름/중복 제거 + 검색 빈 '지우기' 숨김 + 구매처 네이버 링크 로그인 없는 search.naver.com 교체. 새 정적 자산 없음(중복 스프라이트 1개 삭제) → ASSETS 그대로, 캐시 이름만 v71으로 올림.
 // v70: 안티그래비티 UX 평가 잔여 6가지 마감 — ① 새 일지 기록 사진 첨부를 한국어 커스텀 버튼 '📷 사진 추가 (여러 장 가능)'으로 교체(브라우저 기본 file input 숨김·선택 장수 표시) ② 가족 공유 문구 범용화 + 리포트 백업 안내를 클라우드 동기화/로컬로 분기 ③ 기록 검색 어항 칩에서 '전체항' 숨김('전체'와 통합, 기존 전체항 데이터·편집 모드 노출 차단) ④ 모바일 도감 헤더 keep-all 줄바꿈·검색 placeholder 간결화·'우리 어항' 접힘 상태 kb:tankCollapsed 기억(모바일 기본 접힘 + 한 줄 컴팩트 배너) ⑤ 넓은 PC(1240px~)는 도크를 본문 밖 오른쪽 여백 세로 배치 + 하단 여백 보강(플로팅 버튼 가림 마감) ⑥ 도구 탭 💧 투여량 계산기(라벨 숫자로 ml·방울 계산, 범용). 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v70으로 올림.
 // v69: 뮤즈 평가 잔여 핵심 7가지 — ① '검색' 탭 → '기록 검색' + 0건 시 "도감에서 '○○' 찾기" 바로가기 ② 도감 검색을 '이름·별명 일치' vs 접이식 '관련 설명에 언급된 항목'으로 분리 + 백점병(용어/질병) 중복 제거 ③ 리포트 선택 달 0건 빈 상태 카드(+ 기록하기) ④ 계산기 권장 바닥재 양(L · 8L 소일 포대 수) ⑤ 미니 어항 물고기 클릭 → '구피 · 도감 보기 ›' 이름 말풍선(3초 자동 닫힘) ⑥ 도감 상세 딥링크 #guide/<type>/<id> + 🔗 링크 복사 ⑦ 처음 시작하기 3단계 카드(kb:hideOnboarding). 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v69로 올림.
@@ -36,9 +37,12 @@ async function storeFamily(code) {
   } catch (e) {}
 }
 // 앱이 가족 모드로 열릴 때 알려 주는 가족 코드를 기억한다 (kiabokka-family-set)
+// v73: 새 버전 안내 토스트의 [새로고침]을 누르면 앱이 보내는 SKIP_WAITING — 기다리던 새 워커를 바로 활성화한다
 self.addEventListener("message", (event) => {
   const d = event && event.data;
-  if (!d || d.type !== "kiabokka-family-set") return;
+  if (!d) return;
+  if (d.type === "SKIP_WAITING") { try { self.skipWaiting(); } catch (e) {} return; }
+  if (d.type !== "kiabokka-family-set") return;
   const p = storeFamily(d.family);
   if (event && typeof event.waitUntil === "function") { try { event.waitUntil(p); } catch (e) {} }
 });

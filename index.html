@@ -2603,9 +2603,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 }
 
 /* 도감 목록 카드: 미니 어항 + / ✓ 버튼 */
-.guide-card-wrap { position: relative; min-width: 0; display: flex; }
-.guide-card-wrap > .guide-item { flex: 1; padding-right: 44px; }
+.guide-card-wrap { position: relative; min-width: 0; display: flex; gap: 8px; }
+.guide-card-wrap > .guide-item { flex: 1; min-width: 0; padding-right: 52px; }
 .guide-card-wrap.no-tank > .guide-item { padding-right: 12px; }
+/* v73: 긴 어종명(미키마우스플래티 등)이 오른쪽 [+·✓] 버튼 테두리에 닿지 않도록 제목 줄바꿈 허용 */
+.guide-card-wrap .guide-item-main { min-width: 0; }
+.guide-card-wrap .guide-item-name { min-width: 0; overflow-wrap: anywhere; }
 .guide-tank-btn {
   position: absolute; right: 7px; top: 7px; z-index: 2; width: 32px; height: 32px; padding: 0;
   border-radius: 11px; border: 1.5px solid var(--accent); background: var(--surface-strong); color: var(--accent);
@@ -3236,6 +3239,55 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   .cal-view-chip.chip { min-height: 36px; padding: 0 2px; font-size: 12.5px; }
 }
 
+/* ===== v73: 개인 모드 어항 편집 통합 · 도감 카드 간격 · 토스트 실행 버튼 · 홈 1탭 퀵 기록 · 오늘의 돌봄 · 알림/돌봄 어항 선택 ===== */
+/* ① 도감 카드 간격은 위 .guide-card-wrap 규칙에서 직접 수정 (gap 8px · min-width 0 · padding-right 52px) */
+/* ② 토스트 안 실행 버튼(새로고침 · 실행 취소) */
+.toast.has-action { display: inline-flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); white-space: nowrap; }
+.toast-msg { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.toast-action { appearance: none; border: 1px solid rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.18); color: #ffffff; border-radius: 999px; min-height: 30px; padding: 0 11px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+.toast-action:active { transform: scale(0.96); }
+
+/* ③ 홈(달력) 1탭 퀵 기록 + 오늘의 돌봄 컴팩트 카드 */
+.taplog-card { grid-column: 1 / -1; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.taplog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.taplog-title { font-size: 13px; font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
+.taplog-meta { font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.taplog-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.taplog-btn { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink); border-radius: 12px; min-height: 42px; padding: 0 6px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.taplog-btn:hover { border-color: var(--accent); }
+.taplog-btn:active { transform: scale(0.97); }
+.taplog-btn.feed { border-color: rgba(11, 120, 142, 0.34); }
+.taplog-btn.water { border-color: rgba(46, 140, 220, 0.34); }
+.today-care { border-top: 1px dashed var(--border-subtle); padding-top: 8px; }
+.today-care-summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.today-care-summary::-webkit-details-marker { display: none; }
+.today-care-title { font-size: 13px; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; }
+.today-care-count { font-size: 11.5px; font-weight: 800; color: var(--accent-strong); background: var(--surface-soft); border-radius: 999px; padding: 1px 8px; }
+.today-care-chev { color: var(--ink-muted); font-size: 12px; transition: transform 0.15s ease; }
+.today-care[open] .today-care-chev { transform: rotate(180deg); }
+.today-care-body { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.today-care-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
+.today-care-chip { appearance: none; border: 1px solid var(--border-subtle); background: var(--surface-strong); color: var(--ink); border-radius: 999px; min-height: 32px; padding: 0 10px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.today-care-chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.today-care-chip:active { transform: scale(0.96); }
+.today-care-empty { font-size: 12px; color: var(--ink-muted); }
+.today-care-autolog { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); cursor: pointer; flex: 0 0 auto; white-space: nowrap; }
+.today-care-autolog input { width: 15px; height: 15px; accent-color: var(--accent); margin: 0; }
+
+/* ④ 알림 만들기 · 돌봄 항목 관리 — 어항 선택 드롭다운 + [메인항] 배지 */
+.alarm-tank-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; }
+.alarm-tank-label { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
+.alarm-tank-select { appearance: auto; flex: 1 1 auto; min-width: 0; max-width: 220px; min-height: 36px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 700; padding: 0 8px; }
+.alarm-tank-badge { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #0b5d70; background: rgba(11, 120, 142, 0.10); border: 1px solid rgba(11, 120, 142, 0.22); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.routine-tank-select { appearance: auto; min-height: 28px; max-width: 64px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--surface-strong); color: var(--ink-muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 0 1px; }
+@media (max-width: 599px) {
+  /* v73: 모바일 390px에서도 돌봄 항목 제목이 잘리지 않게 간격을 조금 줄인다 */
+  .routine-row { gap: 8px; }
+  .routine-row .routine-meta { gap: 2px; }
+}
+.routine-edit-tank { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.routine-edit-tank select { flex: 1 1 auto; min-width: 0; max-width: 220px; min-height: 36px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface-strong); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 700; padding: 0 8px; }
+
 </style>
 </head>
 <body>
@@ -3430,6 +3482,32 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       </section>
 
       <div id="calendarViewWrap" class="cal-layout">
+        <!-- v73: 홈(달력) 1탭 퀵 기록 바 + 오늘의 돌봄 컴팩트 접이식 줄 — 달력 보기에서만 보인다 -->
+        <section class="glass-card taplog-card" id="tapLogCard" aria-label="빠른 기록">
+          <div class="taplog-head">
+            <span class="taplog-title" id="tapLogLabel">빠른 기록</span>
+            <span class="taplog-meta"><span id="tapLogWhen">오늘</span> · <span id="tapLogTarget">전체항</span></span>
+          </div>
+          <div class="taplog-btns" id="tapLogBtns" role="group" aria-label="1탭 퀵 기록">
+            <button type="button" class="taplog-btn feed" id="btnTapFeed" data-quick="feed" aria-label="급여 바로 기록"><span aria-hidden="true">🐟</span><span id="lblTapFeed">급여</span></button>
+            <button type="button" class="taplog-btn water" id="btnTapWater30" data-quick="water30" aria-label="30% 환수 바로 기록"><span aria-hidden="true">💧</span><span id="lblTapWater30">30% 환수</span></button>
+            <button type="button" class="taplog-btn water" id="btnTapTopoff" data-quick="topoff" aria-label="물보충 바로 기록"><span aria-hidden="true">💦</span><span id="lblTapTopoff">물보충</span></button>
+          </div>
+          <details class="today-care" id="todayCareBox" open>
+            <summary class="today-care-summary" id="todayCareSummary">
+              <span class="today-care-title"><span aria-hidden="true">🫧</span><span id="todayCareTitle">오늘의 돌봄</span><span class="today-care-count" id="todayCareCount">0/0</span></span>
+              <span class="today-care-chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="today-care-body">
+              <div class="today-care-chips" id="todayCareChips" role="group" aria-label="오늘의 돌봄"></div>
+              <label class="today-care-autolog" for="chkRoutineAutoLog">
+                <input type="checkbox" id="chkRoutineAutoLog" checked>
+                <span id="todayCareAutoLogLbl">일지 자동 기록</span>
+              </label>
+            </div>
+          </details>
+        </section>
+
         <div class="glass-card">
           <div class="cal-nav">
             <div class="cal-month-label" id="calMonthLabel">2026년 12월</div>
@@ -3895,7 +3973,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       </div>
       <div class="search-bar compat-search-bar">
         <input type="search" class="search-input" id="compatSearch" placeholder="어종·수초 검색해서 담기 (예: 구피, 네온테트라)" autocomplete="off">
-        <button type="button" class="circle-btn" id="btnCompatSearchClear">지우기</button>
+        <button type="button" class="circle-btn" id="btnCompatSearchClear" hidden>지우기</button>
       </div>
       <div class="compat-search-results" id="compatSearchResults" hidden></div>
       <div class="compat-selected" id="compatSelected"></div>
@@ -4189,6 +4267,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         </div>
       </div>
 
+      <!-- v73: 알림을 어느 어항에 대한 돌봄으로 기록할지 — 기존 DB 컬럼을 건드리지 않고 kb:alarmTanks 에만 매핑 -->
+      <div class="alarm-tank-row" id="alarmTankRow">
+        <label class="alarm-tank-label" for="alarmTankSelect" id="alarmTankLabel">어항 선택</label>
+        <select class="alarm-tank-select" id="alarmTankSelect" aria-label="알림 어항 선택"></select>
+      </div>
+
       <div class="alarm-mode-tabs" role="tablist" aria-label="알림 방식">
         <button type="button" class="alarm-mode-tab active" data-mode="weekly" role="tab" id="tabModeWeekly">요일마다</button>
         <button type="button" class="alarm-mode-tab" data-mode="interval" role="tab" id="tabModeInterval">주기마다</button>
@@ -4459,6 +4543,30 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const ACTIVE_TANKS = ["전체항", "메인항", "몰리항", "치어항", "격리항", "새우항", "하프빅항", "루미"];
   const ALL_TANK_FILTERS = ["전체", "전체항", "메인항", "몰리항", "치어항", "격리항", "새우항", "하프빅항", "루미", "복어항", "시클리드항", "거실 메인항", "수초항"];
 
+  // v73: 개인 모드 어항 목록(기본 ACTIVE_TANKS, ＋ 어항 추가/이름 변경/삭제) — localStorage kb:personalTanks 에 저장.
+  //      목록에서 어항을 지워도 기존 일지 기록(kb:add:/기본 일지)은 절대 지우지 않는다.
+  const PERSONAL_TANKS_KEY = "kb:personalTanks";
+  const LEGACY_TANK_FILTERS = ["복어항", "시클리드항", "거실 메인항", "수초항"];   // 기본 목록 밖 예전 기록용 필터(기존 ALL_TANK_FILTERS 와 같은 순서)
+  function personalTankSanitize(arr) {
+    const out = ["전체항"];
+    const seen = new Set(out);
+    (Array.isArray(arr) ? arr : []).forEach((n) => {
+      const s = String(n == null ? "" : n).trim().replace(/\s+/g, " ").slice(0, 14);
+      if (!s || seen.has(s)) return;
+      if (out.length >= 12) return;
+      seen.add(s); out.push(s);
+    });
+    return out;
+  }
+  function personalTankLoad() {
+    try {
+      const raw = readStorage(PERSONAL_TANKS_KEY);
+      if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length) return personalTankSanitize(arr); }
+    } catch (e) {}
+    return ACTIVE_TANKS.slice();
+  }
+  let personalTanks = FAMILY_MODE ? [] : personalTankLoad();
+
   // v63: 가족 모드의 어항 목록(전체항·메인항으로 시작, + 어항 추가/이름 변경/삭제) — 가족별 localStorage·DB 에 저장
   let familyTanks = FAMILY_MODE ? familyTankLoad() : [];
   let familyTankEditorMode = null;   // null=닫힘, "add"=추가, 그 외=이름을 바꿀 어항 이름
@@ -4492,8 +4600,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     try { if (FAMILY_PREFIX) localStorage.setItem(FAMILY_PREFIX + FAMILY_TANKS_META_KEY, layoutSyncHash(JSON.stringify(seed))); } catch (e) {}
     return seed;
   }
-  function activeTanks() { return FAMILY_MODE ? familyTanks.slice() : ACTIVE_TANKS; }
-  function allTankFilters() { return FAMILY_MODE ? ["전체"].concat(familyTanks) : ALL_TANK_FILTERS; }
+  function activeTanks() { return FAMILY_MODE ? familyTanks.slice() : personalTanks.slice(); }
+  function allTankFilters() {
+    if (FAMILY_MODE) return ["전체"].concat(familyTanks);
+    // v73: 개인 모드 — 사용자가 추가·이름 변경한 어항이 검색 필터에도 그대로 반영되고, 기본 목록 밖 예전 기록용 이름은 뒤에 붙인다
+    const out = ["전체"].concat(personalTanks);
+    LEGACY_TANK_FILTERS.forEach((x) => { if (out.indexOf(x) === -1) out.push(x); });
+    return out;
+  }
   // v70: 기록 검색 어항 칩 목록 — '전체항'은 '전체' 칩(모든 어항 합계)과 중복이라 숨긴다. 기존 전체항 데이터는 그대로 조회됨
   function searchTankFilters() { return allTankFilters().filter((tk) => tk !== "전체항"); }
 
@@ -4717,6 +4831,21 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       toastSaved: "새 기록을 저장했어요 🫧",
       toastEdited: "일지를 수정했어요!",
       toastDeleted: "기록을 삭제했어요",
+      // v73: 홈 1탭 퀵 기록 · 오늘의 돌봄 · 업데이트 안내 · 어항 이름 변경 안내
+      tapLogLabel: "빠른 기록",
+      quickLogAria: "1탭 퀵 기록",
+      quickLogDone: (tank, what) => `${tank} · ${what} 기록했어요`,
+      quickLogUndo: "실행 취소",
+      quickLogUndone: "방금 기록을 지웠어요",
+      todayCareTitle: "오늘의 돌봄",
+      todayCareAutoLog: "일지 자동 기록",
+      todayCareEmpty: "돌봄 항목이 아직 없어요",
+      routineAutoLogged: "오늘 일지에 자동 기록했어요",
+      autoLogOn: "돌봄 체크 → 오늘 일지에 자동 기록할게요",
+      autoLogOff: "일지 자동 기록을 껐어요",
+      tankRenameLegacy: "예전 일지 기록은 예전 이름 그대로 남아요",
+      updateReady: "새 업데이트가 있어요",
+      updateReload: "새로고침",
       mascotMsg: ["뽀글뽀글! 오늘도 물멍 좋은 날 🫧", "키아보까가 일지 잘 지키고 있어요!", "물고기들 밥은 챙기셨나요?"],
       cats: {
         water: "환수·물보충",
@@ -4936,6 +5065,21 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       toastSaved: "Saved to Kiabokka 🫧",
       toastEdited: "Entry updated!",
       toastDeleted: "Entry deleted",
+      // v73: home quick log · today's care · update notice · rename note
+      tapLogLabel: "Quick Log",
+      quickLogAria: "One-tap quick log",
+      quickLogDone: (tank, what) => `${tank} · ${what} logged`,
+      quickLogUndo: "Undo",
+      quickLogUndone: "Removed that entry",
+      todayCareTitle: "Today's Care",
+      todayCareAutoLog: "Auto-log to diary",
+      todayCareEmpty: "No care items yet",
+      routineAutoLogged: "Auto-logged to today's diary",
+      autoLogOn: "Care checks will be auto-logged to today's diary",
+      autoLogOff: "Diary auto-log turned off",
+      tankRenameLegacy: "Past diary entries keep the old name",
+      updateReady: "A new update is ready",
+      updateReload: "Refresh",
       mascotMsg: ["Blub blub! Crystal clear today 🫧", "Kiabokka is watching your tanks!", "Have the little swimmers eaten?"],
       cats: {
         water: "Water",
@@ -5000,6 +5144,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     alarmEditAria: "알림 고치기",
     alarmDeleteAria: "알림 삭제",
     alarmLog: "기록",
+    tankSelectLabel: "어항 선택",
+    tankSelectAria: "알림 어항 선택",
+    routineTankAria: (name) => `${name} 어항 선택`,
+    routineTankSaved: (name, tank) => `${name} · ${tank} 어항으로 설정했어요`,
     alarmLogAria: (name) => `${name} 오늘 기록하기`,
     emojiPickerAria: "돌봄 항목 이모지 고르기",
     emojiPickAria: (e) => `이모지 ${e} 고르기`,
@@ -5107,6 +5255,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     alarmEditAria: "Edit alarm",
     alarmDeleteAria: "Delete alarm",
     alarmLog: "Log",
+    tankSelectLabel: "Tank",
+    tankSelectAria: "Select alarm tank",
+    routineTankAria: (name) => `Select tank for ${name}`,
+    routineTankSaved: (name, tank) => `${name} · set to ${tank}`,
     alarmLogAria: (name) => `Log ${name} for today`,
     emojiPickerAria: "Care item emoji",
     emojiPickAria: (e) => `Choose emoji ${e}`,
@@ -5426,6 +5578,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         found.push(label);
       }
     }
+    // v73: 개인 모드에서 새로 추가한 어항(기본 규칙에 없는 이름)도 본문에서 이름이 보이면 자동 인식
+    const extra = personalTanks.filter((tk) => tk && tk !== "전체항" && !rules.some(([label]) => label === tk)).sort((a, b) => b.length - a.length);
+    for (const tk of extra) {
+      const k = tk.toLowerCase();
+      if (k && low.includes(k) && found.indexOf(tk) === -1) found.push(tk);
+    }
     return found;
   }
 
@@ -5475,16 +5633,50 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function showToast(msg) {
     const el = document.getElementById("toast");
     if (!el) return;
+    el.classList.remove("has-action");
     el.textContent = msg;
     el.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { el.classList.remove("show"); toastTimer = null; }, TOAST_MS);
   }
+  // v73: 토스트 안에 실행 버튼(새로고침 · 실행 취소)을 달아 문구와 함께 보여 준다
+  function showToastAction(msg, actionLabel, onAction, ms) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = "";
+    const sp = document.createElement("span");
+    sp.className = "toast-msg";
+    sp.textContent = msg;
+    el.appendChild(sp);
+    el.classList.add("has-action");
+    el.classList.add("show");
+    if (actionLabel) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "toast-action";
+      b.textContent = actionLabel;
+      b.addEventListener("click", (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        hideToast();
+        try { if (typeof onAction === "function") onAction(); } catch (err) {}
+      });
+      el.appendChild(b);
+    }
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.classList.remove("show"); toastTimer = null; }, ms || TOAST_MS);
+  }
   (function bindToastDismiss() {
     const el = document.getElementById("toast");
     if (!el) return;
-    el.addEventListener("click", hideToast);
-    el.addEventListener("touchend", (e) => { if (el.classList.contains("show")) { e.preventDefault(); hideToast(); } }, { passive: false });
+    el.addEventListener("click", (e) => {
+      if (e && e.target && e.target.closest && e.target.closest(".toast-action")) return;
+      hideToast();
+    });
+    el.addEventListener("touchend", (e) => {
+      if (e && e.target && e.target.closest && e.target.closest(".toast-action")) return;   // v73: 실행 버튼 탭은 버튼 click 으로 넘긴다
+      if (el.classList.contains("show")) { e.preventDefault(); hideToast(); }
+    }, { passive: false });
   })();
 
   // ===================================================================
@@ -5569,6 +5761,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }, { passive: false });
 
     // PC 마우스로 누른 채 좌우로 끌어 이동 (터치 스와이프는 브라우저 기본 동작 유지)
+    // v73: 누를 때 바로 setPointerCapture 하면 클릭 이벤트가 칩이 아니라 이 감싼 elem 으로 재전달돼
+    //      칩 클릭이 통째로 삼켜졌다 → 손가락·마우스가 6px 이상 실제로 움직인 뒤에만 캡처·드래그를 시작하고,
+    //      움직임이 6px 미만이면 캡처를 하지 않아 클릭이 100% 칩까지 전달되게 한다.
+    const DRAG_THRESHOLD = 6;
     let drag = null;
     let suppressClick = false;
     el.addEventListener("pointerdown", (e) => {
@@ -5576,15 +5772,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (e.button !== undefined && e.button !== 0) return;
       if (el.scrollWidth - el.clientWidth <= 1) return;
       drag = { id: e.pointerId, x: e.clientX, left: el.scrollLeft, moved: false };
-      try { el.setPointerCapture(e.pointerId); } catch (_) {}
     });
     el.addEventListener("pointermove", (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       const dx = e.clientX - drag.x;
-      if (!drag.moved && Math.abs(dx) < 5) return;
-      drag.moved = true;
-      el.classList.add("hs-dragging");
-      e.preventDefault();
+      if (!drag.moved) {
+        if (Math.abs(dx) < DRAG_THRESHOLD) return;
+        drag.moved = true;
+        el.classList.add("hs-dragging");
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (e.cancelable) e.preventDefault();
       el.scrollLeft = drag.left - dx;
       schedule();
     });
@@ -5801,6 +5999,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (typeof toolsApplyLang === "function") toolsApplyLang();
     if (typeof hscrollRefreshLabels === "function") hscrollRefreshLabels();
     if (FAMILY_MODE && typeof familyApplyStrings === "function") familyApplyStrings();
+    else if (typeof tankEditorApplyStrings === "function") tankEditorApplyStrings();
     // v66: 언어 전환 때도 상단 클라우드·가족 배지 문구와 aria-label을 바로 갱신
     if (typeof updateSyncStatusUI === "function") updateSyncStatusUI();
     if (typeof updateFamilyBadge === "function") updateFamilyBadge();
@@ -6071,6 +6270,127 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     } else {
       for (const r of dayRecs) listEl.appendChild(renderEntryCard(r, false));
     }
+    if (typeof renderTodayCare === "function") renderTodayCare();
+  }
+
+  // ===================================================================
+  // v73: 홈(달력) 1탭 퀵 기록 바 + 오늘의 돌봄(돌봄 체크 → 오늘 일지 자동 기록)
+  // ===================================================================
+  const QUICK_LOGS = [
+    { id: "feed", btn: "btnTapFeed", cat: "feed", ko: "급여", en: "Feed", ariaKo: "급여 바로 기록", ariaEn: "Log a feeding" },
+    { id: "water30", btn: "btnTapWater30", cat: "water", ko: "30% 환수", en: "30% WC", ariaKo: "30% 환수 바로 기록", ariaEn: "Log a 30% water change" },
+    { id: "topoff", btn: "btnTapTopoff", cat: "water", ko: "물보충", en: "Top-off", ariaKo: "물보충 바로 기록", ariaEn: "Log a top-off" }
+  ];
+  function quickLogDef(id) { return QUICK_LOGS.find((x) => x.id === id) || null; }
+  // 직전에 기록한(선택한) 어항, 그게 없으면 전체항
+  function quickLogTank() {
+    const tanks = activeTanks();
+    const saved = lastPickedTank || readStorage(LAST_LOG_TANK_KEY) || "";
+    if (saved && saved !== "전체항" && tanks.indexOf(saved) !== -1) return saved;
+    return "전체항";
+  }
+  function quickLogUndo(entry) {
+    if (!entry || !entry.id) return;
+    removeStorage(`kb:add:${entry.id}`);
+    removeStorage(`kb:edit:${entry.id}`);
+    try { if (typeof pushOneRemote === "function") pushOneRemote(entry, true); } catch (e) {}
+    renderAll();
+    showToast(t().quickLogUndone || "방금 기록을 지웠어요");
+  }
+  function quickLogDo(kind) {
+    const def = quickLogDef(kind);
+    if (!def) return;
+    const L = t();
+    const tank = quickLogTank();
+    const what = lang === "en" ? def.en : def.ko;
+    const date = selectedDate || todayIso();
+    const id = `add-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    const entry = { id, date, text: what, tanks: [tank], cats: [def.cat] };
+    writeStorage(`kb:add:${id}`, JSON.stringify(entry));
+    if (tank !== "전체항") writeStorage(LAST_LOG_TANK_KEY, tank);
+    try { if (typeof pushOneRemote === "function") pushOneRemote(entry, false); } catch (e) {}
+    renderAll();
+    const msg = (L.quickLogDone || ((tk, w) => `${tk} · ${w} 기록했어요`))(tankLabel(tank), what);
+    showToastAction(msg, L.quickLogUndo || "실행 취소", () => quickLogUndo(entry), 5200);
+  }
+  function updateQuickHomeStrings() {
+    const L = t();
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set("tapLogLabel", L.tapLogLabel || "빠른 기록");
+    set("lblTapFeed", lang === "en" ? "Feed" : "급여");
+    set("lblTapWater30", lang === "en" ? "30% WC" : "30% 환수");
+    set("lblTapTopoff", lang === "en" ? "Top-off" : "물보충");
+    set("todayCareTitle", L.todayCareTitle || "오늘의 돌봄");
+    set("todayCareAutoLogLbl", L.todayCareAutoLog || "일지 자동 기록");
+    const chk = document.getElementById("chkRoutineAutoLog");
+    if (chk) chk.checked = routineAutoLogEnabled();
+    const row = document.getElementById("tapLogBtns");
+    if (row) row.setAttribute("aria-label", L.quickLogAria || "1탭 퀵 기록");
+    QUICK_LOGS.forEach((q) => {
+      const b = document.getElementById(q.btn);
+      if (b) b.setAttribute("aria-label", lang === "en" ? q.ariaEn : q.ariaKo);
+    });
+    const when = document.getElementById("tapLogWhen");
+    if (when) {
+      when.textContent = selectedDate === todayIso()
+        ? (L.today || "오늘")
+        : (lang === "en" ? selectedDate.slice(5).replace("-", "/") : formatDateChip(selectedDate));
+    }
+    const tg = document.getElementById("tapLogTarget");
+    if (tg) tg.textContent = tankLabel(quickLogTank());
+    const ts = document.getElementById("todayCareSummary");
+    if (ts) ts.setAttribute("aria-label", (L.todayCareTitle || "오늘의 돌봄"));
+  }
+  function renderTodayCare() {
+    if (typeof routines === "undefined" || !Array.isArray(routines)) return;
+    const L = t();
+    const wrap = document.getElementById("todayCareChips");
+    if (!wrap) return;
+    const A = AL();
+    const todayStr = todayIso();
+    wrap.innerHTML = "";
+    if (!routines.length) {
+      const e = document.createElement("span");
+      e.className = "today-care-empty";
+      e.textContent = L.todayCareEmpty || (lang === "en" ? "No care items yet" : "돌봄 항목이 아직 없어요");
+      wrap.appendChild(e);
+    }
+    let doneN = 0;
+    routines.forEach((r) => {
+      const done = r.last_done_date === todayStr;
+      if (done) doneN++;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "today-care-chip" + (done ? " done" : "");
+      b.dataset.todayCare = r.id;
+      b.setAttribute("aria-pressed", done ? "true" : "false");
+      b.setAttribute("aria-label", A.routineCheckAria ? A.routineCheckAria(r.title) : r.title);
+      const em = document.createElement("span");
+      em.setAttribute("aria-hidden", "true");
+      em.textContent = (r.emoji || "🐟") + (done ? " ✓" : "");
+      const tx = document.createElement("span");
+      tx.textContent = r.title;
+      b.append(em, tx);
+      b.addEventListener("click", () => { if (typeof toggleRoutineDone === "function") toggleRoutineDone(r.id); });
+      wrap.appendChild(b);
+    });
+    const cnt = document.getElementById("todayCareCount");
+    if (cnt) cnt.textContent = `${doneN}/${routines.length}`;
+    updateQuickHomeStrings();
+  }
+  function initQuickHome() {
+    const btns = document.getElementById("tapLogBtns");
+    if (btns) btns.addEventListener("click", (e) => {
+      const b = e.target && e.target.closest ? e.target.closest("[data-quick]") : null;
+      if (b) quickLogDo(b.dataset.quick);
+    });
+    const chk = document.getElementById("chkRoutineAutoLog");
+    if (chk) chk.addEventListener("change", () => {
+      writeStorage(ROUTINE_AUTOLOG_KEY, chk.checked ? "1" : "0");
+      const L = t();
+      showToast(chk.checked ? (L.autoLogOn || "돌봄 체크 → 오늘 일지에 자동 기록할게요") : (L.autoLogOff || "일지 자동 기록을 껐어요"));
+    });
+    updateQuickHomeStrings();
   }
 
   function renderTanks(records) {
@@ -6094,10 +6414,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
       const head = document.createElement("div");
       head.className = "tank-card-head";
-      const tankNameHtml = FAMILY_MODE ? familyTankEsc(tankLabel(tank)) : tankLabel(tank);
+      const tankNameHtml = familyTankEsc(tankLabel(tank));
       head.innerHTML = `<h3 class="tank-card-name">${tankNameHtml}</h3><span class="tank-card-count">${L.directPrefix}${directRecs.length}${L.cntUnit}</span>`;
-      if (FAMILY_MODE && tank !== "전체항") {
+      if (tank !== "전체항") {
         // v63: 가족 모드 — 어항 이름 바꾸기 · 삭제 (기록은 그대로 남고 목록에서만 지운다)
+        // v73: 개인 모드에도 같은 편집기 통합 (전체항은 삭제 버튼 없음 — 기본 보호)
         const F = FAMILY_I18N[lang];
         const tools = document.createElement("span");
         tools.className = "family-tank-tools";
@@ -10458,6 +10779,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }, { passive: true });
   })();
   document.getElementById("sheetBackdrop").addEventListener("click", (e) => { if (e.target.id === "sheetBackdrop") closeSheet(); });
+  // v73: 기록 작성/수정 모달에서 Esc 키를 누르면 닫힌다
+  document.addEventListener("keydown", (e) => {
+    if (!e || e.key !== "Escape") return;
+    const sb = document.getElementById("sheetBackdrop");
+    if (sb && !sb.hidden) closeSheet();
+  });
 
   document.getElementById("entryForm").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -10711,10 +11038,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     set("lblFamilyLink", F.linkLabel);
     set("btnCopyFamilyLink", F.copy);
     set("btnCloseFamily", F.close);
-    set("btnFamilyTankAdd", F.tankAdd);
-    set("familyTankHint", F.tankHint);
-    set("btnFamilyTankSave", familyTankEditorMode && familyTankEditorMode !== "add" ? F.tankRenameSave : F.tankAddSave);
-    set("btnFamilyTankCancel", F.tankCancel);
+    tankEditorApplyStrings();
     const ml = document.getElementById("mascotLumi");
     if (ml) {
       ml.setAttribute("aria-label", F.mascotAlt);
@@ -10786,8 +11110,20 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     familyTankSaveLocal();
     if (typeof familyScheduleTankNamesPush === "function") familyScheduleTankNamesPush();
   }
+  // v73: 개인 모드 — 어항 목록은 kb:personalTanks 에만 저장하고, 기존 일지 기록은 건드리지 않는다
+  function personalTankPersist() { if (!FAMILY_MODE) writeStorage(PERSONAL_TANKS_KEY, JSON.stringify(personalTanks)); }
+  function tankListCurrent() { return FAMILY_MODE ? familyTanks : personalTanks; }
+  function tankListPersist() { if (FAMILY_MODE) familyTankPersist(); else personalTankPersist(); }
+  // v73: 알림·돌봄 항목에 붙인 어항(kb:alarmTanks · kb:routineTanks) 매핑에서 이름 바꿈/삭제를 따라가게 정리
+  function tankMapsRename(oldName, newName) {
+    if (typeof alarmTankRenameTank === "function") alarmTankRenameTank(oldName, newName);
+    if (typeof routineTankRenameTank === "function") routineTankRenameTank(oldName, newName);
+  }
+  function tankMapsDelete(name) {
+    if (typeof alarmTankRemoveTank === "function") alarmTankRemoveTank(name);
+    if (typeof routineTankRemoveTank === "function") routineTankRemoveTank(name);
+  }
   function familyTankOpenEditor(mode) {
-    if (!FAMILY_MODE) return;
     const F = FAMILY_I18N[lang];
     familyTankEditorMode = mode || "add";
     const ed = document.getElementById("familyTankEditor");
@@ -10811,36 +11147,44 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (inp) inp.value = "";
   }
   function familyTankSubmitEditor() {
-    if (!FAMILY_MODE) return;
     const F = FAMILY_I18N[lang];
+    const list = tankListCurrent();
     const inp = document.getElementById("familyTankNameInput");
     const raw = String(inp && inp.value || "").trim().replace(/\s+/g, " ");
     if (!raw) { showToast(F.tankNameEmpty); return; }
     if (raw.length > 14) { showToast(F.tankNameLen); return; }
-    if (raw === "전체항" || /루미|lumi/i.test(raw)) { showToast(F.tankNameReserved); return; }
+    // 개인 모드에서는 '루미'가 기본 어항 중 하나이므로 지울 수 있다 — 예약어는 전체항 뿐
+    if (raw === "전체항" || (FAMILY_MODE && /루미|lumi/i.test(raw))) { showToast(F.tankNameReserved); return; }
     const mode = familyTankEditorMode;
     if (mode && mode !== "add") {
       const oldName = mode;
       if (raw === oldName) { familyTankCloseEditor(); return; }
-      if (familyTanks.indexOf(raw) !== -1) { showToast(F.tankNameDup); return; }
+      if (list.indexOf(raw) !== -1) { showToast(F.tankNameDup); return; }
       familyTankRename(oldName, raw);
-      showToast(F.tankRenamed(oldName, raw));
+      // v73: 기본 일지(과거 기록)의 어항 이름까지는 바꾸지 않고 그대로 남는다고 안내한다
+      const legacyLeft = FAMILY_MODE ? false : loadMergedRecords().some((r) => (r.tanks || []).indexOf(oldName) !== -1);
+      showToast(legacyLeft ? `${F.tankRenamed(oldName, raw)} · ${(t().tankRenameLegacy || "예전 일지 기록은 예전 이름 그대로 남아요")}` : F.tankRenamed(oldName, raw));
     } else {
-      if (familyTanks.indexOf(raw) !== -1) { showToast(F.tankNameDup); return; }
-      if (familyTanks.length >= 12) { showToast(F.tankMax); return; }
-      familyTanks.push(raw);
-      familyTankPersist();
+      if (list.indexOf(raw) !== -1) { showToast(F.tankNameDup); return; }
+      if (list.length >= 12) { showToast(F.tankMax); return; }
+      list.push(raw);
+      tankListPersist();
+      if (!FAMILY_MODE) {
+        // v73: 새로 추가한 어항이 달력>검색 어항 필터에서도 바로 보이게(숨김 목록에서 빼기)
+        try { const h = loadHiddenTanks(loadMergedRecords()); h.delete(raw); saveHiddenTanks(); } catch (e) {}
+      }
       showToast(F.tankAdded(raw));
       familyTankCloseEditor();
       renderAll();
     }
   }
   function familyTankRename(oldName, newName) {
-    const idx = familyTanks.indexOf(oldName);
+    const list = tankListCurrent();
+    const idx = list.indexOf(oldName);
     if (idx === -1 || oldName === "전체항") return;
-    familyTanks[idx] = newName;
-    familyTankPersist();
-    // 이 기기에 저장된 기록의 어항 이름도 함께 바꿔 준다
+    list[idx] = newName;
+    tankListPersist();
+    // 이 기기에 저장된 기록(kb:add:/kb:edit:)의 어항 이름도 함께 바꿔 준다 — 기본 일지 원본은 그대로 둔다
     for (const k of storageListKeys()) {
       if (!k.startsWith("kb:add:") && !k.startsWith("kb:edit:")) continue;
       try {
@@ -10853,18 +11197,25 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
     if (searchTank === oldName) searchTank = newName;
     if (formSelectedTanks.has(oldName)) { formSelectedTanks.delete(oldName); formSelectedTanks.add(newName); }
+    const savedLast = readStorage(LAST_LOG_TANK_KEY);
+    if (savedLast === oldName) writeStorage(LAST_LOG_TANK_KEY, newName);
+    tankMapsRename(oldName, newName);
     familyTankCloseEditor();
     renderAll();
   }
   function familyTankDelete(name) {
-    if (!FAMILY_MODE || name === "전체항") return;
-    const idx = familyTanks.indexOf(name);
+    if (name === "전체항") return;
+    const list = tankListCurrent();
+    const idx = list.indexOf(name);
     if (idx === -1) return;
-    familyTanks.splice(idx, 1);
+    list.splice(idx, 1);
     familyTankDeleteArmed = null;
-    familyTankPersist();
+    tankListPersist();
     if (searchTank === name) searchTank = "전체";
     if (formSelectedTanks.has(name)) formSelectedTanks.delete(name);
+    if (readStorage(LAST_LOG_TANK_KEY) === name) removeStorage(LAST_LOG_TANK_KEY);
+    if (!FAMILY_MODE) { try { const h = loadHiddenTanks(loadMergedRecords()); if (h.delete(name)) saveHiddenTanks(); } catch (e) {} }
+    tankMapsDelete(name);
     showToast(FAMILY_I18N[lang].tankDeleted(name));
     renderAll();
   }
@@ -10880,6 +11231,33 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       window.addEventListener("load", () => setTimeout(() => send(navigator.serviceWorker.controller), 500));
     } catch (e) {}
   }
+  // v73: 어항 추가·이름 변경·삭제 UI — 가족 모드와 개인 모드 모두에서 같은 버튼·편집기를 쓴다
+  function tankEditorApplyStrings() {
+    const F = FAMILY_I18N[lang];
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set("btnFamilyTankAdd", F.tankAdd);
+    set("familyTankHint", F.tankHint);
+    set("btnFamilyTankSave", familyTankEditorMode && familyTankEditorMode !== "add" ? F.tankRenameSave : F.tankAddSave);
+    set("btnFamilyTankCancel", F.tankCancel);
+    const inp = document.getElementById("familyTankNameInput");
+    if (inp && !familyTankEditorMode) {
+      inp.placeholder = F.tankAddPlaceholder;
+      inp.setAttribute("aria-label", F.tankAddPlaceholder);
+    }
+  }
+  function initTankEditor() {
+    const bar = document.getElementById("familyTankBar");
+    if (bar) bar.hidden = false;
+    const addBtn = document.getElementById("btnFamilyTankAdd");
+    if (addBtn) addBtn.addEventListener("click", () => familyTankOpenEditor("add"));
+    const saveBtn = document.getElementById("btnFamilyTankSave");
+    if (saveBtn) saveBtn.addEventListener("click", familyTankSubmitEditor);
+    const cancelBtn = document.getElementById("btnFamilyTankCancel");
+    if (cancelBtn) cancelBtn.addEventListener("click", familyTankCloseEditor);
+    const inp = document.getElementById("familyTankNameInput");
+    if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); familyTankSubmitEditor(); } });
+    tankEditorApplyStrings();
+  }
   function initFamilyModule() {
     if (!FAMILY_MODE) return;
     // 헤더: 개인용 연동 배지 대신 가족 공유 배지
@@ -10893,17 +11271,6 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (fb) fb.addEventListener("click", (e) => { if (e.target && e.target.id === "familyBackdrop") familyCloseSheet(); });
     const copyBtn = document.getElementById("btnCopyFamilyLink");
     if (copyBtn) copyBtn.addEventListener("click", familyCopyLink);
-    // 어항별 탭: + 어항 추가 · 이름 변경 · 삭제
-    const bar = document.getElementById("familyTankBar");
-    if (bar) bar.hidden = false;
-    const addBtn = document.getElementById("btnFamilyTankAdd");
-    if (addBtn) addBtn.addEventListener("click", () => familyTankOpenEditor("add"));
-    const saveBtn = document.getElementById("btnFamilyTankSave");
-    if (saveBtn) saveBtn.addEventListener("click", familyTankSubmitEditor);
-    const cancelBtn = document.getElementById("btnFamilyTankCancel");
-    if (cancelBtn) cancelBtn.addEventListener("click", familyTankCloseEditor);
-    const inp = document.getElementById("familyTankNameInput");
-    if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); familyTankSubmitEditor(); } });
     familyTellServiceWorker();
     updateFamilyBadge();
     // 두 분이 같은 가족 일지·어항·돌봄·알림을 서로 실시간으로 주고받도록 30초마다 조용히 맞춘다
@@ -11108,9 +11475,55 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   updateSyncStatusUI();
   if (getSyncCfg()) pullFromCloud(true);
 
+  // ===================================================================
+  // v73: PWA 새 버전 자동 안내 — 새 서비스워커가 설치되면 "새 업데이트가 있어요" + [새로고침] 토스트
+  // ===================================================================
+  let swUpdateReady = false;
+  let swRegisterRef = null;
+  function kbApplyUpdate() {
+    try {
+      const w = (swRegisterRef && (swRegisterRef.waiting || swRegisterRef.installing)) || (navigator.serviceWorker && navigator.serviceWorker.controller);
+      if (w && w.postMessage) w.postMessage({ type: "SKIP_WAITING" });
+    } catch (e) {}
+    let done = false;
+    const reload = () => {
+      if (done) return;
+      done = true;
+      try { location.reload(); } catch (e) {}
+    };
+    try { if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) navigator.serviceWorker.addEventListener("controllerchange", reload, { once: true }); } catch (e) {}
+    setTimeout(reload, 600);
+  }
+  function showUpdateToast() {
+    if (swUpdateReady) return;
+    swUpdateReady = true;
+    const L = t();
+    showToastAction(L.updateReady || "새 업데이트가 있어요", L.updateReload || "새로고침", kbApplyUpdate, 15000);
+  }
+  function watchServiceWorkerUpdate(reg) {
+    if (!reg) return;
+    swRegisterRef = reg;
+    const hasController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    if (hasController && reg.waiting) showUpdateToast();
+    try {
+      reg.addEventListener("updatefound", () => {
+        const nw = reg.installing || reg.waiting;
+        if (!nw || !nw.addEventListener) return;
+        nw.addEventListener("statechange", () => {
+          if (nw.state === "installed" && navigator.serviceWorker && navigator.serviceWorker.controller) showUpdateToast();
+        });
+      });
+    } catch (e) {}
+  }
+  try { window.__kiabokkaUpdate = { watch: watchServiceWorkerUpdate, show: showUpdateToast, apply: kbApplyUpdate, ready: () => swUpdateReady }; } catch (e) {}
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      try {
+        const p = navigator.serviceWorker.register("./sw.js");
+        if (p && p.then) p.then((reg) => watchServiceWorkerUpdate(reg)).catch(() => {});
+      } catch (e) {}
+      // 이전에 이미 새 워커가 기다리고 있던 경우도 잡는다
+      try { if (navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then((reg) => { if (reg) watchServiceWorkerUpdate(reg); }).catch(() => {}); } catch (e) {}
     });
   }
 
@@ -11122,6 +11535,56 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const PUSH_TICK_ENDPOINT = "https://ezpfoforxpgobosxqvza.supabase.co/functions/v1/push-tick";
   const ROUTINES_KEY = "kb:routines";
   const ALARMS_KEY = "kb:alarms";
+  // v73: 알림·돌봄 항목에 붙인 어항 선택 — 기존 DB 컬럼을 건드리지 않고 localStorage 에만 id→어항 이름으로 매핑한다
+  const ALARM_TANKS_KEY = "kb:alarmTanks";
+  const ROUTINE_TANKS_KEY = "kb:routineTanks";
+  const ROUTINE_AUTOLOG_KEY = "kb:routineAutoLog";   // 돌봄 체크 시 오늘 일지에 자동 기록 (기본 ON, "0" 이면 끔)
+  const ROUTINE_LOG_MAP_PREFIX = "kb:routineLog:";     // 같은 날 같은 돌봄 항목의 중복 자동 기록 방지
+  const tankMapCache = { alarm: null, routine: null };
+  function tankMapLoad(cacheKey, storageKey) {
+    if (tankMapCache[cacheKey]) return tankMapCache[cacheKey];
+    let o = {};
+    try {
+      const raw = readStorage(storageKey);
+      if (raw) { const p = JSON.parse(raw); if (p && typeof p === "object" && !Array.isArray(p)) o = p; }
+    } catch (e) { o = {}; }
+    tankMapCache[cacheKey] = o;
+    return o;
+  }
+  function alarmTankMap() { return tankMapLoad("alarm", ALARM_TANKS_KEY); }
+  function routineTankMap() { return tankMapLoad("routine", ROUTINE_TANKS_KEY); }
+  function alarmTankSave() { writeStorage(ALARM_TANKS_KEY, JSON.stringify(alarmTankMap())); }
+  function routineTankSave() { writeStorage(ROUTINE_TANKS_KEY, JSON.stringify(routineTankMap())); }
+  function validTankName(name) { return !!name && activeTanks().indexOf(name) !== -1; }
+  function alarmTankGet(id) { const v = alarmTankMap()[id]; return (typeof v === "string" && validTankName(v)) ? v : ""; }
+  function alarmTankSet(id, tank) {
+    const m = alarmTankMap();
+    if (!id) return;
+    if (tank && tank !== "전체항" && validTankName(tank)) m[id] = tank; else delete m[id];
+    alarmTankSave();
+  }
+  function routineTankGet(id) { const v = routineTankMap()[id]; return (typeof v === "string" && validTankName(v)) ? v : ""; }
+  function routineTankSet(id, tank) {
+    const m = routineTankMap();
+    if (!id) return;
+    if (tank && tank !== "전체항" && validTankName(tank)) m[id] = tank; else delete m[id];
+    routineTankSave();
+  }
+  function tankMapRenameAll(m, save, oldName, newName) {
+    let changed = false;
+    Object.keys(m).forEach((k) => { if (m[k] === oldName) { m[k] = newName; changed = true; } });
+    if (changed) save();
+  }
+  function tankMapRemoveAll(m, save, name) {
+    let changed = false;
+    Object.keys(m).forEach((k) => { if (m[k] === name) { delete m[k]; changed = true; } });
+    if (changed) save();
+  }
+  function alarmTankRenameTank(oldName, newName) { tankMapRenameAll(alarmTankMap(), alarmTankSave, oldName, newName); }
+  function routineTankRenameTank(oldName, newName) { tankMapRenameAll(routineTankMap(), routineTankSave, oldName, newName); }
+  function alarmTankRemoveTank(name) { tankMapRemoveAll(alarmTankMap(), alarmTankSave, name); tankMapRemoveAll(routineTankMap(), routineTankSave, name); }
+  function routineTankRemoveTank(name) { tankMapRemoveAll(routineTankMap(), routineTankSave, name); }
+  function routineAutoLogEnabled() { return readStorage(ROUTINE_AUTOLOG_KEY) !== "0"; }
   const PUSH_SUB_KEY = "kb:push:sub";
   const PUSH_ON_KEY = "kb:push:on";
   const PUSH_SERVER_KEY = "kb:push:server";
@@ -11145,6 +11608,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   let routineSearchQuery = "";
   let editingRoutineId = null;
   let editingRoutineEmoji = null;
+  let editingRoutineTank = null;   // v73: 루틴 고치기 중 고른 어항(저장을 누르면 kb:routineTanks 에 반영)
   let openLogQueryDone = false;
   let alarmDraft = null;
   let editingAlarmId = null;
@@ -11299,7 +11763,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (/루미|lumi|게코|gecko|도마뱀/i.test(String(title || ""))) return ["루미"];
     return ["전체항"];
   }
-  function openLogFromAlarm(alarmTitle) {
+  function openLogFromAlarm(alarmTitle, alarmId) {
     const info = resolveAlarmForLog(alarmTitle);
     const title = String(info.title || "").trim();
     if (!title) { switchTab("alarms"); return; }
@@ -11307,7 +11771,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     openSheet(null);
     document.getElementById("formDate").value = todayIso();
     document.getElementById("formText").value = title;
-    formSelectedTanks = new Set(guessLogTanksFromTitle(title));
+    // v73: 그 알림에 '어항 선택'이 붙어 있으면 기록창 어항을 그 어항으로 미리 골라 둔다
+    let al = alarmId ? alarms.find((x) => x && x.id === alarmId) : null;
+    if (!al) al = alarms.find((x) => x && (x.title === title || x.title === String(alarmTitle || "").trim())) || null;
+    const tk = al ? alarmTankGet(al.id) : "";
+    formSelectedTanks = new Set(tk && validTankName(tk) ? [tk] : guessLogTanksFromTitle(title));
     formSelectedCats = new Set([guessLogCatFromTitle(title)]);
     renderSheetChips();
   }
@@ -11331,7 +11799,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (al) title = al.title || "";
     }
     switchTab("alarms");
-    if (title) openLogFromAlarm(title);
+    if (title) openLogFromAlarm(title, alarmId);
   }
 
   // ---------- 로컬 저장 ----------
@@ -11530,11 +11998,34 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
 
   // ---------- 돌봄 루틴 ----------
+  // v73: 돌봄 항목 완료 체크 → 오늘 일지에 자동 기록 (끄고 켤 수 있는 토글 kb:routineAutoLog, 기본 ON)
+  //      같은 날 같은 돌봄 항목을 다시 체크해도 기록은 한 번만 남긴다(kb:routineLog:<id>:<date>).
+  function routineAutoLogRecord(r) {
+    if (!r) return null;
+    const date = todayIso();
+    const mapKey = ROUTINE_LOG_MAP_PREFIX + r.id + ":" + date;
+    const prevId = readStorage(mapKey);
+    if (prevId) {
+      const still = loadMergedRecords().some((x) => x && x.id === prevId);
+      if (still) return null;
+    }
+    const tk = routineTankGet(r.id);
+    let tank = tk && validTankName(tk) ? tk : "";
+    if (!tank) { const g = guessLogTanksFromTitle(r.title) || []; tank = g[0] || "전체항"; }
+    if (!validTankName(tank)) tank = "전체항";
+    const id = `add-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    const entry = { id, date, text: String(r.title || "돌봄"), tanks: [tank], cats: [guessLogCatFromTitle(r.title)] };
+    writeStorage(`kb:add:${id}`, JSON.stringify(entry));
+    writeStorage(mapKey, id);
+    if (typeof pushOneRemote === "function") pushOneRemote(entry, false);
+    return entry;
+  }
   function toggleRoutineDone(id) {
     const r = routines.find((x) => x.id === id);
     if (!r) return;
     const A = AL();
     const todayStr = todayIso();
+    let autoLogged = false;
     if (r.last_done_date === todayStr) {
       r.last_done_at = null;
       r.last_done_date = null;
@@ -11544,11 +12035,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const k = kstFromIso(now.toISOString());
       r.last_done_at = now.toISOString();
       r.last_done_date = k ? k.date : todayStr;
-      showToast(A.routineDone);
+      let logged = null;
+      if (routineAutoLogEnabled()) { try { logged = routineAutoLogRecord(r); } catch (e) { logged = null; } }
+      autoLogged = !!logged;
+      if (autoLogged) showToast(`${A.routineDone} ${(t().routineAutoLogged || "오늘 일지에 자동 기록했어요")}`);
+      else showToast(A.routineDone);
     }
     saveRoutinesLocal();
     pushRoutineRemote(r);
     renderRoutineList();
+    if (typeof renderTodayCare === "function") renderTodayCare();
+    if (autoLogged) renderAll();
   }
 
   function addRoutineFromText(text) {
@@ -11623,7 +12120,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     showToast(A.routineAdded);
   }
 
-  function renameRoutine(id, newTitle, newEmoji) {
+  function renameRoutine(id, newTitle, newEmoji, newTank) {
     const A = AL();
     const r = routines.find((x) => x.id === id);
     if (!r) return;
@@ -11634,6 +12131,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const em = newEmoji || editingRoutineEmoji || r.emoji || guessRoutineEmoji(title);
     if (em) r.emoji = em;
     if (!r.emoji) r.emoji = guessRoutineEmoji(title);
+    // v73: 어항 선택도 함께 저장 (전체항이면 매핑을 지운다)
+    if (newTank !== undefined) routineTankSet(id, newTank === "전체항" ? "" : newTank);
     // 이 루틴에 붙은 알림 제목·이모지도 함께 바뀐다
     alarms.forEach((a) => {
       if (a.routine_id === id) { a.title = title; a.emoji = r.emoji; pushAlarmRemote(a); }
@@ -11643,7 +12142,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     pushRoutineRemote(r);
     editingRoutineId = null;
     editingRoutineEmoji = null;
+    editingRoutineTank = null;
     renderAlarmPanel();
+    if (typeof renderTodayCare === "function") renderTodayCare();
     showToast(A.routineSaved);
   }
 
@@ -11652,13 +12153,17 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     routines = routines.filter((r) => r.id !== id);
     const attached = alarms.filter((a) => a.routine_id === id);
     alarms = alarms.filter((a) => a.routine_id !== id);
+    attached.forEach((a) => alarmTankSet(a.id, ""));
+    routineTankSet(id, "");
     saveRoutinesLocal();
     saveAlarmsLocal();
     deleteRoutineRemote(id);
     attached.forEach((a) => deleteAlarmRemote(a.id));
     editingRoutineId = null;
     editingRoutineEmoji = null;
+    editingRoutineTank = null;
     renderAlarmPanel();
+    if (typeof renderTodayCare === "function") renderTodayCare();
     showToast(A.routineDeleted);
   }
 
@@ -11667,6 +12172,21 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (el) el.textContent = AL().routinesCount(routines.length);
   }
 
+  // v73: 돌봄 항목에 붙일 어항 선택 드롭다운 (전체항 · 메인항 … 사용자 추가 어항) — kb:routineTanks 에만 저장
+  function buildRoutineTankOptions(sel, current) {
+    const tanks = activeTanks();
+    sel.innerHTML = "";
+    tanks.forEach((tk) => {
+      const o = document.createElement("option");
+      o.value = tk;
+      o.textContent = tankLabel(tk);
+      sel.appendChild(o);
+    });
+    const cur = current && tanks.indexOf(current) !== -1 ? current : "전체항";
+    sel.value = cur;
+    if (sel.value !== cur) sel.value = "전체항";
+    return sel;
+  }
   function renderRoutineList() {
     const A = AL();
     const wrap = document.getElementById("routineList");
@@ -11726,8 +12246,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         input.maxLength = 30;
         input.setAttribute("aria-label", A.routineEditAria);
         input.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") { e.preventDefault(); renameRoutine(r.id, input.value, editingRoutineEmoji); }
-          else if (e.key === "Escape") { editingRoutineId = null; editingRoutineEmoji = null; renderRoutineList(); }
+          if (e.key === "Enter") { e.preventDefault(); renameRoutine(r.id, input.value, editingRoutineEmoji, editingRoutineTank); }
+          else if (e.key === "Escape") { editingRoutineId = null; editingRoutineEmoji = null; editingRoutineTank = null; renderRoutineList(); }
         });
         const actions = document.createElement("div");
         actions.className = "routine-edit-actions";
@@ -11735,7 +12255,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         saveBtn.type = "button";
         saveBtn.className = "routine-edit-btn2 primary routine-save-btn";
         saveBtn.textContent = A.routineSave;
-        saveBtn.addEventListener("click", () => renameRoutine(r.id, input.value, editingRoutineEmoji));
+        saveBtn.addEventListener("click", () => renameRoutine(r.id, input.value, editingRoutineEmoji, editingRoutineTank));
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "routine-edit-btn2 danger routine-del-btn";
@@ -11745,14 +12265,26 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         cancelBtn.type = "button";
         cancelBtn.className = "routine-edit-btn2 routine-cancel-btn";
         cancelBtn.textContent = A.routineCancel;
-        cancelBtn.addEventListener("click", () => { editingRoutineId = null; editingRoutineEmoji = null; renderRoutineList(); });
+        cancelBtn.addEventListener("click", () => { editingRoutineId = null; editingRoutineEmoji = null; editingRoutineTank = null; renderRoutineList(); });
         actions.append(saveBtn, delBtn, cancelBtn);
         // v62: 루틴 이름 고칠 때 이모지도 함께 바꿀 수 있는 작은 선택 줄
         const emojiBox = document.createElement("div");
         emojiBox.className = "alarm-emoji-picker routine-edit-emoji";
         emojiBox.setAttribute("role", "group");
         buildRoutineEmojiPicker(emojiBox, editingRoutineEmoji || r.emoji || guessRoutineEmoji(r.title), (em) => { editingRoutineEmoji = em; });
-        row.append(input, actions, emojiBox);
+        // v73: 어항 선택 드롭다운 — 저장을 누르면 함께 저장된다
+        const tankRow = document.createElement("label");
+        tankRow.className = "routine-edit-tank";
+        const tankLbl = document.createElement("span");
+        tankLbl.textContent = (A.tankSelectLabel || "어항 선택");
+        const tankSel = document.createElement("select");
+        tankSel.className = "routine-edit-tank-select";
+        tankSel.dataset.routineTankEdit = r.id;
+        tankSel.setAttribute("aria-label", (A.routineTankAria || ((n) => `${n} 어항 선택`))(r.title));
+        buildRoutineTankOptions(tankSel, editingRoutineTank || routineTankGet(r.id) || "전체항");
+        tankSel.addEventListener("change", () => { editingRoutineTank = tankSel.value; });
+        tankRow.append(tankLbl, tankSel);
+        row.append(input, actions, emojiBox, tankRow);
         wrap.appendChild(row);
         return;
       }
@@ -11774,6 +12306,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       editBtn.addEventListener("click", () => {
         editingRoutineId = r.id;
         editingRoutineEmoji = r.emoji || null;
+        editingRoutineTank = routineTankGet(r.id) || "전체항";
         renderRoutineList();
         const inp = wrap.querySelector(".routine-edit-input");
         if (inp) inp.focus();
@@ -11791,6 +12324,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         meta.appendChild(tm);
       }
       const hasAlarm = alarms.some((a) => a.routine_id === r.id);
+      // v73: 돌봄 항목에 붙은 어항 선택 드롭다운 — 바꾸면 바로 kb:routineTanks 에 저장
+      const rTankSel = document.createElement("select");
+      rTankSel.className = "routine-tank-select";
+      rTankSel.dataset.routineTank = r.id;
+      rTankSel.setAttribute("aria-label", (A.routineTankAria || ((n) => `${n} 어항 선택`))(r.title));
+      buildRoutineTankOptions(rTankSel, routineTankGet(r.id) || "전체항");
+      rTankSel.addEventListener("change", () => {
+        routineTankSet(r.id, rTankSel.value);
+        const msg = (A.routineTankSaved || ((name, tk) => `${name} · ${tk}`))(r.title, tankLabel(rTankSel.value === "전체항" ? "전체항" : rTankSel.value));
+        showToast(msg);
+        if (typeof renderTodayCare === "function") renderTodayCare();
+      });
+      meta.appendChild(rTankSel);
       const bell = document.createElement("button");
       bell.type = "button";
       bell.className = "routine-bell" + (hasAlarm ? " has-alarm" : "");
@@ -11872,7 +12418,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const statePill = document.createElement("span");
       statePill.className = "alarm-state-pill";
       statePill.textContent = isOn ? A.alarmStateOn : A.alarmStateOff;
-      titleWrap.append(emoji, name, statePill);
+      // v73: 어항을 골라 둔 알림이면 [메인항] 작은 배지
+      const alarmTk = alarmTankGet(a.id);
+      if (alarmTk && alarmTk !== "전체항") {
+        const tkBadge = document.createElement("span");
+        tkBadge.className = "alarm-tank-badge";
+        tkBadge.dataset.alarmTankBadge = a.id;
+        tkBadge.textContent = `[${tankLabel(alarmTk)}]`;
+        tkBadge.title = alarmTk;
+        titleWrap.append(emoji, name, tkBadge, statePill);
+      } else {
+        titleWrap.append(emoji, name, statePill);
+      }
 
       const sw = document.createElement("label");
       sw.className = "alarm-switch";
@@ -11911,7 +12468,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       logBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg><span></span>';
       const logLabel = logBtn.querySelector("span");
       if (logLabel) logLabel.textContent = A.alarmLog;
-      logBtn.addEventListener("click", () => openLogFromAlarm(a.title));
+      logBtn.addEventListener("click", () => openLogFromAlarm(a.title, a.id));
       const editBtn = document.createElement("button");
       editBtn.type = "button";
       editBtn.className = "alarm-icon-btn alarm-edit-btn";
@@ -11932,6 +12489,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 
   function deleteAlarm(id) {
     alarms = alarms.filter((a) => a.id !== id);
+    alarmTankSet(id, "");
     saveAlarmsLocal();
     deleteAlarmRemote(id);
     renderAlarmPanel();
@@ -11957,8 +12515,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const todayStr = todayIso();
     const [ty, tm] = todayStr.split("-").map(Number);
     const times = a ? sortAlarmTimes(a.times) : [];
+    // v73: 어항 선택 — 고친다면 그 알림에 붙은 어항, 새로 만들면 그 돌봄 항목에 붙은 어항에서 시작
+    const draftTankRaw = a ? alarmTankGet(a.id) : (routineId ? routineTankGet(routineId) : "");
+    const draftTank = validTankName(draftTankRaw) ? draftTankRaw : "전체항";
     alarmDraft = {
       routineId,
+      tank: draftTank,
       mode: a ? a.mode : "weekly",
       days: new Set(a && a.mode === "weekly" ? (a.days || []).map(Number) : (a ? [] : [todayWeekday()])),
       times: a ? (times.length ? times : ["09:00"]) : ["09:00"],
@@ -12086,6 +12648,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     document.getElementById("btnAlarmCancel").textContent = A.cancel;
     document.getElementById("btnCloseAlarmSheet").setAttribute("aria-label", A.close);
     document.getElementById("alarmTargetLabel").textContent = A.targetLabel;
+    // v73: 어항 선택 드롭다운 — 전체항 · 메인항 … 사용자 추가 어항
+    const tkSel = document.getElementById("alarmTankSelect");
+    if (tkSel) {
+      const tkLbl = document.getElementById("alarmTankLabel");
+      if (tkLbl) tkLbl.textContent = A.tankSelectLabel || "어항 선택";
+      tkSel.setAttribute("aria-label", A.tankSelectAria || "알림 어항 선택");
+      buildRoutineTankOptions(tkSel, d.tank || "전체항");
+      tkSel.onchange = () => { if (alarmDraft) { alarmDraft.tank = tkSel.value; } };
+    }
     document.getElementById("btnAlarmAddTime").textContent = A.addTime;
     document.getElementById("btnAlarmAddTime").hidden = d.mode !== "weekly" || d.times.length >= 5;
     document.getElementById("btnAlarmCalPrev").setAttribute("aria-label", A.calPrev);
@@ -12118,6 +12689,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       b.textContent = `${r.emoji || "🐟"} ${r.title}`;
       b.addEventListener("click", () => {
         d.routineId = r.id;
+        const rt = routineTankGet(r.id);   // v73: 그 돌봄 항목에 붙은 어항이 있으면(아직 전체항일 때만) 따라 고른다
+        if (rt && d.tank === "전체항") d.tank = rt;
         showAlarmSheetError("");
         renderAlarmSheet();
       });
@@ -12261,6 +12834,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       alarms.push(alarm);
       showToast(A.alarmCreated);
     }
+    // v73: 어항 선택은 DB 컬럼이 아니라 kb:alarmTanks 매핑에만 저장한다
+    alarmTankSet(alarm.id, d.tank && d.tank !== "전체항" ? d.tank : "");
     saveAlarmsLocal();
     pushAlarmRemote(alarm);
     closeAlarmSheet();
@@ -12659,7 +13234,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           const aid = ev.data.alarmId || "";
           if (!title && aid) { const al = alarms.find((a) => a && a.id === aid); if (al) title = al.title || ""; }
           switchTab("alarms");
-          if (title) openLogFromAlarm(title);
+          if (title) openLogFromAlarm(title, aid);
         }
       });
     }
@@ -13424,6 +13999,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const box = document.getElementById("compatSearchResults");
     if (!input || !box) return;
     const q = String(input.value || "").trim().toLowerCase();
+    // v73: 검색칸이 비어 있을 때는 '지우기' 버튼 숨김
+    const csc = document.getElementById("btnCompatSearchClear");
+    if (csc) csc.hidden = !(String(input.value || "").trim().length > 0);
     if (!q) { box.hidden = true; box.innerHTML = ""; return; }
     const hay = (o) => [o.name, o.en, o.sci].concat(o.aka || [], o.tags || []).filter(Boolean).join(" ").toLowerCase();
     const match = (o) => hay(o).indexOf(q) !== -1;
@@ -15550,6 +16128,8 @@ function woodSvgInner(item) {
 
 
   initFamilyModule();
+  initTankEditor();
+  initQuickHome();
   initAlarmModule();
   initTankModule();
   initToolsModule();
