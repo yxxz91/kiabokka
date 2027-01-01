@@ -1,4 +1,4 @@
-const CACHE_NAME = "kiabokka-pwa-v114";
+const CACHE_NAME = "kiabokka-pwa-v115";
 // v113: 도구 탭 '도감 인기 TOP 5' 카드 제거(관련 렌더링·스타일·KO/EN 문구 정리). 최근 계산·내 어항 요약 카드 유지, DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v113으로 올림.
 // v111: 어항 카드 이름 옆 '직접 N건' 표기를 '기록 N건'으로 변경(EN 숫자만 → 'Records N'). 집계 기준·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v111로 올림.
 // v110: '어항별' 탭 이름을 '어항'으로 변경(탭·제목·안내 문구·manifest·용어 설명, EN Tanks→Tank) + 실제 어항 카드에 우리 어항 슬롯·마릿수 연동 표시와 합사체크 바로가기가 없음을 재확인·유지. 내부 해시 라우트(#tanks)·변수명·저장값·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v110으로 올림.
