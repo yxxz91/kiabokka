@@ -3267,6 +3267,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .dose-result { margin: 4px 0 10px; }
 .dose-res-card { background: linear-gradient(135deg, var(--surface-soft), var(--surface-strong)); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
 .dose-res-card .calc-res-val { justify-content: flex-start; }
+/* v105: 예시 물양 상태에서는 실제 투여량 숫자를 숨기고 경고 카드로 표시해 기본값 오인을 막는다 */
+.dose-res-card.is-sample { border: 1.5px solid rgba(168, 107, 0, 0.42); background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), var(--surface-strong)); }
+.dose-res-card.is-sample .calc-res-label { color: var(--c-warn); font-size: 14px; font-weight: 900; opacity: 1; }
+.dose-res-card.is-sample .calc-res-val, .dose-res-card.is-sample .dose-drops-v { color: var(--ink-muted); }
+.dose-sample-result-note { margin: 2px 0 0; color: var(--c-warn); font-size: 12.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
 .dose-drops-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 2px; padding-top: 8px; border-top: 1px dashed var(--border-subtle); font-size: 13px; }
 .dose-drops-k { color: var(--ink-muted); font-weight: 800; word-break: keep-all; }
 .dose-drops-v { font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
@@ -3635,7 +3640,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .welcome-badge { position: absolute; z-index: 2; right: 7%; top: 25%; width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,0.97); box-shadow: 0 12px 24px rgba(3,48,62,0.28); display: inline-flex; align-items: center; justify-content: center; font-size: 33px; line-height: 1; color: #159947; }
 .welcome-step { display: inline-flex; align-items: center; justify-content: center; margin: 18px auto 10px; padding: 5px 13px; border-radius: 999px; background: #dff4f8; color: #08738c; font-family: "Pretendard", sans-serif; font-size: 12px; font-weight: 900; letter-spacing: 0.12em; }
 .welcome-title { font-family: "CookieRun", "Jua", "Gowun Dodum", "Pretendard", sans-serif; margin: 0 0 11px; padding: 0 6px; font-size: 30px; line-height: 1.32; font-weight: 400; letter-spacing: 0; word-spacing: 0.06em; word-break: keep-all; text-wrap: balance; }
-.welcome-body { font-family: "Gowun Dodum", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; margin: 0 auto; max-width: 420px; min-height: 66px; font-size: 20px; line-height: 1.6; font-weight: 400; color: #55707a; word-break: keep-all; }
+.welcome-body { font-family: "Gowun Dodum", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; margin: 0 auto; max-width: 420px; min-height: 66px; font-size: 20px; line-height: 1.6; font-weight: 400; color: #3d5a66; word-break: keep-all; }
 .welcome-note { font-family: "Gowun Dodum", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; margin: 10px auto 0; max-width: 100%; font-size: clamp(12px, 3.4vw, 14.5px); line-height: 1.4; font-weight: 700; color: #e87511; white-space: nowrap; }
 .welcome-note-icon { display: inline-block; text-align: center; width: 20px; height: 20px; margin: 0 1px; border: 2px solid rgba(255,255,255,0.9); border-radius: 50%; background: linear-gradient(145deg, #18b7d4, #06758f); color: #ffffff; box-shadow: 0 4px 10px rgba(2,54,70,0.35), inset 0 1px 0 rgba(255,255,255,0.55); font-family: "CookieRun", "Jua", "Pretendard", sans-serif; font-size: 13px; line-height: 17px; vertical-align: middle; transform: translateY(-1px); box-sizing: border-box; }
 .welcome-dots { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 20px 0 18px; }
@@ -4877,7 +4882,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       </div>
       <div class="welcome-foot">
         <label class="welcome-dontshow" for="chkWelcomeDontShow">
-          <input type="checkbox" id="chkWelcomeDontShow" checked>
+          <input type="checkbox" id="chkWelcomeDontShow">
           <span id="lblWelcomeDontShow">다시 보지 않기</span>
         </label>
       </div>
@@ -12170,6 +12175,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   // ===== v93: 처음 시작 가이드(전체 화면 5페이지) =====
   // 큰 글자·큰 버튼·쉬운 말·한 페이지에 한 가지. v97 확정 문구·히어로 스프라이트·상단 ? 다시 보기.
   // v101: 마지막 페이지에 ? 아이콘으로 가이드 다시 보는 법 안내(작은 주황 문구).
+  // v104: 본문 진한 청록회색, 다시 보지 않기 기본 해제, 3페이지 문구 교체.
   // v100: 처음 온 사람뿐 아니라 이미 쓰던 사람에게도, '다시 보지 않기'를 체크하고 닫기 전까지 자동으로 뜬다.
   // 예전 kb:welcomeGuideDone은 이미 쓰던 사람에게 가이드 없이 조용히 완료로 기록된 값이라 구분할 수 없어,
   // 명시적으로 체크하고 닫았을 때만 기록되는 새 키 kb:welcomeGuideDontShowV2를 쓴다(가족 모드는 접두어로 분리).
@@ -12179,7 +12185,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       pages: [
         { title: "키아보까에 오신 걸 환영해요", body: "어항 관리, 물고기 정보, AI 상담까지 키아보까 하나로." },
         { title: "어항을 만들고 규격을 저장해요", body: "어항 크기를 저장해두면 환수량과 약 투여량을 바로 계산해줘요." },
-        { title: "우리 어항 꾸미기", body: "3개의 어항마다 따로 꾸미고, 레이아웃을 꾸며볼 수 있어요." },
+        { title: "우리 어항 꾸미기", body: "3개의 어항과 레이아웃을 꾸며볼 수 있어요." },
         { title: "합사 체크", body: "물고기 키우기 전 합사 체크도 해볼 수 있어요." },
         { title: "도감과 알림", body: "물고기·수초 도감을 찾아보고, 알림도 받아요.", notePre: "📌 가이드는 우측 상단", notePost: "에서 다시 볼 수 있어요." }
       ],
@@ -12191,7 +12197,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       pages: [
         { title: "Welcome to Kiabokka", body: "Tank care, fish info and AI advice — all in Kiabokka." },
         { title: "Add a tank and save its size", body: "Save your tank size to instantly calculate water changes and medicine doses." },
-        { title: "Decorate your tanks", body: "Decorate each of your 3 tanks and design its layout." },
+        { title: "Decorate your tanks", body: "Decorate your 3 tanks and their layouts." },
         { title: "Compatibility check", body: "Check compatibility before bringing home a new fish." },
         { title: "Guide & alerts", body: "Browse the fish and plant guide, and get helpful alerts.", notePre: "📌 Reopen this guide from the", notePost: " at top right." }
       ],
@@ -12315,7 +12321,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     welcomeReturnFocus = fromEl || document.activeElement || null;
     welcomePage = 0;
     const chk = document.getElementById("chkWelcomeDontShow");
-    if (chk) chk.checked = true;
+    if (chk) chk.checked = false;
     welcomeGuideRender();
     ov.hidden = false;
     const next = document.getElementById("btnWelcomeNext");
@@ -15508,6 +15514,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       doseQuickBaseAria: "기준 용량 빠른 선택",
       doseQuickMlAria: "권장 투입량 빠른 선택",
       doseResultLabel: "정확한 투입량",
+      doseSampleResultLabel: "⚠️ 예시 상태 — 실제 투여량이 아니에요",
+      doseSampleResultNote: "실제 물양을 직접 입력하거나 어항 프로필을 불러오면 투여량을 계산해요.",
       doseDropsLabel: "대략 방울 수 참고",
       doseMlLine: (s) => `약 ${s} ml`,
       doseDropsLine: (n) => `약 ${n}방울`,
@@ -15698,6 +15706,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       doseQuickBaseAria: "Quick label basis",
       doseQuickMlAria: "Quick dose",
       doseResultLabel: "Exact dose",
+      doseSampleResultLabel: "⚠️ Example only — this is not your dose",
+      doseSampleResultNote: "Enter your actual water volume or load a tank profile to calculate the dose.",
       doseDropsLabel: "Approx. drops",
       doseMlLine: (s) => `about ${s} ml`,
       doseDropsLine: (n) => `about ${n} drops`,
@@ -17361,6 +17371,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (doseState.volManual) return (typeof doseState.vol === "number" && isFinite(doseState.vol)) ? doseState.vol : 0;
     return doseCalcWaterL();
   }
+  // v105: 프로필·직접 입력 물양이 아닌 예시 규격 물양을 따라가는 상태인지 한 곳에서 판정한다.
+  function doseIsSample() {
+    return !doseState.volManual && calcState.sample !== false;
+  }
   function doseCompute(vol, baseL, ml) {
     if (![vol, baseL, ml].every((n) => typeof n === "number" && isFinite(n))) return null;
     if (!(vol > 0) || !(baseL > 0) || !(ml >= 0)) return null;
@@ -17370,6 +17384,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     return { total, drops, dropsN: Math.round(drops) };
   }
   function doseResultText() {
+    if (doseIsSample()) return "";
     const T = toolsTxt();
     const vol = doseEffectiveVol();
     const r = doseCompute(vol, doseState.baseL, doseState.ml);
@@ -17415,6 +17430,19 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     document.querySelectorAll("#doseBaseChips .calc-subh-chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.doseBase) === doseState.baseL));
     document.querySelectorAll("#doseMlChips .calc-subh-chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.doseMl) === doseState.ml));
     const copyBtn = document.getElementById("btnDoseCopy");
+    if (doseIsSample()) {
+      if (copyBtn) copyBtn.disabled = true;
+      res.dataset.doseSample = "1";
+      res.innerHTML = `<div class="dose-res-card is-sample" role="status">`
+        + `<div class="calc-res-label" id="doseResultLabel">${guideEsc(T.doseSampleResultLabel || T.doseResultLabel)}</div>`
+        + `<div class="calc-res-val"><span id="doseResultMlLine">— ml</span></div>`
+        + `<div class="dose-drops-row"><span class="dose-drops-k" id="doseDropsLabel">${guideEsc(T.doseDropsLabel)}</span><span class="dose-drops-v" id="doseResultDropsLine">—</span></div>`
+        + `<p class="dose-sample-result-note" id="doseSampleResultNote">${guideEsc(T.doseSampleResultNote || "")}</p>`
+        + `</div>`
+        + `<p class="calc-note dose-safety" id="doseSafetyTxt">${guideEsc(T.doseSafety)}</p>`;
+      return;
+    }
+    delete res.dataset.doseSample;
     const vol = doseEffectiveVol();
     const r = doseCompute(vol, doseState.baseL, doseState.ml);
     if (!r) {
@@ -17474,7 +17502,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (!el) return;
     const T = toolsTxt();
     const manual = !!doseState.volManual;
-    const sample = !manual && calcState.sample !== false;
+    const sample = doseIsSample();
     const pt = String(doseState.profileTank || "");
     const profOk = !!pt && !!tankProfileVol(tankProfileGet(pt));
     // v92: 용량 계산기 물양을 따라가는 경우, 그쪽이 실제 프로필 기준일 때만 같은 배지를 보여 준다.
