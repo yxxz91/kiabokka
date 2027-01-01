@@ -1,7 +1,8 @@
-// 키아보까 EN 도감 상세 본문 번역 (v86 1차)
-// 1차 완료: 인기 TOP 50 어종(사진 캡션 포함) + 질병 20종 + 약품 48종 상세 본문, TOP 50 외 어종 210종 + 수초 105종 영어 한 줄 요약(summary).
-// 2차 예정: 어종 나머지 210종 상세 본문, 수초 105종 상세 본문, 재료 49종, 기초 14, 용어 55 — 같은 구조로 species/plants/rocks/woods/substrates/basics/terms 키를 추가하면 된다.
+// 키아보까 EN 도감 상세 본문 번역 (v87 2차 완료)
+// 1차(v86): 인기 TOP 50 어종 + 질병 20 + 약품 48 상세 본문, TOP 50 외 어종 210 + 수초 105 영어 한 줄 요약(summary).
+// 2차(v87): 어종 나머지 210 + 수초 105 + 재료 49(돌 19·유목 13·바닥재 17) + 기초 14 + 용어 55 상세 본문 — 전 551개 항목 상세 본문 영어 번역 완료.
 // KO 원본 데이터(guide-data.js 등)는 건드리지 않으며, EN 모드 렌더링에서만 이 파일의 필드로 덮어쓴다.
+// avoid[].name 은 합사 연결 키라 한국어 원문 유지(화면에는 영어 이름으로 표시됨).
 window.GUIDE_EN_DETAIL = {
  "species": {
   "guppy": {
@@ -2934,6 +2935,14457 @@ window.GUIDE_EN_DETAIL = {
     "Medaka",
     "Medaka"
    ]
+  },
+  "triangleplaty": {
+   "tank": "20L or more",
+   "size": "3~5cm",
+   "distribution": "Captive-bred — the original Southern Platy (Xiphophorus maculatus) is from southern Mexico, Guatemala, and Belize",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms",
+    "Brine shrimp"
+   ],
+   "temper": "A peaceful platy variety. It mixes well with peaceful small species.",
+   "care": "Same care as a regular platy. The water tends to get dirty after they give birth, so do frequent partial water changes.",
+   "tip": "A selectively bred platy whose body markings form a triangle. If an individual looks pale, don't mistake it for poor condition — check its appetite and swimming too.",
+   "aka": [
+    "Triangle Platy",
+    "Triangle Platee",
+    "Triangleplaty"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Chases and nips fins."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "초록복어",
+     "reason": "Predatory."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Fin rot can set in after fights or nipping."
+    },
+    {
+     "id": "velvet",
+     "note": "Velvet can spread when water quality worsens."
+    },
+    {
+     "id": "bloat",
+     "note": "Feed small amounts so their bellies don't swell from overeating."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "waxplaty": {
+   "tank": "20L or more",
+   "size": "3~5cm",
+   "distribution": "Captive-bred — the original Southern Platy (Xiphophorus maculatus) is from southern Mexico, Guatemala, and Belize",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms",
+    "Brine shrimp"
+   ],
+   "temper": "Peaceful. Goes well with guppies and mollies.",
+   "care": "Change 20~30% of the water 1 time a week. They give birth often, so isolate and watch any fish whose belly swells.",
+   "tip": "A selectively bred platy known for its smooth, wax-like sheen. If the belly swells and looks dark inside, work out whether it's overeating, dropsy, or pregnancy.",
+   "aka": [
+    "Wax Platy",
+    "Waxplaty"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Chases and nips fins."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "초록복어",
+     "reason": "Predatory."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Fin rot can set in after fights or nipping."
+    },
+    {
+     "id": "velvet",
+     "note": "Velvet can spread when water quality worsens."
+    },
+    {
+     "id": "bloat",
+     "note": "Feed small amounts so their bellies don't swell from overeating."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "mickeyplaty": {
+   "tank": "20L or more",
+   "size": "3~5cm",
+   "distribution": "Captive-bred — the original Southern Platy (Xiphophorus maculatus) is from southern Mexico, Guatemala, and Belize",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms",
+    "Brine shrimp"
+   ],
+   "temper": "A peaceful schooling fish. Males may chase females, so keep more females than males.",
+   "care": "Same as a regular platy. Keep a separate isolation container and breeding box ready so mothers don't die right after giving birth and fry aren't sucked up.",
+   "tip": "A variety with 3 black spots near the tail that look like Mickey Mouse's face.",
+   "aka": [
+    "Mickey Platy",
+    "Mickey Mouse Platy"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Chases and nips fins."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "초록복어",
+     "reason": "Predatory."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Fin rot can set in after fights or nipping."
+    },
+    {
+     "id": "velvet",
+     "note": "Velvet can spread when water quality worsens."
+    },
+    {
+     "id": "bloat",
+     "note": "The belly can swell from overeating or after giving birth."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "greenneon": {
+   "tank": "20L or more",
+   "size": "2.5~3.5cm",
+   "distribution": "Upper Rio Negro basin in Brazil (an Amazon tributary)",
+   "feed": "1~2 times a day · very small amounts",
+   "food": [
+    "Crushed flakes",
+    "Brine shrimp",
+    "Fine floating food"
+   ],
+   "temper": "A peaceful, delicate small fish. Don't keep it with aggressive species.",
+   "care": "More sensitive to water quality than the neon tetra. Dark water with aquatic plants and a stable temperature help. Cycle a new tank thoroughly before adding them.",
+   "tip": "Its blue stripe is wider than a neon's and it has less red on the belly. It's vulnerable to temperature swings and poor water quality.",
+   "aka": [
+    "Green Neon Tetra",
+    "Green Neon"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spots appear easily when the temperature changes suddenly."
+    },
+    {
+     "id": "velvet",
+     "note": "As a delicate small fish, it's especially vulnerable to velvet."
+    },
+    {
+     "id": "wasting",
+     "note": "If its color turns dull and it gets thin, isolate it and suspect internal parasites."
+    },
+    {
+     "id": "ammonia",
+     "note": "Water-quality shock occurs in a tank that hasn't finished cycling."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "rummynose": {
+   "tank": "30L or more",
+   "size": "4~5cm",
+   "distribution": "Upper Rio Negro in Brazil (Amazon basin)",
+   "feed": "1~2 times a day · small amounts",
+   "food": [
+    "Crushed flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)"
+   ],
+   "temper": "Peaceful, but more settled in a school. Keep 6~8 or more.",
+   "care": "Sensitive to water quality, so take care to avoid shock when adding them to a new tank. If the red on the tip of the nose fades, it can be a sign of poor water or stress.",
+   "tip": "Known for its red nose tip and black-and-white striped tail. It's called a 'water-quality indicator fish' because it reflects water conditions so well.",
+   "aka": [
+    "Rummynose Tetra",
+    "Rummy-nose Tetra",
+    "Rummynose"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Vulnerable to water-quality damage, so white spots are common when new fish are added."
+    },
+    {
+     "id": "velvet",
+     "note": "Velvet appears when water quality deteriorates."
+    },
+    {
+     "id": "ammonia",
+     "note": "If the red on the nose tip fades, it's a sign of poor water or stress."
+    },
+    {
+     "id": "wasting",
+     "note": "If it loses weight and leaves the school, isolate it and suspect parasites."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "penguin": {
+   "tank": "30L or more",
+   "size": "4~6cm",
+   "distribution": "Araguaia to Tocantins river basins in Brazil",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms (chopped small)",
+    "Brine shrimp"
+   ],
+   "temper": "Very active and may chase and nip long-finned species. Watch for tail nipping when kept with slim, long species like neon tetras. With 5~6 or more, they keep to themselves.",
+   "care": "Needs plenty of swimming space. Change 25~30% of the water 1 time a week. If a tail gets torn, isolate the fish to recover.",
+   "tip": "Its unique habit of swimming at a diagonal angle looks like a penguin. If tail nipping is frequent, re-examine its tank mates.",
+   "aka": [
+    "Penguin Tetra"
+   ],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "May chase and nip its slim, long fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "finrot",
+     "note": "Tail nipping and tearing are common and lead to fin rot."
+    },
+    {
+     "id": "ich",
+     "note": "White spots appear when the temperature changes suddenly."
+    },
+    {
+     "id": "injury",
+     "note": "Long fins are easily nipped and injured."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "silvertip": {
+   "tank": "30L or more",
+   "size": "4~5cm",
+   "distribution": "São Francisco River basin in Brazil",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms (chopped small)",
+    "Brine shrimp"
+   ],
+   "temper": "Males often chase each other and squabble frequently. Keeping several of the same species spreads out the fighting; be careful mixing them with delicate species.",
+   "care": "Male aggression grows the smaller the tank. A spacious tank and hiding places (plants, driftwood) are needed.",
+   "tip": "The white tips on its fins are the origin of its name. A small tetra with a silver body tinged with yellow.",
+   "aka": [
+    "Silver Tip",
+    "Silver Tip Tetra"
+   ],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "Take care mixing with delicate species — male squabbles can lead to bullying."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "finrot",
+     "note": "If fins are torn in fights between males, fin rot follows."
+    },
+    {
+     "id": "injury",
+     "note": "Fight and nipping injuries are common."
+    },
+    {
+     "id": "ich",
+     "note": "White spots appear in tanks with large temperature swings."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "blackwidow": {
+   "tank": "30L or more",
+   "size": "4~6cm",
+   "distribution": "South America — Paraguay, southern Brazil, and northern Argentina (Paraná River basin)",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms",
+    "Brine shrimp"
+   ],
+   "temper": "Lively and hardy. It may nip species with long, slim fins, so take care.",
+   "care": "Highly adaptable and easy for beginners. Change 25% of the water 1 time a week. Its body is round and large, so it feels cramped if the tank is too small.",
+   "tip": "Known for its black body and two black vertical stripes. Also called the black tetra. A selectively bred white variety is the white skirt tetra.",
+   "aka": [
+    "Black Tetra",
+    "Skirt Tetra",
+    "Black Widow Tetra",
+    "GloFish Tetra",
+    "GloFish"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Fin nipping is common."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "The black widow tetra is lively and may nip neon tetra tails."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "In poor water, the fin tips turn white and split."
+    },
+    {
+     "id": "ammonia",
+     "note": "Its round, large body makes it sensitive to water pollution."
+    }
+   ],
+   "captions": [
+    "Black Widow Tetra",
+    "Black Widow (Skirt) Tetra",
+    "Fluorescent (GloFish) tetra variant",
+    "Black Tetra"
+   ]
+  },
+  "whiteskirt": {
+   "tank": "30L or more",
+   "size": "4~6cm",
+   "distribution": "Captive-bred (white variant) — the original species is from Paraguay, southern Brazil, and northern Argentina",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms",
+    "Brine shrimp"
+   ],
+   "temper": "Peaceful and schools well.",
+   "care": "Same care as the black widow tetra. Its body looks white, which is easy to mistake for poor water, so check water conditions by the numbers.",
+   "tip": "A white selectively bred form of the black widow tetra. Its translucent silvery-white body and black eyes are its charm.",
+   "aka": [
+    "White Skirt Tetra",
+    "Glass Skirt",
+    "White Skirt"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Fin nipping is common."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "In poor water, the fin tips split."
+    },
+    {
+     "id": "velvet",
+     "note": "Vulnerable to velvet when water quality worsens."
+    }
+   ],
+   "captions": [
+    "A school of white skirt tetras (white variant)",
+    "The original species (black tetra)"
+   ]
+  },
+  "pristella": {
+   "tank": "20L or more",
+   "size": "3.5~4.5cm",
+   "distribution": "Northern South America — Venezuela, Guyana, the Amazon estuary in Brazil, and the Orinoco River",
+   "feed": "1~2 times a day · small amounts",
+   "food": [
+    "Crushed flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)"
+   ],
+   "temper": "Peaceful and hardy. Mixes well with small species and shrimp.",
+   "care": "Highly adaptable and easy for beginners. Change 20~25% of the water 1 time a week. If fins are damaged or scales come off, isolate the fish to recover.",
+   "tip": "Its body is translucent enough to see the spine through it, and the tips of its dorsal and anal fins have black, white, and yellow markings.",
+   "aka": [
+    "Pristella",
+    "Pristella Tetra",
+    "X-ray Tetra"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch out for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Fin rot can set in after injuries or nipping."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold easily grows on fin injuries."
+    },
+    {
+     "id": "injury",
+     "note": "Fins are easily damaged and scales easily come off."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "rosybarb": {
+   "tank": "40L or more",
+   "size": "5~8cm",
+   "distribution": "Indian subcontinent — rivers and ponds of Pakistan, India, and Bangladesh",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Plant-based food"
+   ],
+   "temper": "A lively schooling fish. Take care mixing it with long-finned species.",
+   "care": "Hardy and tolerates cool water. Change 25% of the water 1 time a week. Keep it in a spacious tank so fins don't get nipped.",
+   "tip": "Males develop a stronger rosy red color during breeding season and when in good condition.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "May chase and nip long tails."
+    },
+    {
+     "name": "베타",
+     "reason": "May nip long fins."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A warm-water tropical fish, so it doesn't suit the cool-water rosy barb."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for rot after fin nipping or injuries."
+    },
+    {
+     "id": "velvet",
+     "note": "Velvet can appear when water quality worsens."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "pleco": {
+   "tank": "120L (2-foot tank) or more · a large tank is essential",
+   "size": "30~40cm or more",
+   "distribution": "Northern and eastern South America — Venezuela, Guyana, and Brazil (Amazon and Paraná rivers)",
+   "feed": "1~2 times a day · sinking food + algae",
+   "food": [
+    "Algae",
+    "Sinking food",
+    "Blanched vegetables",
+    "Driftwood"
+   ],
+   "temper": "Peaceful, but large and produces a lot of waste. It may be unsuitable for a tank with small species or fry.",
+   "care": "Adults grow to over 30cm, so it's hard to keep one long-term in a small tank. Strong filtration, frequent water changes (30% 1 time a week), and a lid are needed.",
+   "tip": "A cleaner fish named for its resemblance to the traditional pipa lute. Its size and waste output are considerable, so think of it as suitable only for large tanks.",
+   "aka": [
+    "Pleco",
+    "Cleaner fish"
+   ],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "As the pleco grows, it may see small fish as food."
+    },
+    {
+     "name": "구피",
+     "reason": "The size difference is too great."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Even the pleco can be threatened."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch out for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Fin rot can set in after injuries or nipping."
+    },
+    {
+     "id": "injury",
+     "note": "Its large body is easily injured in a small tank."
+    },
+    {
+     "id": "ammonia",
+     "note": "It produces a lot of waste, so ammonia rises if filtration and water changes are insufficient."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "halfbeak": {
+   "tank": "20L or more · a tank with a wide surface",
+   "size": "4~7cm",
+   "distribution": "Southeast Asia — slow surface waters of Myanmar, Thailand, Cambodia, Vietnam, and Indonesia (Sumatra, Java, Borneo)",
+   "feed": "1~2 times a day · very small amounts that float on the surface",
+   "food": [
+    "Fine floating food",
+    "Crushed flakes",
+    "Small brine shrimp"
+   ],
+   "temper": "Sensitive, and males fight with their beaks, which can break. Keep it with quiet species, and it's safest to keep only 1 male.",
+   "care": "A lid is essential (it lives near the surface and jumps). Very sensitive to changes in water quality and temperature. Change 30% of the water frequently and skim off surface film.",
+   "tip": "Known for its streamlined mouth with a long lower jaw. It can injure its beak when startled, so keep it in a quiet environment.",
+   "aka": [
+    "Halfbeak",
+    "Wrestling Halfbeak"
+   ],
+   "avoid": [
+    {
+     "name": "베타",
+     "reason": "May fight near the surface."
+    },
+    {
+     "name": "수마트라",
+     "reason": "Lively and harasses the halfbeak at the surface."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "초록복어",
+     "reason": "Predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "finrot",
+     "note": "Rot easily sets in on beak-fight wounds and other injuries in males."
+    },
+    {
+     "id": "ich",
+     "note": "Sensitive to changes in water quality and temperature, so white spots are common."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold can grow on beak and body injuries."
+    },
+    {
+     "id": "injury",
+     "note": "Males fight with their beaks and can break them."
+    }
+   ],
+   "captions": [
+    "Halfbeak (wild)",
+    "Halfbeak (male)",
+    "Male and female halfbeaks"
+   ]
+  },
+  "sajica": {
+   "tank": "60L or more",
+   "size": "8~12cm",
+   "distribution": "Central America — middle and lower reaches of rivers in Costa Rica and Panama (Pacific side)",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "High-protein food"
+   ],
+   "temper": "A strongly territorial Central American cichlid. It gets along with its own kind and similar-sized fish, while small species are threatened. Divide up territories with a large tank and hiding places (rocks, driftwood).",
+   "care": "It jumps and digs, so a sand substrate and a lid are good. Change 30~40% of the water 1 time a week. Isolate fish injured in spawning or territory fights.",
+   "tip": "Named for the dark band along its lateral line and its squirrel-like swimming. Its temperament gets rougher in spawning season.",
+   "aka": [
+    "Squirrel Cichlid",
+    "Sajica",
+    "Sajica Cichlid"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "Small fish are threatened or become food."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "Small fish are threatened."
+    },
+    {
+     "name": "체리새우",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Territory fights are severe."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spots appear easily when new fish are added or the temperature changes suddenly."
+    },
+    {
+     "id": "finrot",
+     "note": "Territory-fight injuries spread into fin rot."
+    },
+    {
+     "id": "injury",
+     "note": "Injuries are common from spawning-season and territory fights."
+    },
+    {
+     "id": "holehead",
+     "note": "Vulnerable to hole-in-the-head disease (hexamita) when water quality worsens."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "zebrambuna": {
+   "tank": "60L or more · 100L+ for a group",
+   "size": "8~12cm",
+   "distribution": "Rocky reefs of Lake Malawi in East Africa",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Spirulina food",
+    "Frozen bloodworms",
+    "Brine shrimp"
+   ],
+   "temper": "A very strongly territorial Malawi cichlid. You must get the male-to-female ratio and group composition right and provide many hiding places (rocks). Mixing with small species is difficult.",
+   "care": "Keep the water alkaline and hard (7.5~8.4). Arrange territories with a sand substrate and change 30% of the water 1 time a week. Isolate fish with torn fins from fighting to recover.",
+   "tip": "A colorful African cichlid with blue stripes. Males develop stronger yellow color and bright blotches in breeding season.",
+   "aka": [
+    "Zebra Cichlid",
+    "Zebra Mbuna",
+    "Malawi Cichlid"
+   ],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "Small fish are targets for attack and predation."
+    },
+    {
+     "name": "구피",
+     "reason": "Small fish are threatened."
+    },
+    {
+     "name": "체리새우",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "플래티",
+     "reason": "The water chemistry (pH 7.5~8.4) doesn't suit it."
+    },
+    {
+     "name": "지브라시클리드",
+     "reason": "Territory fights between males are severe — enough females and hiding places are needed."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "injury",
+     "note": "Territory-fight and nipping injuries are common."
+    },
+    {
+     "id": "finrot",
+     "note": "Torn fins are easily infected by bacteria."
+    },
+    {
+     "id": "holehead",
+     "note": "Watch for hole-in-the-head disease when water quality or nutrition is unbalanced."
+    },
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    }
+   ],
+   "captions": [
+    "Zebra Mbuna",
+    "Zebra Mbuna (in a tank)",
+    "Zebra Mbuna (blue)"
+   ]
+  },
+  "yellowlab": {
+   "tank": "60L or more",
+   "size": "8~12cm",
+   "distribution": "Rocky reefs of Lake Malawi in Africa",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Spirulina food",
+    "Frozen bloodworms",
+    "Brine shrimp"
+   ],
+   "temper": "Relatively peaceful for a Malawi cichlid, but there are still territory fights. In a small tank, bullying easily leads to injuries.",
+   "care": "Keep the water alkaline and hard, and change 30% of the water 1 time a week. Provide hiding places and bottom territories, and let injured fish recover in a quiet isolation tank.",
+   "tip": "Known for its vivid banana-yellow body. When fins tear, the color often turns cloudy, so check injured areas carefully.",
+   "aka": [
+    "Banana Cichlid",
+    "Yellow Lab",
+    "Electric Yellow"
+   ],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "Small fish are threatened."
+    },
+    {
+     "name": "구피",
+     "reason": "Small fish are threatened."
+    },
+    {
+     "name": "플래티",
+     "reason": "The water chemistry (pH 7.5~8.4) doesn't suit it."
+    },
+    {
+     "name": "바나나시클리드",
+     "reason": "Territory fights break out if the tank is too small."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "injury",
+     "note": "Territory-fight and nipping injuries are common."
+    },
+    {
+     "id": "finrot",
+     "note": "Injured fins turn cloudy in color and rot."
+    },
+    {
+     "id": "holehead",
+     "note": "Watch for hole-in-the-head disease when water quality or nutrition is unbalanced."
+    },
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    }
+   ],
+   "captions": [
+    "Yellow Lab (Lake Malawi)",
+    "Electric Yellow Lab (male)",
+    "Electric Yellow Lab",
+    "Albino Yellow Lab"
+   ]
+  },
+  "bichir": {
+   "tank": "100L or more",
+   "size": "25~35cm",
+   "distribution": "Africa — sandy, grassy rivers and lakes from West Africa to the Nile basin (Senegal River, Congo River, etc.)",
+   "feed": "1 time a day · small amounts (frozen bloodworms, brine shrimp)",
+   "food": [
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "High-protein sinking food",
+    "Small shrimp and worms"
+   ],
+   "temper": "Predatory, and small fish look like food. A lid is essential; keep it alone or only with similarly sized species.",
+   "care": "It digs and escapes often, so a sand substrate and a heavy lid are essential. Change 30% of the water 1 time a week, with strong filtration.",
+   "tip": "A bichir retaining traces of an ancient fish. It crawls along propping itself on its pectoral fins like feet.",
+   "aka": [
+    "Bichir",
+    "Polypterus"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "Predatory, so small fish are seen as food."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "체리새우",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "코리도라스",
+     "reason": "May eat corydoras on the bottom."
+    },
+    {
+     "name": "플래티",
+     "reason": "Seen as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch out for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Fin rot can set in after injuries or nipping."
+    },
+    {
+     "id": "injury",
+     "note": "Jumping and digging can injure its body."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "neocaridina": {
+   "tank": "10L or more",
+   "size": "2~3cm",
+   "distribution": "East Asia — clear streams and rice paddies in China, Taiwan, Korea, and elsewhere",
+   "feed": "1~2 times a day · very small amounts",
+   "food": [
+    "Shrimp food",
+    "Fine powdered food",
+    "Algae"
+   ],
+   "temper": "Peaceful and can be kept with small species. It's the same species as the cherry shrimp, so keeping them together mixes the colors.",
+   "care": "Same care as cherry shrimp. Never mix with carnivorous or large species. Use a mini shrimp filter (an intake guard is a must).",
+   "tip": "A wild-type Neocaridina, a green-and-gray cleaner shrimp for planted tanks. Even when babies hatch, the population grows if there are no predators.",
+   "aka": [
+    "Wild Neocaridina"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "Catches and eats shrimp as food."
+    },
+    {
+     "name": "초록복어",
+     "reason": "Eats shrimp."
+    },
+    {
+     "name": "세네갈비치르",
+     "reason": "Eats shrimp."
+    },
+    {
+     "name": "클라운로치",
+     "reason": "Sees shrimp as food."
+    },
+    {
+     "name": "요요로치",
+     "reason": "Preys on shrimp."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Harasses shrimp."
+    },
+    {
+     "name": "베타",
+     "reason": "Chases shrimp."
+    },
+    {
+     "name": "체리새우",
+     "reason": "The same species (Neocaridina), so keeping them together mixes the colors."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ammonia",
+     "note": "Sensitive to water-quality changes, and copper-based medications are absolutely forbidden."
+    },
+    {
+     "id": "fungus",
+     "note": "In poor water, white fungus and bacteria grow on the body."
+    }
+   ],
+   "captions": [
+    "A group of blue-variant wild Neocaridina shrimp",
+    "A berried female (Neocaridina)",
+    "Sakura shrimp variant",
+    "Orange lily shrimp variant"
+   ]
+  },
+  "applesnail": {
+   "tank": "20L or more",
+   "size": "3~5cm",
+   "distribution": "Captive-bred — the apple snail (Pomacea diffusa) is from the Amazon River basin in South America",
+   "feed": "1 time a day · small amounts (leftover food, algae, blanched vegetables)",
+   "food": [
+    "Algae",
+    "Blanched spinach",
+    "Sinking food for shrimp/snails",
+    "Leftover food"
+   ],
+   "temper": "A peaceful cleaner snail. It may gnaw on corals and aquatic plants, and climbs to the surface when oxygen is low.",
+   "care": "Close the lid tightly (watch for escapes). Climbing above the waterline is a sign of poor water quality. Change 20~25% of the water 1 time a week and avoid copper-based medications.",
+   "tip": "A cleaner snail. If the shell dissolves or it floats on the water, suspect poor condition or calcium deficiency.",
+   "aka": [
+    "Snail",
+    "Apple Snail"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "Pecks at and eats snails as food."
+    },
+    {
+     "name": "초록복어",
+     "reason": "Eats snails."
+    },
+    {
+     "name": "클라운로치",
+     "reason": "Sees snails as food."
+    },
+    {
+     "name": "요요로치",
+     "reason": "Preys on snails."
+    },
+    {
+     "name": "세네갈비치르",
+     "reason": "May eat snails."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ammonia",
+     "note": "Climbs above the waterline when water quality is poor. Copper-based medications are forbidden."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "hornnerite": {
+   "tank": "10L or more",
+   "size": "1.5~2.5cm",
+   "distribution": "Eurasia and the Indo-Pacific — rivers and brackish estuaries of island regions from Japan to the Philippines",
+   "feed": "1 time a day · mainly algae (minimal leftover food)",
+   "food": [
+    "Algae",
+    "Algae (film algae)",
+    "Sinking food for shrimp and snails"
+   ],
+   "temper": "Peaceful and eats algae well, making it great for planted tanks. It almost never breeds in freshwater.",
+   "care": "It can starve if there's no algae, so put it in a tank with algae. Sensitive to chlorine and copper, so always dechlorinate new water.",
+   "tip": "A nerite snail whose shell sprouts little horns is its charm. Popular as a cleaner snail.",
+   "aka": [
+    "Horned Snail",
+    "Horned Nerite",
+    "Horned Nerite Snail"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "Pecks at and eats snails as food."
+    },
+    {
+     "name": "초록복어",
+     "reason": "Eats snails."
+    },
+    {
+     "name": "클라운로치",
+     "reason": "Sees snails as food."
+    },
+    {
+     "name": "요요로치",
+     "reason": "Preys on snails."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ammonia",
+     "note": "Sensitive to chlorine and copper, so always dechlorinate new water."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "nerite": {
+   "tank": "10L or more",
+   "size": "2~3cm",
+   "distribution": "Rivers and estuaries of Southeast Asia to the western Pacific (Indonesia, Philippines, etc.). Breeding is difficult in freshwater",
+   "feed": "1 time a day · algae",
+   "food": [
+    "Algae",
+    "Algae (film algae)",
+    "Sinking snail food"
+   ],
+   "temper": "A peaceful algae-cleaning snail. It sometimes comes out of the water to lay eggs.",
+   "care": "Breeding is difficult in freshwater, so population control is easy, and it does well in algae-rich tanks. Maintain water quality and change 20% of the water 1 time a week.",
+   "tip": "An algae-cleaning snail with varied stripes on a dark shell. Use a tank lid to prevent escapes.",
+   "aka": [
+    "Nerite",
+    "Nerite Snail"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "Pecks at and eats snails as food."
+    },
+    {
+     "name": "초록복어",
+     "reason": "Eats snails."
+    },
+    {
+     "name": "클라운로치",
+     "reason": "Sees snails as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ammonia",
+     "note": "Vulnerable to poor water quality and copper."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "yoyoloach": {
+   "tank": "60L or more",
+   "size": "8~12cm",
+   "distribution": "Northern India, Bangladesh, and Pakistan (Ganges to Indus river basins)",
+   "feed": "1~2 times a day · sinking food",
+   "food": [
+    "Sinking food",
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Snails"
+   ],
+   "temper": "Peaceful, but preys on snails and small shrimp. It can jump, so a lid is essential.",
+   "care": "Hiding places (driftwood, rocks) keep it settled, and keeping a group of 3~5 reduces stress. Change 25% of the water 1 time a week.",
+   "tip": "Known for its net-like pattern and lively swimming. Also used for snail cleanup, but take care mixing it with shrimp.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "체리새우",
+     "reason": "Preys on small shrimp."
+    },
+    {
+     "name": "애플스네일",
+     "reason": "Eats snails."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "There's a size difference with small species."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Territory fights are severe."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Loaches are vulnerable to white spots."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injuries or nipping."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "lemon": {
+   "tank": "30L or more",
+   "size": "4~4.5cm",
+   "distribution": "Tapajós River basin in Brazil (an Amazon tributary)",
+   "feed": "1~2 times a day · small amounts",
+   "food": [
+    "Crushed flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)"
+   ],
+   "temper": "A peaceful schooling fish. 6 or more is best.",
+   "care": "Adapts well to water conditions and is fairly hardy. Change 25% of the water 1 time a week and keep the temperature steady.",
+   "tip": "Its yellow body and yellow-tipped fins are vivid. The better its condition, the deeper the yellow.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injuries or nipping."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "bleedingheart": {
+   "tank": "40L or more",
+   "size": "5~6cm",
+   "distribution": "Upper Amazon River basin in Brazil, Peru, and Colombia",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (chopped small)"
+   ],
+   "temper": "Peaceful but large-bodied. A school of 6 or more and a spacious tank are best.",
+   "care": "Its dorsal fin is long, so watch for nipping, and the tank should be spacious. Change 25% of the water 1 time a week.",
+   "tip": "The red heart-shaped spot behind its gill is the origin of its name. Its tall dorsal fin is elegant.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips its long dorsal fin."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch out for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "If its long dorsal fin is nipped, injuries and rot follow."
+    },
+    {
+     "id": "velvet",
+     "note": "Vulnerable to velvet when water quality worsens."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "blackphantom": {
+   "tank": "30L or more",
+   "size": "4~5cm",
+   "distribution": "Upper Paraguay to Paraná rivers in southern Brazil",
+   "feed": "1~2 times a day · small amounts",
+   "food": [
+    "Crushed flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)"
+   ],
+   "temper": "Males spread their fins to show off and squabble mildly. 6 or more keeps things settled.",
+   "care": "Use bright lighting and avoid a dark substrate so its black color shows well. Change 20~25% of the water 1 time a week.",
+   "tip": "Its black body and large black dorsal fin look like a flag.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Rot can set in on injuries from male displays and squabbles."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "congo": {
+   "tank": "60L or more",
+   "size": "6~8cm",
+   "distribution": "Middle and upper Congo River in the Democratic Republic of the Congo, Africa (Stanley Pool)",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (chopped small)"
+   ],
+   "temper": "A lively schooling fish. A tank suited to its larger size is best.",
+   "care": "Needs plenty of swimming space and a school of 6 or more. Change 25% of the water 1 time a week.",
+   "tip": "An African tetra whose males have an elegant bluish sheen and long fins.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Its long fins rot easily if nipped."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "silverdollar": {
+   "tank": "150L or more · large",
+   "size": "12~15cm",
+   "distribution": "Amazon River basin in South America — Brazil, Peru, and Guyana (genus Metynnis)",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Plant-based food",
+    "Blanched vegetables",
+    "Frozen bloodworms (chopped small)"
+   ],
+   "temper": "A peaceful large schooling fish, but it gnaws aquatic plants severely. Use artificial plants and rocks instead of live plants.",
+   "care": "Needs a large tank and strong filtration. Change 30% of the water 1 time a week. It may bump into the tank walls when startled, so don't switch the lights on suddenly.",
+   "tip": "Known for its flat, round, coin-like silver body. The sight of a school swimming together is striking.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "Small fish are threatened by the size difference."
+    },
+    {
+     "name": "구피",
+     "reason": "The size difference is too great."
+    },
+    {
+     "name": "체리새우",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "injury",
+     "note": "Easily injured by bumping into glass or walls when startled."
+    },
+    {
+     "id": "finrot",
+     "note": "Fin rot can develop on injured areas."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "ranchu": {
+   "tank": "60L or more",
+   "size": "8~12cm",
+   "distribution": "Captive-bred — a selectively bred goldfish. The ranchu began in China and was developed in Japan",
+   "feed": "1~2 times a day · small amounts, often",
+   "food": [
+    "Goldfish flakes",
+    "Frozen bloodworms (chopped small)",
+    "Blanched vegetables"
+   ],
+   "temper": "Peaceful and a slow swimmer. Don't keep it with fast species.",
+   "care": "With no dorsal fin and a round body, its digestion and swimming are weak. Give it sufficient depth rather than shallow water, a clean bottom, and change 25% of the water 1 time a week.",
+   "tip": "An Oriental goldfish whose charm is its heart-shaped tail and smooth back line.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "Goldfish are cold-water fish at 16~24℃, so their temperature doesn't match tropical fish."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "The temperature difference is large, and small fish can become food."
+    },
+    {
+     "name": "베타",
+     "reason": "The temperature doesn't match."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Water chemistry and temperament don't match."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Nips tails."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "swimbladder",
+     "note": "The ranchu has no dorsal fin, so its buoyancy control is weak and swim bladder problems are common."
+    },
+    {
+     "id": "bloat",
+     "note": "Its belly easily swells from overeating and constipation."
+    },
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for tail rot after injuries or nipping."
+    }
+   ],
+   "captions": [
+    "Ranchu",
+    "Black ranchu",
+    "Blue ranchu",
+    "Three ranchu"
+   ]
+  },
+  "comet": {
+   "tank": "60L or more",
+   "size": "20~30cm",
+   "distribution": "Captive-bred — a selectively bred goldfish. The comet is a long-finned variety distributed from the United States",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Goldfish flakes",
+    "Frozen bloodworms",
+    "Blanched vegetables"
+   ],
+   "temper": "A fast swimmer that wants plenty of space. Keep it with similarly sized species.",
+   "care": "Hardy and likes cool water. Solid filtration, change 25~30% of the water 1 time a week, and a lid to prevent jumping.",
+   "tip": "A fast goldfish with a long tail. A variety also commonly kept in ponds.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "Goldfish are cold-water fish at 16~24℃, so their temperature doesn't match tropical fish."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "The temperature difference is large, and small fish can become food."
+    },
+    {
+     "name": "베타",
+     "reason": "The temperature doesn't match."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Water chemistry and temperament don't match."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Nips tails."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Its long tail rots easily if nipped or injured."
+    },
+    {
+     "id": "flukes",
+     "note": "Gill flukes make it hold its gills open and swim slowly."
+    },
+    {
+     "id": "swimbladder",
+     "note": "Buoyancy problems can occur after sudden temperature changes or overeating."
+    }
+   ],
+   "captions": [
+    "Comet goldfish",
+    "Sarasa comet (fry)",
+    "White comet goldfish"
+   ]
+  },
+  "pearlgourami": {
+   "tank": "60L or more",
+   "size": "8~12cm",
+   "distribution": "Southeast Asia — peat swamps of Thailand, Malaysia, and Indonesia (Sumatra, Borneo)",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms (chopped small)",
+    "Brine shrimp",
+    "Plant-based supplement"
+   ],
+   "temper": "Peaceful, but best kept singly or as a pair in a tank suited to its larger size.",
+   "care": "Needs a spacious tank and room near the surface. Change 25% of the water 1 time a week and maintain the temperature.",
+   "tip": "An elegant gourami with pearl-like sparkling spots all over its body.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "베타",
+     "reason": "Fights over surface territory."
+    },
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "As the pearl gourami grows, it may chase small fish."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injuries or nipping."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold easily grows on injured areas."
+    }
+   ],
+   "captions": [
+    "Pearl gourami",
+    "Pearl gourami"
+   ]
+  },
+  "threespot": {
+   "tank": "60L or more",
+   "size": "10~15cm",
+   "distribution": "Southeast Asia — slow streams and swamps from Thailand to Vietnam and Indonesia",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms (chopped small)",
+    "Brine shrimp"
+   ],
+   "temper": "Peaceful but large-bodied, and males are territorial. A large tank and hiding places are needed.",
+   "care": "A spacious tank and lid, and change 25% of the water 1 time a week. Keep the temperature at 24~28℃.",
+   "tip": "Called 'three spot' for the two spots on its side (the third spot is its eye).",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "As it grows, it may see small fish as food."
+    },
+    {
+     "name": "엠버테트라",
+     "reason": "May be seen as food."
+    },
+    {
+     "name": "체리새우",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "베타",
+     "reason": "Fights over surface territory."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injuries or nipping."
+    }
+   ],
+   "captions": [
+    "Blue gourami (three spot)",
+    "Three spot gourami"
+   ]
+  },
+  "kissinggourami": {
+   "tank": "100L or more",
+   "size": "15~25cm",
+   "distribution": "Southeast Asia — Thailand, Malaysia, and Indonesia (Sumatra, Borneo, Java)",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Plant-based food",
+    "Blanched vegetables",
+    "Frozen bloodworms (chopped small)"
+   ],
+   "temper": "Peaceful, but males fight by pressing their mouths together. A large tank is needed.",
+   "care": "It gnaws plants, so use artificial or tough aquatic plants. Change 30% of the water 1 time a week and maintain the temperature.",
+   "tip": "Its puckering, 'kissing' look is the origin of its name.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "The size difference is too great."
+    },
+    {
+     "name": "구피",
+     "reason": "The size difference is too great."
+    },
+    {
+     "name": "체리새우",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for rot after the kissing behavior or injuries."
+    },
+    {
+     "id": "columnaris",
+     "note": "In poor water, white patches can appear around the mouth."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "flowerhorn": {
+   "tank": "150L or more · alone",
+   "size": "25~35cm",
+   "distribution": "Captive-bred (hybrid) — an ornamental selectively bred fish created by crossing several cichlid species, with no natural habitat",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "High-protein food",
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Shrimp"
+   ],
+   "temper": "Very aggressive, so keeping it alone is the rule. Take care, as it may bump into the glass.",
+   "care": "A variety whose forehead hump (kok) grows large. Change 30~40% of the water 1 time a week, keep the temperature high, and strong filtration is needed.",
+   "tip": "A hybrid cichlid known for its forehead hump and colorful stripes. Import and distribution regulations may apply domestically.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "Aggressive, so small fish are in danger."
+    },
+    {
+     "name": "구피",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "체리새우",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "실버달러",
+     "reason": "Major territory fights break out."
+    },
+    {
+     "name": "앵무새시클리드",
+     "reason": "Territory fights are severe."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "holehead",
+     "note": "Flowerhorns frequently get hexamita and hole-in-the-head disease — water quality and stress management are key."
+    },
+    {
+     "id": "ich",
+     "note": "White spots appear when the temperature changes suddenly."
+    },
+    {
+     "id": "injury",
+     "note": "Mouth and head injuries are common from territory fights and fighting its own reflection."
+    },
+    {
+     "id": "finrot",
+     "note": "Fin rot can develop on injured areas."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "severum": {
+   "tank": "150L or more",
+   "size": "15~20cm",
+   "distribution": "Slow waters of the Amazon and Orinoco rivers in South America (Brazil, Venezuela)",
+   "feed": "1~2 times a day · as much as they eat within 2~3 minutes",
+   "food": [
+    "Flakes",
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Plant-based supplement"
+   ],
+   "temper": "A relatively peaceful cichlid, but territory fights occur if the tank is too small. It may tear up aquatic plants.",
+   "care": "A spacious tank and hiding places (driftwood, rocks), and change 30% of the water 1 time a week. Keep it stable at 26~28℃.",
+   "tip": "A South American cichlid with varied vertical stripes and red spots on its body.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "Small fish are threatened."
+    },
+    {
+     "name": "구피",
+     "reason": "The size difference is too great."
+    },
+    {
+     "name": "체리새우",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "holehead",
+     "note": "Severums are vulnerable to hexamita (hole-in-the-head disease)."
+    },
+    {
+     "id": "ich",
+     "note": "Watch for white spots after bringing home new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injuries or nipping."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "yellowtang": {
+   "tank": "120L or more · saltwater",
+   "size": "15~20cm",
+   "distribution": "Central Pacific — coral reefs from Hawaii to the waters around Japan",
+   "feed": "2~3 times a day · mainly seaweed",
+   "food": [
+    "Seaweed",
+    "Marine flakes",
+    "Nori (dried seaweed)"
+   ],
+   "temper": "Feeds on plankton and defends its territory. It fights with species of the same family.",
+   "care": "Needs a well-matured saltwater tank and plenty of seaweed. Change 10~20% of the water 2 times a week and keep the specific gravity stable.",
+   "tip": "Its vivid yellow body makes it a signature saltwater tank fish. Under stress, white spots (marine ich) easily appear.",
+   "aka": [
+    "Yellow Tang"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "The slow seahorse loses out in the competition for food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Yellow tangs are vulnerable to white spots, so quarantining new fish and keeping water stable are key."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet must be caught early with copper medication."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injuries or nipping."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "emperor": {
+   "tank": "200L or more · saltwater",
+   "size": "30~40cm",
+   "distribution": "Indo-Pacific — coral reefs from East Africa to Polynesia (adults have teal and yellow stripes, juveniles white and black rings)",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Sponges and corals (some)",
+    "Marine food",
+    "Mysis shrimp",
+    "Seaweed"
+   ],
+   "temper": "Territorial, and its juvenile and adult colors differ. Keep it alone in a large tank or with large species.",
+   "care": "Its juvenile teal vertical stripes change to yellow horizontal stripes as it grows. Change 10~20% of the water 2 times a week and maintain the specific gravity.",
+   "tip": "A large saltwater ornamental fish that is difficult to keep, so it's for advanced keepers.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "발렌티니복어",
+     "reason": "Eats corals and invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "The size difference and food competition make them incompatible."
+    },
+    {
+     "name": "산호·무척추동물",
+     "reason": "Adult emperor angelfish eat corals, sponges, and invertebrates, making them hard to put in a reef tank."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Emperor angelfish are vulnerable to white spots and Brooklynella."
+    },
+    {
+     "id": "velvet",
+     "note": "Quarantine and treat marine velvet before it spreads."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injuries or nipping."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "coralbeauty": {
+   "tank": "80L or more · saltwater",
+   "size": "8~10cm",
+   "distribution": "Western Pacific and Indian Ocean — coral reefs from Indonesia to Pacific islands",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen seaweed",
+    "Coral polyps (some)"
+   ],
+   "temper": "Territorial and may fight with other small angelfish. It may gnaw corals, so take care in a reef tank.",
+   "care": "Needs holes and hiding places in live rock. Change 10~20% of the water every 1~2 weeks and maintain specific gravity and temperature.",
+   "tip": "A small angelfish mixing blue, purple, and orange. It grazes on natural food from live rock.",
+   "aka": [
+    "Two-spined Angelfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "산호",
+     "reason": "Dwarf angelfish may peck at coral polyps, so care is needed in a reef tank."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Dwarf angelfish are vulnerable to white spots, so quarantining new fish is important."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet spreads rapidly, so early quarantine and treatment are key."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injuries or nipping."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "flameangel": {
+   "tank": "80L or more · saltwater",
+   "size": "8~10cm",
+   "distribution": "Central and western Pacific — coral reefs from Hawaii to the Marshall Islands and elsewhere",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen seaweed"
+   ],
+   "temper": "Territorial, and in a reef tank it may bother corals.",
+   "care": "A tank with many hiding places and stable water quality. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A small angelfish with a vivid orange-red body and black vertical stripes.",
+   "aka": [
+    "Flame Angelfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "산호",
+     "reason": "Dwarf angelfish may peck at coral polyps, so care is needed in a reef tank."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Dwarf angelfish are vulnerable to white spots, so quarantining new fish is important."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet spreads rapidly, so early quarantine and treatment are key."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "mandarin": {
+   "tank": "120L or more · live rock essential",
+   "size": "6~8cm",
+   "distribution": "Western Pacific — coral reefs and rocks of the Philippines, Indonesia, and northern Australia",
+   "feed": "Several times a day · mainly live food",
+   "food": [
+    "Copepods (live)",
+    "Amphipods",
+    "Mysis shrimp (some individuals)"
+   ],
+   "temper": "Peaceful but slow, and easily starves when other fish steal its food. Keep it alone or as a pair in a quiet tank.",
+   "care": "Long-term keeping is difficult without live copepods and live rock. Put it in a tank with sufficiently mature live rock and change 10~20% of the water 2 times a week.",
+   "tip": "Its watercolor-like blue and orange pattern is beautiful, but it's very demanding, so it's for advanced keepers.",
+   "aka": [
+    "Green Mandarin"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "옐로탱",
+     "reason": "Has a voracious appetite and steals the mandarin's food (copepods)."
+    },
+    {
+     "name": "블루탱",
+     "reason": "Swims actively, stressing the slow mandarin."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "wasting",
+     "note": "Mandarins must eat live copepods, so they easily starve and lose weight."
+    },
+    {
+     "id": "marineich",
+     "note": "Its thick slime coat makes it less prone to white spots, but quarantining new fish is still basic practice."
+    },
+    {
+     "id": "velvet",
+     "note": "It becomes very weak if it catches marine velvet, so quarantine early."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "royalgramma": {
+   "tank": "60L or more · saltwater",
+   "size": "6~8cm",
+   "distribution": "Caribbean to the tropical western Atlantic — caves in coral reefs of the Bahamas, Cayman Islands, Belize, and elsewhere",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful but guards its own hiding place. Individuals of the same species may fight, so one is recommended.",
+   "care": "Needs a cave-like hiding place and a dark corner. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A small saltwater fish that's purple in front and yellow behind, half and half. It hovers around its hiding place.",
+   "aka": [
+    "Royal Gramma"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "블루데빌",
+     "reason": "May be bullied by the strongly territorial damsel."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for white spots and Brooklynella after bringing home new fish."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet and quarantine new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injuries or nipping."
+    }
+   ],
+   "captions": [
+    "Royal Gramma",
+    "Royal Gramma",
+    "Royal Gramma"
+   ]
+  },
+  "firefish": {
+   "tank": "60L or more · saltwater",
+   "size": "6~8cm",
+   "distribution": "Indo-Pacific — coral reef slopes from East Africa to Hawaii and the Marshall Islands",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful and timid. Don't keep it with aggressive species.",
+   "care": "An extremely strong jumper, so a tank lid or mesh is essential. Live-rock hiding places with many holes, and change 10~20% of the water every 1~2 weeks.",
+   "tip": "Its arrow-like body, white in front and turning red toward the back, is its charm.",
+   "aka": [
+    "Fire Goby"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "블루데빌",
+     "reason": "Bullied by the strongly territorial damsel."
+    },
+    {
+     "name": "식스라인뷰라스",
+     "reason": "Bullied by the aggressive wrasse."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spots after bringing home new fish."
+    },
+    {
+     "id": "velvet",
+     "note": "Vulnerable to marine velvet, so quarantine observation is important."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "bluedevil": {
+   "tank": "40L or more · saltwater",
+   "size": "5~7cm",
+   "distribution": "Western Pacific — coral reefs of the Philippines, Indonesia, and northern Australia",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Strongly territorial and may bully peaceful species. In a large tank, add it last.",
+   "care": "Hardy and good for getting started with saltwater. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "Known for its vivid blue body. Small, but strongly territorial.",
+   "aka": [
+    "Blue Damsel"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "The strongly territorial damsel bullies the slow seahorse."
+    },
+    {
+     "name": "흰동가리",
+     "reason": "In a small tank, territory fights can break out between them."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spots after bringing home new fish."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet and observe in quarantine."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "pajama": {
+   "tank": "60L or more · saltwater",
+   "size": "6~8cm",
+   "distribution": "Western Pacific — coral reefs of Indonesia, the Philippines, and Papua New Guinea",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful and active at night. Keeping a group keeps it settled.",
+   "care": "A dark hiding place and night lighting (moonlight) are good. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A cute saltwater fish with pajama-like spots and a yellow stripe. Its mouth is large, so it eats small food whole.",
+   "aka": [
+    "Pajama Cardinalfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spots and Brooklynella after bringing home new fish."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "banggai": {
+   "tank": "60L or more · saltwater",
+   "size": "5~7cm",
+   "distribution": "Shallow coral reefs and seagrass beds of the Banggai Islands in Indonesia (east of Sulawesi)",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful, but males guard territory through the breeding season.",
+   "care": "Change 10~20% of the water every 1~2 weeks. Adjust the flow so its long fins aren't damaged.",
+   "tip": "A cardinalfish with white spots and stripes on a black body. Famous for males carrying the eggs in their mouths.",
+   "aka": [
+    "Banggai Cardinalfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Banggai cardinals are vulnerable to white spots and Brooklynella, so quarantining new fish is essential."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "copperband": {
+   "tank": "150L or more · live rock recommended",
+   "size": "15~20cm",
+   "distribution": "Indo-Pacific — coral reefs of Indonesia, the Philippines, northern Australia, and Papua New Guinea",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Mysis shrimp",
+    "Marine flakes",
+    "Frozen brine shrimp",
+    "Coral polyps (some)"
+   ],
+   "temper": "Peaceful, but its mouth is slender so it only eats small food. In a reef tank it may bother corals.",
+   "care": "Its mouth shape makes adapting to food difficult. Let it find natural food in live rock and change 10~20% of the water 2 times a week.",
+   "tip": "A butterflyfish known for its long snout and orange vertical stripes. A popular species for ornamental saltwater tanks.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "식스라인뷰라스",
+     "reason": "May harass the copperband's long snout and fins."
+    },
+    {
+     "name": "산호",
+     "reason": "Copperbands may eat tube worms, clams, and coral polyps, so care is needed."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "wasting",
+     "note": "Copperbands have difficulty adapting to food and easily lose weight — food training in quarantine is important."
+    },
+    {
+     "id": "marineich",
+     "note": "Butterflyfish are vulnerable to white spots and Brooklynella."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "heniochus": {
+   "tank": "120L or more · saltwater",
+   "size": "15~20cm",
+   "distribution": "Indo-Pacific — coral reefs and rocky reefs from East Africa to Australia and southern Japan",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful and good kept in a group in a large tank.",
+   "care": "Adjust the flow so its long dorsal fin isn't nipped by other fish. Change 10~20% of the water 2 times a week.",
+   "tip": "Its black-and-white stripes and flag-like long dorsal fin are striking.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "산호",
+     "reason": "Heniochus may peck at coral polyps, so care is needed in a reef tank."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spots and Brooklynella after bringing home new fish."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injuries or nipping."
+    }
+   ],
+   "captions": [
+    "Heniochus",
+    "Heniochus (longfin bannerfish)"
+   ]
+  },
+  "seahorse": {
+   "tank": "60L or more · a dedicated tank is recommended",
+   "size": "10~20cm",
+   "distribution": "Seagrass beds and coral reefs of temperate to tropical waters worldwide (the genus as a whole). Seahorses generally live staying in one place",
+   "feed": "2~3 times a day · live food",
+   "food": [
+    "Mysis shrimp (live)",
+    "Frozen mysis shrimp",
+    "Copepods"
+   ],
+   "temper": "Slow and peaceful. Kept with fast species, its food gets stolen. A dedicated tank is best.",
+   "care": "Needs an environment with almost no current and gorgonians or live rock it can hold onto. Temperature 24~25℃, and change 10~20% of the water every 1~2 weeks.",
+   "tip": "A saltwater fish famous for males giving birth to the young. Feeding is difficult, so it's for advanced keepers.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "흰동가리",
+     "reason": "Seahorses eat slowly and are hard to keep with lively fish — a seahorse-only tank."
+    },
+    {
+     "name": "라이언피시",
+     "reason": "Sees seahorses as food."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "클리너쉬림프",
+     "reason": "Shrimp are not usually put in a seahorse-only tank."
+    },
+    {
+     "name": "해마",
+     "reason": "Even among seahorses, males may fight, so enough space is needed."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "wasting",
+     "note": "Seahorses must eat live microscopic food, so they waste away quickly if they go hungry."
+    },
+    {
+     "id": "marineich",
+     "note": "Seahorses are vulnerable to parasites and bacteria, so always quarantine new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet is dangerous for them, so quarantine early."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "lionfish": {
+   "tank": "200L or more · alone",
+   "size": "30~40cm",
+   "distribution": "Indo-Pacific — Indian Ocean to the western Pacific (down to 50m depth). Established as an invasive species in the Caribbean and elsewhere",
+   "feed": "1~2 times a day · live food / frozen food",
+   "food": [
+    "Mysis shrimp",
+    "Small shrimp and fish",
+    "Frozen food"
+   ],
+   "temper": "Extremely predatory, and small fish are food. Keeping it alone is the rule, and watch out for its venomous spines.",
+   "care": "Its spines are venomous, so take care when handling it or mixing it with others. A large tank and powerful filtration, and change 15~20% of the water every 2 weeks.",
+   "tip": "A predatory saltwater fish whose long spines spread like a fan with great majesty. Take care not to be pricked by the spines.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "흰동가리",
+     "reason": "Lionfish eat small fish whole."
+    },
+    {
+     "name": "파이어피시",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "로얄그람마",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "클리너쉬림프",
+     "reason": "Sees shrimp as food."
+    },
+    {
+     "name": "페퍼민트쉬림프",
+     "reason": "Sees shrimp as food."
+    },
+    {
+     "name": "블루그린크로미스",
+     "reason": "Small fish are food."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Territory fights between aggressive large fish are severe."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spots after bringing home new fish."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "clowntrigger": {
+   "tank": "300L or more · alone",
+   "size": "30~50cm",
+   "distribution": "Indo-Pacific — coral reefs from the Andaman Sea to Indonesia and the western Pacific",
+   "feed": "1~2 times a day · hard food",
+   "food": [
+    "Clam and crab shells",
+    "Shrimp",
+    "Frozen seafood"
+   ],
+   "temper": "Aggressive with strong teeth, so mixing it with most species is difficult. Keep it alone.",
+   "care": "It must wear down its teeth on hard food. Difficult for saltwater beginners and needs a large tank. Change 15~20% of the water every 2 weeks.",
+   "tip": "A large saltwater fish with colorful white spots and a yellow stripe on a black body.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "흰동가리",
+     "reason": "Clown triggerfish are aggressive and eat small fish and invertebrates."
+    },
+    {
+     "name": "클리너쉬림프",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "페퍼민트쉬림프",
+     "reason": "Seen as food."
+    },
+    {
+     "name": "터보스네일",
+     "reason": "Crushes and eats them shell and all."
+    },
+    {
+     "name": "블루그린크로미스",
+     "reason": "Small fish are threatened."
+    },
+    {
+     "name": "라이언피시",
+     "reason": "Territory fights between large predators are severe."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spots and Brooklynella after bringing home new fish."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet."
+    },
+    {
+     "id": "injury",
+     "note": "Injuries are common due to its aggressive temperament — isolate it to recover."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "chromis": {
+   "tank": "60L or more · saltwater",
+   "size": "5~7cm",
+   "distribution": "Indo-Pacific — coral reefs from the Red Sea to the western Pacific",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "A peaceful schooling fish. Keeping a group keeps it settled.",
+   "care": "The sight of a school swimming together is beautiful. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A small saltwater fish in a pale teal color. It swims in schools around corals.",
+   "aka": [
+    "Green Chromis Damsel"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Chromis are especially vulnerable to white spots — quarantining new fish is essential."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet spreads quickly, so take care."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "sixline": {
+   "tank": "60L or more · saltwater",
+   "size": "6~8cm",
+   "distribution": "Indo-Pacific — coral reefs from the Red Sea to Polynesia",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "It catches and eats small crustaceans. Take care mixing it with shrimp and small snails.",
+   "care": "Live rock with many holes and a tank lid are good. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A small, lively saltwater fish known for its six blue stripes.",
+   "aka": [
+    "Six Line Wrasse"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "파이어피시",
+     "reason": "The six line wrasse attacks, intimidating or chasing it."
+    },
+    {
+     "name": "해마",
+     "reason": "Bullies the slow seahorse."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spots after bringing home new fish."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet."
+    },
+    {
+     "id": "finrot",
+     "note": "Rot can set in on fight injuries."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "foxface": {
+   "tank": "150L or more · saltwater",
+   "size": "20~25cm",
+   "distribution": "Western Pacific — coral reefs of Indonesia, the Philippines, and northeastern Australia (its dorsal fin spines are venomous)",
+   "feed": "2~3 times a day · mainly seaweed",
+   "food": [
+    "Seaweed",
+    "Marine flakes",
+    "Blanched vegetables",
+    "Nori"
+   ],
+   "temper": "Peaceful, but its dorsal fin has mild venom, so take care when handling it.",
+   "care": "It must be fed plenty of seaweed. A tank of 150L or more, and change 10~20% of the water 2 times a week.",
+   "tip": "Its yellow body and black face look like a fox. When startled, its body color sometimes turns blotchy.",
+   "aka": [
+    "Foxface Rabbitfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Rabbitfish are vulnerable to white spots, so quarantining new fish is important."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for rot after injuries from venomous spine pricks or nipping."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "valentini": {
+   "tank": "100L or more · saltwater",
+   "size": "8~10cm",
+   "distribution": "Indo-Pacific — coral reefs and seagrass beds from the Red Sea to the western Pacific",
+   "feed": "1~2 times a day · hard food",
+   "food": [
+    "Clam and crab shells",
+    "Shrimp",
+    "Marine food",
+    "Frozen food"
+   ],
+   "temper": "Curious like a puffer, and may bother small invertebrates and corals.",
+   "care": "It must wear down its teeth on hard food. In a reef tank, watch for damage to corals and snails. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A cute small saltwater puffer with black vertical stripes and horn-shaped spots.",
+   "aka": [
+    "Saddle Valentini Puffer"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivore that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive and eats invertebrates."
+    },
+    {
+     "name": "클리너쉬림프",
+     "reason": "The Valentini puffer bullies or eats shrimp."
+    },
+    {
+     "name": "페퍼민트쉬림프",
+     "reason": "Bullies or eats shrimp."
+    },
+    {
+     "name": "터보스네일",
+     "reason": "Pecks at and eats snails."
+    },
+    {
+     "name": "산호·무척추동물",
+     "reason": "Pecks at and eats coral polyps and invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spots after bringing home new fish."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch for marine velvet."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "watchman": {
+   "tank": "60L or more · saltwater",
+   "size": "6~10cm",
+   "distribution": "Western Pacific — sandy bottoms of Indonesia, the Philippines, and northern Australia (lives symbiotically with shrimp)",
+   "feed": "2~3 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful, and hides in burrows on the bottom. It may also live symbiotically with a shrimp (tiger pistol shrimp).",
+   "care": "Needs a fine coral-sand substrate and holes in live rock. Use a lid to prevent jumping. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A bottom-dwelling goby with a yellow body and blue spots. It digs burrows in the sand and goes inside.",
+   "aka": [
+    "Watchman goby"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive, and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine ich after adding new specimens."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "blenny": {
+   "tank": "80L or more · saltwater",
+   "size": "10~13cm",
+   "distribution": "Indo-Pacific — rocks and coral branches on reefs from the Red Sea to the western Pacific",
+   "feed": "2~3 times a day · mainly algae and seaweed",
+   "food": [
+    "Algae",
+    "Seaweed",
+    "Marine flakes",
+    "Blanched vegetables"
+   ],
+   "temper": "Territorial, so it may fight with other blennies of the same kind. Peaceful toward other species.",
+   "care": "A mature tank with plenty of algae is best. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A cleaner saltwater fish that grazes algae off the glass and live rock.",
+   "aka": [
+    "Sailfin algae blenny"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive, and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine ich after adding new specimens."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "cleanershrimp": {
+   "tank": "60L or more · saltwater",
+   "size": "4~6cm",
+   "distribution": "Indo-Pacific — coral reefs from the Red Sea to the western Pacific (cleans parasites off fish)",
+   "feed": "1~2 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Frozen brine shrimp",
+    "Mysis shrimp"
+   ],
+   "temper": "Peaceful, and cleans parasites and wounds on fish. Take care when keeping it with large predatory species.",
+   "care": "Copper-based medications are fatal during molting and acclimation. Provide live-rock hiding places, and change 10~20% of the water every 1~2 weeks.",
+   "tip": "A symbiotic shrimp that approaches fish and cleans their bodies. It molts repeatedly.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive, and eats invertebrates."
+    },
+    {
+     "name": "발렌티니복어",
+     "reason": "The pufferfish harasses or eats shrimp."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ammonia",
+     "note": "Sensitive to changes in salinity and water quality, and copper-based medications are absolutely prohibited."
+    },
+    {
+     "id": "marineich",
+     "note": "Invertebrates are not hosts for marine ich, but they can carry it, so quarantine and observe new specimens."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "peppermint": {
+   "tank": "40L or more · saltwater",
+   "size": "3~5cm",
+   "distribution": "Western Atlantic — coral reefs from the Caribbean Sea to the coast of Brazil",
+   "feed": "1~2 times a day · small amounts",
+   "food": [
+    "Marine flakes",
+    "Frozen brine shrimp",
+    "Mysis shrimp"
+   ],
+   "temper": "Peaceful, and cleans up algae and detritus. A classic cleaner shrimp for saltwater aquariums.",
+   "care": "No copper-based medications. Provide hiding places, and change 10~20% of the water every 1~2 weeks.",
+   "tip": "The red stripes on its body look like peppermint. It is also used to clean up Aiptasia (a saltwater parasite).",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive, and eats invertebrates."
+    },
+    {
+     "name": "발렌티니복어",
+     "reason": "The pufferfish harasses or eats shrimp."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ammonia",
+     "note": "Sensitive to changes in water quality and salinity, and copper-based medications are absolutely prohibited."
+    },
+    {
+     "id": "marineich",
+     "note": "Invertebrates are not hosts for marine ich, but they can carry it, so quarantine and observe them."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "turbo": {
+   "tank": "40L or more · saltwater",
+   "size": "3~5cm",
+   "distribution": "Indo-Pacific — coral reefs and rocky reefs of the Indian Ocean and western Pacific (the whole genus)",
+   "feed": "1 time a day · algae",
+   "food": [
+    "Algae",
+    "Algae",
+    "Seaweed"
+   ],
+   "temper": "An algae-cleaning snail. Take care when keeping it with large crabs or predatory species.",
+   "care": "For cleaning algae in the aquarium. No copper-based medications. Use a tank lid to prevent escapes.",
+   "tip": "A saltwater snail with a large spiral shell. It eats algae on the glass and live rock.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive, and eats invertebrates."
+    },
+    {
+     "name": "블루레그헤밋크랩",
+     "reason": "The hermit crab may steal the snail's shell."
+    },
+    {
+     "name": "발렌티니복어",
+     "reason": "It pecks at and eats snails."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ammonia",
+     "note": "Sensitive to changes in water quality and salinity, and copper-based medications are absolutely prohibited."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "hermit": {
+   "tank": "40L or more · saltwater",
+   "size": "2~3cm",
+   "distribution": "Caribbean Sea — shallow coral reefs and seagrass beds around Florida, the Bahamas, and elsewhere",
+   "feed": "1 time a day · detritus and algae",
+   "food": [
+    "Algae",
+    "Detritus",
+    "Seaweed"
+   ],
+   "temper": "A peaceful cleaner crab. It moves between empty shells, changing its home.",
+   "care": "It may steal other snails' shells, so add empty shells. No copper-based medications, and change 10~20% of the water every 1~2 weeks.",
+   "tip": "A small saltwater hermit crab with attractive blue legs. It cleans up detritus on the bottom.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive, and eats invertebrates."
+    },
+    {
+     "name": "터보스네일",
+     "reason": "The hermit crab may steal the snail's shell."
+    },
+    {
+     "name": "발렌티니복어",
+     "reason": "It may attack the hermit crab."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ammonia",
+     "note": "Sensitive to changes in water quality and salinity, and copper-based medications are absolutely prohibited."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "anemone": {
+   "tank": "100L or more · dedicated lighting required",
+   "size": "20~30cm",
+   "distribution": "Indo-Pacific — coral reefs from the Indian Ocean to the western Pacific (lives symbiotically with clownfish)",
+   "feed": "1~2 times a day · plankton",
+   "food": [
+    "Plankton",
+    "Mysis shrimp",
+    "Liquid marine food"
+   ],
+   "temper": "It can catch and eat fish with its tentacles. It lives symbiotically with clownfish.",
+   "care": "Strong lighting (a coral LED) and stable water quality are essential. Add it to a well-established tank, and change 10~20% of the water every 1~2 weeks. No copper medications.",
+   "tip": "An ornamental saltwater animal whose tentacle tips swell into round bulbs. It becomes a home for clownfish.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small fish and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "Aggressive, and eats invertebrates."
+    },
+    {
+     "name": "발렌티니복어",
+     "reason": "It pecks at and eats corals and anemones."
+    },
+    {
+     "name": "황제엔젤",
+     "reason": "It may eat anemones and corals."
+    },
+    {
+     "name": "쿠퍼밴드버터플라이",
+     "reason": "It may peck at and eat anemone tentacles."
+    },
+    {
+     "name": "산호",
+     "reason": "The anemone stings and damages nearby corals with its tentacles — keep some distance."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ammonia",
+     "note": "Anemones are very sensitive to changes in water quality and temperature, and to copper medications."
+    },
+    {
+     "id": "hypoxia",
+     "note": "If water flow or oxygen is insufficient, it shrivels and detaches."
+    }
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "pirami": {
+   "tank": "60L or more",
+   "size": "Total length 8~15cm",
+   "distribution": "Throughout Korea — the Han River, Nakdong River, Geum River, Seomjin River, and Yeongsan River, east-coast streams, reservoirs, and lakes",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "A classic freshwater fish, familiar by the nickname 'piraemi'. It swims in schools near the surface and is also used as fishing bait.",
+   "aka": [
+    "Piraemi",
+    "Waepirami"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Pale chub",
+    "Pale chub",
+    "Pale chub"
+   ]
+  },
+  "galgyeoni": {
+   "tank": "60L or more",
+   "size": "Total length 10~18cm",
+   "distribution": "Upper-middle to middle reaches of streams nationwide, with good water quality, flowing water, and gravel-and-sand bottoms",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "Its body is longer than the pale chub's, and the spots above its lateral line are darker. Males take on red nuptial coloration in the spawning season.",
+   "aka": [
+    "Kawamutsu",
+    "Galgeoni"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Specimen kept in an aquarium",
+    "Dark chub",
+    "Spawning-season male (nuptial coloration)"
+   ]
+  },
+  "chamgalgyeoni": {
+   "tank": "60L or more",
+   "size": "Total length 10~16cm",
+   "distribution": "Clear, fast water in the upper to middle reaches of the Han River, Geum River, Nakdong River, Seomjin River, and Yeongsan River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "A species endemic to Korea. It is more common further upstream, where the water is clearer and faster than where the dark chub lives.",
+   "aka": [
+    "Chamgalgeoni"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "kkeuri": {
+   "tank": "120L or more",
+   "size": "Total length 15~30cm",
+   "distribution": "Middle and lower reaches of the Han River, Geum River, Nakdong River, Seomjin River, and Yeongsan River, and large lakes and reservoirs",
+   "feed": "1 time a day or 1 time every 2~3 days · according to its size",
+   "food": [
+    "Small fish",
+    "Shrimp",
+    "Tubifex worms",
+    "Pieces of frozen fish"
+   ],
+   "temper": "Strongly carnivorous and predatory, it treats any fish smaller than its mouth as food. Keep it alone or only with predatory fish of the same size class.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "A predatory cyprinid with a large mouth and sharp teeth that chases and eats small fish. In the spawning season it buries its eggs in the sand.",
+   "aka": [
+    "Samseri"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "gangjunchi": {
+   "tank": "150L or more · large tank",
+   "size": "Total length 20~45cm",
+   "distribution": "Middle and lower reaches of large rivers — the Han River, Geum River, Nakdong River, Seomjin River, and Yeongsan River — and dam lakes (Daecheongho Lake, Soyangho Lake, etc.)",
+   "feed": "1 time a day or 1 time every 2~3 days · according to its size",
+   "food": [
+    "Small fish",
+    "Shrimp",
+    "Tubifex worms",
+    "Pieces of frozen fish"
+   ],
+   "temper": "Strongly carnivorous and predatory, it treats any fish smaller than its mouth as food. Keep it alone or only with predatory fish of the same size class.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "A large carnivorous cyprinid with a flat, silvery body. It often leaps out of the water.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Predatory carp",
+    "Predatory carp"
+   ]
+  },
+  "salchi": {
+   "tank": "60L or more",
+   "size": "Total length 8~15cm",
+   "distribution": "Middle and lower reaches of the Han River, Geum River, Nakdong River, Yeongsan River, and Seomjin River, and reservoirs",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "Its body is slender, with a sharp serrated edge behind the pelvic fins, so take care when handling it by hand.",
+   "aka": [
+    "Kalchi"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "beodeulchi": {
+   "tank": "60L or more",
+   "size": "Total length 8~15cm",
+   "distribution": "Clear, cold flowing water in the upper and middle reaches of streams nationwide, and mountain valleys",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "A classic mountain-stream species that likes cold water and oxygen-rich rapids. It weakens when the water temperature exceeds 25℃.",
+   "aka": [
+    "Songsari (regional name)"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Chinese minnow",
+    "Chinese minnow"
+   ]
+  },
+  "beodeulgae": {
+   "tank": "60L or more",
+   "size": "Total length 10~16cm",
+   "distribution": "Cold valleys in the upper reaches of the Han River, Geum River, Nakdong River, and Seomjin River, and east-coast streams",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Its body is thicker than the Chinese minnow's, and its caudal fin is forked. It lives in the upper reaches of cold-water valleys.",
+   "aka": [
+    "Aburahaya"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "geumgangmochi": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 7~12cm",
+   "distribution": "The upper Geum River (Geumgang minnow habitat) and some headwater valleys of the Han River and Nakdong River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Endemic to Korea. It was first discovered in the upper Geum River, which is how it got its name. It lives only in valleys where cold water flows even in summer.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Geumgang minnow"
+   ]
+  },
+  "dongbeodeulgae": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 8~13cm",
+   "distribution": "Mossy swamps, irrigation channels, and slow water in Gangwon, northern Gyeonggi, and parts of the east coast",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "A fat-minnow type that lives in swamps and slow water thick with aquatic plants. It tolerates low-oxygen places well.",
+   "aka": [
+    "Yachiugui"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Swamp minnow",
+    "Swamp minnow",
+    "Swamp minnow"
+   ]
+  },
+  "yeonjunmochi": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 6~11cm",
+   "distribution": "Cold, clear headwater valleys in Gangwon, northern Gyeongsangbuk-do, and Pyeongan-do (the headwaters of the Han River and Imjin River)",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Endangered wildlife, Class II. It is characterized by a black vertical band continuing along its lateral line and small, dense scales.",
+   "aka": [
+    "Eurasian pale chub"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Specimens observed or collected in the wild easily sicken from stress and deteriorating water quality. Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as endangered wildlife, a natural monument, or the like. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it in nature only. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Eurasian minnow",
+    "Eurasian minnow",
+    "Eurasian minnow"
+   ]
+  },
+  "bungeo": {
+   "tank": "120L or more",
+   "size": "Total length 15~30cm",
+   "distribution": "Throughout Korea — streams, reservoirs, ponds, and dam lakes",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "A classic freshwater fish that likes slow water and spaces among aquatic plants. It eats organic matter and aquatic insects on muddy bottoms.",
+   "aka": [
+    "Bungae"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Crucian carp (Japanese subspecies C. a. buergeri), aquarium specimen",
+    "Crucian carp"
+   ]
+  },
+  "tteokbungeo": {
+   "tank": "120L or more",
+   "size": "Total length 20~35cm",
+   "distribution": "Introduced from Japan — reservoirs, dam lakes, and large rivers nationwide (the Han River, Geum River, and Nakdong River systems)",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "A crucian carp introduced from Japan, with large, silvery-white scales. It sometimes hybridizes naturally with the crucian carp.",
+   "aka": [
+    "White crucian carp",
+    "Baengnyeon"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "An exotic species introduced from Japan. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "White crucian carp"
+   ]
+  },
+  "ingeo": {
+   "tank": "200L or more · large tank or pond recommended",
+   "size": "Total length 30~60cm or more",
+   "distribution": "Throughout Korea — large rivers, lakes, reservoirs, and ponds",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "A large cyprinid with 2 pairs of barbels at the corners of its mouth. It roots around the bottom, eating organic matter and aquatic animals.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Common carp",
+    "Common carp (background removed)"
+   ]
+  },
+  "hyangeo": {
+   "tank": "150L or more · large tank",
+   "size": "Total length 30~50cm",
+   "distribution": "A cultured variety — Korean fish farms and reservoirs. An improved farmed variety of the common carp (Cyprinus carpio)",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "An improved carp variety raised at Korean fish farms. Since it is the same common carp (C. carpio) line, this is a common name used to distinguish it from the carp.",
+   "aka": [
+    "Hyangeo (farmed carp)"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "A farmed variety improved from the common carp. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Improved carp variety (mirror carp line)"
+   ]
+  },
+  "nuchi": {
+   "tank": "120L or more",
+   "size": "Total length 20~40cm",
+   "distribution": "Gravel and sand bottoms in the middle and upper reaches of the Han River, Geum River, Nakdong River, Seomjin River, and Yeongsan River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "It has a long snout and 1 pair of barbels at the corners of its mouth. A species with rough scales, living over gravel bottoms in fast water.",
+   "aka": [
+    "Baemari"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Barbel steed",
+    "Barbel steed",
+    "Barbel steed"
+   ]
+  },
+  "chammaja": {
+   "tank": "60L or more",
+   "size": "Total length 10~18cm",
+   "distribution": "Sand and gravel bottoms in the middle reaches of streams nationwide",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "Similar to the barbel steed, but smaller-bodied, with a sharp spine in front of its dorsal fin.",
+   "aka": [
+    "Maja"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Long-nosed barbel",
+    "Long-nosed barbel",
+    "Long-nosed barbel"
+   ]
+  },
+  "allangnuchi": {
+   "tank": "90L or more",
+   "size": "Total length 15~25cm",
+   "distribution": "Sand and gravel bottoms in the middle and lower reaches of the Han River, Geum River, Nakdong River, and Yeongsan River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "Large and small mottled markings scattered along its sides distinguish it from the barbel steed.",
+   "aka": [
+    "Eolluknuchi"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Spotted barbel",
+    "Spotted barbel"
+   ]
+  },
+  "eoreumchi": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 20~30cm",
+   "distribution": "Clear, fast gravel streams in the Imjin River, the Han River (the Hongcheon River, etc.), and the upper Geum River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Natural Monument No. 259 and Endangered, Class II. It has the unique habit of building a spawning mound of gravel in the spawning season (April~May, months 4~5).",
+   "aka": [
+    "Baneo",
+    "Eoreumchigi"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Specimens observed or collected in the wild easily sicken from stress and deteriorating water quality. Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as endangered wildlife, a natural monument, or the like. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it in nature only. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Korean doty barbel",
+    "Korean doty barbel",
+    "Korean doty barbel"
+   ]
+  },
+  "moraemuji": {
+   "tank": "60L or more",
+   "size": "Total length 10~15cm",
+   "distribution": "Sandy bottoms in the middle and lower reaches of streams nationwide",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It needs sinking food and a fine sand-and-gravel bottom. Clean the bottom and change the water so organic matter does not accumulate.",
+   "tip": "Its snout is long and points downward, and it digs through the sand looking for food. A sandy bottom is essential.",
+   "aka": [
+    "Kkaeguri"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "injury",
+     "note": "It easily gets injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Gudgeon",
+    "Gudgeon"
+   ]
+  },
+  "doenggyeongmochi": {
+   "tank": "30L or more · schooling tank",
+   "size": "Total length 6~9cm",
+   "distribution": "Clear, fast rapids in the upper Han River, Imjin River, and Geum River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Endemic to Korea. A small species that lives on the sand-and-gravel bottoms of rapids and only where water quality is good.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "moraejusa": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 7~10cm",
+   "distribution": "Clear rapids of the Han River, Geum River, and Imjin River (sand-and-gravel bottoms)",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Endangered wildlife, Class I. It has declined greatly due to stream construction and water pollution, and now lives only in some clear rapids.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Specimens observed or collected in the wild easily sicken from stress and deteriorating water quality. Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as endangered wildlife, a natural monument, or the like. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it in nature only. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "molgae": {
+   "tank": "30L or more · schooling tank",
+   "size": "Total length 6~10cm",
+   "distribution": "Middle and lower reaches of streams flowing into the Yellow Sea and South Sea (the Han River, Geum River, Dongjin River, Yeongsan River, and Nakdong River)",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "Endemic to Korea (a subspecies). Its eyes are large, and two rows of black dotted lines show along its silvery-white sides.",
+   "aka": [
+    "Nalpiri",
+    "Nunjaengi",
+    "Ssalgogi",
+    "Wangnuni"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Korean slender gudgeon"
+   ]
+  },
+  "ginmolgae": {
+   "tank": "30L or more · schooling tank",
+   "size": "Total length 7~9cm",
+   "distribution": "Streams flowing into the Yellow Sea and South Sea (Gochang, Buan, Wanju, Yangpyeong, Wonju, Jinan, Jinju, Andong, etc.) and reservoirs",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "A subspecies endemic to Korea. Its body is slender and long, and it lives in schools in slow water with many aquatic plants.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Slender gudgeon (Japanese subspecies S. g. gracilis)"
+   ]
+  },
+  "chammolgae": {
+   "tank": "30L or more · schooling tank",
+   "size": "Total length 7~10cm",
+   "distribution": "Middle and lower reaches of the Han River, Geum River, Nakdong River, Seomjin River, and Yeongsan River, and reservoirs",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "Among the slender gudgeons, it is a little larger-bodied and common in calm middle and lower reaches. It spawns on sandy bottoms with some current.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Chanka gudgeon (S. c. tsuchigae)"
+   ]
+  },
+  "waemolgae": {
+   "tank": "20L or more · small schooling tank",
+   "size": "Total length 4~6cm",
+   "distribution": "Swamps, irrigation channels, and still water rich in aquatic plants in parts of Jeollabuk-do, Jeollanam-do, and Gyeongsangnam-do, and on Jeju (originally also distributed in China and Japan)",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "A calm, small-bodied species that lives in quiet water thick with aquatic plants. Its habitat in Korea is very limited.",
+   "aka": [
+    "Hinamoroko"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Chinese bleak",
+    "Chinese bleak",
+    "Chinese bleak"
+   ]
+  },
+  "chambungeo": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 6~11cm",
+   "distribution": "Streams, reservoirs, irrigation channels, and ponds nationwide",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "Its mouth is small and points upward, and it eats food drifting near the surface. It spawns by attaching its eggs to aquatic plants.",
+   "aka": [
+    "Bungeo (regional name)",
+    "Morigogi"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Stone moroko",
+    "Stone moroko",
+    "Stone moroko"
+   ]
+  },
+  "dolgogi": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 8~13cm",
+   "distribution": "Gravel and rock bottoms in the middle reaches of streams nationwide",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "It has a thick black stripe running from behind its eye to the corner of its mouth. It has a habit of hiding under rocks.",
+   "aka": [
+    "Ttanggogi"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Chekan gudgeon",
+    "Chekan gudgeon"
+   ]
+  },
+  "gamdolgogi": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 8~12cm",
+   "distribution": "Clear, fast gravel waterways in the upper Geum River (Okcheon, Muju, and Buyeo) and parts of the Han River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Endangered wildlife, Class I, and endemic to Korea. It has a distinct black vertical band on its body and spawns under rocks in rapids.",
+   "aka": [
+    "Geomjeonggogi"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Specimens observed or collected in the wild easily sicken from stress and deteriorating water quality. Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as endangered wildlife, a natural monument, or the like. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it in nature only. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Black shiner",
+    "Black shiner",
+    "Black shiner"
+   ]
+  },
+  "ganeundolgogi": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 7~10cm",
+   "distribution": "Clear gravel rapids in the Imjin River, the Han River (Namhan River), and the upper Geum River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Endangered wildlife, Class II, and endemic to Korea. Its body is slender and long, and it lays its eggs under rocks.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Specimens observed or collected in the wild easily sicken from stress and deteriorating water quality. Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as endangered wildlife, a natural monument, or the like. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it in nature only. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Slender shiner",
+    "Slender shiner",
+    "Slender shiner"
+   ]
+  },
+  "swiri": {
+   "tank": "60L or more",
+   "size": "Total length 10~18cm",
+   "distribution": "Clear, fast rapids in the upper to middle reaches of the Han River, Geum River, Nakdong River, Seomjin River, and Yeongsan River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Endemic to Korea. The teal and golden vertical band along its side is so splendid that it is called 'the fish of Korea'. Cold-water rapids are essential.",
+   "aka": [
+    "Geumgang saneo"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "chamswiri": {
+   "tank": "60L or more",
+   "size": "Total length 10~17cm",
+   "distribution": "Clear, fast water in the Seomjin River (the Boseong River, Sunchang, etc.) and parts of the upper Nakdong River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "A species endemic to Korea, newly split from the Korean splendid dace genus in 2015. It resembles the Korean splendid dace, but the vertical band along its side is bluer and narrower.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Greenish dace"
+   ]
+  },
+  "chamjunggogi": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 8~14cm",
+   "distribution": "Middle reaches of streams flowing into the Yellow Sea and South Sea, and lakes (the Han River, Geum River, Mangyeong River, Dongjin River, etc.)",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "A subspecies endemic to Korea. In the spawning season, females reproduce symbiotically by inserting an ovipositor into a mussel and laying eggs there.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Variegated shiner (Japanese subspecies S. v. variegatus), aquarium specimen"
+   ]
+  },
+  "gaksibungeo": {
+   "tank": "20L or more · small schooling tank",
+   "size": "Total length 4~6cm",
+   "distribution": "Streams flowing into the Yellow Sea and South Sea (the Han River, Geum River, Nakdong River, Seomjin River, and Yeongsan River) and reservoirs",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "Endemic to Korea. In the spawning season, males' eyes and caudal fins turn pink and purple. It lays its eggs in freshwater mussels.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Korean rose bitterling",
+    "Korean rose bitterling"
+   ]
+  },
+  "huinjulnapjulgae": {
+   "tank": "20L or more · small schooling tank",
+   "size": "Total length 4~6cm",
+   "distribution": "Streams and reservoirs rich in aquatic plants in the Han River, Geum River, Nakdong River, Seomjin River, and Yeongsan River systems",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "In the spawning season, males take on nuptial coloration mixing red and blue hues, and lay eggs by inserting an ovipositor into a mussel.",
+   "aka": [
+    "Baratanango"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Rose bitterling",
+    "Rose bitterling",
+    "Rose bitterling"
+   ]
+  },
+  "napjulgae": {
+   "tank": "20L or more · small schooling tank",
+   "size": "Total length 4~7cm",
+   "distribution": "Slow water in North Korea and the Amnok River system, and in the Amur River of China and Russia (rare in South Korea)",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "In the spawning season, a blue line above the male's lateral line is vivid. It has an ovipositor for laying eggs inside mussels.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Amur bitterling",
+    "Amur bitterling",
+    "Amur bitterling"
+   ]
+  },
+  "kalnapjaru": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 7~11cm",
+   "distribution": "Middle and lower reaches of streams flowing into the Yellow Sea and South Sea (the Han River, Geum River, Nakdong River, Yeongsan River, etc.)",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "Endemic to Korea. Its body is flat, and its dorsal fin extends long in the shape of a knife. It lays its eggs in mussels.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "napjaru": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 7~11cm",
+   "distribution": "Middle and lower reaches of streams flowing into the Yellow Sea and South Sea (the Han River, Geum River, Yeongsan River, etc.) and reservoirs",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "A subspecies endemic to Korea. In the spawning season, green, yellow, and red vertical stripes spread along the male's sides.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Stripped bitterling",
+    "Stripped bitterling",
+    "Stripped bitterling"
+   ]
+  },
+  "napjiri": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 7~12cm",
+   "distribution": "Middle and lower reaches of the Han River, Geum River, Nakdong River, Seomjin River, and Yeongsan River, and lakes",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "Its body is round with a high back. In the spawning season, the male's fins are red with black edges.",
+   "aka": [
+    "Kanehira"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Deepbody bitterling",
+    "Deepbody bitterling",
+    "Deepbody bitterling"
+   ]
+  },
+  "gasinapjiri": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 7~12cm",
+   "distribution": "Middle and lower reaches of the Han River, Geum River, Nakdong River, and Yeongsan River, and large lakes",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "It has sharp spines on its dorsal and anal fins. It spawns where there are aquatic plants and mussels.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "julnapjaru": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 7~11cm",
+   "distribution": "Middle and lower reaches of the Han River, Geum River, Nakdong River, Seomjin River, and Yeongsan River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It likes gentle currents, aquatic plants, and hiding places. Watch out for sudden temperature changes, and change 20~30% of the water 1 time a week.",
+   "tip": "Endemic to Korea. A thick black vertical stripe runs along its side all the way to the tail.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Deteriorating water quality or bacterial infection can make its scales stand up and its belly swell."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Striped bitterling"
+   ]
+  },
+  "beodeulmaechi": {
+   "tank": "45L or more · tank with water flow",
+   "size": "Total length 8~13cm",
+   "distribution": "Sand and mud bottoms in the middle and lower reaches of the Han River, Geum River, Nakdong River, Yeongsan River, and Seomjin River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It needs sinking food and a fine sand-and-gravel bottom. Clean the bottom and change the water so organic matter does not accumulate.",
+   "tip": "It has a long snout and 1 pair of barbels. It eats organic matter and aquatic insects near the bottom.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "injury",
+     "note": "It easily gets injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "Chinese false gudgeon",
+    "Chinese false gudgeon",
+    "Chinese false gudgeon"
+   ]
+  },
+  "kkuguri": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 8~11cm",
+   "distribution": "Rapids with mixed sand and gravel in the upper Han River, Imjin River, and Geum River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Endangered wildlife, Class II, and endemic to Korea. Its head is large, and it eats aquatic insects among the sand and gravel on rapid bottoms.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Specimens observed or collected in the wild easily sicken from stress and deteriorating water quality. Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as endangered wildlife, a natural monument, or the like. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it in nature only. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "dolsangeo": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 8~12cm",
+   "distribution": "Clear, fast gravel rapids in the upper Han River and Geum River",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Endangered wildlife, Class II, and endemic to Korea. Its barbels are short, and it spawns under rocks in rapids.",
+   "aka": [
+    "Jjanggu"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Specimens observed or collected in the wild easily sicken from stress and deteriorating water quality. Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as endangered wildlife, a natural monument, or the like. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it in nature only. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "huinsumaja": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 8~12cm",
+   "distribution": "Clear sand-and-gravel rapids in the Nakdong River system (the Gamcheon, Naeseongcheon, etc.)",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Fairly peaceful, but wild specimens are sensitive. It is safest to keep it with other Korean species that match in size, water temperature, and water quality.",
+   "care": "It needs oxygen-rich cold water and a gravel-and-rock bottom. Keep the summer water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Change 20~30% of the water 1 time a week.",
+   "tip": "Endangered wildlife, Class I, and endemic to Korea. Its body color is whitish, and it inhabits only sandy rapids.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and treats this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Specimens observed or collected in the wild easily sicken from stress and deteriorating water quality. Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, as the water warms, fungi and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "With wild specimens or poor water quality, a grayish-white mucus (Costia, Trichodina) tends to form on the body surface."
+    }
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as endangered wildlife, a natural monument, or the like. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it in nature only. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "yare": {
+   "tank": "90L or more",
+   "size": "Total length 15~25cm",
+   "distribution": "Large rivers in North Korea, China, and Russia, including the Amnok River and Tumen River systems",
+   "feed": "1~2 times a day · only as much as it can eat within 2~3 minutes",
+   "food": [
+    "Aquatic insects and their larvae",
+    "Aquatic plants and attached algae",
+    "Commercial compound feed",
+    "Tubifex worms"
+   ],
+   "temper": "Active and loves to swim. It looks natural kept with small schooling species that like the same kind of current.",
+   "care": "It likes clear, flowing water and a sand-and-gravel bottom. Keep the water temperature from rising, and change 20~30% of the water 1 time a week.",
+   "tip": "A cyprinid that lives in the middle and lower reaches of large rivers. Its distribution in Korea is limited to the Amnok River and Tumen River systems.",
+   "aka": [
+    "Amur ide"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "It is a tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept together with it or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich is likely when the water temperature drops or when new or wild-caught specimens are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught specimens often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, the fins rot first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, falling water temperatures, or accumulated organic matter."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Keep them in cool water with plenty of oxygen at low stocking density, and do not release collected wild specimens into other streams (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "nunbulgae": {
+   "tank": "120L or more",
+   "size": "Total length 20~30cm",
+   "distribution": "Mid-to-lower reaches of large rivers flowing into the West Sea and South Sea (Han, Geum, Mangyeong, Yeongsan, and Nakdong rivers)",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They like clear, flowing water and a sand/gravel substrate. Manage them so the water temperature does not rise, and change 20~30% of the water 1 time per week.",
+   "tip": "A reddish tinge above its eyes gives it the name 'nunbulgae'. It is omnivorous but also readily eats fish and crustaceans.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    }
+   ],
+   "captions": [
+    "Barbel chub"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "hwangeo": {
+   "tank": "120L or more",
+   "size": "Total length 15~30cm",
+   "distribution": "East Sea and South Sea coasts and estuaries — moves between streams and the sea in Gangwon, Gyeongbuk, and Jeonnam",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They eat small crustaceans and suspended matter in brackish water (water mixed with salt). Long-term keeping in freshwater is difficult, so a brackish-to-saltwater tank is the standard.",
+   "tip": "A migratory fish that moves between the sea and streams. In the spawning season it goes up to the upper reaches of streams to lay eggs.",
+   "aka": [
+    "Ugui"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "피라미",
+     "reason": "A purely freshwater species, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "daehwangeo": {
+   "tank": "120L or more",
+   "size": "Total length 15~30cm",
+   "distribution": "East Sea and South Sea coasts and estuaries (Gangwon, Gyeongbuk, Jeonnam); moves between the sea and streams",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They eat small crustaceans and suspended matter in brackish water (water mixed with salt). Long-term keeping in freshwater is difficult, so a brackish-to-saltwater tank is the standard.",
+   "tip": "Similar to the Japanese dace, but with more scales and a more reddish body color. It moves between the sea and streams.",
+   "aka": [
+    "Marutaideu"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "피라미",
+     "reason": "A purely freshwater species, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "mikkuraji": {
+   "tank": "60L or more",
+   "size": "Total length 12~20cm",
+   "distribution": "Throughout Korea — mud beds of rice paddies, irrigation channels, ponds, and slow streams",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Its body is thicker and its scales larger than the pond loach's. It has intestinal respiration (air breathing), so it can survive even in oxygen-poor mud.",
+   "aka": [
+    "Chueo"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "mikkuri": {
+   "tank": "60L or more",
+   "size": "Total length 10~18cm",
+   "distribution": "Throughout Korea — sand and mud beds of rice paddies, irrigation channels, ponds, and streams",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Similar to the large-scale loach, but its body is slimmer and its scales smaller. When the water warms, it rises to the surface to breathe air.",
+   "aka": [
+    "Cham-mikkuri"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "gireumjonggae": {
+   "tank": "45L or more · tank with current",
+   "size": "Total length 7~12cm",
+   "distribution": "Sand and gravel beds of the Nakdong, Seomjin, Yeongsan, and Geum river systems",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endemic to Korea. It has a dotted stripe along its side and an erectile spine (bony plate) below its dorsal fin.",
+   "aka": [
+    "Gireum-jang-eo"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "chamjonggae": {
+   "tank": "45L or more · tank with current",
+   "size": "Total length 7~12cm",
+   "distribution": "Sand-and-gravel beds of the Han, Imjin, and Geum river systems",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endemic to Korea. Its pectoral fins are pointed and it has cloud-like markings along its side.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "Korean spine loach"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "buanjonggae": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 7~12cm",
+   "distribution": "Some streams in the Dongjin River and Julpo Bay systems in Buan, Jeonbuk",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endangered wild species Class II, endemic to Korea. Its range is very narrow, living only in streams around Buan.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "jeomjuljonggae": {
+   "tank": "30L or more · schooling tank",
+   "size": "Total length 6~10cm",
+   "distribution": "Sand and gravel beds of the Han, Geum, and Nakdong river systems",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endemic to Korea. A pattern of dots in a row along its side is distinctive.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "mihoujonggae": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 7~12cm",
+   "distribution": "Parts of the Mihocheon, Baekgokcheon, Gapcheon, and Jicheon in the Geum River system",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endangered wild species Class I, Natural Monument No. 454, endemic to Korea. It lives only in shallow riffles with a sandy bed.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "susumikkuri": {
+   "tank": "30L or more · schooling tank",
+   "size": "Total length 6~9cm",
+   "distribution": "Clear gravel riffles of the southern Nakdong and Seomjin river systems",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endemic to Korea. It has many thin horizontal bands on its body and hides among gravel.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "jomsusuchi": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 4~6cm",
+   "distribution": "Very narrow clear riffles in parts of the Goheung Peninsula and Yeosu, Jeonnam",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endangered wild species Class I, endemic to Korea. The smallest of Korea's loaches in the family Cobitidae, with an extremely narrow habitat.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "saekomikkuri": {
+   "tank": "60L or more",
+   "size": "Total length 10~16cm",
+   "distribution": "Clear, fast gravel riffles in the upper reaches of the Han, Imjin, and Geum rivers",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "Endemic to Korea. Its reddish snout gives it the name 'saeko (red nose)'. It hides and lives under gravel in riffles.",
+   "aka": [
+    "Huin-ko-mikkuri"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "Red-nosed loach",
+    "Red-nosed loach"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "eolluksaekomikkuri": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 10~15cm",
+   "distribution": "Clear gravel riffles of the Nakdong River system (Daegacheon, Gamcheon, etc.)",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "Endangered wild species Class I, endemic to Korea. The mottled pattern on its side is darker than the red-nosed loach's, and it lives only in the Nakdong River.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "daeryukjonggae": {
+   "tank": "45L or more · tank with current",
+   "size": "Total length 8~13cm",
+   "distribution": "Gravel beds of the Amnok and Tumen river systems and Hamgyeong-do streams",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "It has 3 pairs of barbels around its mouth and hides under gravel. In Korea, its distribution is limited to northern regions.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "Barbatula nuda"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "jonggae": {
+   "tank": "45L or more · tank with current",
+   "size": "Total length 7~11cm",
+   "distribution": "Gravel beds of northern streams such as the Amnok and Tumen river systems (also distributed in Japan, China, and Russia)",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Thick black mottling is scattered over its body. It burrows into gaps in the gravel to hide.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "ssalmikkuri": {
+   "tank": "30L or more · schooling tank",
+   "size": "Total length 5~8cm",
+   "distribution": "Plant-rich brooks and rice paddies in northern regions, parts of the East Sea coast, and Jeju",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "A watch-list species. It has 4 pairs (8) of barbels around its mouth and a small body, hence the name 'ssalmikkuri'.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "Eight-barbel loach"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "maegi": {
+   "tank": "200L or more · large tank or pond recommended",
+   "size": "Total length 30~60cm",
+   "distribution": "Throughout Korea — large rivers, lakes, reservoirs, and ponds",
+   "feed": "1 time a day or 1 time every 2~3 days · sized to the fish",
+   "food": [
+    "Small fish",
+    "Shrimp",
+    "Tubifex worms",
+    "Frozen fish pieces"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They need hiding places such as large rocks and driftwood, and a spacious tank. Acclimate them to live and frozen foods, and use a lid to prevent jumping.",
+   "tip": "It finds food with its barbels and eats small fish and crustaceans at night. Its mouth is large, so it swallows anything up to mouth size.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "miyugi": {
+   "tank": "120L or more",
+   "size": "Total length 20~35cm",
+   "distribution": "Gravel-rich streams in the upper reaches of the Han, Imjin, Geum, and Nakdong rivers",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They like clear, flowing water and a sand/gravel substrate. Manage them so the water temperature does not rise, and change 20~30% of the water 1 time per week.",
+   "tip": "Endemic to Korea. Its dorsal fin is small and the upper part of its caudal fin is long. It lives in clear, fast-flowing gravel streams.",
+   "aka": [
+    "Sanmegi"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    }
+   ],
+   "captions": [
+    "Slender catfish"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "dongjagae": {
+   "tank": "90L or more",
+   "size": "Total length 15~25cm",
+   "distribution": "Mid-to-lower reaches of the Han, Geum, Nakdong, Seomjin, and Yeongsan rivers, and lakes",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "A catfish better known as 'ppagasari'. Take care, as a sting from its pectoral-fin spine is painful.",
+   "aka": [
+    "Ppagasari",
+    "Ppeogasari"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "Yellow catfish (Lake Khanka individual)"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "daenonggaengi": {
+   "tank": "120L or more",
+   "size": "Total length 20~35cm",
+   "distribution": "Mid-to-lower reaches of the Han, Geum, Nakdong, Mangyeong, and Yeongsan rivers, and large lakes",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Similar to the yellow catfish, but its body is longer and its caudal fin forked. It is especially common in the Nakdong and Yeongsan rivers.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "nundongjagae": {
+   "tank": "90L or more",
+   "size": "Total length 15~25cm",
+   "distribution": "Mid-to-lower reaches of the Han, Geum, Nakdong, Seomjin, and Yeongsan rivers",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endemic to Korea. It has large eyes and yellow markings along its side. It eats small animals on sand and gravel substrates.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "kkotchidongjagae": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 8~10cm",
+   "distribution": "Clear gravel beds of the Nakdong River system (Namgang, etc.)",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endangered wild species Class I, Natural Monument No. 455, endemic to Korea. At night it eats small aquatic animals under rocks.",
+   "aka": [
+    "Kkaegasari",
+    "Daegaesari",
+    "Chaegisari"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "tunggari": {
+   "tank": "45L or more · tank with current",
+   "size": "Total length 8~13cm",
+   "distribution": "Clear, fast gravel riffles in the upper reaches of the Han, Imjin, Geum, and Nakdong rivers",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "Endemic to Korea. The pectoral-fin spine carries a mild venom, so a sting is painful. It eats small aquatic insects under rocks.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "jagasari": {
+   "tank": "45L or more · tank with current",
+   "size": "Total length 8~13cm",
+   "distribution": "Clear, fast gravel riffles in the upper reaches of the Nakdong and Seomjin river systems",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "Endemic to Korea. Its pectoral-fin spine carries a mild venom. It hides under rocks in riffles.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "tungsari": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 8~12cm",
+   "distribution": "Clear, fast gravel riffles in the upper Geum River (Bocheongcheon, etc.)",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "Endangered wild species Class I, endemic to Korea. Its body is thick and its belly looks swollen. It lives only in parts of the upper Geum River.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "daeryuksongsari": {
+   "tank": "20L or more · small schooling tank",
+   "size": "Total length 3~4cm",
+   "distribution": "Lower reaches of streams flowing into the West Sea and South Sea, and irrigation channels (also distributed in China and Taiwan)",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They like quiet water with aquatic plants and hiding places. Watch for water-temperature changes and change water 1 time per week.",
+   "tip": "Similar to the medaka, but its pelvic-fin length and scale count differ. It lives in slow water in rice paddies and irrigation channels.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "Chinese medaka",
+    "Chinese medaka",
+    "Chinese medaka"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "gasigogi": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 5~8cm",
+   "distribution": "Plant-rich brooks in the Amnok River area, parts of the East Sea coast, Ulleungdo, and Jeju",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They like quiet water with aquatic plants and hiding places. Watch for water-temperature changes and change water 1 time per week.",
+   "tip": "Endangered wild species Class II. It has several spines on its back, and the male builds a nest from aquatic plants and cares for the young.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "jankasigogi": {
+   "tank": "30L or more · schooling tank",
+   "size": "Total length 5~8cm",
+   "distribution": "East Sea coast streams and plant-rich brooks in some southern areas",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They like quiet water with aquatic plants and hiding places. Watch for water-temperature changes and change water 1 time per week.",
+   "tip": "A watch-list species, endemic to Korea. Similar to the Amur stickleback, but with fewer dorsal spines and a smaller body.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "keunkasigogi": {
+   "tank": "30L or more · schooling tank",
+   "size": "Total length 6~9cm",
+   "distribution": "Coastal estuaries and lower stream reaches on the East Sea, West Sea, and South Sea (throughout the Northern Hemisphere)",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They eat small crustaceans and suspended matter in brackish water (water mixed with salt). Long-term keeping in freshwater is difficult, so a brackish-to-saltwater tank is the standard.",
+   "tip": "It has 3 thick spines on its back. The male builds a nest from aquatic plants and cares for the eggs and young.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "Carnivorous, so it regards this small-bodied species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "baemjangeo": {
+   "tank": "200L or more · large tank or pond recommended",
+   "size": "Total length 40~100cm",
+   "distribution": "Throughout Korea — grows in rivers and lakes and spawns near the Mariana Trench (migratory)",
+   "feed": "1 time a day or 1 time every 2~3 days · sized to the fish",
+   "food": [
+    "Small fish",
+    "Shrimp",
+    "Tubifex worms",
+    "Frozen fish pieces"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They need hiding places such as large rocks and driftwood, and a spacious tank. Acclimate them to live and frozen foods, and use a lid to prevent jumping.",
+   "tip": "A migratory fish that grows in freshwater for 5~10 years, then goes down to the sea to spawn. It swims by twisting its body like a snake.",
+   "aka": [
+    "Freshwater eel"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "피라미",
+     "reason": "A purely freshwater species, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    }
+   ],
+   "captions": [
+    "Japanese eel",
+    "Japanese eel",
+    "Japanese eel"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "mutaejangeo": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 60~150cm",
+   "distribution": "Jeju (Cheonjiyeon, etc.) and some South Sea streams — grows in freshwater and spawns in the sea",
+   "feed": "1 time a day or 1 time every 2~3 days · sized to the fish",
+   "food": [
+    "Small fish",
+    "Shrimp",
+    "Tubifex worms",
+    "Frozen fish pieces"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They need hiding places such as large rocks and driftwood, and a spacious tank. Acclimate them to live and frozen foods, and use a lid to prevent jumping.",
+   "tip": "Endangered wild species Class II. A large eel living at places such as Cheonjiyeon in Jeju; it was formerly a Natural Monument (No. 258) but was delisted in 2009.",
+   "aka": [
+    "Kkochiji"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "피라미",
+     "reason": "A purely freshwater species, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    }
+   ],
+   "captions": [
+    "Giant mottled eel (captive individual)",
+    "Giant mottled eel",
+    "Giant mottled eel"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. The Jeju giant mottled eel habitat is designated Natural Monument No. 27 (the species' own Natural Monument No. 258 designation was lifted in 2009). Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "sungeo": {
+   "tank": "200L or more · large tank or pond recommended",
+   "size": "Total length 30~70cm",
+   "distribution": "Coasts, estuaries, and brackish lakes nationwide (moves between the sea and rivers)",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They eat small crustaceans and suspended matter in brackish water (water mixed with salt). Long-term keeping in freshwater is difficult, so a brackish-to-saltwater tank is the standard.",
+   "tip": "In estuaries and brackish water it eats suspended matter and algae. It can live a long time in freshwater too, but sea and brackish-water keeping is the standard.",
+   "aka": [
+    "Bori-sungeo"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "피라미",
+     "reason": "A purely freshwater species, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "Flathead grey mullet (adult)",
+    "Flathead grey mullet"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "gasungeo": {
+   "tank": "200L or more · large tank or pond recommended",
+   "size": "Total length 30~60cm",
+   "distribution": "Coasts, estuaries, and brackish water nationwide (common in West Sea and South Sea estuaries)",
+   "feed": "1~2 times a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and periphyton",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They eat small crustaceans and suspended matter in brackish water (water mixed with salt). Long-term keeping in freshwater is difficult, so a brackish-to-saltwater tank is the standard.",
+   "tip": "Similar to the flathead grey mullet, but its lips are thick and reddish. It moves between estuarine brackish water and freshwater.",
+   "aka": [
+    "Gae-sungeo"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "피라미",
+     "reason": "A purely freshwater species, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "Redlip mullet",
+    "Redlip mullet",
+    "Redlip mullet"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "hwangbok": {
+   "tank": "120L or more",
+   "size": "Total length 20~30cm",
+   "distribution": "West Sea and South Sea coasts and estuaries, and lower reaches of rivers (ascends rivers in spring to spawn)",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They eat small crustaceans and suspended matter in brackish water (water mixed with salt). Long-term keeping in freshwater is difficult, so a brackish-to-saltwater tank is the standard.",
+   "tip": "A migratory puffer that moves between the sea and rivers. Its body contains a toxin (tetrodotoxin), so do not handle it except for food use.",
+   "aka": [
+    "Pufferfish",
+    "River puffer"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "피라미",
+     "reason": "A purely freshwater species, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "nongeo": {
+   "tank": "200L or more · large tank or pond recommended",
+   "size": "Total length 40~90cm",
+   "distribution": "Coasts, estuaries, and brackish water nationwide, and lower reaches of large rivers (moves between the sea and rivers)",
+   "feed": "1 time a day or 1 time every 2~3 days · sized to the fish",
+   "food": [
+    "Small fish",
+    "Shrimp",
+    "Tubifex worms",
+    "Frozen fish pieces"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They eat small crustaceans and suspended matter in brackish water (water mixed with salt). Long-term keeping in freshwater is difficult, so a brackish-to-saltwater tank is the standard.",
+   "tip": "A large predatory fish that moves between the sea and estuaries. Freshwater keeping is difficult, so a large brackish-to-saltwater tank is needed.",
+   "aka": [
+    "Sea bass"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "피라미",
+     "reason": "A purely freshwater species, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "Japanese seabass (aquarium individual)"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "euneo": {
+   "tank": "90L or more",
+   "size": "Total length 12~25cm",
+   "distribution": "Hatches along the East Sea and South Sea coasts and ascends to the mid-to-upper reaches of streams (including streams where ayu are released)",
+   "feed": "1~2 times a day · a little at a time so the leaves are not damaged",
+   "food": [
+    "Periphyton (algae)",
+    "Aquatic plants",
+    "Blanched spinach and cucumber",
+    "Plant-based flakes"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "It eats periphyton (algae) attached to rock surfaces in the mid-to-upper reaches of streams. It lives for 1 year, dying after spawning.",
+   "aka": [
+    "Hyang-eo (regional name)"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "피라미",
+     "reason": "A purely freshwater species, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "Ayu (aquarium individual)"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "bingeo": {
+   "tank": "60L or more",
+   "size": "Total length 8~15cm",
+   "distribution": "East Sea and West Sea coastal estuaries and freshwater lakes (established in Soyang Lake, Andong Lake, Daecheong Lake, etc.)",
+   "feed": "1~2 times a day · mainly live plankton",
+   "food": [
+    "Daphnia and paramecia",
+    "Fine-particle food",
+    "Newly hatched brine shrimp"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They eat small crustaceans and suspended matter in brackish water (water mixed with salt). Long-term keeping in freshwater is difficult, so a brackish-to-saltwater tank is the standard.",
+   "tip": "A small species caught under the ice during the winter spawning season. It eats plankton, making it difficult to keep in glass tanks and aquariums.",
+   "aka": [
+    "Wakasagi"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    },
+    {
+     "name": "피라미",
+     "reason": "A purely freshwater species, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "yeoneo": {
+   "tank": "200L or more · large tank or pond recommended",
+   "size": "Total length 50~100cm",
+   "distribution": "Grows along the East Sea and South Sea coasts and ascends East Sea coast streams (Yangyang, Gangneung, Goseong, etc.) to spawn",
+   "feed": "1 time a day or 1 time every 2~3 days · sized to the fish",
+   "food": [
+    "Small fish",
+    "Shrimp",
+    "Tubifex worms",
+    "Frozen fish pieces"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They eat small crustaceans and suspended matter in brackish water (water mixed with salt). Long-term keeping in freshwater is difficult, so a brackish-to-saltwater tank is the standard.",
+   "tip": "A migratory fish that grows in the sea and returns in autumn to the stream where it was born to spawn. Spawning adults lay their eggs and end their lives.",
+   "aka": [
+    "Salmon (for food)"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, oxygen runs short and they breathe at the surface."
+    }
+   ],
+   "captions": [
+    "Chum salmon",
+    "Chum salmon",
+    "Chum salmon"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "sancheon-eo": {
+   "tank": "150L or more · large tank",
+   "size": "Total length 20~50cm",
+   "distribution": "Upper reaches of clear, cold streams on the East Sea coast (Gangwon and Gyeongbuk) — there are a freshwater form (masu salmon) and a sea form (sea trout)",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "A salmonid living in the upper reaches of cold mountain streams. It is hard for it to live long at water temperatures of 18℃ or above.",
+   "aka": [
+    "Trout",
+    "Yamame"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "Masu salmon",
+    "Masu salmon",
+    "Masu salmon"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "mujigaesongeo": {
+   "tank": "200L or more · large tank or pond recommended",
+   "size": "Total length 30~60cm",
+   "distribution": "An introduced species native to North America — fish farms and trout farms nationwide and some cold-water streams",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "A cold-water species introduced for aquaculture. The rainbow-colored band along its side is distinctive, and it needs cold water and strong oxygenation.",
+   "aka": [
+    "Trout (farmed)"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "Rainbow trout",
+    "Rainbow trout",
+    "Rainbow trout"
+   ],
+   "careNotes": "An introduced species native to North America (for aquaculture). Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "yeolmogeo": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 25~50cm",
+   "distribution": "Upper reaches of clear, cold valleys in Gangwon-do, northern Gyeongbuk, and Chungbuk (Jeongam Temple in Jeongseon, Daehyeon-ri in Bonghwa, etc.)",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "Endangered wild species Class II. A large cold-water trout relative whose habitat is designated Natural Monuments No. 73 and 74.",
+   "aka": [
+    "Lenok"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "Lenok",
+    "Lenok"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. The lenok habitat is designated Natural Monument No. 73 (Jeongam Temple, Jeongseon) and No. 74 (Daehyeon-ri, Bonghwa). Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "gondeulmaegi": {
+   "tank": "150L or more · large tank",
+   "size": "Total length 25~50cm",
+   "distribution": "Cold upper valley reaches on the East Sea coast and in northern regions (Gangwon, Gyeongbuk, Hamgyeong)",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "A cold-water trout relative that lives alongside lenok and masu salmon. It has pale spots along its side and white edges on its pelvic fins.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "Dolly Varden"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "hongsongeo": {
+   "tank": "200L or more · large tank or pond recommended",
+   "size": "Total length 25~60cm",
+   "distribution": "Upper reaches of clear, cold valleys and streams on the East Sea coast (Gangwon, Gyeongbuk, Ulleungdo)",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "White spots on its body give it the name 'hongsongeo'. Some individuals also move between the sea and streams.",
+   "aka": [
+    "Amemasu"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "Whitespotted char",
+    "Whitespotted char",
+    "Whitespotted char"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "sarugi": {
+   "tank": "120L or more",
+   "size": "Total length 20~40cm",
+   "distribution": "Clear, cold upper reaches in North Korea and border regions, such as the Amnok and Tumen river systems",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Active and fond of swimming. Keeping them with small schooling species that like the same kind of current looks natural.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "A cold-water species with a large, sail-like dorsal fin. In Korea, its distribution is limited to the Amnok River system (Korean subspecies yaluensis).",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "A North American individual of the same species as the Arctic grayling (Thymallus arcticus)"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "dukjeonggae": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 10~15cm",
+   "distribution": "Clear, cold gravel riffles in the upper reaches of the Han, Imjin, Geum, and Nakdong rivers",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "Endangered wild species Class II, endemic to Korea. Its head is large and its pectoral fins broad, so it crawls over gravel.",
+   "aka": [
+    "San-kkomchi"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "Korean sculpin"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "handukjeonggae": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 10~15cm",
+   "distribution": "Clear, cold riffles in East Sea coast streams and some southern streams (Gangwon, Gyeongbuk, Jeonnam)",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "Endangered wild species Class II. Similar to the Korean sculpin, but its barbels and fin patterns differ, and it lives mainly in East Sea coast streams.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "chamdukjeonggae": {
+   "tank": "60L or more",
+   "size": "Total length 10~15cm",
+   "distribution": "Clear, cold gravel streams of the Amnok and Tumen river systems",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species that match in size, water temperature, and water quality.",
+   "care": "They need oxygen-rich cool water and a gravel/rock substrate. In summer, keep the water temperature from exceeding 22~25℃, and create flow with strong filtration and aeration. Do a 20~30% water change 1 time per week.",
+   "tip": "Among the sculpins, its body is somewhat larger and its fins are striped. It lives in northern streams.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "flukes",
+     "note": "Wild-caught individuals often carry gill flukes and external parasites — quarantine and check them first."
+    },
+    {
+     "id": "gillrot",
+     "note": "In late spring to early summer, when the water temperature rises, mold and bacteria spread on the gills if oxygen is insufficient."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "sseugari": {
+   "tank": "120L or more",
+   "size": "Total length 20~35cm",
+   "distribution": "Mid-to-upper reaches of the Han, Geum, Nakdong, Seomjin, and Yeongsan rivers, and dam lakes",
+   "feed": "1 time a day or 1 time every 2~3 days · sized to the fish",
+   "food": [
+    "Small fish",
+    "Shrimp",
+    "Tubifex worms",
+    "Frozen fish pieces"
+   ],
+   "temper": "Strongly carnivorous and predatory, they regard any fish smaller than their mouth as food. Keep them alone or only with predatory fish of a similar size class.",
+   "care": "They need hiding places such as large rocks and driftwood, and a spacious tank. Acclimate them to live and frozen foods, and use a lid to prevent jumping.",
+   "tip": "A carnivore that hides in the water and ambushes small fish. The golden variant (hwang-sseugari) is a Natural Monument (the golden mandarin fish of the Han River).",
+   "aka": [
+    "Geumnin-eo"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    }
+   ],
+   "captions": [
+    "Mandarin fish",
+    "Mandarin fish",
+    "Mandarin fish"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "kkeokji": {
+   "tank": "60L or more",
+   "size": "Total length 12~20cm",
+   "distribution": "Gravel- and rock-rich waters in the mid-to-upper reaches of the Han, Imjin, Geum, Nakdong, Seomjin, and Yeongsan rivers",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "It tends to defend its own territory and will fight if the tank is cramped. Provide hiding places and a spacious bottom area.",
+   "care": "They need hiding places such as large rocks and driftwood, and a spacious tank. Acclimate them to live and frozen foods, and use a lid to prevent jumping.",
+   "tip": "Endemic to Korea. It hides under rocks and eats small fish and aquatic insects. It is territorial.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    }
+   ],
+   "captions": [
+    "Herzenstein's perch"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "kkeokjeogi": {
+   "tank": "Not suitable for keeping (legally protected species) · for observation in nature only",
+   "size": "Total length 10~15cm",
+   "distribution": "Nakdong and Seomjin river systems and South Sea and southern East Sea coast streams",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "It tends to defend its own territory and will fight if the tank is cramped. Provide hiding places and a spacious bottom area.",
+   "care": "They need hiding places such as large rocks and driftwood, and a spacious tank. Acclimate them to live and frozen foods, and use a lid to prevent jumping.",
+   "tip": "Endangered wild species Class II. Similar to Herzenstein's perch, but smaller with reddish markings.",
+   "aka": [
+    "Oyanirami"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and deteriorating water quality. White spot (ich) is likely when the water temperature drops or new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "costia",
+     "note": "Wild individuals or poor water quality easily lead to grayish-white mucus (Costia and Trichodina) coating the body surface."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    }
+   ],
+   "captions": [
+    "Japanese perch",
+    "Japanese perch",
+    "Japanese perch"
+   ],
+   "careNotes": "⚠️ Legally protected species — designated as an endangered wild species, Natural Monument, etc. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "dongsari": {
+   "tank": "60L or more",
+   "size": "Total length 12~18cm",
+   "distribution": "Gravel and rock beds in the mid-to-lower reaches of the Han, Imjin, Geum, Nakdong, Seomjin, and Yeongsan rivers",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "It tends to defend its own territory and will fight if the tank is cramped. Provide hiding places and a spacious bottom area.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endemic to Korea. Its head is flat, and it hides under rocks eating small fish and aquatic animals.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "Flat-head sleeper"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "eollukdongsari": {
+   "tank": "60L or more",
+   "size": "Total length 12~18cm",
+   "distribution": "Rocky beds in the middle reaches of the Han, Geum, Nakdong, Seomjin, and Yeongsan rivers",
+   "feed": "1 time a day · only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "It tends to defend its own territory and will fight if the tank is cramped. Provide hiding places and a spacious bottom area.",
+   "care": "They need sinking food and a fine sand/gravel substrate. Clean the substrate and change water so organic matter does not build up.",
+   "tip": "Endemic to Korea. It has mottled markings along its side and hides in gaps between rocks.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "A tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it must not be kept with them or released, and it competes for food and spawning grounds."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Water mold is likely with wounds, dropping water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "After bites, wounds, or deteriorating water quality, rot starts from the fins."
+    },
+    {
+     "id": "injury",
+     "note": "They are prone to injury from bumping into rocks, gravel, or walls, or from jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "captions": [
+    "Mud sleeper"
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer water temperatures and changes in water quality. Manage them with cool water, plentiful oxygen, and low stocking density, and do not release collected wild individuals into other streams (genetic and pathogen disruption)."
+  },
+  "nambangdongsari": {
+   "tank": "Not suitable for keeping (legally protected species) · For observing in nature only",
+   "size": "Total length 10~16cm",
+   "distribution": "Rivers flowing into the South Sea (Yeongsangang, Seomjingang, Tamjingang, etc.)",
+   "feed": "1 time a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "They tend to defend their own territory, so they will fight if the tank is cramped. Provide hiding places and a spacious bottom.",
+   "care": "They need food that sinks to the bottom and a fine sand or gravel substrate. Clean the bottom and change water so organic matter does not build up.",
+   "tip": "Endangered Wildlife Class I. Similar to the Korean sleeper, but lives only in rivers flowing into the South Sea.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Individuals observed or collected in the wild are prone to illness from stress and poor water quality. Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "⚠️ Legally protected species — This species is designated as endangered wildlife, a natural monument, or the like. Capture, keeping, distribution, and release are prohibited or restricted by law, so do not put it in an aquarium; observe it only in nature. Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Southern sleeper",
+    "Southern sleeper"
+   ]
+  },
+  "jomgugulchi": {
+   "tank": "20L or more · Small group tank",
+   "size": "Total length 4~6cm",
+   "distribution": "Lower reaches of rivers flowing into the West Sea and South Sea, and still waters with many aquatic plants (also distributed in China)",
+   "feed": "1~2 times a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and attached algae",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "They are generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species of similar size whose temperature and water quality needs match.",
+   "care": "They like quiet water with aquatic plants and hiding places. Watch for temperature changes and change water 1 time a week.",
+   "tip": "Observation species. Small-bodied and fond of being among aquatic plants. Rarely found in lower river reaches and still waters.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and sees this small species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot disease is likely when the water temperature drops or when new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "hypoxia",
+     "note": "In summer heat or overcrowding, they breathe at the surface due to a lack of oxygen."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Microphysogobio koreensis"
+   ]
+  },
+  "mireo": {
+   "tank": "30L or more · Group tank",
+   "size": "Total length 5~8cm",
+   "distribution": "Throughout Korea — clear gravel and rock beds in the middle and upper reaches of rivers",
+   "feed": "1 time a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "They are generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species of similar size whose temperature and water quality needs match.",
+   "care": "They need food that sinks to the bottom and a fine sand or gravel substrate. Clean the bottom and change water so organic matter does not build up.",
+   "tip": "The pelvic fins form a sucker, so they cling to rocks. A small goby with a short lifespan of 1~2 years.",
+   "aka": [
+    "Koroke"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and sees this small species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Mireo (Microphysogobio koreensis)",
+    "Mireo (Microphysogobio koreensis)",
+    "Mireo (Microphysogobio koreensis)"
+   ]
+  },
+  "galmunmangduk": {
+   "tank": "30L or more · Group tank",
+   "size": "Total length 5~8cm",
+   "distribution": "Lower and middle reaches of rivers flowing into the West Sea and South Sea, and ponds",
+   "feed": "1 time a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "They are generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species of similar size whose temperature and water quality needs match.",
+   "care": "They need food that sinks to the bottom and a fine sand or gravel substrate. Clean the bottom and change water so organic matter does not build up.",
+   "tip": "The tip of the tongue is split, which is characteristic. They eat small aquatic animals on the bottom.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and sees this small species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Galmunmangduk (Acanthogobius flavimanus)"
+   ]
+  },
+  "munjeolmangduk": {
+   "tank": "60L or more",
+   "size": "Total length 12~20cm",
+   "distribution": "Estuaries, brackish waters, and coasts nationwide, and lower river reaches",
+   "feed": "1 time a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "They are generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species of similar size whose temperature and water quality needs match.",
+   "care": "They need food that sinks to the bottom and a fine sand or gravel substrate. Clean the bottom and change water so organic matter does not build up.",
+   "tip": "A large goby living in estuaries and brackish water. It can live in freshwater, but seawater or brackish keeping is the norm.",
+   "aka": [
+    "Mahaje"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    },
+    {
+     "name": "피라미",
+     "reason": "This species lives only in freshwater, so its keeping environment differs from brackish and migratory species."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Munjeolmangduk (Acanthogobius lactipes)",
+    "Munjeolmangduk (Acanthogobius lactipes)",
+    "Munjeolmangduk (Acanthogobius lactipes)"
+   ]
+  },
+  "geomjeongmangduk": {
+   "tank": "30L or more · Group tank",
+   "size": "Total length 6~10cm",
+   "distribution": "Estuaries and brackish waters nationwide, and lower river reaches",
+   "feed": "1 time a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "They are generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species of similar size whose temperature and water quality needs match.",
+   "care": "They need food that sinks to the bottom and a fine sand or gravel substrate. Clean the bottom and change water so organic matter does not build up.",
+   "tip": "The body is black with white spots on the cheeks. It lives on estuary and brackish-water bottoms and eats small crustaceans.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and sees this small species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Geomjeongmangduk (Tridentiger obscurus)",
+    "Geomjeongmangduk (Tridentiger obscurus)",
+    "Geomjeongmangduk (Tridentiger obscurus)"
+   ]
+  },
+  "dujulmangduk": {
+   "tank": "30L or more · Group tank",
+   "size": "Total length 6~10cm",
+   "distribution": "Coasts, estuaries, and brackish waters nationwide (common in the West Sea and South Sea)",
+   "feed": "1 time a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "They are generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species of similar size whose temperature and water quality needs match.",
+   "care": "They need food that sinks to the bottom and a fine sand or gravel substrate. Clean the bottom and change water so organic matter does not build up.",
+   "tip": "There are two white stripes along the side of the body. It eats small animals on brackish and coastal bottoms.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and sees this small species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Dujulmangduk (Tridentiger bifasciatus)",
+    "Dujulmangduk (Tridentiger bifasciatus)",
+    "Dujulmangduk (Tridentiger bifasciatus)"
+   ]
+  },
+  "minmulgeomjeongmangduk": {
+   "tank": "30L or more · Group tank",
+   "size": "Total length 6~10cm",
+   "distribution": "Estuaries on the East Sea and South Sea coasts, and lower reaches of freshwater rivers",
+   "feed": "1 time a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "They are generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species of similar size whose temperature and water quality needs match.",
+   "care": "They need food that sinks to the bottom and a fine sand or gravel substrate. Clean the bottom and change water so organic matter does not build up.",
+   "tip": "Similar to the dusky tripletooth goby, but readily enters and lives in freshwater too. It lives on the bottoms of estuaries and lower river reaches.",
+   "aka": [],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and sees this small species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Minmulgeomjeongmangduk (Tridentiger brevispinis)",
+    "Minmulgeomjeongmangduk (Tridentiger brevispinis)"
+   ]
+  },
+  "kkuukjeogu": {
+   "tank": "30L or more · Group tank",
+   "size": "Total length 6~10cm",
+   "distribution": "Lower reaches of coastal rivers and brackish waters of the East Sea and South Sea (Gangwon, Gyeongbuk, Jeonnam)",
+   "feed": "1 time a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "They are generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species of similar size whose temperature and water quality needs match.",
+   "care": "They need food that sinks to the bottom and a fine sand or gravel substrate. Clean the bottom and change water so organic matter does not build up.",
+   "tip": "A goby that moves between the sea and rivers. It lives on gravel and sand bottoms in lower river reaches.",
+   "aka": [
+    "Ukigori"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and sees this small species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Kkuukjeogu (Gymnogobius urotaenia)",
+    "Kkuukjeogu (Gymnogobius urotaenia)",
+    "Kkuukjeogu (Gymnogobius urotaenia)"
+   ]
+  },
+  "mochimangduk": {
+   "tank": "20L or more · Small group tank",
+   "size": "Total length 3~5cm",
+   "distribution": "Estuaries and tidal flats and brackish pools of the South Sea and West Sea",
+   "feed": "1 time a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "They are generally peaceful, but wild individuals are sensitive. It is safest to keep them with other Korean species of similar size whose temperature and water quality needs match.",
+   "care": "They need food that sinks to the bottom and a fine sand or gravel substrate. Clean the bottom and change water so organic matter does not build up.",
+   "tip": "A small goby living on estuarine tidal flats and in brackish pools. Brackish to seawater keeping suits it better than freshwater.",
+   "aka": [
+    "Abehaje"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    },
+    {
+     "name": "쏘가리",
+     "reason": "It is carnivorous and sees this small species as food."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "anchorworm",
+     "note": "Anchor worms can come in attached from the wild, ponds, or aquatic plants."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Mochimangduk (Mugilogobius abei)"
+   ]
+  },
+  "keunipbaeseu": {
+   "tank": "If kept, release and abandonment are prohibited · Keep in isolation",
+   "size": "Total length 25~50cm",
+   "distribution": "Introduced species native to North America — reservoirs, lakes, and lower river reaches nationwide",
+   "feed": "1 time a day or 1 time every 2~3 days · Matched to size",
+   "food": [
+    "Small fish",
+    "Shrimp",
+    "Tubifex worms",
+    "Pieces of frozen fish"
+   ],
+   "temper": "Strongly carnivorous and predatory, it sees any fish smaller than its mouth as food. Keep it alone or only with predatory fish of the same size class.",
+   "care": "It needs hiding places such as large rocks and driftwood and a spacious tank. Acclimate it to live or frozen food, and prevent jumping with a lid.",
+   "tip": "Ecosystem-disturbing species. With its large mouth and strong carnivorous habits, it greatly reduces native fish and crustaceans. Live individuals must not be released or abandoned.",
+   "aka": [
+    "Bass"
+   ],
+   "avoid": [
+    {
+     "name": "피라미",
+     "reason": "It is a native species. Ecosystem-disturbing species cannot be kept with or released among native species."
+    },
+    {
+     "name": "참붕어",
+     "reason": "It is a native species. Ecosystem-disturbing species cannot be kept with or released among native species."
+    },
+    {
+     "name": "붕어",
+     "reason": "It is a native species. Ecosystem-disturbing species cannot be kept with or released among native species."
+    },
+    {
+     "name": "미꾸리",
+     "reason": "It is a native species. Ecosystem-disturbing species cannot be kept with or released among native species."
+    },
+    {
+     "name": "송사리",
+     "reason": "It is a native species. Ecosystem-disturbing species cannot be kept with or released among native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "Both are ecosystem-disturbing species and cannot be kept together or released."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot disease is likely when the water temperature drops or when new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "costia",
+     "note": "Grayish-white mucus (Costia and Trichodina) easily forms on the body surface in wild individuals or when water quality is poor."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    }
+   ],
+   "careNotes": "⚠️ Ecosystem-disturbing species — Releasing or abandoning a live individual can result in legal punishment. Do not move an individual you have already been keeping to another tank; dispose of it in accordance with regulations. Cover the tank with a lid to prevent escape and leakage, and make sure eggs and fry do not get outside either.",
+   "captions": [
+    "Largemouth bass",
+    "Largemouth bass",
+    "Largemouth bass"
+   ]
+  },
+  "beullugil": {
+   "tank": "If kept, release and abandonment are prohibited · Keep in isolation",
+   "size": "Total length 12~25cm",
+   "distribution": "Introduced species native to North America — reservoirs, lakes, and lower river reaches nationwide",
+   "feed": "1~2 times a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Aquatic plants and attached algae",
+    "Commercial prepared food",
+    "Tubifex worms"
+   ],
+   "temper": "They tend to defend their own territory, so they will fight if the tank is cramped. Provide hiding places and a spacious bottom.",
+   "care": "They like places with gentle water flow and aquatic plants and hiding places. Watch for sudden temperature changes and change 20~30% of the water 1 time a week.",
+   "tip": "Ecosystem-disturbing species. There is a black spot on the gill cover, and males build nests during the breeding season. Release and abandonment are prohibited.",
+   "aka": [
+    "Parangbol-ureok (bluegill)"
+   ],
+   "avoid": [
+    {
+     "name": "피라미",
+     "reason": "It is a native species. Ecosystem-disturbing species cannot be kept with or released among native species."
+    },
+    {
+     "name": "참붕어",
+     "reason": "It is a native species. Ecosystem-disturbing species cannot be kept with or released among native species."
+    },
+    {
+     "name": "붕어",
+     "reason": "It is a native species. Ecosystem-disturbing species cannot be kept with or released among native species."
+    },
+    {
+     "name": "미꾸리",
+     "reason": "It is a native species. Ecosystem-disturbing species cannot be kept with or released among native species."
+    },
+    {
+     "name": "송사리",
+     "reason": "It is a native species. Ecosystem-disturbing species cannot be kept with or released among native species."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "Both are ecosystem-disturbing species and cannot be kept together or released."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot disease is likely when the water temperature drops or when new or wild individuals are introduced."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "dropsy",
+     "note": "Scales may stand up and the belly may swell due to poor water quality or bacterial infection."
+    }
+   ],
+   "careNotes": "⚠️ Ecosystem-disturbing species — Releasing or abandoning a live individual can result in legal punishment. Do not move an individual you have already been keeping to another tank; dispose of it in accordance with regulations. Cover the tank with a lid to prevent escape and leakage, and make sure eggs and fry do not get outside either.",
+   "captions": [
+    "Bluegill",
+    "Bluegill",
+    "Bluegill"
+   ]
+  },
+  "gamulchi": {
+   "tank": "200L or more · Large tank or pond recommended",
+   "size": "Total length 30~70cm",
+   "distribution": "Throughout Korea — rivers, lakes, reservoirs, and ponds with many aquatic plants",
+   "feed": "1 time a day or 1 time every 2~3 days · Matched to size",
+   "food": [
+    "Small fish",
+    "Shrimp",
+    "Tubifex worms",
+    "Pieces of frozen fish"
+   ],
+   "temper": "Strongly carnivorous and predatory, it sees any fish smaller than its mouth as food. Keep it alone or only with predatory fish of the same size class.",
+   "care": "They supplement breathing with air, so they need a lidded tank with space above the water surface. Watch out for jumping and maintain a water temperature of 15~28℃.",
+   "tip": "They can breathe air, so they can live even in water with little oxygen. They come up to the surface to gulp air, and you must also watch out for jumping.",
+   "aka": [
+    "Snakehead (for food)"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "ich",
+     "note": "White spot disease is likely when the water temperature drops or when new or wild individuals are introduced."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "Snakehead"
+   ]
+  },
+  "deureongheori": {
+   "tank": "200L or more · Large tank or pond recommended",
+   "size": "Total length 40~80cm",
+   "distribution": "Lower reaches of rivers flowing into the West Sea and South Sea, and rice paddies and mudflats (common in Jeonnam and Jeonbuk)",
+   "feed": "1 time a day · Only as much as they can eat in 2~3 minutes",
+   "food": [
+    "Aquatic insects and larvae",
+    "Tubifex worms",
+    "Small crustaceans",
+    "Frozen food (for carnivorous fish)"
+   ],
+   "temper": "Strongly carnivorous and predatory, it sees any fish smaller than its mouth as food. Keep it alone or only with predatory fish of the same size class.",
+   "care": "They supplement breathing with air, so they need a lidded tank with space above the water surface. Watch out for jumping and maintain a water temperature of 15~28℃.",
+   "tip": "A snake-like air-breathing fish. The gill openings are small, and it comes up to the surface to gulp air.",
+   "aka": [
+    "Seon-jang-eo (swamp eel)"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "베타",
+     "reason": "They are tropical fish, so the water temperature (usually 24~28℃) does not match."
+    },
+    {
+     "name": "큰입배스",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it preys on small native species."
+    },
+    {
+     "name": "블루길",
+     "reason": "It is an ecosystem-disturbing species, so it cannot be kept together or released, and it competes for food and spawning sites."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "fungus",
+     "note": "Fungal infection is likely when there are wounds, a drop in water temperature, or accumulated organic matter."
+    },
+    {
+     "id": "finrot",
+     "note": "Fins rot first after bites, wounds, or deteriorating water quality."
+    },
+    {
+     "id": "injury",
+     "note": "They are easily injured by bumping into rocks, gravel, or walls, or by jumping."
+    },
+    {
+     "id": "ich",
+     "note": "White spot disease is likely when the water temperature drops or when new or wild individuals are introduced."
+    }
+   ],
+   "careNotes": "Korean freshwater fish are vulnerable to high summer temperatures and changes in water quality. Keep them in cool water with plenty of oxygen and at low density, and do not release collected wild individuals into other rivers (genetic and pathogen disturbance).",
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "trilineatuscory": {
+   "tank": "30L or more",
+   "size": "4~5cm",
+   "distribution": "South America — sand and gravel beds in the upper Amazon River in Brazil and Peru (Solimões River, etc.)",
+   "feed": "1~2 times a day · Sinking food",
+   "food": [
+    "Sinking food",
+    "Frozen bloodworms (finely chopped)",
+    "Brine shrimp"
+   ],
+   "temper": "A peaceful bottom-dwelling species. The more you keep in a group, the more active they are.",
+   "care": "Fine sand substrate and hiding places, 20~25% water change 1 time a week. Avoid sudden temperature changes.",
+   "tip": "The thick black line and spots along the side are why it is called the 'False Julii.' It is often confused with the Julii corydoras.",
+   "aka": [
+    "False Julii cory",
+    "Trilineatus cory",
+    "Julii corydoras"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "It attacks corydoras on the bottom."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "It threatens bottom territory."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spot disease after introducing new individuals."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or wounds."
+    },
+    {
+     "id": "injury",
+     "note": "Coarse substrate damages the barbels."
+    }
+   ],
+   "captions": [
+    "False Julii corydoras",
+    "False Julii corydoras"
+   ]
+  },
+  "sterbaicory": {
+   "tank": "40L or more",
+   "size": "5~7cm",
+   "distribution": "South America — Guaporé River basin in Brazil (a tributary of the Madeira River)",
+   "feed": "1~2 times a day · Sinking food",
+   "food": [
+    "Sinking food",
+    "Frozen bloodworms (finely chopped)",
+    "Brine shrimp"
+   ],
+   "temper": "A peaceful bottom-dwelling species. Keeping them in a group makes them more stable.",
+   "care": "They like warm water (25~28℃). Fine sand and hiding places, 25% water change 1 time a week.",
+   "tip": "The dense white spots on a black body and orange-tinted fins are their charm.",
+   "aka": [
+    "Sterbai cory",
+    "Sterba cory"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "It attacks corydoras on the bottom."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "It threatens bottom territory."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spot disease after introducing new individuals."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or wounds."
+    },
+    {
+     "id": "injury",
+     "note": "Coarse substrate damages the belly and barbels."
+    }
+   ],
+   "captions": [
+    "Sterbai corydoras",
+    "Sterbai corydoras"
+   ]
+  },
+  "bronzecory": {
+   "tank": "30L or more",
+   "size": "5~7cm",
+   "distribution": "South America — sand and gravel beds of Brazil, Venezuela, and Trinidad and Tobago",
+   "feed": "1~2 times a day · Sinking food",
+   "food": [
+    "Sinking food",
+    "Frozen bloodworms (finely chopped)",
+    "Brine shrimp"
+   ],
+   "temper": "A peaceful bottom-dwelling species. Keeping them in a group makes them more stable.",
+   "care": "Fine sand or gravel substrate and hiding places, 20~25% water change 1 time a week. Avoid sudden temperature changes.",
+   "tip": "The original cory species, characterized by a coppery (bronze) metallic sheen on the body. There are many bred varieties such as albino and longfin.",
+   "aka": [
+    "Bronze cory",
+    "Metal cory"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "It attacks corydoras on the bottom."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "It threatens bottom territory."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spot disease after introducing new individuals."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or wounds."
+    },
+    {
+     "id": "injury",
+     "note": "Coarse substrate damages the belly and barbels."
+    }
+   ],
+   "captions": [
+    "Bronze corydoras",
+    "Bronze corydoras"
+   ]
+  },
+  "clownpleco": {
+   "tank": "60L or more",
+   "size": "8~10cm",
+   "distribution": "South America — Rio Negro and Orinoco River basins of Venezuela and Colombia",
+   "feed": "1~2 times a day · Driftwood and sinking food",
+   "food": [
+    "Driftwood (for rasping)",
+    "Sinking food",
+    "Blanched vegetables",
+    "Algae"
+   ],
+   "temper": "A peaceful bottom-cleaning species. They can be sensitive about territory.",
+   "care": "Driftwood is essential (they rasp it for fiber). Cave-like hiding places and a 25% water change 1 time a week.",
+   "tip": "Named for the brown and black mottling on the body resembling a clown. A small pleco.",
+   "aka": [
+    "Panaqolus"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "It is aggressive."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "It threatens bottom territory."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spot disease after introducing new individuals."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after wounds or bites."
+    },
+    {
+     "id": "injury",
+     "note": "The body can be injured by coarse substrate or cramped hiding places."
+    }
+   ],
+   "captions": [
+    "Clown pleco"
+   ]
+  },
+  "glowlight": {
+   "tank": "30L or more",
+   "size": "3~4cm",
+   "distribution": "South America — Essequibo River basin of Guyana",
+   "feed": "1~2 times a day · Small amounts",
+   "food": [
+    "Powdered flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)"
+   ],
+   "temper": "A peaceful schooling species. 6 or more keeps them stable.",
+   "care": "They like slightly acidic to neutral water and a planted tank. 20~25% water change 1 time a week.",
+   "tip": "A shining orange-red stripe running across the middle of the body is characteristic. Dimming the lighting makes it look even more radiant.",
+   "aka": [
+    "Glowlight tetra"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "It nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "It may see small species as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "It is aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for white spot disease after introducing new individuals."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for tail rot after bites or wounds."
+    },
+    {
+     "id": "velvet",
+     "note": "They are vulnerable to velvet disease (pepper disease) when water quality deteriorates."
+    }
+   ],
+   "captions": [
+    "Glowlight tetra",
+    "Glowlight tetra"
+   ]
+  },
+  "hillstreamloach": {
+   "tank": "60L or more · Tank with water flow",
+   "size": "5~7cm",
+   "distribution": "Gravel and rocks in fast-flowing clear streams of central Vietnam",
+   "feed": "1~2 times a day · Algae and attached algae",
+   "food": [
+    "Algae and attached algae",
+    "Blanched spinach",
+    "Plant-based sinking food"
+   ],
+   "temper": "Peaceful but territorial. They may fight among their own kind, so keep them on a spacious rocky bottom.",
+   "care": "They need oxygen-rich cool water and strong water flow. High temperatures of 26℃ or above are dangerous. Rock and gravel substrate, 25% water change 1 time a week.",
+   "tip": "They cling to rocks with sucker-like pectoral fins and scrape off algae. Because of the leopard pattern they are called 'stingray loaches.'",
+   "aka": [
+    "River loach",
+    "Hillstream loach",
+    "Snake loach"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "They are tropical fish, so the water temperature (24~28℃) does not match."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "They are tropical fish, so the water temperature does not match, and they dislike water with a current."
+    },
+    {
+     "name": "베타",
+     "reason": "The water temperature does not match, and strongly flowing water is a burden."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "It is aggressive."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "White spot disease can occur even in cool water, so observe new individuals."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after wounds or bites."
+    },
+    {
+     "id": "hypoxia",
+     "note": "If oxygen is lacking they come up to the surface to breathe — check aeration and water flow."
+    }
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "blackaxilchromis": {
+   "tank": "60L or more · Saltwater",
+   "size": "6~8cm",
+   "distribution": "Indo-Pacific — coral reefs from the Red Sea to the western Pacific",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "A peaceful schooling species. Keeping them in a group keeps them stable.",
+   "care": "The sight of them swimming in a school is beautiful. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "The black spot at the base of the pectoral fin is the origin of the name. It resembles the blue-green chromis.",
+   "aka": [
+    "Black-axil chromis"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Chromis are especially vulnerable to white spot disease, so quarantining new individuals is essential."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet spreads quickly, so be careful."
+    }
+   ],
+   "captions": [
+    "Black-axil chromis",
+    "Black-axil chromis"
+   ]
+  },
+  "diamondgoby": {
+   "tank": "80L or more · Saltwater",
+   "size": "10~15cm",
+   "distribution": "Indo-Pacific — sand beds of coral reefs from the Red Sea to the western Pacific",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful and cleans the bottom. It can jump, so a tank lid is essential.",
+   "care": "It needs a fine coral sand substrate and hiding places. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "The orange spots along the side sparkle like diamonds. It takes sand into its mouth and sifts it for food.",
+   "aka": [
+    "Diamond watchman goby",
+    "Orange-spotted goby"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Diamond goby",
+    "Diamond goby"
+   ]
+  },
+  "perculaclown": {
+   "tank": "60L or more · Saltwater only",
+   "size": "7~9cm",
+   "distribution": "Western Pacific — coral reefs of the Philippines, Indonesia, and northern Australia (Great Barrier Reef). Lives in symbiosis with anemones",
+   "feed": "1~2 times a day · Small amounts (an amount eaten within 2 minutes)",
+   "food": [
+    "Marine-only flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp",
+    "Marine food"
+   ],
+   "temper": "They are territorial and live in symbiosis with anemones. Among their own kind, a pair will defend its territory.",
+   "care": "Saltwater (specific gravity 1.023~1.026) and a hydrometer are essential. Change 10~20% of the water every 1~2 weeks, with biological filtration by live rock. Introduce them to a new tank only after it has matured.",
+   "tip": "An orange body with 3 white stripes edged in thick black makes this the 'true percula.' It lives in symbiosis with anemones.",
+   "aka": [
+    "Percula clownfish",
+    "True percula clown",
+    "Percula clown"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "마룬클라운",
+     "reason": "They have territorial disputes with other clownfish."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease and Brooklynella after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after wounds from fighting."
+    }
+   ],
+   "captions": [
+    "Percula clown",
+    "Percula clown"
+   ]
+  },
+  "azuredamsel": {
+   "tank": "40L or more · Saltwater",
+   "size": "5~7cm",
+   "distribution": "Eastern Indian Ocean to western Pacific — coral reefs of Indonesia, the Philippines, and northern Australia",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "They are territorial and may harass peaceful species. If the tank is large, add them last.",
+   "care": "Hardy and good for getting started with saltwater. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A small damsel whose front half is blue and rear half is yellow.",
+   "aka": [
+    "Azure demoiselle",
+    "Azure damselfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "Strongly territorial damsels harass slow seahorses."
+    },
+    {
+     "name": "흰동가리",
+     "reason": "In a small tank, territorial disputes may arise among themselves."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet and observe in quarantine."
+    }
+   ],
+   "captions": [
+    "Azure damsel",
+    "Azure damsel"
+   ]
+  },
+  "sailfintang": {
+   "tank": "300L or more · Large saltwater",
+   "size": "30~40cm",
+   "distribution": "Indo-Pacific — coral reefs from Indonesia to the western Pacific",
+   "feed": "2~3 times a day · Mainly seaweed",
+   "food": [
+    "Seaweed",
+    "Nori (dried seaweed)",
+    "Marine flakes",
+    "Blanched vegetables"
+   ],
+   "temper": "Generally peaceful, but as they grow large they show territoriality. Watch for fights with other tangs of the same family.",
+   "care": "Seaweed must be fed consistently. A spacious swimming area and a tank of 300L or more, with 10~20% water changes 2 times a week.",
+   "tip": "A marine tang whose dorsal fin spreads like a huge sail. The white stripes on the body are vivid.",
+   "aka": [
+    "Pacific sailfin tang",
+    "Sailfin surgeonfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "Slow seahorses lose out in food competition."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Tangs are vulnerable to white spot disease, so quarantining new individuals and stable water quality are key."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet must be caught early with copper medication."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after wounds or bites."
+    }
+   ],
+   "captions": [
+    "Sailfin tang",
+    "Sailfin tang"
+   ]
+  },
+  "scopastang": {
+   "tank": "200L or more · Saltwater",
+   "size": "20~25cm",
+   "distribution": "Indo-Pacific — coral reefs from East Africa to the western Pacific",
+   "feed": "2~3 times a day · Mainly seaweed",
+   "food": [
+    "Seaweed",
+    "Nori (dried seaweed)",
+    "Marine flakes",
+    "Blanched vegetables"
+   ],
+   "temper": "Generally peaceful, but there are territorial disputes with other tangs of the same family.",
+   "care": "Seaweed must be fed consistently. A tank of 200L or more, with 10~20% water changes 2 times a week.",
+   "tip": "A tang with fine vertical lines densely covering a brown body. There is a white spine on the caudal peduncle.",
+   "aka": [
+    "Brown tang",
+    "Brown surgeonfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "Slow seahorses lose out in food competition."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Tangs are vulnerable to white spot disease, so quarantining new individuals and stable water quality are key."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet must be caught early with copper medication."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after wounds or bites."
+    }
+   ],
+   "captions": [
+    "Scopas tang",
+    "Scopas tang"
+   ]
+  },
+  "yellowtaildamsel": {
+   "tank": "40L or more · Saltwater",
+   "size": "4~6cm",
+   "distribution": "Western Pacific — coral reefs of the Philippines, Indonesia, and northern Australia",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Strongly territorial and may harass peaceful species. If the tank is large, add them last.",
+   "care": "Hardy and good for getting started with saltwater. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A small damsel with a vivid blue body and a yellow tail as its highlight.",
+   "aka": [
+    "Yellowtail blue damsel",
+    "Yellowtail damsel"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "Strongly territorial damsels harass slow seahorses."
+    },
+    {
+     "name": "흰동가리",
+     "reason": "In a small tank, territorial disputes may arise among themselves."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet and observe in quarantine."
+    }
+   ],
+   "captions": [
+    "Yellowtail damsel",
+    "Yellowtail damsel"
+   ]
+  },
+  "yellowcoriswrasse": {
+   "tank": "80L or more · Saltwater",
+   "size": "8~10cm",
+   "distribution": "Eastern Indian Ocean to western Pacific — coral reefs of Indonesia and the Philippines",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "They catch and eat small crustaceans. Take care keeping them with shrimp and small snails. Strong jumpers, so a lid is essential.",
+   "care": "A fine sand substrate (they sleep in the sand) and live rock holes, and a tank lid. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A wrasse whose vivid yellow body brightens the tank. It buries itself in the sand to sleep.",
+   "aka": [
+    "Yellow wrasse",
+    "Yellow coris wrasse",
+    "Canary wrasse"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "클리너쉬림프",
+     "reason": "It may eat small crustaceans."
+    },
+    {
+     "name": "페퍼민트쉬림프",
+     "reason": "It may eat small crustaceans."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Yellow coris wrasse",
+    "Yellow coris wrasse"
+   ]
+  },
+  "purpletang": {
+   "tank": "250L or more · Saltwater",
+   "size": "20~25cm",
+   "distribution": "Western Indian Ocean — coral reefs of the Red Sea, Arabian Sea, and Persian Gulf",
+   "feed": "2~3 times a day · Mainly seaweed",
+   "food": [
+    "Seaweed",
+    "Nori (dried seaweed)",
+    "Marine flakes",
+    "Blanched vegetables"
+   ],
+   "temper": "They are somewhat territorial. Watch for fights with other tangs of the same family.",
+   "care": "Seaweed must be fed consistently. A tank of 250L or more, with 10~20% water changes 2 times a week.",
+   "tip": "A tang whose deep purple body contrasts with a yellow tail. A representative marine fish of the Red Sea.",
+   "aka": [
+    "Purple tang",
+    "Purple surgeonfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "Slow seahorses lose out in food competition."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Tangs are vulnerable to white spot disease, so quarantining new individuals and stable water quality are key."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet must be caught early with copper medication."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after wounds or bites."
+    }
+   ],
+   "captions": [
+    "Purple tang",
+    "Purple tang"
+   ]
+  },
+  "bicolorblenny": {
+   "tank": "60L or more · Saltwater",
+   "size": "8~10cm",
+   "distribution": "Indo-Pacific — rocks and coral branches of coral reefs from the Indian Ocean to the western Pacific",
+   "feed": "2~3 times a day · Mainly algae and seaweed",
+   "food": [
+    "Algae",
+    "Seaweed",
+    "Marine flakes",
+    "Blanched vegetables"
+   ],
+   "temper": "They are territorial and may fight with other blennies. They are peaceful toward other species.",
+   "care": "They hide in live rock holes. A mature tank with algae, and 10~20% water changes every 1~2 weeks.",
+   "tip": "A blenny divided into two colors: dark at the front, orange-yellow at the rear.",
+   "aka": [
+    "Bicolor blennyfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Bicolor blenny",
+    "Bicolor blenny"
+   ]
+  },
+  "tominitang": {
+   "tank": "200L or more · Saltwater",
+   "size": "12~15cm",
+   "distribution": "Western Pacific — coral reefs of Indonesia and the Philippines",
+   "feed": "2~3 times a day · Mainly algae and seaweed",
+   "food": [
+    "Algae",
+    "Seaweed",
+    "Marine flakes",
+    "Blanched vegetables"
+   ],
+   "temper": "Generally peaceful, but there are territorial disputes with other tangs of the same family.",
+   "care": "Seaweed and algae must be fed consistently. A tank of 200L or more, with 10~20% water changes 2 times a week.",
+   "tip": "A bristletooth tang with an orange-tinted tail fin and white belly as its highlights. It scrapes and eats algae.",
+   "aka": [
+    "Bristletooth tomini tang",
+    "Orangetip tang"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "Slow seahorses lose out in food competition."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Tangs are vulnerable to white spot disease, so quarantining new individuals and stable water quality are key."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet must be caught early with copper medication."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after wounds or bites."
+    }
+   ],
+   "captions": [
+    "Tomini tang",
+    "Tomini tang"
+   ]
+  },
+  "cleanerwrasse": {
+   "tank": "100L or more · Saltwater",
+   "size": "8~12cm",
+   "distribution": "Indo-Pacific — 'cleaning stations' on coral reefs from the Red Sea to the Pacific",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Mysis shrimp",
+    "Marine flakes",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful and cleans the bodies of large species. If there are few other fish, it is hard for it to obtain food.",
+   "care": "It needs a mature tank with other fish present. Change 10~20% of the water every 1~2 weeks. Watch out for jumping.",
+   "tip": "A 'cleaner wrasse' with a black stripe and sky-blue stripes that cleans the bodies of large fish.",
+   "aka": [
+    "Cleaner wrasse",
+    "Bluestreak cleaner wrasse"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    },
+    {
+     "id": "wasting",
+     "note": "If there are no other fish and it cannot obtain food (mucus and parasites), it loses weight."
+    }
+   ],
+   "captions": [
+    "Bluestreak cleaner wrasse",
+    "Bluestreak cleaner wrasse"
+   ]
+  },
+  "purpledottyback": {
+   "tank": "60L or more · Saltwater",
+   "size": "6~8cm",
+   "distribution": "Western Pacific — coral reefs and caves of Indonesia and the Philippines",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "They are territorial and guard the area around their own hole. Keep only one of the same species.",
+   "care": "Live rock holes and cave hiding places are needed. Change 10~20% of the water every 1~2 weeks. Watch out for jumping.",
+   "tip": "The deep magenta body shines under the lighting. It defends a small territory.",
+   "aka": [
+    "Magenta dottyback",
+    "Purple dottybackfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "Strongly territorial dottybacks harass slow seahorses."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Purple dottyback",
+    "Purple dottyback"
+   ]
+  },
+  "onespotfoxface": {
+   "tank": "200L or more · Saltwater",
+   "size": "20~25cm",
+   "distribution": "Western Pacific — coral reefs of Indonesia, the Philippines, and Fiji (the dorsal fin spines are venomous)",
+   "feed": "2~3 times a day · Mainly seaweed",
+   "food": [
+    "Seaweed",
+    "Marine flakes",
+    "Blanched vegetables",
+    "Nori"
+   ],
+   "temper": "Peaceful, but the dorsal fin has mild venom, so be careful when handling.",
+   "care": "Feed plenty of seaweed. A tank of 200L or more, with 10~20% water changes 2 times a week.",
+   "tip": "A foxface with one distinct black spot on its side. When startled, its body color may become blotchy.",
+   "aka": [
+    "One-spot foxface",
+    "Blotched foxface"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Foxfaces are vulnerable to white spot disease, so quarantining new individuals is important."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "One-spot foxface",
+    "One-spot foxface"
+   ]
+  },
+  "purplefirefish": {
+   "tank": "60L or more · Saltwater",
+   "size": "7~9cm",
+   "distribution": "Indo-Pacific — reef slopes from Indonesia to the western Pacific",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful and timid. Do not keep them with aggressive species.",
+   "care": "A lid or mesh to prevent jumping is essential. Live rock hiding places with many holes, and 10~20% water changes every 1~2 weeks.",
+   "tip": "An arrow-shaped body blending purple, orange, and pink hues. Timid and a strong jumper.",
+   "aka": [
+    "Decorated dartfish",
+    "Purple fire goby"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "블루데빌",
+     "reason": "They are harassed by strongly territorial damsels."
+    },
+    {
+     "name": "식스라인뷰라스",
+     "reason": "They are harassed by aggressive wrasses."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "They are vulnerable to marine velvet, so quarantine observation is important."
+    }
+   ],
+   "captions": [
+    "Purple firefish",
+    "Purple firefish"
+   ]
+  },
+  "sapphiredamsel": {
+   "tank": "40L or more · Saltwater",
+   "size": "4~6cm",
+   "distribution": "Western Pacific — coral reefs of Indonesia and the Philippines",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "They are territorial, but fine unless the tank is small.",
+   "care": "Hardy and good for getting started with saltwater. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A deep, vivid blue body like a sapphire. The color changes depending on condition.",
+   "aka": [
+    "Springer's damsel",
+    "Springer's damsel"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "Strongly territorial damsels harass slow seahorses."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet and observe in quarantine."
+    }
+   ],
+   "captions": [
+    "Blue sapphire damsel",
+    "Blue sapphire damsel"
+   ]
+  },
+  "midasblenny": {
+   "tank": "80L or more · Saltwater",
+   "size": "10~13cm",
+   "distribution": "Indo-Pacific — coral reefs from the Red Sea to the western Pacific",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful, but they defend their own hiding place.",
+   "care": "Live rock holes and a spacious swimming area, and a tank lid. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A blenny that swims freely through the water column with a golden body.",
+   "aka": [
+    "Gold blenny"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Midas blenny",
+    "Midas blenny"
+   ]
+  },
+  "powderbluetang": {
+   "tank": "300L or more · Large saltwater",
+   "size": "20~25cm",
+   "distribution": "Indian Ocean — coral reefs from East Africa to western Indonesia",
+   "feed": "2~3 times a day · Mainly seaweed",
+   "food": [
+    "Seaweed",
+    "Nori (dried seaweed)",
+    "Marine flakes",
+    "Frozen seaweed"
+   ],
+   "temper": "Active and territorial. Watch for fights with other tangs of the same family.",
+   "care": "A spacious tank with plenty of swimming room, seaweed feeding, and 10~20% water changes 2 times a week. Quarantining new individuals is essential.",
+   "tip": "A tang with a sky-blue body, black face, and vivid yellow dorsal fin. Vulnerable to white spot disease.",
+   "aka": [
+    "Powder blue tang",
+    "Blue surgeonfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "Slow seahorses lose out in food competition."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Powder blue tangs are especially vulnerable to white spot disease and marine ich, so quarantining new individuals is essential."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet spreads rapidly, so early quarantine and treatment are key."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after wounds or bites."
+    }
+   ],
+   "captions": [
+    "Powder blue tang",
+    "Powder blue tang"
+   ]
+  },
+  "lyretailanthias": {
+   "tank": "150L or more · Saltwater",
+   "size": "10~15cm",
+   "distribution": "Indo-Pacific — reef slopes from the Red Sea to the western Pacific",
+   "feed": "3~4 times a day · Small amounts",
+   "food": [
+    "Mysis shrimp",
+    "Marine flakes",
+    "Frozen brine shrimp"
+   ],
+   "temper": "A peaceful schooling species. One male with several females is natural.",
+   "care": "They swim actively, so food must be given often (small amounts 3~4 times a day). 150L or more, with 10~20% water changes every 1~2 weeks.",
+   "tip": "Males are reddish-orange and females orange, with the tail tip shaped like a lyre. They swim in schools.",
+   "aka": [
+    "Lyretail anthias",
+    "Sea goldie"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    },
+    {
+     "id": "wasting",
+     "note": "If they cannot eat often, they lose weight — give small amounts several times a day."
+    }
+   ],
+   "captions": [
+    "Lyretail anthias",
+    "Lyretail anthias"
+   ]
+  },
+  "melanuruswrasse": {
+   "tank": "100L or more · Saltwater",
+   "size": "10~13cm",
+   "distribution": "Western Pacific — coral reefs and sand flats of Indonesia, the Philippines, and northern Australia",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "They catch and eat small crustaceans. Take care keeping them with shrimp and small snails. Strong jumpers, so a lid is essential.",
+   "care": "A fine sand substrate (they sleep in the sand) and live rock holes, and a tank lid. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "The red and green stripes on the body and the black spot on the caudal peduncle are the highlights. It buries itself in the sand to sleep.",
+   "aka": [
+    "Tailspot wrasse",
+    "Harlequin coris"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "클리너쉬림프",
+     "reason": "It may eat small crustaceans."
+    },
+    {
+     "name": "페퍼민트쉬림프",
+     "reason": "It may eat small crustaceans."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Melanurus wrasse",
+    "Melanurus wrasse"
+   ]
+  },
+  "maroonclown": {
+   "tank": "80L or more · Saltwater only",
+   "size": "10~15cm",
+   "distribution": "Indo-Pacific — coral reefs of Indonesia, the Philippines, and northern Australia (lives in symbiosis with anemones)",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Strongly territorial. They guard the area around their own anemone and fight with other clownfish.",
+   "care": "Having an anemone is good. A tank of 80L or more, with 10~20% water changes every 1~2 weeks.",
+   "tip": "A deep red-brown body with 2~3 white stripes and spines on the cheeks. The 'gold stripe' line is famous.",
+   "aka": [
+    "Gold stripe maroon clown",
+    "Maroon clownfish",
+    "Spinecheek clown"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "흰동가리",
+     "reason": "They have territorial disputes with other clownfish."
+    },
+    {
+     "name": "퍼큘라클라운",
+     "reason": "They have territorial disputes with other clownfish."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease and Brooklynella after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after wounds from fighting."
+    }
+   ],
+   "captions": [
+    "Maroon clown",
+    "Maroon clown"
+   ]
+  },
+  "flamehawkfish": {
+   "tank": "60L or more · Saltwater",
+   "size": "8~10cm",
+   "distribution": "Western Pacific — coral reefs of Indonesia, the Philippines, and Pacific islands",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp",
+    "Shrimp"
+   ],
+   "temper": "Peaceful, but they eat shrimp and small crustaceans. They can jump, so a tank lid is needed.",
+   "care": "They perch and rest on live rock and rocks. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "The vivid red body with a black band, large eyes, and high-set pectoral fins are its charm.",
+   "aka": [
+    "Flame hawk",
+    "Flame hawkfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "클리너쉬림프",
+     "reason": "It may eat shrimp."
+    },
+    {
+     "name": "페퍼민트쉬림프",
+     "reason": "It may eat shrimp."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Flame hawkfish",
+    "Flame hawkfish"
+   ]
+  },
+  "bicolordottyback": {
+   "tank": "60L or more · Saltwater",
+   "size": "6~8cm",
+   "distribution": "Western Pacific — coral reefs of Indonesia and the Philippines",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Strongly territorial and may harass peaceful species.",
+   "care": "Live rock hole hiding places are needed. Change 10~20% of the water every 1~2 weeks. Watch out for jumping.",
+   "tip": "A two-tone dottyback, magenta at the front and yellow at the rear. It is territorial.",
+   "aka": [
+    "Royal dottyback",
+    "Bicolor dottybackfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "파이어피시",
+     "reason": "The dottyback harasses timid firefish."
+    },
+    {
+     "name": "해마",
+     "reason": "Strongly territorial dottybacks harass slow seahorses."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Bicolor dottyback",
+    "Bicolor dottyback"
+   ]
+  },
+  "desjardinitang": {
+   "tank": "300L or more · Large saltwater",
+   "size": "30~40cm",
+   "distribution": "Indian Ocean — coral reefs from the Red Sea to Indonesia",
+   "feed": "2~3 times a day · Mainly seaweed",
+   "food": [
+    "Seaweed",
+    "Nori (dried seaweed)",
+    "Marine flakes",
+    "Blanched vegetables"
+   ],
+   "temper": "Generally peaceful, but as they grow large they show territoriality. Watch for fights with other tangs of the same family.",
+   "care": "Seaweed must be fed consistently. A spacious swimming area and a tank of 300L or more, with 10~20% water changes 2 times a week.",
+   "tip": "An Indian Ocean subspecies of the sailfin tang, with darker spots on the body and a darker yellow spot on the tail.",
+   "aka": [
+    "Sailfin tang desjardini",
+    "Indian Ocean sailfin tang"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "해마",
+     "reason": "Slow seahorses lose out in food competition."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Tangs are vulnerable to white spot disease, so quarantining new individuals and stable water quality are key."
+    },
+    {
+     "id": "velvet",
+     "note": "Marine velvet must be caught early with copper medication."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after wounds or bites."
+    }
+   ],
+   "captions": [
+    "Desjardini tang",
+    "Desjardini tang"
+   ]
+  },
+  "tailspotblenny": {
+   "tank": "60L or more · Saltwater",
+   "size": "6~8cm",
+   "distribution": "Western Pacific — coral reefs of Indonesia and the Philippines",
+   "feed": "2~3 times a day · Mainly algae and seaweed",
+   "food": [
+    "Algae",
+    "Seaweed",
+    "Marine flakes",
+    "Blanched vegetables"
+   ],
+   "temper": "They are territorial and may fight with other blennies. They are peaceful toward other species.",
+   "care": "They hide in live rock holes. A mature tank with algae, and 10~20% water changes every 1~2 weeks.",
+   "tip": "A cute small blenny with a black spot on the caudal peduncle and a stripe below the eye.",
+   "aka": [
+    "Tailspot coral blenny",
+    "Tailspot blennyfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Tailspot blenny",
+    "Tailspot blenny"
+   ]
+  },
+  "starryblenny": {
+   "tank": "80L or more · Saltwater",
+   "size": "10~13cm",
+   "distribution": "Western Pacific — coral reefs and rocks of Indonesia and the Philippines",
+   "feed": "2~3 times a day · Mainly algae and seaweed",
+   "food": [
+    "Algae",
+    "Seaweed",
+    "Marine flakes",
+    "Blanched vegetables"
+   ],
+   "temper": "They are territorial and may fight with other blennies. They are peaceful toward other species.",
+   "care": "A mature tank with plenty of algae is good. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A blenny with white spots scattered like stars over its whole body. It scrapes and eats algae.",
+   "aka": [
+    "Starry blennyfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Starry blenny",
+    "Starry blenny"
+   ]
+  },
+  "neonbluegoby": {
+   "tank": "40L or more · Saltwater",
+   "size": "4~5cm",
+   "distribution": "Western Atlantic — coral reefs from Florida to the Caribbean Sea",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Mysis shrimp",
+    "Marine flakes",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful and small. It cleans the bodies of other fish.",
+   "care": "Live rock hole hiding places and a tank lid are needed. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "The neon-blue stripe running across the side is the origin of the name. It cleans the bodies of large fish.",
+   "aka": [
+    "Neon goby",
+    "Blue neon goby",
+    "Cleaning goby"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Neon blue goby"
+   ]
+  },
+  "spottedmandarin": {
+   "tank": "120L or more · Live rock essential",
+   "size": "6~8cm",
+   "distribution": "Western Pacific — coral reefs and rocks of Indonesia, the Philippines, and northern Australia",
+   "feed": "Several times a day · Mainly live food",
+   "food": [
+    "Copepods (live)",
+    "Amphipods",
+    "Mysis shrimp (some individuals)"
+   ],
+   "temper": "Peaceful but slow, and prone to starving as other species snatch its food. Keep alone or as a pair in a quiet tank.",
+   "care": "Long-term keeping is difficult without live copepods and live rock. Put them in a tank where the live rock is sufficiently mature, with 10~20% water changes 2 times a week.",
+   "tip": "A mandarin covered in teal and black circle patterns on its body. It eats mainly live food.",
+   "aka": [
+    "Picturesque dragonet",
+    "Spotted mandarin fish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "옐로탱",
+     "reason": "Greedy eaters that snatch the mandarin's food (copepods)."
+    },
+    {
+     "name": "블루탱",
+     "reason": "They swim actively, stressing the slow mandarin."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "wasting",
+     "note": "Mandarins must eat live copepods, so they easily starve and lose weight."
+    },
+    {
+     "id": "marineich",
+     "note": "The thick mucus layer makes them less prone to white spot disease, but quarantining new individuals is basic."
+    },
+    {
+     "id": "velvet",
+     "note": "If they contract marine velvet they weaken greatly, so quarantine early."
+    }
+   ],
+   "captions": [
+    "Spotted mandarin",
+    "Spotted mandarin"
+   ]
+  },
+  "filefish": {
+   "tank": "80L or more · Saltwater",
+   "size": "8~10cm",
+   "distribution": "Indo-Pacific — coral reefs and seagrass beds from Indonesia to the western Pacific",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Aiptasia",
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful, but they may bother mushroom anemones and corals.",
+   "care": "In a reef tank they may peck and eat corals, so take care. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A small filefish camouflaged by the mottled pattern on its body. It readily eats the harmful anemone 'aiptasia.'",
+   "aka": [
+    "Bristletail filefish",
+    "Aiptasia filefish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    },
+    {
+     "name": "산호",
+     "reason": "It may peck and eat coral polyps, so care is needed in a reef tank."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Aiptasia filefish",
+    "Aiptasia filefish"
+   ]
+  },
+  "sleepergoby": {
+   "tank": "80L or more · Saltwater",
+   "size": "12~15cm",
+   "distribution": "Indo-Pacific — sand beds of coral reefs from the Red Sea to the western Pacific",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "Peaceful and sifts sand on the bottom for food. It can jump, so a tank lid is essential.",
+   "care": "It needs a fine coral sand substrate and hiding places. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "A bottom goby with vivid yellow stripes on the head and a white body. It takes sand into its mouth and sifts it for food.",
+   "aka": [
+    "Bluestreak goby",
+    "Sleeper goby"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Goldhead sleeper goby",
+    "Goldhead sleeper goby"
+   ]
+  },
+  "engineergoby": {
+   "tank": "120L or more · Saltwater",
+   "size": "15~30cm",
+   "distribution": "Western Pacific — sand flats of coral reefs in the Philippines and Indonesia",
+   "feed": "2~3 times a day · Small amounts",
+   "food": [
+    "Marine flakes",
+    "Mysis shrimp",
+    "Frozen brine shrimp"
+   ],
+   "temper": "A peaceful schooling species. They dig burrows and live in pairs.",
+   "care": "A fine sand substrate (2~5cm) and rock hiding places, and a tank lid are needed. Change 10~20% of the water every 1~2 weeks.",
+   "tip": "When young they have white stripes; as they grow they change to a black body with white spots. They dig burrows in the sand.",
+   "aka": [
+    "Convict blenny",
+    "Engineer gobyfish"
+   ],
+   "avoid": [
+    {
+     "name": "라이언피시",
+     "reason": "A large carnivorous fish that eats small species and shrimp."
+    },
+    {
+     "name": "클라운트리거",
+     "reason": "It is aggressive and eats invertebrates."
+    }
+   ],
+   "commonDiseases": [
+    {
+     "id": "marineich",
+     "note": "Watch for marine white spot disease after introducing new individuals."
+    },
+    {
+     "id": "velvet",
+     "note": "Watch out for marine velvet."
+    }
+   ],
+   "captions": [
+    "Engineer goby",
+    "Engineer goby"
+   ]
+  }
+ },
+ "plants": {
+  "cubapearl": {
+   "size": "Height 1-3cm · carpet type",
+   "origin": "Shallow limestone streams and wetland edges in western Cuba. It forms a dense carpet on the bottom where the water is clear and rich in carbon dioxide.",
+   "planting": "Divide it into small bunches (2-3 stems) and gently insert them into the substrate with tweezers. Plant densely at first, 3-5mm apart, and press the substrate down so the roots do not float up.",
+   "care": "Strong light (50-70% of the total) and CO2 injection are practically essential. Keep the water temperature around 24°C, and regularly make sure nitrate and phosphate do not run out, and the small leaves will interweave densely.",
+   "issues": "If CO2 and light are insufficient, the stems grow long upward and the carpet collapses. Melting and holes are caused by potassium deficiency, and hair algae by excess organic matter, so manage them with water changes and trimming.",
+   "aka": [
+    "HC",
+    "Cuba Pearl carpet",
+    "Dwarf Baby Tears"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "montecarlo": {
+   "size": "Height 2-5cm · carpet type",
+   "origin": "Wetlands and stream banks around Argentina and Uruguay. A blue variant is sold as 'Monte Carlo'.",
+   "planting": "Insert small bunches with stem nodes into the substrate 1-2cm apart. Even underwater it sends out creeping stems and fills in quickly.",
+   "care": "It needs less light and CO2 than Cuba Pearl, making it a good beginner carpet. Maintain its thickness with regular trimming, and if nitrogen and phosphate are lacking, the leaves become smaller.",
+   "issues": "With insufficient light, the lower leaves melt or it shoots upward. If hair algae gets caught in the carpet, scrape it out with your fingers and increase water changes.",
+   "aka": [
+    "Monte Carlo carpet",
+    "MC"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "glosso": {
+   "size": "Height 1-3cm · carpet type",
+   "origin": "Shallow streams and wetland edges in Australia and New Zealand. It spreads low over muddy and sandy bottoms.",
+   "planting": "Insert small bundles with 4-5 leaves at regular intervals with tweezers. The root part must be completely buried in the substrate.",
+   "care": "It often grows close to the water surface, but with enough light it stays low. Provide CO2 and extra iron, and trim 1-2 times a week.",
+   "issues": "If carbon dioxide is insufficient, the leaves lift upward and become sparse. With iron or trace element deficiency, the leaves turn yellow.",
+   "aka": [
+    "Glosso",
+    "Glossostigma elatinoides"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "minihairgrass": {
+   "size": "Height 3-5cm · carpet type",
+   "origin": "A small variety of the Eleocharis genus living in temperate freshwater wetlands and rice paddy banks around the world. Fine leaves grow densely in moist mud.",
+   "planting": "Cut small clumps connected by rhizomes so only about 5mm remains, and press them into the substrate 1-2cm apart.",
+   "care": "It grows shorter than regular hairgrass, making it good for small tanks. Give it plenty of light and CO2 and the leaves become dense; it grows slowly, so patience is needed.",
+   "issues": "In the first 1-2 weeks after planting, the leaf tips often melt a little and then grow back up. If the area near the roots is dark, the lower part melts.",
+   "aka": [
+    "Mini Hair",
+    "Mini Eleocharis"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "hairgrass": {
+   "size": "Height 5-12cm · carpet type",
+   "origin": "Rice paddies, shallow watersides, and wetlands in temperate regions around the world, including Korea and Japan. Fine needle-like leaves grow densely over mud.",
+   "planting": "Insert small bunches 1cm apart, or plant them sparsely like a carpet and let them spread by runners.",
+   "care": "It is a carpet that holds up well even without CO2. Medium light is enough, and if you trim it short regularly, it grows back up densely.",
+   "issues": "If the light is too weak, it only grows tall with no fullness. If the water temperature stays at 28°C or above for a long time, the leaf tips can turn yellow.",
+   "aka": [
+    "Eleocharis",
+    "Hairgrass"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "staurogyne": {
+   "size": "Height 3-10cm",
+   "origin": "Streams mixed with rocks and sand in Brazil's Rio Sikilloseu basin. A perennial that moves between underwater and the waterside.",
+   "planting": "Cut the stem tips 3-4cm long and insert them 1-2cm apart. Even when submerged, the leaves may look wilted but new leaves appear quickly.",
+   "care": "It tends to spread sideways, making it good for growing as a foreground group. With CO2 the leaves are dense and the color deepens, and it grows relatively well even without it.",
+   "issues": "If the water temperature is low or water quality changes suddenly, the leaves can droop as if melting. With iron deficiency, new leaves turn yellow.",
+   "aka": [
+    "Stauro",
+    "Staurogyne"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "pygmychain": {
+   "size": "Height 3-8cm · runner",
+   "origin": "Shallow sandy streams and wetlands in North and South America.",
+   "planting": "Plant small seedlings 2-3cm apart. It spreads sideways by runners (creeping stems) and makes new seedlings.",
+   "care": "An inexpensive carpet plant that grows well even without CO2. Medium light is enough, and if planted too deep, the leaves become smaller.",
+   "issues": "If light is insufficient, new leaves become thin and pale green. If the runners spread too much, cut the boundaries to tidy it up.",
+   "aka": [
+    "Echinodorus tenellus",
+    "Helanthium tenellum"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "lilaeopsis": {
+   "size": "Height 3-7cm · carpet type",
+   "origin": "Riverbanks and wetlands in southern Brazil, Uruguay, and Argentina.",
+   "planting": "Divide the slender leaf bunches into portions of about 5mm and insert them with tweezers 5mm-1cm apart.",
+   "care": "A carpet plant a little coarser than Cuba Pearl; with enough light it becomes dense like grass. Giving CO2 greatly speeds up its creeping.",
+   "issues": "Its roots are shallow, so it pulls out easily. For the first few weeks, disturb it only rarely until new leaves appear.",
+   "aka": [
+    "Micro Sword",
+    "Lilaeopsis"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "elatine": {
+   "size": "Height 0.5-2cm · dense carpet",
+   "origin": "Cold ponds and stream-bank mud in Europe and North Asia.",
+   "planting": "Insert small stem pieces of about 1cm into the substrate 5mm apart. Do not touch it before it roots.",
+   "care": "It likes low water temperature (22°C or below) and soft water. It grows slowly, so it takes time for the carpet to complete.",
+   "issues": "If the water temperature exceeds 26°C, it melts easily. If it floats up before rooting, cut it and replant it.",
+   "aka": [
+    "Elatine"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "marsilea": {
+   "size": "Height 2-5cm",
+   "origin": "Seasonally drying wetlands and stream banks in Australia.",
+   "planting": "Plant seedlings with 2-4 leaves 2-3cm apart.",
+   "care": "A carpet plant with cute four-leaf-clover-shaped leaves. It grows with bright medium light and grows even without CO2. If light is insufficient, the leaves remain single-lobed.",
+   "issues": "If only single leaves appear, try raising the light and CO2 a little. Cut off old leaves when they turn yellow.",
+   "aka": [
+    "Clover plant",
+    "Marsilea"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "cryptparva": {
+   "size": "Height 3-8cm",
+   "origin": "Clear streams and rice paddy banks in Sri Lanka. It forms small rosettes underwater.",
+   "planting": "Plant whole clumps with leaves 2cm apart. Do not bury the rhizome; leave it exposed.",
+   "care": "The smallest Cryptocoryne, for foreground use. It grows slowly but grows even without CO2. It is sensitive to water quality changes, so put it in a new tank after the roots have stabilized.",
+   "issues": "'Crypt melt,' where leaves melt briefly after moving, is common. The roots are alive, so cut off only the leaves and wait, and new leaves will grow up.",
+   "aka": [
+    "Parva",
+    "Mini Crypt"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "ludwigiamini": {
+   "size": "Height 2-5cm",
+   "origin": "Shallow watersides in North and Central America. 'Mini' is a small variety selected to spread low.",
+   "planting": "Cut it into 1-2cm pieces and insert them 1cm apart, and it will lie sideways and spread.",
+   "care": "A reddish accent plant used between the foreground and midground. With enough light the leaves take on a red tint, and with CO2 they become dense.",
+   "issues": "If light is insufficient, the leaves turn green and grow elongated. If the lower leaves melt, induce new shoots by trimming.",
+   "aka": [
+    "Mini Ludwigia",
+    "Repens Mini"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "hydrocotyltrip": {
+   "size": "Height 3-8cm · creeping",
+   "origin": "Wetlands and watersides in Australia and Southeast Asia. Its leaves split into three like a chicken foot, so it is called 'Australian clover'.",
+   "planting": "Lay a few stems on the substrate or driftwood and roots grow from the nodes as it spreads.",
+   "care": "It tends to spread sideways toward the light, making it good as a foreground carpet or an accent on driftwood. It grows fast and needs frequent trimming.",
+   "issues": "It can spread too quickly and cover other plants. If the light is weak, the stems grow long and leggy.",
+   "aka": [
+    "Australian Clover",
+    "Tripartita"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "sagittaria": {
+   "size": "Height 5-15cm",
+   "origin": "Brackish and freshwater wetlands and streams in eastern North and South America.",
+   "planting": "Plant small clumps 2-3cm apart. It spreads sideways by runners.",
+   "care": "A hardy plant that grows even without CO2. With medium light it stays low, and with weak light it grows taller. It grows fast, so the carpet fills in quickly.",
+   "issues": "If the light is weak, the leaves grow long and leggy. If the leaf tips melt, supplement calcium and trace elements.",
+   "aka": [
+    "Subulata",
+    "Dwarf Sagittaria"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "pogostemonhelferi": {
+   "size": "Height 2-5cm",
+   "origin": "Limestone streams in western Thailand. It forms rosettes with leaves curled like waves.",
+   "planting": "Plant small clumps 2cm apart, with the rhizome visible.",
+   "care": "A foreground rosette with distinctive wavy leaves. With medium light and CO2, the leaves become dense and the color deepens. Provide potassium and trace elements and the leaves thicken.",
+   "issues": "With insufficient light and CO2, the leaves become smaller and the base melts. If the leaves loosen, check the water flow and temperature.",
+   "aka": [
+    "Helferi",
+    "Downoi"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "cryptwendtigreen": {
+   "size": "Height 10-15cm",
+   "origin": "Streams and wetlands in southwestern Sri Lanka. 'Green' is the basic variety with bright green leaves.",
+   "planting": "Plant whole clumps 3-4cm apart. Rest the rhizome lightly so it is not buried in the substrate.",
+   "care": "It tolerates darkness well and is the most recommended plant for beginners. It grows well even without CO2, and if the light is strong, the leaves instead become smaller and redder.",
+   "issues": "When put in a new tank, crypt melt where the leaves melt is common. The roots are alive, so wait and new leaves will appear.",
+   "aka": [
+    "Wendtii Green",
+    "Crypt"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "cryptwendtibrown": {
+   "size": "Height 10-18cm",
+   "origin": "Southwestern Sri Lanka. 'Brown' is a selected variety with brown to reddish leaves.",
+   "planting": "Plant clumps 3-4cm apart and leave the rhizome slightly exposed.",
+   "care": "It grows well even in a dark tank, and its reddish-brown leaves make an accent. It grows even without CO2, but with it the leaf color deepens.",
+   "issues": "The leaves melt with sudden water quality changes. Do water changes so organic matter does not accumulate around the roots.",
+   "aka": [
+    "Wendtii Brown"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "cryptwendtitropica": {
+   "size": "Height 8-15cm",
+   "origin": "Sri Lanka. The 'Tropica' variety, with reddish patterns rising on each leaf.",
+   "planting": "Plant whole clumps 3-4cm apart.",
+   "care": "The reddish patterning on the leaves is its charm. It grows well in medium to low light and is fine even without CO2.",
+   "issues": "If leaves melt or develop holes, check potassium and sudden water quality changes. Crypt melt can occur right after moving.",
+   "aka": [
+    "Tropica"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "cryptlutea": {
+   "size": "Height 8-15cm",
+   "origin": "Shaded streams in southwestern Sri Lanka.",
+   "planting": "Plant whole clumps 3-5cm apart. Do not bury the rhizome.",
+   "care": "Characterized by dark green leaves with a yellow tint. It is sturdy and grows well in low light, making it a good beginner plant.",
+   "issues": "It grows slowly, so it takes time for new leaves to appear. If leaves melt, it may be crypt melt.",
+   "aka": [
+    "Lutea"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "cryptbeckettii": {
+   "size": "Height 10-15cm",
+   "origin": "Flowing streams and rice paddy banks in southwestern Sri Lanka.",
+   "planting": "Plant whole clumps 3-4cm apart. Leave the rhizome slightly exposed.",
+   "care": "A hardy crypt with brownish leaves and fine patterning. It grows well in low to medium light and does not need CO2.",
+   "issues": "It is weak against sudden water quality changes and the leaves can melt. Once stable, leaves grow up again.",
+   "aka": [
+    "Beckettii"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "cryptbalansae": {
+   "size": "Height 25-45cm",
+   "origin": "Clear flowing streams in Thailand and Vietnam. Its leaves are long and curl like waves.",
+   "planting": "Plant clumps with roots (tubers) 5cm apart. Do not bury the rhizome in the substrate.",
+   "care": "Its long wavy leaves suit the area between background and midground. It grows even without CO2, and with water flow the leaves flutter and look good.",
+   "issues": "If leaf tips melt, it may be potassium deficiency or old leaves. Watch for crypt melt right after moving.",
+   "aka": [
+    "Balansae",
+    "Crypt Balansa"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "cryptspiralis": {
+   "size": "Height 20-40cm",
+   "origin": "Seasonally drying rice paddies and streams in southern India and Sri Lanka.",
+   "planting": "Plant whole clumps 5cm apart, and do not bury the tuber completely.",
+   "care": "Its long leaves twisted in a spiral are distinctive. It grows in low to medium light and holds up relatively well even without CO2.",
+   "issues": "It grows slowly and leaves can melt after moving. If leaf tips turn brown, stabilize the water quality.",
+   "aka": [
+    "Spiralis"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "cryptalbida": {
+   "size": "Height 10-20cm",
+   "origin": "Clear sandy streams in Thailand and Myanmar. The variety with black spots on the leaves ('Brown') is famous.",
+   "planting": "Plant whole clumps 4cm apart and leave the rhizome exposed.",
+   "care": "Characterized by long leaves with spots. It grows well in medium light and holds up even without CO2. It likes clear water with little organic matter.",
+   "issues": "If the water temperature is high or there is much organic matter, the leaves melt. Pay attention to water changes and filtration.",
+   "aka": [
+    "Albida"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "blyxajaponica": {
+   "size": "Height 5-15cm",
+   "origin": "Rice paddies, shallow streams, and wetlands in Korea, Japan, and Southeast Asia.",
+   "planting": "Plant stem bundles 1-2cm apart. Its fine roots are delicate, so handle it carefully.",
+   "care": "A midground plant with needle-thin leaves growing densely. With CO2 and medium to strong light, the leaves become long and dense, and it likes iron.",
+   "issues": "If light and CO2 are insufficient, the leaves become short and yellow. Cut off leaves that melt right after moving.",
+   "aka": [
+    "Blyxa",
+    "Blyxa japonica"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "amazonsword": {
+   "size": "Height 30-50cm",
+   "origin": "The Amazon basin in Brazil and surrounding swamps and streams.",
+   "planting": "Do not bury the rosette center in the substrate; put only the roots into the substrate. It likes root fertilizer under the substrate.",
+   "care": "A representative rosette plant with large, refreshing leaves. It grows with medium light and even without CO2, but giving root fertilizer (fertilizer balls/root tabs) makes the leaves bigger and denser.",
+   "issues": "With iron or potassium deficiency, new leaves turn yellow or develop holes. If leaves exceed the water surface, cut them.",
+   "aka": [
+    "Amazon Sword",
+    "Echinodorus grisebachii"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "ozelot": {
+   "size": "Height 25-40cm",
+   "origin": "A cultivated variety (E. grisebachii line). Dark red spots are set into green leaves like an ocelot pattern.",
+   "planting": "Do not bury the rosette center; plant only the roots. Adding root fertilizer is good.",
+   "care": "A rosette plant whose spotted pattern is its charm. It grows well in medium light and grows even without CO2. If iron and trace elements are lacking, the pattern fades.",
+   "issues": "If the light is weak, the pattern blurs and the leaves lengthen. If holes form in the leaves, supplement potassium.",
+   "aka": [
+    "Ozelot",
+    "Ocelot Sword"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "redrubinsword": {
+   "size": "Height 25-40cm",
+   "origin": "A cultivated variety. The whole leaf takes on a deep reddish to coppery tint.",
+   "planting": "Do not bury the rosette center; plant only the roots in the substrate.",
+   "care": "A sword whose red leaves stand out. In medium to strong light the red deepens, and it grows even without CO2. Iron fertilizer brings out the color.",
+   "issues": "If the light is weak, the leaves turn back to green. If old leaves melt, cut them off and supplement root fertilizer.",
+   "aka": [
+    "Red Rubin",
+    "Rubin Sword"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "rosesword": {
+   "size": "Height 20-35cm",
+   "origin": "A cultivated variety. New leaves come up pink to rose-colored.",
+   "planting": "Do not bury the rosette center; plant only the roots.",
+   "care": "A medium-sized sword with pretty pink new leaves. Medium light and iron fertilizer bring out the color. It grows even without CO2, but with it the leaves grow bigger.",
+   "issues": "If the light is weak, the color fades. Holes in the leaves are a sign of potassium deficiency.",
+   "aka": [
+    "Rose",
+    "Rose Sword"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "lagenandra": {
+   "size": "Height 10-20cm",
+   "origin": "Flowing streams in the Western Ghats of southwestern India. A plant that is like a cousin of Cryptocoryne.",
+   "planting": "Plant whole clumps 4-5cm apart, and do not bury the thick rhizome in the substrate.",
+   "care": "Its broad leaves are layered, making it good as a rosette-type midground plant. It grows in low to medium light and holds up even without CO2. The 'Red' variety's leaves turn red.",
+   "issues": "Leaves can melt from moving shock. If the rhizome is alive, new leaves will grow up.",
+   "aka": [
+    "Lagenandra",
+    "Meeboldii"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "tigerlotusred": {
+   "size": "Leaf diameter 10-20cm · height 15-30cm",
+   "origin": "Swamps and slow-flowing rivers in East Africa and Southeast Asia. The red variety is popular in tanks.",
+   "planting": "Press the tuber (bulb) lightly into the substrate and bury it about halfway. If it floats, it only grows leaves and cannot put down roots.",
+   "care": "A water-lily family plant whose leaves have red stripes. If surface leaves come up, cut them off and maintain only submerged leaves, and it stays low and lush. It likes root fertilizer.",
+   "issues": "If surface leaves keep coming up, cut them off. If leaves melt or the pattern fades, check iron and light.",
+   "aka": [
+    "Red Lotus",
+    "Tiger Lotus"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "tigerlotusgreen": {
+   "size": "Leaf diameter 10-20cm · height 15-30cm",
+   "origin": "Wetlands in East Africa and Southeast Asia. A variety with black spots on green leaves.",
+   "planting": "Bury the tuber about halfway in the substrate. Adding root fertilizer is good.",
+   "care": "A lotus combining green leaves and spots. It grows well in medium light and grows even without CO2. If surface leaves float up, cut them off.",
+   "issues": "If surface leaves come up, the submerged leaves decrease. If holes form in the leaves, supplement potassium.",
+   "aka": [
+    "Green Lotus",
+    "Green Tiger Lotus"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "bananaplant": {
+   "size": "Height 8-15cm",
+   "origin": "Slow-flowing streams and swamps in the southeastern United States. It has banana-shaped storage tissue on its roots.",
+   "planting": "Rest the banana-shaped root cluster very lightly on the substrate, or you can leave it as is. If you bury all the roots, it can rot.",
+   "care": "Its banana-like roots and round leaves are cute. It grows slowly in medium light, and sometimes floats leaves up to the surface.",
+   "issues": "If the roots are buried deeply, it rots. If leaves melt, check whether they are old leaves or a water temperature change.",
+   "aka": [
+    "Banana Plant",
+    "Banana aquatic plant"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "ottelia": {
+   "size": "Height 10-30cm",
+   "origin": "Rice paddies and ponds in East Asia including Korea, Southeast Asia, and Australia. In Korea it is a native plant growing mainly in shallow water in the southern region.",
+   "planting": "Plant young clumps or seeds in the substrate. Its roots are delicate and it dislikes being moved.",
+   "care": "A native Korean plant that likes nutrient-rich, sunlit environments like rice paddies and ponds. In a tank it needs strong light and CO2, and grows slowly.",
+   "issues": "It is sensitive to water temperature and quality changes, so leaves melt easily. As it is native to Korea, do not collect wild specimens; use cultivated plants or seeds.",
+   "aka": [
+    "Ottelia",
+    "Ottelia plant"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "rotala-rotundifolia": {
+   "size": "Height 30-60cm",
+   "origin": "Rice paddies, wetlands, and stream banks in South, Southeast, and East Asia.",
+   "planting": "Remove the lower leaves of the stems and insert them in bunches 3-5cm apart. You can also tie them to driftwood.",
+   "care": "A stem plant that grows well and forms the basis of the background. It grows even without CO2, and with good light the new shoots take on a pink tint. Grow it thick with frequent trimming.",
+   "issues": "If the light is weak, the lower leaves fall off and it grows leggy. Replant the trimmed tops to propagate it.",
+   "aka": [
+    "Rotala",
+    "Rotundifolia"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "rotala-indica": {
+   "size": "Height 20-50cm",
+   "origin": "Rice paddies and wetlands in India, Southeast Asia, and East Asia.",
+   "planting": "Insert stems 3-5cm long in bunches.",
+   "care": "Similar to rotundifolia, but the leaves are a little more pointed and dense. With strong light and CO2, the top turns pink to red.",
+   "issues": "If nitrate is excessive, the leaves only grow large and green. Maintain density by trimming.",
+   "aka": [
+    "Indica"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "rotala-hra": {
+   "size": "Height 20-50cm",
+   "origin": "A selected variety of rotundifolia native to Southeast Asia. Its leaves are thin and densely arranged.",
+   "planting": "Tidy the lower leaves and insert them in bunches 2-3cm apart.",
+   "care": "A popular variety whose leaves turn pink to orange with enough light and CO2. The color is good when the water is clean and iron is present.",
+   "issues": "If light is insufficient, it turns back to green. Replant trimmed stems to keep it dense.",
+   "aka": [
+    "H'ra",
+    "Rotala Hra"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "rotala-green": {
+   "size": "Height 20-45cm",
+   "origin": "A green selected variety of rotundifolia. It maintains green as much as possible even with strong light.",
+   "planting": "Insert bunches of 3-5cm stems.",
+   "care": "Good for making a green background without the burden of a variety that turns red. It grows even without CO2.",
+   "issues": "If the lower leaves float up, trim it. If the light is too weak, the stems grow leggy.",
+   "aka": [
+    "Rotala Green Green",
+    "Green Rotala"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "rotala-wallichii": {
+   "size": "Height 20-40cm",
+   "origin": "Acidic swamps and ponds in Malaysia, Thailand, and India.",
+   "planting": "Insert stems 3-5cm long sparsely. It tends to float up before rooting.",
+   "care": "A difficult plant with elegant pink, pine-needle-like leaves. It needs strong light, CO2, soft water, and iron.",
+   "issues": "With insufficient light and CO2, leaves fall off and it grows leggy. If the water quality does not suit it, it melts.",
+   "aka": [
+    "Wallichii",
+    "Rotala wallichii"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "rotala-macrandra": {
+   "size": "Height 20-40cm",
+   "origin": "Seasonal wetlands and rice paddies in southern India.",
+   "planting": "Insert stems 4-5cm long 2-3cm apart.",
+   "care": "A showy plant with broad leaves and strong reddish-purple color. It needs strong light, CO2, iron, and soft water, and weakens at high water temperatures.",
+   "issues": "If light and CO2 are insufficient, the leaves become smaller and turn green. It is sensitive to water quality changes.",
+   "aka": [
+    "Macrandra",
+    "Red Rotala"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "hygro-polysperma": {
+   "size": "Height 25-50cm",
+   "origin": "Wetlands and stream banks in India and Southeast Asia.",
+   "planting": "Insert stem bunches 3-4cm apart. Remove the lower leaves and plant.",
+   "care": "If the water suits it, it grows well, perfect for a beginner background. It is fine without CO2, and with excess nitrate it grows too big. Maintain it thick with frequent trimming.",
+   "issues": "It grows fast and needs early trimming. If the lower leaves float up, cut and replant it.",
+   "aka": [
+    "Polysperma",
+    "Dwarf Hygrophila"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "hygro-corymbosa": {
+   "size": "Height 30-50cm",
+   "origin": "Riverbanks and wetlands in India, Malaysia, and Indonesia.",
+   "planting": "Insert thick stems 5cm apart.",
+   "care": "Its broad leaves fill the background densely. It grows well even without CO2 and is easy to manage.",
+   "issues": "If leaves turn yellow, it may be nitrogen deficiency. If it grows too big, cut it in the middle and replant it.",
+   "aka": [
+    "Corymbosa",
+    "Hygrophila"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "hygro-pinnatifida": {
+   "size": "Height 15-35cm",
+   "origin": "Flowing streams in western and southern India. Its leaves split like feathers and have reddish-brown patterning.",
+   "planting": "Attach its roots to driftwood or rock to grow attached, or insert it into the substrate. It tends to spread horizontally.",
+   "care": "Its split leaves and reddish brown color are stylish. With medium light and CO2, the color is deep and the leaves dense. Growing it on top of driftwood is also good.",
+   "issues": "If the light is weak, the leaves turn green and it grows leggy. Cut spreading stems and replant them.",
+   "aka": [
+    "Pinnatifida",
+    "Pinnatifida"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "hygro-difformis": {
+   "size": "Height 30-50cm",
+   "origin": "Swamps and rice paddies in India and Southeast Asia.",
+   "planting": "Insert stems 5cm apart. It grows well even left floating.",
+   "care": "Its feather-split leaves are lush, good for filling the background. It grows quickly even without CO2 and absorbs nitrate well.",
+   "issues": "It grows very fast and needs frequent cutting. Emersed leaves have a different shape.",
+   "aka": [
+    "Water Wisteria",
+    "Difformis"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "limnophila-sessiliflora": {
+   "size": "Height 30-50cm",
+   "origin": "Rice paddies and wetlands in Southeast and East Asia.",
+   "planting": "Insert stems with pine-needle-thin leaves in bunches.",
+   "care": "A beginner background plant with dense pine-needle-like leaves. It grows well even without CO2. As it is thin, avoid places with strong water flow.",
+   "issues": "Its stems are thin, so they can bend in the current or float up. If the lower leaves float up, trim it.",
+   "aka": [
+    "Limnophila sessiliflora",
+    "Ambulia plant"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "limnophila-aromatica": {
+   "size": "Height 20-40cm",
+   "origin": "Rice paddies and wetlands in Southeast Asia. Rubbing the leaves gives off a scent.",
+   "planting": "Insert stem bunches 2-3cm apart.",
+   "care": "A beautiful stem plant with purple and reddish tints in its leaves. With strong light, CO2, and iron, the color is good. The leaves stack in layers and look like a rosette.",
+   "issues": "If the light is weak, the leaves turn green and grow sparsely. If water quality changes, leaves can fall off.",
+   "aka": [
+    "Aromatica",
+    "Limnophila"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "cabomba": {
+   "size": "Height 30-60cm",
+   "origin": "Slow-flowing rivers and ponds in the southern United States and South America.",
+   "planting": "Insert stem bunches 5-8cm apart. The stems break easily, so be careful.",
+   "care": "A background plant with fan-shaped leaves like a watercolor. It grows well in medium light or above, and with CO2 the leaves become dense. It likes places with gentle water flow.",
+   "issues": "If the current is strong, stems break and leaves scatter. Leaves can melt right after moving.",
+   "aka": [
+    "Cabomba",
+    "Cabomba caroliniana"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "bacopa-caroliniana": {
+   "size": "Height 20-40cm",
+   "origin": "Wetlands and ponds in the southeastern United States. Crushing the leaves gives off a lemon scent.",
+   "planting": "Insert thick stems 3-5cm apart. You can also rest it on driftwood.",
+   "care": "A hardy background plant with thick, dense leaves. It grows even without CO2 and is easy to manage. With good light, the leaves take on a reddish tint.",
+   "issues": "If light is insufficient, the lower leaves float up. Replant trimmed parts to propagate it.",
+   "aka": [
+    "Bacopa",
+    "Bacopa caroliniana"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "bacopamonnieri": {
+   "size": "Height 15-30cm",
+   "origin": "Wetlands and rice paddies in India, Southeast Asia, and the Americas. Also used medicinally.",
+   "planting": "Insert stems 3-5cm apart or let them creep.",
+   "care": "A hardy plant with small round leaves that grows creeping. It grows well even without CO2 and can be used anywhere from midground to background.",
+   "issues": "If light is insufficient, it grows leggy. If leaves float up, cut and replant it.",
+   "aka": [
+    "Monnieri",
+    "Moneywort"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "ludwigia-repens": {
+   "size": "Height 20-40cm",
+   "origin": "Shallow watersides and swamps from the southern United States to Central America.",
+   "planting": "Insert stems 4-5cm long 3cm apart. Remove the lower leaves.",
+   "care": "A familiar stem plant with broad leaves and a reddish tint. It grows even without CO2, and with good light the red deepens.",
+   "issues": "If the light is weak, it turns green. If the lower leaves melt, induce new shoots by trimming and replanting.",
+   "aka": [
+    "Repens",
+    "Red Ludwigia"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "ludwigia-superred": {
+   "size": "Height 15-30cm",
+   "origin": "A selected variety of Ludwigia palustris native to North America and Europe. Its leaves are deep red.",
+   "planting": "Insert stems 3-4cm long 2cm apart. Tidy the lower leaves.",
+   "care": "Its leaves are small with strong red color, good as an accent background. With strong light, CO2, and iron, the leaves are vivid. The lower the nitrate, the redder it turns.",
+   "issues": "With insufficient light and CO2, the leaves turn green and grow sparsely. It weakens at high water temperatures.",
+   "aka": [
+    "Super Red",
+    "Ludwigia Super Red"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "ludwigia-arcuata": {
+   "size": "Height 20-40cm",
+   "origin": "Shallow ponds and wetlands in the southeastern United States.",
+   "planting": "Insert slender stems 2-3cm apart.",
+   "care": "Its leaves are thin and new shoots come up orange to reddish. With strong light, CO2, and iron, the color is vivid.",
+   "issues": "If the light is weak, it turns green and the leaves float up. Replant trimmed stems.",
+   "aka": [
+    "Arcuata",
+    "Narrow Leaf Ludwigia"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "alternanthera-reineckii": {
+   "size": "Height 20-40cm",
+   "origin": "Floodplains of the Amazon and Parana rivers in South America.",
+   "planting": "Insert thick stems 3-4cm apart and remove the lower leaves. Growing young seedlings makes rooting easier.",
+   "care": "A representative stem plant whose leaf undersides and new leaves are red. It needs strong light, CO2, and iron, and with low nitrate the red is vivid.",
+   "issues": "If light is insufficient, the leaves turn green and the lower part becomes bare. If it floats up before roots form, replant it.",
+   "aka": [
+    "Alternanthera",
+    "Red Temple"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "alternanthera-mini": {
+   "size": "Height 5-10cm",
+   "origin": "A small selected variety of Alternanthera reineckii. Its leaves are small and dense.",
+   "planting": "Insert small stem pieces 1-2cm apart.",
+   "care": "Being small, it is also used as a foreground to midground accent. Strong light and CO2 are needed for the leaves to stay small and dense and for the red to come alive.",
+   "issues": "If light and CO2 are insufficient, the leaves grow bigger and turn green. It grows slowly, so settle its position.",
+   "aka": [
+    "Alternanthera Mini",
+    "AR Mini"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "mayaca": {
+   "size": "Height 20-40cm",
+   "origin": "Swamps and slow-moving streams from the southern United States to South America.",
+   "planting": "Plant bunches of the slender stems 2-3cm apart.",
+   "care": "A soft background plant with fine, pine-needle-like leaves. With medium or higher light and CO2 it grows densely. Avoid spots with strong water flow.",
+   "issues": "Stems break in strong current. If the lower part thins out, trim and replant the tops.",
+   "aka": [
+    "Mayaca"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "pogostemon-erectus": {
+   "size": "Height 20-40cm",
+   "origin": "Streams in western India.",
+   "planting": "Plant 3-4cm stems in bunches. Lightly tidy the dense, pine-needle-like lower leaves.",
+   "care": "A background plant with dense, fine leaves. With strong light, CO2, and iron, the new growth comes up a pretty bright yellow.",
+   "issues": "In weak light it grows leggy and sparse. Maintain density by trimming.",
+   "aka": [
+    "Erectus",
+    "Reed Plant"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "proserpinaca": {
+   "size": "Height 15-30cm",
+   "origin": "Swamps of North and Central America. The leaf shape differs above and below water.",
+   "planting": "Plant stem pieces 2-3cm apart.",
+   "care": "A distinctive plant whose submerged leaves split into a comb-like shape and take on a reddish tint. Strong light, CO2, soft water, and cooler temperatures bring out the divided leaves and good color.",
+   "issues": "Without enough light and CO2, the leaves stop dividing and turn green again. Leaves get smaller in warm water.",
+   "aka": [
+    "Mermaid Weed",
+    "Proserpinaca"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "didiplis": {
+   "size": "Height 15-30cm",
+   "origin": "Ponds and streams of North America. The leaves grow opposite each other horizontally, and the tips turn red.",
+   "planting": "Plant stem pieces 2-3cm apart.",
+   "care": "A demanding plant that needs strong light, CO2, and soft water. The top leaves turn pink to red, making it a nice accent.",
+   "issues": "If water quality or light is off, the leaves drop and the plant melts. It likes cool water.",
+   "aka": [
+    "Didiplis",
+    "Water Hyssop"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "ammannia": {
+   "size": "Height 25-45cm",
+   "origin": "Swamps and slow-moving streams of West Africa.",
+   "planting": "Plant 4-5cm stems 2-3cm apart.",
+   "care": "A demanding plant with horizontally opposite leaves and strong reddish color. It needs strong light, CO2, iron, and soft water.",
+   "issues": "Without enough light and CO2, leaves drop and growth gets leggy. High nitrate dulls the red color.",
+   "aka": [
+    "Ammannia",
+    "Gracilis"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "val-spiralis": {
+   "size": "Height 40-80cm",
+   "origin": "Rivers and lakes of southern Europe, Africa, and Asia. The long ribbon leaves ripple in the water.",
+   "planting": "Plant the seedlings 2-3cm apart. It spreads sideways by runners.",
+   "care": "The long, trailing ribbon leaves fill the background with a fresh look. It grows without CO2, and medium light is enough.",
+   "issues": "If the leaves melt and turn black, it may be an iron deficiency. It grows fast, so keep the runners in check.",
+   "aka": [
+    "Vallisneria",
+    "Val"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "val-nana": {
+   "size": "Height 25-50cm",
+   "origin": "Streams of northern Australia.",
+   "planting": "Plant the seedlings 2-3cm apart.",
+   "care": "The finest, shortest-leaved of the Vallisneria, so it suits small tanks too. It grows without CO2 and is easy to care for.",
+   "issues": "If the leaves yellow, supplement potassium and iron. Cut back runners if they spread too much.",
+   "aka": [
+    "Nana Val",
+    "Val Nana"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "val-jungle": {
+   "size": "Height 60-120cm",
+   "origin": "Rivers and lakes of North and Central America.",
+   "planting": "Plant the seedlings 3cm apart and give them room at the bottom of a large tank.",
+   "care": "A classic background plant for large tanks, with leaves growing over 1m long. It grows without CO2 and is hardy.",
+   "issues": "If the long leaves reach the surface, trim just the top part. Leaves yellow when iron is lacking.",
+   "aka": [
+    "Jungle Val",
+    "Giant Val"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "val-corkscrew": {
+   "size": "Height 30-60cm",
+   "origin": "A spiral-leaved selected cultivar of Vallisneria spiralis.",
+   "planting": "Plant the seedlings 3cm apart.",
+   "care": "Its distinctively twisted, spiral leaves stand out. It grows well without CO2 and is easy to care for.",
+   "issues": "If the leaf tips melt, supplement iron. Tidy up runners as they spread.",
+   "aka": [
+    "Corkscrew Val",
+    "Spiral Vallisneria"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "crinum": {
+   "size": "Height 60-120cm",
+   "origin": "Fast-flowing streams of Cameroon, West Africa. A bulbous plant.",
+   "planting": "Bury the bulb about halfway in the substrate, anchoring only the roots.",
+   "care": "A large rosette plant with elegant, wavy long leaves. It grows slowly and does fine without CO2. It likes low organic load and some water flow.",
+   "issues": "If the leaves melt, check the temperature and organic load. Burying the bulb completely can cause it to rot.",
+   "aka": [
+    "Crinum",
+    "Calamistratum"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "aponogeton-ulvaceus": {
+   "size": "Height 40-70cm",
+   "origin": "Seasonally drying streams of Madagascar.",
+   "planting": "Bury the bulb lightly in the substrate; adding root fertilizer helps.",
+   "care": "A large rosette plant with broad, wavy leaves for a fresh look. It grows without CO2, but it has flowering and dormancy cycles, so the leaves may rest for a while.",
+   "issues": "If the leaves melt or growth stops, it may be dormant. Leave the bulb in place and it will sprout again after a few weeks.",
+   "aka": [
+    "Aponogeton",
+    "Ulvaceus"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "hydrilla": {
+   "size": "Height 50-200cm",
+   "origin": "Ponds, ditches, and rice paddies of Asia (including Korea), Australia, and Africa. A native Korean plant, though there are concerns about it disturbing ecosystems in some regions.",
+   "planting": "Plant stem pieces 5cm apart or leave them floating. It grows well even without rooting.",
+   "care": "A tough native Korean plant that grows with little more than water. It grows even in dim spots and absorbs nitrate well.",
+   "issues": "It grows very fast and will cover the whole tank if not thinned. As a native species, do not collect it carelessly from the wild, and never discard it into streams.",
+   "aka": [
+    "Hydrilla",
+    "Hydrilla verticillata"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "potamogeton": {
+   "size": "Height 30-80cm",
+   "origin": "Temperate rivers, ponds, and ditches worldwide, including Korea. A native Korean plant.",
+   "planting": "Plant stem pieces 5cm apart. It tends to grow well from winter through spring.",
+   "care": "A native Korean plant with wavy leaves. It likes cool water, shrinks back in midsummer heat, and goes dormant as turions after spring.",
+   "issues": "It melts at temperatures of 26°C or above. In summer it leaves turions (winter buds) and goes dormant. Avoid collecting from the wild.",
+   "aka": [
+    "Curly Pondweed",
+    "Potamogeton"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "vallisneria-natans": {
+   "size": "Height 30-70cm",
+   "origin": "Ponds, lakes, and slow streams of Korea, Japan, and China. A native Korean Vallisneria.",
+   "planting": "Plant the seedlings 3cm apart. It spreads by runners.",
+   "care": "A native Korean plant that grows well in calm water and medium light. It grows without CO2.",
+   "issues": "If the leaves melt and turn black, it may be an iron deficiency. Use cultivated plants rather than collecting wild ones.",
+   "aka": [
+    "Korean Tape Grass",
+    "Asian Vallisneria"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "ceratophyllum": {
+   "size": "Length 30-80cm",
+   "origin": "Freshwater ponds and streams worldwide, including Korea. A native Korean plant that grows floating, without roots.",
+   "planting": "It has no roots, so tie it to a weight or just let it float.",
+   "care": "It grows well without roots, making it great for absorbing nitrate and sheltering fry in beginner tanks. It grows even in low light.",
+   "issues": "It grows fast, so thin it regularly. The fine leaves break into pieces, so keep fragments out of the filter. Avoid collecting from the wild.",
+   "aka": [
+    "Hornwort",
+    "Coontail"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "anubias-nana": {
+   "size": "Height 5-10cm",
+   "origin": "Stream banks of Cameroon and Nigeria in West Africa. It grows attached to submerged driftwood and rocks.",
+   "planting": "Tie the rhizome to driftwood or rock with fishing line or thread, or glue it on. Burying the rhizome in substrate makes it rot.",
+   "care": "Tolerant of shade and very hardy, it is the top beginner epiphyte. It grows without CO2, and its thick leaves are hard for fish to nibble.",
+   "issues": "If green algae coats the leaves, add shrimp or otocinclus and reduce the light. Blackening of the rhizome may be the part that was exposed to air.",
+   "aka": [
+    "Anubias",
+    "Nana"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "anubias-petite": {
+   "size": "Height 3-5cm",
+   "origin": "A miniature selected cultivar of Anubias nana.",
+   "planting": "Fix the small rhizome to driftwood or rock with thread or plant glue. Do not bury the rhizome.",
+   "care": "The smallest Anubias, great as a driftwood accent or foreground epiphyte. It grows slowly in low light.",
+   "issues": "Its slow growth makes it prone to green algae. Reduce light and add shrimp.",
+   "aka": [
+    "Petite"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "anubias-barteri": {
+   "size": "Height 10-20cm",
+   "origin": "Streams of Cameroon, Nigeria, and Côte d'Ivoire in West Africa.",
+   "planting": "Tie the thick rhizome to driftwood or rock to fix it in place. Do not bury the rhizome in substrate.",
+   "care": "Its large, thick leaves make it good with big fish. It grows well in low light and needs no CO2.",
+   "issues": "If green algae appears, reduce light and add shrimp or bristlenose plecos. If the rhizome rots, check the submerged part.",
+   "aka": [
+    "Barteri"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "anubias-coffeefolia": {
+   "size": "Height 8-15cm",
+   "origin": "West Africa. New leaves emerge a coffee-brown color.",
+   "planting": "Fix the rhizome to driftwood or rock. Do not bury the rhizome.",
+   "care": "It is fun to watch new leaves come up brown and turn green. It grows well in low light without CO2.",
+   "issues": "It is prone to green algae, so control the light and add shrimp.",
+   "aka": [
+    "Coffeefolia",
+    "Coffee Leaf Anubias"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "anubias-lanceolata": {
+   "size": "Height 15-25cm",
+   "origin": "Stream banks of West Africa. The leaves are elongated like spear tips.",
+   "planting": "Tie the rhizome to driftwood or rock to fix it in place.",
+   "care": "The elongated leaves work well as an epiphyte between the midground and background. It grows slowly in low light without CO2.",
+   "issues": "Too much light coats the leaves with green algae. Reduce organics with water changes.",
+   "aka": [
+    "Lanceolata"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "anubias-congensis": {
+   "size": "Height 15-30cm",
+   "origin": "Stream banks of the Congo River basin.",
+   "planting": "Fix the rhizome to driftwood or rock.",
+   "care": "Its long, sturdy leaves make it a good epiphyte for large tanks. It grows well in low light.",
+   "issues": "If green algae appears, reduce light and add bristlenose plecos or shrimp.",
+   "aka": [
+    "Congensis",
+    "Congo Anubias"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "buce-brownieghost": {
+   "size": "Height 3-6cm",
+   "origin": "Clear streams of Borneo, Indonesia. A rare epiphyte that grows attached to submerged rocks.",
+   "planting": "Fix the rhizome to driftwood or rock with plant glue or thread. Burying the rhizome makes it rot.",
+   "care": "The leaves have fine speckles and a metallic sheen. It grows slowly in low light without CO2, and likes low organics with some water flow.",
+   "issues": "It grows very slowly, so green algae easily takes hold. Lower the light and add shrimp for cleanup.",
+   "aka": [
+    "Buce",
+    "Brownie Ghost"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "buce-kedagang": {
+   "size": "Height 3-6cm",
+   "origin": "The Kedagang basin in the upper Kapuas River, Borneo.",
+   "planting": "Fix the rhizome to driftwood or rock. Do not bury the rhizome.",
+   "care": "Small, round leaves grow in dense clusters. It grows well in low light and holds up without CO2. Popular as an accent on driftwood.",
+   "issues": "It is prone to green algae and black beard algae, so lower light and nutrients and add shrimp.",
+   "aka": [
+    "Buce Kedagang",
+    "Kedagang"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "buce-minicatherine": {
+   "size": "Height 2-4cm",
+   "origin": "Streams of Borneo. One of the smallest selected Bucephalandra cultivars.",
+   "planting": "Fix the very small rhizome to driftwood or rock with thread or glue.",
+   "care": "Its tiny leaves make it a great driftwood accent for small tanks. It grows slowly in low light without CO2.",
+   "issues": "Slow growth makes it prone to green algae. Lower the light and ensure water flow.",
+   "aka": [
+    "Mini Catherine",
+    "Buce Mini"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "buce-greenwavy": {
+   "size": "Height 4-8cm",
+   "origin": "Streams of Borneo. The leaf edges are wavy and green.",
+   "planting": "Fix the rhizome to driftwood or rock.",
+   "care": "The bright, wavy green leaves show up well against dark driftwood. It grows well in low light without CO2.",
+   "issues": "It is prone to green algae and black beard algae, so control the light and add shrimp.",
+   "aka": [
+    "Green Wavy",
+    "Buce Green Wavy"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "javafern": {
+   "size": "Height 15-30cm",
+   "origin": "Streams of Java, Borneo, and the Malay Peninsula in Southeast Asia. It grows attached to rocks and driftwood.",
+   "planting": "Tie the rhizome to driftwood or rock with thread, or glue it on. Burying the roots in substrate makes the leaves shrink and rot.",
+   "care": "A classic epiphyte that tolerates shade and is very hardy. It grows well without CO2, and its thick leaves are hard for fish to nibble.",
+   "issues": "Black spots on the leaves, known as Java fern black spot, signal changes in light or water quality. If leaf tips melt and blacken, trim them and stabilize the water.",
+   "aka": [
+    "Java Fern",
+    "Microsorum"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "javafern-trident": {
+   "size": "Height 10-20cm",
+   "origin": "A split-leaved selected cultivar of Java fern.",
+   "planting": "Fix the rhizome to driftwood or rock.",
+   "care": "Its distinctive three-pronged leaves stand out. It grows well in low light without CO2.",
+   "issues": "If black spots appear on the leaves, check for changes in light or water quality.",
+   "aka": [
+    "Trident",
+    "Trident Java Fern"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "javafern-windelov": {
+   "size": "Height 15-25cm",
+   "origin": "A selected Java fern cultivar whose leaves split into multiple prongs.",
+   "planting": "Fix the rhizome to driftwood or rock.",
+   "care": "The leaf tips split into several prongs, giving a lush look. It grows well in low light without CO2.",
+   "issues": "If black spots appear on the leaves, check water quality and light.",
+   "aka": [
+    "Windelov",
+    "Windeløv"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "javafern-narrow": {
+   "size": "Height 15-25cm",
+   "origin": "A selected Java fern cultivar with long, narrow leaves.",
+   "planting": "Fix the rhizome to driftwood or rock.",
+   "care": "The long, narrow leaves ripple for a fresh look on driftwood. It grows well in low light without CO2.",
+   "issues": "If black spots appear on the leaves, check light and water quality.",
+   "aka": [
+    "Narrow",
+    "Narrow Leaf Java Fern"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "bolbitis": {
+   "size": "Height 15-30cm",
+   "origin": "Fast-flowing streams of West and Central Africa. It grows attached to rocks.",
+   "planting": "Tie the rhizome firmly to driftwood or rock. Keep it from shifting until the roots take hold.",
+   "care": "An epiphyte with fresh, wavy feather-like leaves. With water flow and CO2, the leaves become dense and deep green.",
+   "issues": "High organics cause algae on the leaves. Keep up water changes and flow.",
+   "aka": [
+    "Bolbitis",
+    "African Water Fern"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "javamoss": {
+   "size": "Thickness 2-5cm · clump-forming",
+   "origin": "Streams and wetlands of Southeast Asia. It grows attached to rocks and driftwood.",
+   "planting": "Tear off a finger-sized piece, spread it thinly over driftwood, rock, or mesh, and tie it with thread.",
+   "care": "A beginner moss that grows with little more than water. It grows well in low light and needs no CO2. Great shelter for shrimp and fry.",
+   "issues": "High organics bring hair algae and green algae. Reduce organics with water changes and lower the light. If it thins out, take it out, trim, and retie it.",
+   "aka": [
+    "Java Moss",
+    "Taxiphyllum"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "christmasmoss": {
+   "size": "Thickness 2-4cm · clump-forming",
+   "origin": "Streams of Brazil and Peru in South America.",
+   "planting": "Spread it thinly and tie it to driftwood or rock with thread. The triangular side branches overlap into a Christmas tree shape.",
+   "care": "The small triangular leaves make it denser than Java moss. It grows well in medium light.",
+   "issues": "Weak light makes it sparse, while too much brings green algae. Trim old growth to encourage fresh, dense growth.",
+   "aka": [
+    "Christmas Moss",
+    "Christmas"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "weepingmoss": {
+   "size": "Length 2-5cm · drooping",
+   "origin": "Streams of southern China and Southeast Asia.",
+   "planting": "Spread it thinly and tie it to the top of driftwood so the branches droop downward.",
+   "care": "A moss whose branches hang down like tears. With medium light and CO2 it grows densely.",
+   "issues": "Without enough light, the drooping shape does not develop. Pick off any hair algae with tweezers.",
+   "aka": [
+    "Weeping Moss",
+    "Weeping"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "flamemoss": {
+   "size": "Height 3-6cm · upright",
+   "origin": "Streams of Southeast Asia. The side branches grow upward like flames.",
+   "planting": "Spread it thinly over driftwood or rock and tie it with thread.",
+   "care": "A moss whose side branches reach upward like flames. It grows well in medium light.",
+   "issues": "It grows slowly, so the desired shape takes time. If green algae appears, lower the light.",
+   "aka": [
+    "Flame Moss",
+    "Flame"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "phoenixmoss": {
+   "size": "Height 1-3cm",
+   "origin": "Clear streams of North America and Europe. It clings to rocks and driftwood like feathers.",
+   "planting": "Fix pieces thinly to driftwood or rock with thread. Root-like threads grow out, and once established it attaches on its own.",
+   "care": "A moss with charming, fine feather-like leaves. With medium light and CO2, the delicate leaves thrive.",
+   "issues": "It grows slowly, and with weak flow it may float off or melt.",
+   "aka": [
+    "Fissidens fontanus",
+    "Phoenix Moss"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "spikymoss": {
+   "size": "Thickness 2-4cm · clump-forming",
+   "origin": "Streams of Southeast Asia.",
+   "planting": "Spread it thinly and tie it to driftwood or rock with thread.",
+   "care": "The pointed branch tips reach upward, making it denser than Java moss. It grows well in medium light.",
+   "issues": "Weak light makes it sparse and can bring green algae.",
+   "aka": [
+    "Spiky Moss",
+    "Spiky"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "willowmoss": {
+   "size": "Length 5-15cm · drooping",
+   "origin": "Cold streams of Europe and North America. It drapes like willow branches.",
+   "planting": "Wrap it thinly around driftwood and tie with thread. It likes cool water.",
+   "care": "A moss with slender, willow-like leaves that drape as it grows. It grows well in cool water with some flow.",
+   "issues": "It melts if the temperature stays at 26°C or above for long.",
+   "aka": [
+    "Willow Moss",
+    "Fontinalis"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "riccia": {
+   "size": "Thickness 1-3cm · carpet/floating",
+   "origin": "Freshwater wetlands worldwide. It floats on the surface or grows submerged.",
+   "planting": "Spread it thinly over mesh (a Riccia stone) or rock and tie with thread. It naturally tends to float.",
+   "care": "Grown submerged it forms a dense green carpet. With medium light and CO2, the growth stays fine and dense. It can also be used floating on the surface.",
+   "issues": "It strongly wants to float, so if the fixing comes loose it rises to the surface. Weak light makes it sparse and elongated.",
+   "aka": [
+    "Riccia"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "pellia": {
+   "size": "Thickness 1-2cm",
+   "origin": "Wetlands and shaded stream banks of East Asia.",
+   "planting": "Rest leaf pieces lightly on driftwood or rock and they will attach on their own.",
+   "care": "A moss/liverwort type whose overlapping leaves form rounded clumps. It grows well in low light.",
+   "issues": "Leaves may melt right after moving. It holds up well in cool, flowing water.",
+   "aka": [
+    "Monosolenium tenerum",
+    "Pellia"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "marimo": {
+   "size": "Diameter 2-5cm",
+   "origin": "Cold lakes such as Lake Akan in Hokkaido, Japan. It is actually green algae tangled into a ball shape.",
+   "planting": "Place it directly on the substrate or rest it lightly on tank decor.",
+   "care": "The round ball shape is cute and easy to care for. It likes cool water and low to medium light; roll it around to keep its round shape.",
+   "issues": "At 26°C or above it yellows or falls apart. Left alone, the shape loosens, so roll it back into a ball.",
+   "aka": [
+    "Marimo Ball",
+    "Moss Ball"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "frogbit": {
+   "size": "Leaf diameter 2-4cm",
+   "origin": "The Amazon and Orinoco basins of South America. It floats on the surface and sends down long roots.",
+   "planting": "Just let it float on the surface. In a bright spot the leaves spread densely.",
+   "care": "It floats on the surface, absorbing nitrate and creating shade. Medium light and a calm surface suit it best.",
+   "issues": "Thin it out if the roots shade the plants below. Ventilate so water droplets and light heat do not yellow the leaves.",
+   "aka": [
+    "Frogbit",
+    "Amazon Frogbit"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "waterlettuce": {
+   "size": "Diameter 5-15cm",
+   "origin": "Ponds and lakes across the tropics and subtropics. In Korea there are concerns about it disturbing ecosystems in some regions.",
+   "planting": "Just let it float on the surface.",
+   "care": "The lettuce-like crinkled leaves make a strong decorative effect. It grows well with medium light and nutrients.",
+   "issues": "It grows fast, and covering the surface darkens the plants below. Never discard it into streams.",
+   "aka": [
+    "Water Lettuce Plant",
+    "Water Lettuce"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "redrootfloater": {
+   "size": "Diameter 1-3cm",
+   "origin": "The Amazon and Paraná basins of South America.",
+   "planting": "Let it float on the surface. Under bright light the leaves and roots turn red.",
+   "care": "A floating plant with reddish roots and leaves. Strong surface light and nutrients make the red vivid.",
+   "issues": "In weak light it turns green again. Thin it out if it covers the surface.",
+   "aka": [
+    "Red Root",
+    "Red Root Floater"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "salvinia-natans": {
+   "size": "Length 5-15cm",
+   "origin": "Rice paddies and ponds of Europe, Asia (including Korea), and North Africa. A native Korean floating plant.",
+   "planting": "Just let it float on the surface.",
+   "care": "A native Korean plant that floats and absorbs nitrate. It grows well in medium light.",
+   "issues": "It grows fast, so thin it before it covers the surface. Do not discard it into streams. As a native species, avoid collecting from the wild.",
+   "aka": [
+    "Floating Watermoss",
+    "Salvinia natans"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "salvinia-cucullata": {
+   "size": "Length 3-8cm",
+   "origin": "Rice paddies and ponds of Southeast Asia.",
+   "planting": "Just let it float on the surface.",
+   "care": "The small leaves fold together into rounded clusters as it floats. It grows well in medium light and absorbs nitrate.",
+   "issues": "Thin it out if it covers the surface. Do not discard it into streams.",
+   "aka": [
+    "Cucullata",
+    "Salvinia"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "duckweed": {
+   "size": "Leaves 2-4mm",
+   "origin": "Freshwater ponds, rice paddies, and ditches worldwide, including Korea. A native Korean floating plant.",
+   "planting": "Float just a little on the surface.",
+   "care": "The tiny leaves multiply quickly and absorb nitrate. It grows well with moderate light and makes good fish food too.",
+   "issues": "In still water it multiplies explosively and covers the surface. Thin it often, and do not discard it into streams.",
+   "aka": [
+    "Duckweed",
+    "Lemna"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "azolla": {
+   "size": "Length 1-3cm",
+   "origin": "Native to the Americas, now in fresh waters worldwide. It floats like a feather and fixes nitrogen.",
+   "planting": "Float a little on the surface.",
+   "care": "The tiny feather-like leaves grow densely on the surface. In good light it takes on a reddish tint.",
+   "issues": "It can multiply explosively, so thin it often. Do not discard it into streams.",
+   "aka": [
+    "Mosquito Fern",
+    "Azolla"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "watersprite": {
+   "size": "Length 15-40cm",
+   "origin": "Edges of rice paddies, ponds, and streams across the tropics and subtropics.",
+   "planting": "Float it on the surface or plant it in the substrate. Floating, the leaves divide; planted, the leaves grow larger.",
+   "care": "The feather-like leaves grow quickly. It works as a floater or in the background and absorbs nitrate well.",
+   "issues": "If water or air humidity is low the leaves dry out, so keep a lid on. Do not discard it into streams.",
+   "aka": [
+    "Water Sprite",
+    "Water Fern"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "waterhyacinth": {
+   "size": "Height 15-25cm",
+   "origin": "Native to the Amazon in South America. It spreads along waterways worldwide, with ecosystem concerns in Korea as well.",
+   "planting": "Float it on the surface, giving it a wide surface since the leaves are large.",
+   "care": "It clears water very effectively but grows extremely fast. It needs bright light.",
+   "issues": "Never discard it into outdoor streams. In an indoor tank, leaves touching the light can yellow.",
+   "aka": [
+    "Water Hyacinth",
+    "Eichhornia"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "trapa": {
+   "size": "Leaf diameter 5-10cm",
+   "origin": "Ponds, lakes, and rice paddies of Korea, Japan, and China. A native Korean floating plant.",
+   "planting": "Float the rosette so the leaves spread widely on the surface. It is usually grown from seed.",
+   "care": "A native Korean plant whose fan-shaped leaves cover the surface. It needs strong light and nutrients.",
+   "issues": "Covering the surface darkens everything below. Do not collect wild plants carelessly, and do not discard it into streams.",
+   "aka": [
+    "Water Chestnut",
+    "Trapa"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "nymphoides": {
+   "size": "Leaf diameter 5-12cm",
+   "origin": "Ponds of East Asia (including mainly southern Korea), Southeast Asia, and Australia. A native Korean plant.",
+   "planting": "Float the long-stemmed rosette on the surface. It can also be planted in shallow soil.",
+   "care": "Like a miniature water lily, its leaves float and white flowers bloom. It needs strong light and nutrients.",
+   "issues": "Without enough light the leaves stay small and it will not flower. Grow it in a large tank. Avoid collecting from the wild.",
+   "aka": [
+    "Nymphoides",
+    "Mini Lotus"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "utricularia": {
+   "size": "Length 10-30cm",
+   "origin": "Ponds and rice paddies of East Asia (including Korea), Australia, and Europe. A native Korean floating plant.",
+   "planting": "Float the slender stems on the surface. They carry tiny insect-trapping bladders.",
+   "care": "The leaf-like stems drift on the surface and catch small pests. It likes strong light and clear water.",
+   "issues": "It does poorly with high organics. In winter it leaves turions (dormant buds). Avoid collecting from the wild.",
+   "aka": [
+    "Bladderwort",
+    "Utricularia"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  }
+ },
+ "rocks": {
+  "seiryu": {
+   "color": "Blue-gray base with white limestone veins",
+   "texture": "Angular bedding layers · rough surface",
+   "waterEffect": "Slightly alkaline · hardness↑",
+   "phImpact": "Raises pH slightly (0.2~0.5)",
+   "ghImpact": "Raises hardness (GH·KH)",
+   "bestFor": "Iwagumi · shrimp · midground plants",
+   "caution": "It contains limestone, so you can check by dripping vinegar on it and watching for fizzing. Because it raises hardness, be careful with species that like acidic, soft water (discus, breeding neon tetras). The edges are sharp and can tear a betta's fins, so sand them down or arrange the stones gently.",
+   "sizeTip": "Rather than one 20~40cm chunk, stacking several 10~15cm pieces in a triangular layout looks more natural.",
+   "aka": [
+    "Seiryu stone",
+    "Seiryu"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "lava-red": {
+   "color": "Reddish brown to red-brown",
+   "texture": "Porous, full of holes",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Shrimp · bristlenose plecos · moss and Anubias attachment",
+   "caution": "It is light, but the edges are rough, so take care with sensitive bottom dwellers and bettas. Organic matter gets trapped in the holes, so vacuum-clean it as well. Rinse well in lukewarm water to remove dust.",
+   "sizeTip": "Several 5~15cm pieces, or one large stone of 20cm or more.",
+   "aka": [
+    "Red lava stone",
+    "Red Lava",
+    "Volcanic stone"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "lava-black": {
+   "color": "Dark gray to black",
+   "texture": "Porous · rough surface",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Black-and-white contrast layouts · shrimp · bristlenose plecos",
+   "caution": "It is light and full of holes, so plants and moss attach well. Sand any sharp faces, and soak it in water to shake out dust from the holes.",
+   "sizeTip": "Several 5~15cm pieces; it looks good creating contrast over a white substrate.",
+   "aka": [
+    "Black lava stone",
+    "Black Lava"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "volcanic": {
+   "color": "Gray to dark brown",
+   "texture": "Holes · rough surface",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Stream-style tanks · plant attachment · shrimp",
+   "caution": "The powdery stone crumbles easily and the dust can cloud the water. Rinse thoroughly under running water before adding it.",
+   "sizeTip": "10~20cm chunks, or stack small pieces into a mound.",
+   "aka": [
+    "Songi stone",
+    "Volcanic Rock"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "black-dragon": {
+   "color": "Blackish gray · white veins",
+   "texture": "Angular joints",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Minimalist black-and-white layouts · shrimp",
+   "caution": "Watch out for the angular edges. If it does not fizz in the vinegar test, its effect on water quality is small.",
+   "sizeTip": "Use large 10~25cm chunks to emphasize a sense of verticality.",
+   "aka": [
+    "Black Dragon stone",
+    "Black Dragon"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "dragon-stone": {
+   "color": "Ochre to yellow-brown",
+   "texture": "Clay-like, with many holes and bumps",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Iwagumi · vivariums · shrimp",
+   "caution": "Being clay-like, it crumbles easily and is light. At first it absorbs water and may release powder, so rinse it well and handle it so pieces do not break off.",
+   "sizeTip": "10~20cm chunks, with the most distinctly holed face toward the front.",
+   "aka": [
+    "Dragon Stone",
+    "Ohko Stone",
+    "Ohko stone"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "fengjing": {
+   "color": "Grayish white to pale gray",
+   "texture": "Layered, limestone-like",
+   "waterEffect": "Slightly alkaline · hardness↑",
+   "phImpact": "Raises pH slightly",
+   "ghImpact": "Raises hardness (limestone content)",
+   "bestFor": "Scenic large layouts · cichlids",
+   "caution": "As a limestone-type stone, it may fizz in the vinegar test. Because it raises hardness, avoid it in shrimp and low-light plant tanks.",
+   "sizeTip": "Stand 20~40cm pieces upright and stack them like mountains.",
+   "aka": [
+    "Fengjing"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "tiger-stone": {
+   "color": "Yellow and brown tiger pattern",
+   "texture": "Smoothly cut stripes",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Asian style · natural valleys",
+   "caution": "The striped minerals may weaken if soaked for a long time. Wash off any oiliness and dust with dish soap and rinse thoroughly.",
+   "sizeTip": "Lay 10~15cm pieces horizontally to show off the stripes.",
+   "aka": [
+    "Tiger stone",
+    "Tiger Stone"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "unam": {
+   "color": "Blue-gray to gray",
+   "texture": "Cloud-like layered grain",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Iwagumi · low-light plants",
+   "caution": "Thin layers break easily. Rather than boiling it, rinse it in lukewarm water before adding it (sudden temperature changes cause cracks).",
+   "sizeTip": "Stand 15~30cm pieces upright with the layered grain facing forward.",
+   "aka": [
+    "Unam",
+    "Unzan"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "egg-stone": {
+   "color": "Natural colors such as grayish white, ochre, and black",
+   "texture": "Smooth, round pebbles",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Floor decoration · shrimp · stream-style tanks",
+   "caution": "It is smooth and safe, but organic matter collects in the gaps, so keep up with water changes and cleaning. With dyed pebbles, check that the color does not leach before using them.",
+   "sizeTip": "Scatter several 3~8cm pebbles across the floor.",
+   "aka": [
+    "Egg stone",
+    "River pebbles",
+    "Egg Stone"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "river-stone": {
+   "color": "Gray · black speckles",
+   "texture": "Round, hard granite",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Korean stream style · natural valleys · small fish",
+   "caution": "Soaking and rinsing it in tap water for about two days removes the dust. Put a mat under large stones so they do not scratch the bottom glass.",
+   "sizeTip": "10~25cm round river stones, mixed with small pebbles like a valley.",
+   "aka": [
+    "River stone",
+    "Granite",
+    "Granite Stone"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "coral-stone": {
+   "color": "White to cream",
+   "texture": "Porous, calcareous",
+   "waterEffect": "Slightly alkaline · hardness↑",
+   "phImpact": "Raises pH (0.3~0.8)",
+   "ghImpact": "Raises hardness a lot",
+   "bestFor": "Tanganyika cichlids · saltwater · marine tanks",
+   "caution": "It is only for alkaline, hard water. Not recommended for freshwater planted, shrimp, or low-light plant tanks! It fizzes in the vinegar test.",
+   "sizeTip": "10~20cm pieces, stacked in Tanganyika or saltwater tanks.",
+   "aka": [
+    "Coral stone",
+    "Limestone",
+    "Live Rock substitute"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "white-marble": {
+   "color": "White · pale gray veins",
+   "texture": "Smooth marble",
+   "waterEffect": "Slightly alkaline · hardness↑",
+   "phImpact": "Raises pH slightly",
+   "ghImpact": "Raises hardness",
+   "bestFor": "Tanganyika · saltwater · white layouts",
+   "caution": "Its limestone content raises hardness. Broken faces can be sharp, so smooth them before use.",
+   "sizeTip": "10~20cm chunks as accent points in a white layout.",
+   "aka": [
+    "White marble",
+    "White Marble"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "slate": {
+   "color": "Dark gray · blue-black",
+   "texture": "Thinly layered slabs",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Rock terracing · stream-style tanks · Iwagumi",
+   "caution": "Thin slabs break easily. Sharp edges can injure the fins of bettas and bristlenose plecos, so sand them or use the slabs at a slope.",
+   "sizeTip": "Insert 10~30cm slabs at an angle to create layers.",
+   "aka": [
+    "Slab stone",
+    "Slate Stone"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "petrified-wood": {
+   "color": "Brown, reddish, and gray wood grain",
+   "texture": "Fossil with wood-grain pattern",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Accent stone · vivariums · natural style",
+   "caution": "It is a heavy stone and can change the water very slightly. Unlike real wood, it does not rot.",
+   "sizeTip": "One 8~15cm piece as an accent.",
+   "aka": [
+    "Petrified wood",
+    "Petrified Stone"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "basalt": {
+   "color": "Blackish gray · holes",
+   "texture": "Porous · hard",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Korean stream style · Jeju style · shrimp",
+   "caution": "Scrub and wash organic matter out of the holes. It is heavy, so put a mat under it so it does not scratch the bottom glass.",
+   "sizeTip": "10~20cm, with the holed face toward the front.",
+   "aka": [
+    "Jeju basalt",
+    "Basalt"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "mongdol": {
+   "color": "Gray · brown · white",
+   "texture": "Smoothness carved by the waves",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Natural-style floors · vivariums · shrimp",
+   "caution": "It is smooth and safe. Salt may remain on it, so rinse thoroughly under running water.",
+   "sizeTip": "Several round 5~12cm mongdol pebbles on the floor.",
+   "aka": [
+    "Beach pebbles",
+    "Sea Pebble"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "pattern-stone": {
+   "color": "Red and white patterns on a gray base",
+   "texture": "Distinct bedding layers and patterns",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Accent stone · Asian style · vivariums",
+   "caution": "The sheen and pattern may discolor if soaked for a long time. If a product has wax or coating on it, remove it before putting it in water.",
+   "sizeTip": "Use as an 8~15cm accent stone.",
+   "aka": [
+    "Pattern Rock"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "jeokokseok": {
+   "color": "Reddish brown to red-brown",
+   "texture": "Smooth, hard, clay-like",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Iwagumi · low-light plants · shrimp",
+   "caution": "It can also lean slightly acidic. Rinse off the surface powder, and in a shrimp tank check that KH does not drop too low.",
+   "sizeTip": "10~20cm, using its red tone as the center of a triangular layout.",
+   "aka": [
+    "Red Jade"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  }
+ },
+ "woods": {
+  "mopani": {
+   "color": "Light brown · two-toned",
+   "texture": "Smooth wood grain · chunky pieces",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Bristlenose plecos · bichwi · Anubias attachment · triangular layouts",
+   "caution": "For the first 1~2 weeks the water turns yellow (tannins — not harmful, but do water changes). White water mold and bacterial film are common, harmless phenomena with new wood, so clean them off or leave them until shrimp and bristlenose plecos eat them.",
+   "sinkTime": "Most pieces sink, but floating pieces should be soaked for 1~2 weeks or held down with a stone.",
+   "tannin": "Strong",
+   "aka": [
+    "Mopani",
+    "Mopani wood"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "red-moor": {
+   "color": "Reddish brown",
+   "texture": "Twisting roots",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Neon tetras · bettas · triangular layouts",
+   "caution": "Tannins can turn the water slightly yellow. Boiling (10~15 minutes) helps reduce tannins, but rinse and disinfect it as well.",
+   "sinkTime": "It is heavy and generally sinks within a day or two.",
+   "tannin": "Medium",
+   "aka": [
+    "Azalea",
+    "Azalea root",
+    "Red Moor"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "spiderwood": {
+   "color": "Pale gray-brown",
+   "texture": "Roots with slender, spreading branches",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Triangular layouts · low-light plants · Anubias attachment",
+   "caution": "The slender branches break easily. Soaking it rather than boiling causes less warping. White mold is a harmless early phenomenon.",
+   "sinkTime": "It floats easily at first — soak it for 1~2 weeks or hold it down with a stone.",
+   "tannin": "Weak",
+   "aka": [
+    "Redwood root",
+    "Spider Root"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "branch-wood": {
+   "color": "Brown · gray-brown",
+   "texture": "Curved branches",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Natural valleys · Korean freshwater fish · bettas",
+   "caution": "Cut off sharp branch tips so a betta's fins do not get caught. Avoid soft branches, as they do not last long.",
+   "sinkTime": "Thick pieces take 1~2 weeks; thin branches sink within a few days.",
+   "tannin": "Medium",
+   "aka": [
+    "Branch wood",
+    "Branch Wood"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "malaysian": {
+   "color": "Dark brown",
+   "texture": "Hard, smooth driftwood",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Blackwater · tetras · bettas · low-light plants",
+   "caution": "Its tannins are strong and can turn the water brown (an advantage for a blackwater look). White mold can appear early on and is harmless.",
+   "sinkTime": "Most pieces sink right away. Rinse in water for 30 minutes to release air bubbles.",
+   "tannin": "Strong",
+   "aka": [
+    "Malaysian driftwood",
+    "Malaysian Wood"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "mangrove": {
+   "color": "Gray-brown",
+   "texture": "Thick roots · forked branches",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Triangular layouts · bristlenose plecos · plant attachment",
+   "caution": "Its many root crevices make good hiding places for fish and shrimp, but organic matter collects easily. Rinse off soil and salt thoroughly before boiling.",
+   "sinkTime": "It is heavy and usually sinks right away.",
+   "tannin": "Medium",
+   "aka": [
+    "Mangrove",
+    "Mangrove Wood"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "grapewood": {
+   "color": "Pale yellow-brown",
+   "texture": "Twisting vines",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Vivariums · reference for Lumi (gecko) climbing — not recommended for long-term use in an aquarium",
+   "caution": "⚠️ It does not last long underwater and can rot and cloud the water. Rather than an aquarium, it is recommended as decoration for a vivarium or reptile (Lumi) enclosure.",
+   "sinkTime": "It tends to float at first, and softens if left soaking in water for a long time.",
+   "tannin": "Weak",
+   "aka": [
+    "Grapevine branches",
+    "Grapevine"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "cholla": {
+   "color": "Pale yellow-brown",
+   "texture": "Hollow cylinder with holes",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Shrimp shelters · fry hiding places",
+   "caution": "Its hollow interior makes it a good shelter for shrimp and fry. After about 6~12 months it softens, so replace it. Boiling helps it sink quickly.",
+   "sinkTime": "It takes 1~2 days for water to soak all the way inside, and it floats in the meantime. Hold it down with a heavy stone or boil it.",
+   "tannin": "Weak",
+   "aka": [
+    "Cholla",
+    "Cholla pipe",
+    "Cactus skeleton"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "bonsai-driftwood": {
+   "color": "Brown",
+   "texture": "Small tree · bonsai shape",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Iwagumi · mini bonsai with plants (Anubias, moss)",
+   "caution": "It is small and delicate, so handle with care. It is convenient to fix plants in place with thin thread or tape and let them attach.",
+   "sinkTime": "It depends on the size, but it generally sinks within 1~3 days.",
+   "tannin": "Weak",
+   "aka": [
+    "Mini bonsai driftwood",
+    "Bonsai Wood"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "oak-wood": {
+   "color": "Gray-brown",
+   "texture": "Hard broadleaf grain",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Korean freshwater fish · natural valleys · blackwater",
+   "caution": "Be sure to use only completely dried wood. Peel off the bark and soil and boil it. Fresh wood with green leaves or sap is absolutely forbidden.",
+   "sinkTime": "It is hard and needs a long soak to sink (1~2 weeks). Boiling helps with disinfection and speeds things up.",
+   "tannin": "Strong",
+   "aka": [
+    "Oak driftwood",
+    "Oak wood"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "zelkova-wood": {
+   "color": "Gray-brown to light brown",
+   "texture": "Smooth broadleaf branches",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Korean stream style · natural style · shrimp shelters",
+   "caution": "Boil dried zelkova branches to disinfect them. Peel off the bark before use.",
+   "sinkTime": "Soak for 1~2 weeks and it sinks.",
+   "tannin": "Medium",
+   "aka": [
+    "Zelkova branches",
+    "Zelkova"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "manzanita": {
+   "color": "Reddish brown · red bark",
+   "texture": "Smooth, twisting branches",
+   "waterEffect": "Slightly acidic · tannins (blackwater)",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Triangular layouts · vivariums · small fish",
+   "caution": "It is on the expensive side, and the bark can peel off if left in water for a long time. Using it with the bark removed keeps the water less cloudy.",
+   "sinkTime": "It is hard and sinks slowly. It is good to soak it for 1~2 weeks beforehand.",
+   "tannin": "Weak",
+   "aka": [
+    "Manzanita"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "bamboo-hollow": {
+   "color": "Pale yellow · charcoal black",
+   "texture": "Jointed cylinder",
+   "waterEffect": "Neutral (safe)",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Shrimp shelters · decorative reference",
+   "caution": "It is for reference and decoration. Bamboo can soften within a few months to a year, and if the ends of the holes are sharp, smooth them so shrimp do not get stuck.",
+   "sinkTime": "Its hollow interior makes it light, and it can float for a long time. Hold it down with a heavy stone or let it become fully waterlogged.",
+   "tannin": "Weak",
+   "aka": [
+    "Bamboo pipe",
+    "Bamboo Hide"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  }
+ },
+ "substrates": {
+  "soil-nutrient": {
+   "color": "Dark brown · earthy",
+   "texture": "Round soil granules",
+   "waterEffect": "Slightly acidic · hardness↓",
+   "phImpact": "Keeps pH at 6.0~6.8",
+   "ghImpact": "Lowers hardness",
+   "bestFor": "Low-light plants · high-light carpets · shrimp",
+   "caution": "Ammonia can be released for the first 2~4 weeks, so cycle the tank and do plenty of water changes. If the water clouds, fill the tank and wait until it settles. It is good for plant root development, but hardness drops, so watch shrimp molting.",
+   "grain": "2~4mm",
+   "planted": "Ideal for plants",
+   "corySafe": "Use caution",
+   "washTip": "❌ Never wash it — just pour in water and let it settle (washing breaks down the nutrients and granules).",
+   "depthTip": "Front 3cm · back 5~6cm",
+   "aka": [
+    "Amazon-type aqua soil",
+    "Nutrient aqua soil",
+    "Aqua Soil"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "soil-general": {
+   "color": "Brown · earthy",
+   "texture": "Small soil granules",
+   "waterEffect": "Slightly acidic · hardness↓",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness slightly",
+   "bestFor": "Beginner planted tanks · midground plants",
+   "caution": "It has fewer nutrients than the nutrient type, so using liquid fertilizer alongside it is good. Initial cloudiness clears once it settles.",
+   "grain": "2~5mm",
+   "planted": "Ideal for plants",
+   "corySafe": "Use caution",
+   "washTip": "❌ Do not wash it — the granules and nutrients will wash away.",
+   "depthTip": "Front 3cm · back 5cm",
+   "aka": [
+    "Platinum-type aqua soil",
+    "Standard aqua soil"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "black-sand": {
+   "color": "Blackish gray",
+   "texture": "Fine sand",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Shrimp · guppies · low-light plants · high-contrast layouts",
+   "caution": "It is the most widely used basic sand. If laid too thick, gas can get trapped, so keep it at 4cm or less and stir it lightly from time to time.",
+   "grain": "0.5~2mm",
+   "planted": "Plants possible",
+   "corySafe": "Safe for corys and bottom dwellers",
+   "washTip": "✅ Wash it 3~5 times under running water to remove dust.",
+   "depthTip": "2~4cm",
+   "aka": [
+    "Black sand",
+    "Black sand (fine/medium)"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "red-sand": {
+   "color": "Reddish brown",
+   "texture": "Fine sand",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Natural style · Korean stream style · shrimp",
+   "caution": "The reddish-brown pigment can cloud the water slightly, so rinsing it several times helps.",
+   "grain": "1~2mm",
+   "planted": "Plants possible",
+   "corySafe": "Safe for corys and bottom dwellers",
+   "washTip": "✅ Rinse several times.",
+   "depthTip": "2~4cm",
+   "aka": [
+    "Red sand",
+    "River sand",
+    "Red Sand"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "white-sand": {
+   "color": "White to cream",
+   "texture": "Very fine sand",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "White layouts · corys · bristlenose plecos",
+   "caution": "Being white and fine, dirt shows easily. Lay it thinly and stir it lightly once a week so gas does not get trapped.",
+   "grain": "0.5~1.5mm",
+   "planted": "Plants possible",
+   "corySafe": "Safe for corys and bottom dwellers",
+   "washTip": "✅ Rinse several times.",
+   "depthTip": "1.5~3cm",
+   "aka": [
+    "White sand",
+    "White sand"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "silica-sand": {
+   "color": "Pale beige",
+   "texture": "Even sand",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Low-cost beginner setups · corys · natural style",
+   "caution": "It is inexpensive and safe, but contains no nutrients. If you grow plants, supplement with root fertilizer tabs.",
+   "grain": "1~2mm",
+   "planted": "Plants possible",
+   "corySafe": "Safe for corys and bottom dwellers",
+   "washTip": "✅ Wash the dust out thoroughly.",
+   "depthTip": "2~4cm",
+   "aka": [
+    "Silica sand",
+    "Silica sand"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "river-gravel": {
+   "color": "Mixed gray, brown, and white",
+   "texture": "Coarse gravel",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Korean freshwater fish · beginners · low-light plants",
+   "caution": "The coarse grains make plant roots easy to pull out. Bottom dwellers such as corys and loaches can damage their barbels.",
+   "grain": "5~10mm",
+   "planted": "Plants possible",
+   "corySafe": "Use caution",
+   "washTip": "✅ Rinse several times.",
+   "depthTip": "3~5cm",
+   "aka": [
+    "Coarse sand",
+    "River gravel"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "coral-sand": {
+   "color": "White · cream",
+   "texture": "Coarse sand",
+   "waterEffect": "Alkaline · hardness↑",
+   "phImpact": "pH 8.0~8.4",
+   "ghImpact": "Raises hardness a lot",
+   "bestFor": "Saltwater tanks · Tanganyika cichlids",
+   "caution": "⚠️ Absolutely not recommended for freshwater planted tanks, shrimp, or low-light plants. It is only for saltwater and Tanganyika setups.",
+   "grain": "1~3mm",
+   "planted": "Not recommended for plants",
+   "corySafe": "Use caution",
+   "washTip": "✅ Rinse several times to remove salt and dust.",
+   "depthTip": "2~4cm",
+   "aka": [
+    "Coral Sand",
+    "Coral sand (saltwater)"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "aragonite": {
+   "color": "Cream · white",
+   "texture": "Round, coarse granules",
+   "waterEffect": "Alkaline · hardness↑",
+   "phImpact": "pH 8.1~8.4",
+   "ghImpact": "Raises hardness",
+   "bestFor": "Saltwater tanks · Tanganyika · maintaining hardness",
+   "caution": "It acts as an alkaline buffer. It is unsuitable for freshwater planted and shrimp tanks.",
+   "grain": "3~5mm",
+   "planted": "Not recommended for plants",
+   "corySafe": "Use caution",
+   "washTip": "✅ Rinse lightly.",
+   "depthTip": "3~5cm",
+   "aka": [
+    "Aragonite",
+    "Bead sand",
+    "Bead Sand"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "planted-sand": {
+   "color": "Brown · earthy",
+   "texture": "Fine sand",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Planted tanks · corys · shrimp",
+   "caution": "The fine grains do not release air bubbles easily, so pour water in slowly. It contains no nutrients, so root fertilizer may be needed.",
+   "grain": "0.5~1mm",
+   "planted": "Ideal for plants",
+   "corySafe": "Safe for corys and bottom dwellers",
+   "washTip": "✅ Rinse lightly 2~3 times.",
+   "depthTip": "Front 2cm · back 4cm",
+   "aka": [
+    "Planted Sand"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "akadama": {
+   "color": "Reddish brown",
+   "texture": "Round clay granules",
+   "waterEffect": "Slightly acidic · hardness↓",
+   "phImpact": "Lowers pH slightly",
+   "ghImpact": "Lowers hardness",
+   "bestFor": "Planted tanks · beginners · bonsai",
+   "caution": "After 1~2 years the granules break down and turn to mush. Hardness drops, so watch shrimp molting.",
+   "grain": "2~5mm",
+   "planted": "Ideal for plants",
+   "corySafe": "Use caution",
+   "washTip": "✅ Rinse only briefly and remove the powder (washing for a long time breaks the granules).",
+   "depthTip": "3~5cm",
+   "aka": [
+    "Akadama"
+   ],
+   "captions": [
+    ""
+   ]
+  },
+  "cosmetic-sand": {
+   "color": "Pale beige · pinkish",
+   "texture": "Very fine sand",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Beach style · shrimp · white layouts",
+   "caution": "The fine powder can cloud the water for a long time. If laid too thick, gas gets trapped.",
+   "grain": "0.2~0.5mm",
+   "planted": "Plants possible",
+   "corySafe": "Safe for corys and bottom dwellers",
+   "washTip": "✅ It is very fine, so rinse several times.",
+   "depthTip": "1~2.5cm",
+   "aka": [
+    "Nature sand",
+    "Cosmetic sand"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "garnet-sand": {
+   "color": "Golden brown",
+   "texture": "Fine sand",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Warm tones · shrimp · guppies",
+   "caution": "It is a heavy mineral sand and sinks well. It has no nutrients for plants, so fertilizer supplementation is needed.",
+   "grain": "0.5~1mm",
+   "planted": "Plants possible",
+   "corySafe": "Safe for corys and bottom dwellers",
+   "washTip": "✅ Rinse several times.",
+   "depthTip": "2~4cm",
+   "aka": [
+    "Golden sand",
+    "Garnet sand",
+    "Garnet Sand"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "pea-gravel": {
+   "color": "Mixed gray and beige",
+   "texture": "Round gravel",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Beginners · natural style · vivariums",
+   "caution": "The large grains easily trap organic matter between them. Small plants get uprooted.",
+   "grain": "8~15mm",
+   "planted": "Plants possible",
+   "corySafe": "Use caution",
+   "washTip": "✅ Rinse several times.",
+   "depthTip": "3~5cm",
+   "aka": [
+    "Pea Gravel"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "power-sand": {
+   "color": "Gray-brown mixed with black granules",
+   "texture": "Coarse, porous base layer",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Long-term planted tanks · root development · mineral supply",
+   "caution": "It is not a standalone substrate but a base layer under aqua soil. It contains pumice that floats, so it must be covered with aqua soil to stay down.",
+   "grain": "10~20mm",
+   "planted": "Ideal for plants",
+   "corySafe": "Use caution",
+   "washTip": "❌ Do not wash it — lay it as-is in the base layer under the aqua soil.",
+   "depthTip": "1~2cm (under aqua soil)",
+   "aka": [
+    "Power sand",
+    "Base layer material"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "geo-gravel": {
+   "color": "Gray",
+   "texture": "Coarse gravel",
+   "waterEffect": "Neutral",
+   "phImpact": "Almost none",
+   "ghImpact": "Almost none",
+   "bestFor": "Under-gravel filtration setups · beginners",
+   "caution": "It is gravel used together with an under-gravel filter plate. In a planted tank, roots can suffer from lack of oxygen, so take care.",
+   "grain": "5~10mm",
+   "planted": "Plants possible",
+   "corySafe": "Use caution",
+   "washTip": "✅ Rinse lightly.",
+   "depthTip": "2~3cm (above the filter plate)",
+   "aka": [
+    "Geolite",
+    "Under-gravel filter media"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
+  },
+  "bare-tank": {
+   "color": "The glass bottom as-is",
+   "texture": "No substrate",
+   "waterEffect": "Neutral",
+   "phImpact": "None",
+   "ghImpact": "None",
+   "bestFor": "Quarantine tanks · fry tanks · beginners · tanks where cleaning matters",
+   "caution": "With no substrate, plants are only possible in pots or attached to driftwood. Waste is easy to see, so vacuum-clean frequently.",
+   "grain": "—",
+   "planted": "Not recommended for plants",
+   "corySafe": "Safe for corys and bottom dwellers",
+   "washTip": "No washing needed — with a bare bottom, water changes and cleaning are the easiest.",
+   "depthTip": "0cm",
+   "aka": [
+    "Bare bottom",
+    "Bare tank",
+    "Bare Tank"
+   ],
+   "captions": [
+    "AI reference image"
+   ]
   }
  },
  "diseases": {
@@ -3734,6 +18186,723 @@ window.GUIDE_EN_DETAIL = {
     "ketapang",
     "catappa leaf"
    ]
+  }
+ },
+ "basics": {
+  "compat": {
+   "points": [
+    "① Avoid species with very different body sizes (a big mouth will eat small fish).",
+    "② Be careful keeping long-finned species (neon tetras, guppies, bettas, etc.) with species that like to nip tails (penguin tetras, tiger barbs, silvertip tetras, etc.).",
+    "③ Keep species with similar temperature and pH requirements together. For example, white cloud mountain minnows like cool water, while discus like high temperatures.",
+    "④ For strongly territorial cichlids, puffers, and bettas, provide plenty of hiding places and keep them singly or in pairs for safety.",
+    "⑤ For a week after introducing tank mates, frequently watch for bullying, fighting, and appetite, and quarantine immediately if injuries occur."
+   ],
+   "summary": "For tank mates, first check whether size, temperament, and water requirements match. Keep schooling species in groups, and territorial species singly or in pairs."
+  },
+  "cycling": {
+   "points": [
+    "① Set up the water, filter, heater, and lighting, and run filtration continuously 24 hours a day.",
+    "② Add bacterial starter as directed on the label, and track progress with water tests (ammonia, nitrite, nitrate). Ammonia 0, nitrite 0, and a slight rise in nitrate signal completion.",
+    "③ Start with a small number of hardy fish (a few guppies or platies) and feed only very small amounts. Overstocking and overfeeding will ruin the cycle.",
+    "④ Lower nitrate with a 20-30% water change once a week.",
+    "⑤ You can also add a little fish food to the tank to create an ammonia source (do not add too much).",
+    "⑥ Do not add shrimp, snails, or sensitive species while cycling."
+   ],
+   "summary": "The process of letting beneficial bacteria establish in a new tank so they can break down toxic substances from ammonia to nitrite to nitrate. It usually takes 2-6 weeks."
+  },
+  "feeding": {
+   "points": [
+    "① Feed 1-2 times a day, an amount eaten within 2-3 minutes. Food starting to sink to the bottom is a sign you are giving too much.",
+    "② Remove leftover food right away. For frozen bloodworms, cut off only as much as needed, thaw, then feed, and keep the rest frozen.",
+    "③ Use brine shrimp and frozen bloodworms as high-protein supplements 1-3 times a week (according to species and size).",
+    "④ On the first day after new fish arrive, skip feeding or give only a very small amount.",
+    "⑤ Plant- and bottom-cleaning species also need food (otocinclus, bristlenose plecos, corydoras, cleaning shrimp). Algae alone is not enough.",
+    "⑥ Fasting for 1-2 days is fine for most species, but it is dangerous to starve puffers and fry for long."
+   ],
+   "summary": "The basic rule is to feed once or twice a day, only as much as the fish can eat within 2-3 minutes. Overfeeding is the most common cause of deteriorating water quality and dropsy."
+  },
+  "filter": {
+   "points": [
+    "① Sponge filter: It sits in the tank water and runs on air. It is quiet and safe for fry and shrimp tanks; clean it by gently squeezing the sponge in tank water. Never wash it in tap water.",
+    "② Hang-on (external hang-on) filter: It hangs on top of the tank and lets water flow through. Since the filter media is small, about the size of a laptop, swish and rinse the media in tank water and wipe algae from the impeller and motor.",
+    "③ Canister (external) filter: It sits below the cabinet and connects by hoses, providing strong filtration. Check that it does not leak, and rinse the media in tank water in order.",
+    "④ Side (internal compartment) filter: Filter media goes into a compartment inside the tank. Rinse the media in the compartment with tank water.",
+    "⑤ Clean only one compartment or one type of media at a time! Washing everything at once collapses biological filtration and ammonia rises.",
+    "⑥ If impeller noise increases or flow decreases, pull out the impeller and clean off algae and debris."
+   ],
+   "summary": "A filter strains waste from the water and is where beneficial bacteria settle. Cleaning methods differ by type."
+  },
+  "frozenfood": {
+   "points": [
+    "① For frozen bloodworms, cut off only a small amount as needed while still frozen, thaw it in tank water or a separate container, then feed. Do not give too much at once.",
+    "② For brine shrimp (frozen), strain them in a net to drain the liquid and feed in small amounts. They are especially good for fry, halfbeaks, and puffers.",
+    "③ Do not leave thawed food at room temperature for long; feed it all that day. Do not refreeze leftovers.",
+    "④ Once to three times a week is appropriate; normally use species-specific flakes or sinking food as the staple.",
+    "⑤ After feeding, promptly siphon up leftover food to protect water quality."
+   ],
+   "summary": "Frozen bloodworms, also called by a short name meaning frozen chironomid larvae, and brine shrimp are popular high-protein supplemental foods. Thawing, hygiene, and portion control matter."
+  },
+  "fry": {
+   "points": [
+    "① Signs of birth: the belly is large and squared-off, the area near the anus protrudes, and the fish hides among plants or in corners or refuses food.",
+    "② Move a female about to give birth to a separate tank with dense plants (fry tank or breeder box). The mother may also eat the fry right after giving birth.",
+    "③ Feed fry very fine powdered food, newly hatched brine shrimp, or finely chopped frozen bloodworms in small amounts 2-3 times a day.",
+    "④ Fry often get sucked into hang-on filters and mini filters and die. Cover the filter intake with a sponge or fine mesh, or use only an air-driven sponge filter.",
+    "⑤ Change 10-20% of the fry tank water frequently and keep the temperature stable. For floating breeder boxes, leave open the lid that covers the water surface."
+   ],
+   "summary": "Livebearers such as guppies, mollies, and platies give birth often. Set aside separate space so fry are not eaten by other fish."
+  },
+  "heater": {
+   "points": [
+    "① Install the heater fully submerged in the tank; if the water level drops, there is a risk of damage and burns. Fit a guard around the heater so fish do not get trapped against it.",
+    "② Check the thermometer daily and use a heater capacity suited to the tank size (usually around 1 W per 1 L).",
+    "③ Match the temperature of new water for water changes to the tank. A temperature difference of 1-2°C or more risks shock.",
+    "④ If summer temperatures stay above 28°C for long, lower them gradually with a fan, cooler, or ice bottle (a bag with ice). Never cool suddenly.",
+    "⑤ In winter, wrap the tank with a blanket or insulation to prepare for indoor temperature changes and power outages."
+   ],
+   "summary": "Check with a thermometer every day, and keep the heater set steadily without sudden temperature changes. Cooling is also important in summer."
+  },
+  "lighting": {
+   "points": [
+    "① Keep lighting consistent at 6-8 hours a day with a timer. Leaving it on 24 hours grows algae and prevents fish from resting.",
+    "② Substrate: fine sand (corydoras, plecos, cichlids) / aqua soil and attachment media (planted tanks). Rinse new substrate well before adding it.",
+    "③ It is good to start with fast-growing plants (such as anacharis and anubias).",
+    "④ Disinfect and quarantine new plants before adding them to prevent snail eggs and pathogens from entering.",
+    "⑤ Adding driftwood lets bristlenose plecos and guppies graze on it and creates hiding places. Boil it well or weight it down so it does not float."
+   ],
+   "summary": "Keep lighting on for 6-8 hours a day, and choose substrate to suit your fish and plants. Plants give fish places to hide and also help water quality."
+  },
+  "marinebase": {
+   "points": [
+    "① Dissolve marine salt according to the manufacturer's instructions, and adjust with a hydrometer (salinity meter) to 1.023-1.026 (SG), 30-35 ppt.",
+    "② Use RO/DI purified water or dechlorinated water, keep the temperature at 24-27°C, and manage KH and pH.",
+    "③ Mature the tank with live rock and biological filtration for 4-8 weeks before adding livestock.",
+    "④ Change 10-20% of the water every 1-2 weeks. Prepare new saltwater in advance and match its temperature and specific gravity before changing.",
+    "⑤ Copper medication is fatal to invertebrates, corals, and live rock. Use it only in a quarantine tank, and never put it in a coral tank.",
+    "⑥ Introduce saltwater species after a freshwater dip and quarantine observation (4-6 weeks)."
+   ],
+   "summary": "A saltwater tank must match seawater in specific gravity (salinity). It is trickier to manage than a freshwater tank, so a large tank and maturation are important."
+  },
+  "matching": {
+   "points": [
+    "① Float the bag (or container) in the tank for 15-30 minutes to match the temperature. Discard the bag water, and mix tank water into the container a little at a time (at 10-minute intervals) to acclimate the fish to the water quality.",
+    "② Add tank water in 3-4 small portions. This process takes about 30-60 minutes.",
+    "③ It is safest to observe new fish in a quarantine tank for 1-2 weeks before putting them in the main tank.",
+    "④ When adding them to the tank, rinse them lightly in tank water (or transfer them with a net) so bag water does not mix in.",
+    "⑤ During water changes too, keep the temperature difference between new water and tank water within 1°C. Check with a heater and thermometer."
+   ],
+   "summary": "The process of gradually matching water temperature and quality before putting a newly acquired fish into the tank."
+  },
+  "medtips": {
+   "points": [
+    "① Use medication in a quarantine tank whenever possible. Be careful in a main tank with shrimp, snails, invertebrates, or plants (especially copper, methylene blue, and malachite green).",
+    "② Before dosing, remove activated carbon and adsorptive filter media (such as zeolite). Activated carbon absorbs the medication's effect.",
+    "③ Follow the dose, frequency, and duration on the product label exactly. Do not arbitrarily double the dose.",
+    "④ During treatment, follow the label instructions for water changes and feeding, and feed only small amounts.",
+    "⑤ After treatment, add activated carbon and change the water 1-2 days later to remove residual medication.",
+    "⑥ Medication can also weaken biological filtration (beneficial bacteria), so observe water quality for a few days after treatment."
+   ],
+   "summary": "With medication, the correct dose, duration, and quarantine conditions matter. Always follow the product label for dosage; do not guess."
+  },
+  "params": {
+   "points": [
+    "① Ammonia (NH3/NH4) and nitrite (NO2): They should be close to 0. If they rise, immediately change 30% of the water and reduce feeding.",
+    "② Nitrate (NO3): Keeping it at or below 20-40 ppm is typical. If it is high, lower it with water changes and plant care.",
+    "③ pH: Check the appropriate range for each species. Sudden pH changes cause water-quality shock.",
+    "④ Use tap water after dechlorinating it, and if possible confirm with a water test.",
+    "⑤ Check readings often in a new tank, after treatment, and after moving many fish."
+   ],
+   "summary": "Use a test kit to check ammonia, nitrite, nitrate, and pH in the tank water. The water can look clear to the eye while the readings are bad."
+  },
+  "quarantine": {
+   "points": [
+    "① Observe new fish in quarantine for 1-2 weeks (3-4 weeks if possible) before putting them in the main tank. For saltwater species, 4-6 weeks of observation is recommended.",
+    "② Use separate tools (net, siphon) for the quarantine tank and the main tank, and wash your hands after handling the quarantine tank.",
+    "③ Maintain the proper temperature in the quarantine tank with a sponge filter and heater, and change 20-30% of the water daily to clear medication and waste.",
+    "④ Remove activated carbon during treatment, and after treatment ends, use activated carbon to filter out medication residue.",
+    "⑤ Do not put fish with different diseases together in the same quarantine tank; if symptoms are severe, separate them into individual containers.",
+    "⑥ Before returning a recovered fish to the main tank, confirm it has shown no symptoms for one more week."
+   ],
+   "summary": "A tank where newly arrived or sick fish are kept separately for a while. It prevents disease spread and water-quality shock."
+  },
+  "waterchange": {
+   "points": [
+    "① Draw tap water in advance, add dechlorinator (water conditioner), match it to the tank temperature, and let it sit for at least 30 minutes.",
+    "② Change around 30% at a time; even when conditions are poor, spread changes over several days. A 100% water change causes water-quality and temperature shock.",
+    "③ Water changes are more effective if you also remove waste and leftover food from the bottom with a siphon.",
+    "④ Do not wash filter media in tap water. Rinse it lightly in water removed from the tank to protect beneficial bacteria.",
+    "⑤ Right after a water change, check the water level, temperature, and quality; if you are dosing medication, replenish the medication after the change.",
+    "⑥ For fry and shrimp tanks, change 10-20% at a time, more often and in smaller amounts."
+   ],
+   "summary": "Basic care in which you replace about 20-30% of the tank water once a week. It dilutes waste in the tank and replenishes it with fresh water."
+  }
+ },
+ "terms": {
+  "acclimation": {
+   "aliases": [
+    "acclimating to water",
+    "matching temperature",
+    "matching water",
+    "introducing fish",
+    "doing acclimation"
+   ],
+   "detail": "Float the bag in the tank to match the temperature, gradually pour in tank water to acclimate the fish slowly to the water properties, then move only the fish. Do not pour the bag water into the tank.",
+   "short": "Helping a newly brought fish adjust to the new tank water"
+  },
+  "active_carbon": {
+   "aliases": [
+    "charcoal",
+    "carbon",
+    "black carbon",
+    "activated charcoal"
+   ],
+   "detail": "Placed in a filter, it absorbs leftover medication and odors. Conversely, if activated carbon is present when medication is added it absorbs the medication's effect too, so remove it before a medicated bath and put it back after treatment.",
+   "short": "Filter media that absorbs medication, odors, and color from the water"
+  },
+  "air_pump": {
+   "aliases": [
+    "air pump unit",
+    "oxygen pump",
+    "oxygen generator",
+    "air",
+    "bubble maker"
+   ],
+   "detail": "An air pump sends bubbles into the tank through a hose. The resulting water movement lets oxygen dissolve into the water, and it also supplies air to sponge filters and tank decorations. If noise bothers you, choose a quiet model.",
+   "short": "A device that blows air (bubbles) into the water"
+  },
+  "albino": {
+   "aliases": [
+    "white",
+    "albino individual",
+    "albino (white eyes)",
+    "white eyes"
+   ],
+   "detail": "Often seen in selectively bred tropical fish. It is merely a different color of the same species, a genetic difference, and vision may be slightly weak, so it is good to avoid bright light and strong currents.",
+   "short": "An individual with little pigment, white with red eyes"
+  },
+  "all_tanks": {
+   "aliases": [
+    "all aquariums",
+    "every tank",
+    "all tank",
+    "all-tanks record"
+   ],
+   "detail": "One of the item names saved in Kiabokka; choosing 'All tanks' when recording means the task applies to every tank. For example, 'All tanks top-off' and 'All tanks frozen bloodworm feeding' record that the same task was done for all tanks.",
+   "short": "A record applying to all tanks together, not just one"
+  },
+  "ammonia": {
+   "aliases": [
+    "NH3",
+    "NH4",
+    "ammonium",
+    "ammonia poisoning"
+   ],
+   "detail": "It comes from fish waste, food debris, and gills. It is the first pollutant to appear in the water, and in a healthy tank water tests should show it close to 0. In a new tank it is especially dangerous before cycling is complete.",
+   "short": "A toxic substance from waste and leftover food"
+  },
+  "beneficial_bacteria": {
+   "aliases": [
+    "bacteria",
+    "filter bacteria",
+    "Nitrosomonas",
+    "nitrifying bacteria",
+    "good bacteria"
+   ],
+   "detail": "They mainly settle in filter sponges and filter media. Washing filter media in tap water kills beneficial bacteria with chlorine, so rinse it lightly in water removed from the tank.",
+   "short": "Good bacteria that convert toxic pollutants into less toxic forms"
+  },
+  "bio_filtration": {
+   "aliases": [
+    "bio filter",
+    "biological filter",
+    "biofiltration"
+   ],
+   "detail": "Beneficial bacteria settled in filter sponges and media do this. Do not replace filter media all at once; rinse a little at a time in tank water to protect the bacteria. Chemical media such as activated carbon absorb medication, so their role is different.",
+   "short": "The process by which beneficial bacteria convert toxic substances into less toxic nitrate"
+  },
+  "birth": {
+   "aliases": [
+    "giving birth to fry",
+    "birthing",
+    "to give birth",
+    "birth record"
+   ],
+   "detail": "Species such as guppies, mollies, and platies reproduce this way. Right after birth the water dirties quickly, so do a partial water change and separate the mother fish from the fry.",
+   "short": "A livebearer female giving birth to fry"
+  },
+  "bloodworms": {
+   "aliases": [
+    "frozen chironomid larvae",
+    "frozen bloodworm",
+    "bloodworm",
+    "frozen midge larvae",
+    "chironomid larvae"
+   ],
+   "detail": "The short name is an abbreviation for 'frozen chironomid larvae'. It is a high-protein food sold frozen, made from the larvae of a midge insect, and is a different creature from mosquito larvae (in English, bloodworms). Cut off only as much as needed, thaw it in tank water, and do not leave it at room temperature for long or refreeze leftovers.",
+   "short": "High-protein food made by freezing chironomid larvae (bloodworms)"
+  },
+  "brine_shrimp": {
+   "aliases": [
+    "brine",
+    "brine shrimp food",
+    "brine shrimps",
+    "brine shrimp (small shrimp)",
+    "artemia"
+   ],
+   "detail": "Brine shrimp are tiny crustaceans living in lakes as salty as the sea, and fry, halfbeaks, and puffers especially like them. Strain frozen ones in a net to drain the water and give small amounts; freshly hatched ones are popular for fry.",
+   "short": "Very small shrimp food that lives in highly saline lakes"
+  },
+  "compat": {
+   "aliases": [
+    "keeping together",
+    "raising together",
+    "same tank",
+    "keeping as tank mates"
+   ],
+   "detail": "First check whether the species have similar temperament, body size, and suitable temperature and pH, then keep them together. Large or aggressive species may chase small fish or see them as food.",
+   "short": "Keeping different species together in one tank"
+  },
+  "cycling": {
+   "aliases": [
+    "cycle",
+    "tank cycling",
+    "establishing water",
+    "cycling the tank",
+    "establishing water quality",
+    "cycling (nitrogen cycle)"
+   ],
+   "detail": "A new tank has few beneficial bacteria, so ammonia and nitrite build up. Usually over several weeks you gradually add food or use bacterial starter to grow beneficial bacteria. Adding many fish before cycling is complete causes water-quality shock.",
+   "short": "Waiting for beneficial bacteria to establish in a new tank and water quality to stabilize"
+  },
+  "dechlor": {
+   "aliases": [
+    "water conditioner",
+    "chlorine remover",
+    "dechlorination",
+    "water purifier",
+    "chlorine neutralizer"
+   ],
+   "detail": "Tap water contains disinfecting chlorine that can harm fish gills and beneficial bacteria. When drawing fresh water, add water conditioner in the amount stated on the product label and let it sit for at least 30 minutes before use.",
+   "short": "A treatment that removes chlorine from tap water"
+  },
+  "driftwood": {
+   "aliases": [
+    "wood",
+    "drift wood",
+    "mangrove",
+    "driftwood decoration"
+   ],
+   "detail": "It gives the tank a natural feel and shifts the water slightly toward acidity. At first the water may turn yellow, so it is good to soak it in water for a few days before adding it.",
+   "short": "Branch and root decorations placed in the tank"
+  },
+  "dropsy": {
+   "aliases": [
+    "dropsy disease",
+    "ascites",
+    "pinecone scales",
+    "dropsy (ascites)"
+   ],
+   "detail": "Water builds up in the body due to deteriorating water quality or bacterial infection. Scales lift outward and the belly swells. When discovered, quarantine the fish, keep the water in the best condition, and monitor its state.",
+   "short": "A disease where the whole body swells and scales lift like a pinecone"
+  },
+  "elapsed_days": {
+   "aliases": [
+    "number of days elapsed",
+    "days passed",
+    "days ago",
+    "elapsed day count",
+    "D-day"
+   ],
+   "detail": "The number shown on Kiabokka's 'By tank' screen indicating how many days have passed since the last water change, cleaning, or feeding. The larger the number, the longer it has been left unattended, so compare it with the water-change cycle to judge whether it is time for care.",
+   "short": "The number of days from the last care date to today"
+  },
+  "fasting": {
+   "aliases": [
+    "starving",
+    "skipping food",
+    "fast",
+    "skipping meals"
+   ],
+   "detail": "For overfeeding, constipation, or swim bladder problems, fish may be fasted for a day or two to ease symptoms (depending on species). However, young fry must not be fasted. If disease is suspected, quarantine and check water quality before fasting.",
+   "short": "Deliberately not giving food for a set period"
+  },
+  "feeding": {
+   "aliases": [
+    "feeding fish",
+    "giving food",
+    "giving feed",
+    "giving a meal",
+    "to feed"
+   ],
+   "detail": "The rule is to feed small amounts once or twice a day, only as much as the fish can eat within 2-3 minutes. Leftover food dirties the water and quickly worsens water quality. For family members kept outside the tank, like Lumi, provide food suited to that animal separately.",
+   "short": "Giving food to fish"
+  },
+  "feeding_thaw": {
+   "aliases": [
+    "melting",
+    "thawing out",
+    "thawing food"
+   ],
+   "detail": "The process of thawing frozen food (frozen bloodworms, brine shrimp) in tank water or a small cup before feeding. Thawing in tank water rather than rinsing in tap water causes less temperature and water-condition change. Feed thawed food all that day and do not refreeze it.",
+   "short": "Melting frozen food"
+  },
+  "filter": {
+   "aliases": [
+    "filtration",
+    "filtering",
+    "filtration device"
+   ],
+   "detail": "Types include sponge filters, hang-on filters, side filters, and canister filters. The basic rule is to run a filter suited to the tank size and number of fish continuously, 24 hours a day.",
+   "short": "A device that circulates water to strain waste and house beneficial bacteria"
+  },
+  "finrot": {
+   "aliases": [
+    "tail disease",
+    "split tail",
+    "fin decay",
+    "tail rot"
+   ],
+   "detail": "It occurs when wounds form from deteriorating water quality, fighting, or biting. Change the water to keep it clean, quarantine and observe, and if it keeps spreading, treat with medication.",
+   "short": "A symptom where fin tips become whitely cloudy and split"
+  },
+  "flakes": {
+   "aliases": [
+    "flake food",
+    "sheet food",
+    "floating food",
+    "flakes (floating)"
+   ],
+   "detail": "The most common staple food, in thin sheet-like flakes that float on the water. Pinch off only a tiny amount with your fingertips, give only as much as will be eaten within 1-2 minutes, and siphon up any leftovers.",
+   "short": "Basic food in thin flakes that float on the water"
+  },
+  "fry": {
+   "aliases": [
+    "baby fish",
+    "young fish",
+    "juvenile fish",
+    "fry stage"
+   ],
+   "detail": "Fry are small and especially vulnerable to temperature and water-quality changes. In a fry tank, give small food little and often, and cover the filter intake with mesh so they are not sucked in.",
+   "short": "Newly born young fish"
+  },
+  "hang_filter": {
+   "aliases": [
+    "hang-on filter unit",
+    "hanging filter",
+    "hang-on-back filter",
+    "external hang-on"
+   ],
+   "detail": "A filter hung on the upper back of the tank, with ample space for filter media. Water falling into the tank makes a water sound, and care is needed so small fish or fry are not sucked into the intake that draws in water.",
+   "short": "A filter hung on the top of the tank that filters through a falling sheet of water"
+  },
+  "hardness": {
+   "aliases": [
+    "water hardness level",
+    "hard water",
+    "soft water",
+    "GH",
+    "KH",
+    "hardness of water"
+   ],
+   "detail": "Water with many minerals is called 'hard water' and water with few is 'soft water'. Most tropical fish live well in moderate water, but some species, such as cardinal tetras and discus, prefer soft, acidic water.",
+   "short": "The amount of minerals such as calcium and magnesium in the water"
+  },
+  "heater": {
+   "aliases": [
+    "heating device",
+    "heating wire",
+    "temperature controller",
+    "aquarium heater"
+   ],
+   "detail": "Tropical fish are usually kept at 24-28°C. If the water level drops and the top of the heater is exposed it can overheat, so always keep it submerged and check the temperature with a thermometer.",
+   "short": "A device that keeps tank water warm"
+  },
+  "ich": {
+   "aliases": [
+    "ich parasite",
+    "white spot",
+    "white spot disease",
+    "white spots"
+   ],
+   "detail": "It commonly occurs with sudden temperature changes, introducing new fish, or deteriorating water quality. If white spots appear, quarantine immediately and follow the recommended treatment steps, such as gradually raising the temperature. Always use medication exactly as stated on the label.",
+   "short": "A common parasitic disease where white spots about 1 mm appear on the body"
+  },
+  "light": {
+   "aliases": [
+    "lamp",
+    "lighting",
+    "aquarium light",
+    "tank light"
+   ],
+   "detail": "Keeping it on about 6-8 hours a day helps plants grow well. Leaving it on too long makes algae likely, so using a timer is convenient.",
+   "short": "Light that brightens the tank and grows aquatic plants"
+  },
+  "livebearer": {
+   "aliases": [
+    "live-bearing fish",
+    "ovoviviparous fish",
+    "fish that give birth",
+    "fish that bear fry"
+   ],
+   "detail": "Guppies, mollies, platies, and swordtails are representative examples. When the dark spot (gravid spot) near the anus on the female's belly darkens, birth may be near.",
+   "short": "Fish that give birth directly to fry rather than eggs"
+  },
+  "lumi_meal": {
+   "aliases": [
+    "Lumi food",
+    "Lumi feeding",
+    "feeding Lumi",
+    "Lumi"
+   ],
+   "detail": "Lumi is not a fish in a tank but a lizard (crested gecko) kept together with the family. In Kiabokka, Lumi's meals are recorded separately under the 'Lumi' item, and the home screen's 'Lumi meal' shows the last date food was given.",
+   "short": "A Kiabokka record of food given to the lizard Lumi"
+  },
+  "med_bath": {
+   "aliases": [
+    "medicated bathing",
+    "medication bath",
+    "medicated dip",
+    "medicine bath"
+   ],
+   "detail": "A method of treating by dissolving medication in a quarantine tank. Always follow the product label for medication type, concentration, and time, and after treatment ends, filter out remaining medication with activated carbon.",
+   "short": "A treatment in which fish are soaked for a set time in water with medication dissolved in it"
+  },
+  "nitrate": {
+   "aliases": [
+    "NO3",
+    "nitrate (NO3)",
+    "nitric acid"
+   ],
+   "detail": "When filtration is working well, nitrite is converted into nitrate. Its toxicity is low, but if it builds up algae grows and fish health worsens, so dilute and remove it with water changes. Tanks with plants use nitrate as nutrients.",
+   "short": "Pollutants in their final converted form, a relatively less toxic substance"
+  },
+  "nitrite": {
+   "aliases": [
+    "NO2",
+    "nitrite salt",
+    "nitrite (NO2)"
+   ],
+   "detail": "Beneficial bacteria that consume ammonia convert it into nitrite. Nitrite enters the fish's blood and prevents it from carrying oxygen, so a stable tank should test at 0.",
+   "short": "Ammonia converted one step, still a toxic substance"
+  },
+  "overfeed": {
+   "aliases": [
+    "overfeeding caution",
+    "eating a lot",
+    "full belly",
+    "too much food",
+    "excessive feeding"
+   ],
+   "detail": "Fish often try to eat more even when full. Overfeeding bloats the belly (fullness, dropsy) and increases leftover food and waste, quickly worsening water quality. Feed only as much as will be eaten within 2-3 minutes, 1-2 times a day.",
+   "short": "Eating more than needed"
+  },
+  "overstock": {
+   "aliases": [
+    "too many fish",
+    "overstocked keeping",
+    "density",
+    "put in too many"
+   ],
+   "detail": "With many fish, waste and food debris build up quickly, water quality collapses, and fighting increases. Keep an appropriate number based on the tank size (ja) and the adult size of the species.",
+   "short": "Having too many fish for the tank size"
+  },
+  "pellet": {
+   "aliases": [
+    "pellets",
+    "fish food",
+    "sinking food",
+    "granule food",
+    "sinking-type food"
+   ],
+   "detail": "Food made in small bead or stick shapes. There are types that float (floating) and types that sink (sinking). Bottom-feeding species and corydoras and catfish eat sinking food well.",
+   "short": "Food made in small granule form"
+  },
+  "ph": {
+   "aliases": [
+    "pH value",
+    "pee-aitch",
+    "acidity"
+   ],
+   "detail": "7 is neutral; below 7 is acidic and above 7 is alkaline. Tap water is mostly close to neutral. Preferred pH differs by species, so do not change it suddenly; adjust gradually in the new tank.",
+   "short": "A number (0-14) indicating how acidic or alkaline the water is"
+  },
+  "plants": {
+   "aliases": [
+    "water plants",
+    "tank plants",
+    "aquatic plant",
+    "aquarium plants"
+   ],
+   "detail": "They give fish hiding places and a sense of security, and absorb nitrate as nutrients. Beginners should start with easy-to-care-for species (anacharis, hornwort, etc.).",
+   "short": "Water plants that grow inside the tank"
+  },
+  "quarantine": {
+   "aliases": [
+    "quarantine tank",
+    "keeping separately",
+    "quarantining",
+    "separation"
+   ],
+   "detail": "Separating them from other fish and the tank prevents contagion and aids recovery. A quarantine tank may be small, but filtration and temperature maintenance are essential. It is also safe to quarantine and observe newly brought fish for a few days.",
+   "short": "Keeping fish suspected of disease or newly arrived fish in a separate tank"
+  },
+  "salinity": {
+   "aliases": [
+    "specific gravity",
+    "salt level",
+    "saltiness",
+    "hydrometer",
+    "salinity level",
+    "seawater specific gravity"
+   ],
+   "detail": "In a saltwater tank, dissolve marine salt as in seawater to adjust specific gravity to about 1.020-1.025. Check with a hydrometer or refractometer, and top off water because specific gravity rises as water evaporates.",
+   "short": "How salty the water in a saltwater tank is"
+  },
+  "salt_bath": {
+   "aliases": [
+    "salt",
+    "sea salt",
+    "salt bathing",
+    "salt dip"
+   ],
+   "detail": "It helps with osmosis, but some creatures are sensitive to salt, such as shrimp, snails, plants, and catfish. Follow expert or product instructions for concentration and time, and use only iodine-free sea salt.",
+   "short": "A treatment in which fish are soaked in sea salt dissolved to the right concentration"
+  },
+  "side_filter": {
+   "aliases": [
+    "side-filter",
+    "side filtration",
+    "slim filter"
+   ],
+   "detail": "A filter mounted on the inside side wall of the tank; it draws in water, passes it through filter media, and sprays it back out. If the outflow is strong, slender species and fry become exhausted.",
+   "short": "A filter attached to one side of the tank that circulates water"
+  },
+  "siphon": {
+   "aliases": [
+    "suction cleaner",
+    "water changer",
+    "siphon cleaner",
+    "cleaner",
+    "siphon cleaning"
+   ],
+   "detail": "During water changes, sweep the bottom to suck out dirty water. It also removes debris trapped between gravel, making tank cleaning easier.",
+   "short": "A tool that sucks up waste and leftover food from the bottom"
+  },
+  "spawning": {
+   "aliases": [
+    "laying eggs",
+    "egg laying",
+    "to spawn"
+   ],
+   "detail": "Egg-laying species lay eggs and attach them to plants or spawning mops. After eggs are laid, separate them from the parents so fry are not eaten by other fish.",
+   "short": "Fish laying eggs"
+  },
+  "sponge_filter": {
+   "aliases": [
+    "sponge-filter",
+    "sponge filter unit",
+    "sponge filtration",
+    "internal filter",
+    "sponge-type filter"
+   ],
+   "detail": "A very common filter used widely from small tanks up. Beneficial bacteria settle in the sponge, so when cleaning, rinse by gently squeezing it in tank water, not tap water.",
+   "short": "A small filter placed in the water that strains through a sponge and releases air"
+  },
+  "substrate": {
+   "aliases": [
+    "bottom sand",
+    "gravel",
+    "aqua soil",
+    "sand",
+    "tank bottom"
+   ],
+   "detail": "Gravel hardly changes water properties, while aqua soil produces mild acidity and nutrients, making it good for growing plants. Debris gets trapped between substrate, so siphon it periodically.",
+   "short": "Sand, gravel, or soil spread on the tank bottom"
+  },
+  "swim_bladder": {
+   "aliases": [
+    "buoyancy problem",
+    "flipping over",
+    "swimming problem",
+    "swim bladder problem"
+   ],
+   "detail": "The swim bladder (buoyancy sac) does not work properly, so the fish stands vertically or swims upside down. It can occur temporarily from overfeeding or constipation, so start with small feedings, fasting, and checking water quality.",
+   "short": "A symptom where a fish cannot float or sink properly in the water"
+  },
+  "tank_size": {
+   "aliases": [
+    "ja",
+    "1 ja",
+    "2 ja",
+    "tank dimensions",
+    "aquarium size",
+    "how many ja"
+   ],
+   "detail": "A 1 ja (about 30 cm) tank usually holds 20-30 L of water. Choose a tank to match the number and adult size of fish you will bring home to prevent overstocking.",
+   "short": "A term for tank length in 'ja (about 30 cm)'"
+  },
+  "temp": {
+   "aliases": [
+    "water temperature",
+    "temperature of water",
+    "temperature",
+    "thermometer"
+   ],
+   "detail": "The suitable temperature differs by species (tropical fish usually 24-28°C). If the temperature suddenly changes by 1-2°C or more, ich or shock becomes more likely. Check with a heater and thermometer, and match new water to a similar temperature during water changes and top-offs.",
+   "short": "The temperature of the tank water"
+  },
+  "thermometer": {
+   "aliases": [
+    "temperature gauge",
+    "water temperature meter",
+    "water thermometer"
+   ],
+   "detail": "There are glass, digital, and sticker types. Check the temperature when the heater fails or seasons change to prevent ich and shock.",
+   "short": "A tool that shows the temperature of the tank water"
+  },
+  "water_shock": {
+   "aliases": [
+    "shock",
+    "water-change shock",
+    "water quality shock",
+    "temperature shock"
+   ],
+   "detail": "It commonly occurs with a 100% water change, a water change with cold water, or putting fish straight into a new tank. Fish may clamp their fins, sink to the bottom, or swim frantically.",
+   "short": "The shock fish receive when temperature or water quality suddenly changes"
+  },
+  "water_test": {
+   "aliases": [
+    "water testing",
+    "water quality test",
+    "test kit",
+    "test",
+    "water quality measurement"
+   ],
+   "detail": "Check water conditions numerically with test strips or liquid reagents. In a new tank, use it to check whether cycling is complete; normally check about once a week.",
+   "short": "A test measuring ammonia, nitrite, nitrate, and pH"
+  },
+  "water_topoff": {
+   "aliases": [
+    "topping up water",
+    "top up water",
+    "water top-up",
+    "replenishing water",
+    "top-off"
+   ],
+   "detail": "Unlike a water change, this only adds fresh water to make up for the level lowered by evaporation. Match the top-off water to a temperature similar to the tank and add dechlorinator before using it. In Kiabokka, top-offs and water changes are recorded separately.",
+   "short": "Replenishing water that has evaporated"
+  },
+  "waterchange": {
+   "aliases": [
+    "changing water",
+    "change the water",
+    "water changing",
+    "partial water change",
+    "do a water change",
+    "changing the water"
+   ],
+   "detail": "The most basic care for keeping water quality good by diluting waste and replenishing fresh water. Usually change 20-30% once a week; draw tap water in advance, add dechlorinator (water conditioner), match it to a temperature similar to the tank, then change it. Changing 100% at once can suddenly alter water quality and temperature and shock the fish.",
+   "short": "Replacing 20-30% of the tank water with fresh water"
   }
  },
  "summary": {

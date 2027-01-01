@@ -3989,7 +3989,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         <div class="chip-scroll guide-subchips" id="guideSubChips" hidden></div>
         <div class="chip-scroll guide-plantsub" id="guidePlantSubChips" hidden></div>
         <p class="card-note guide-disclaimer" id="guideDisclaimer" hidden></p>
-        <p class="card-note guide-en-note" id="guideEnNote" hidden>UI, names, tags &amp; key summaries are in English. Full Korean care notes appear below where untranslated.</p>
+        <p class="card-note guide-en-note" id="guideEnNote" hidden>All guide entries — names, tags, summaries and full care notes — are available in English.</p>
         <div class="guide-results" id="guideResults"></div>
       </div>
     </section>
@@ -8301,12 +8301,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const extra = (window.GUIDE_EN_DETAIL && window.GUIDE_EN_DETAIL.summary) || {};
     return GUIDE_EN_SUMMARY[type + ":" + r.id] || extra[type + ":" + r.id] || "";
   }
-  // v86: EN 상세 본문 번역(guide-en-data.js) — KO 원본은 건드리지 않고 EN 모드에서만 필드를 덮어쓴다.
-  //      1차: 인기 TOP 50 어종 + 질병 20 + 약품 48. 나머지는 2차에서 같은 구조로 추가한다.
+  // v86~v87: EN 상세 본문 번역(guide-en-data.js) — KO 원본은 건드리지 않고 EN 모드에서만 필드를 덮어쓴다.
+  //      v87에서 전 551개 항목(어종 260·수초 105·재료 49·질병 20·약품 48·기초 14·용어 55) 상세 본문 번역 완료.
   function guideEnDetail(type, r) {
     if (!r) return null;
     const all = window.GUIDE_EN_DETAIL || {};
-    const bucket = type === "species" ? all.species : type === "disease" ? all.diseases : type === "med" ? all.meds : type === "plant" ? all.plants : null;
+    const bucket = type === "species" ? all.species : type === "disease" ? all.diseases : type === "med" ? all.meds : type === "plant" ? all.plants
+      : type === "rock" ? all.rocks : type === "wood" ? all.woods : type === "substrate" ? all.substrates
+      : type === "basic" ? all.basics : type === "term" ? all.terms : null;
     return (bucket && bucket[r.id]) || null;
   }
   function guideEnOverlay(type, r) {
