@@ -21,7 +21,7 @@
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="키아보까">
-<link rel="manifest" href="manifest.webmanifest?v=116">
+<link rel="manifest" href="manifest.webmanifest?v=117">
 <link rel="icon" href="icon-192-r3.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/dongle-title.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,13 +39,13 @@
   font-display: swap;
 }
 </style>
-<!-- v116: 데이터 스크립트에 버전 쿼리(?v=116)를 붙여 HTTP/CDN 캐시에 옛 guide-data.js 등이 남지 않게 한다(파일 내용·경로는 그대로) -->
-<script src="data.js?v=116"></script>
-<script src="guide-data.js?v=116"></script>
-<script src="plants-data.js?v=116"></script>
-<script src="hardscape-data.js?v=116"></script>
-<script src="terms-data.js?v=116"></script>
-<script src="guide-en-data.js?v=116"></script>
+<!-- v116: 데이터 스크립트에 버전 쿼리(?v=117)를 붙여 HTTP/CDN 캐시에 옛 guide-data.js 등이 남지 않게 한다(파일 내용·경로는 그대로) -->
+<script src="data.js?v=117"></script>
+<script src="guide-data.js?v=117"></script>
+<script src="plants-data.js?v=117"></script>
+<script src="hardscape-data.js?v=117"></script>
+<script src="terms-data.js?v=117"></script>
+<script src="guide-en-data.js?v=117"></script>
 <style>
 /*
   세 가지 시각 콘셉트:
@@ -3538,6 +3538,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
 .diary-filter-panel[hidden] { display: none !important; }
 .diary-head-left .diary-search-count { white-space: nowrap; }
 
+/* v117: 다이어리 월 이동 바 — < 2027년 1월 > 한 알약(pill) 그룹으로 가로 정중앙 정렬 (다이어리 탭만) */
+.diary-head.diary-head { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; margin-bottom: 6px; }
+.diary-month-bar { display: flex; justify-content: center; align-items: center; width: 100%; min-width: 0; }
+.diary-month-nav { display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%; min-width: 0; padding: 4px 6px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--surface-soft); box-shadow: 0 2px 10px rgba(6, 52, 66, 0.08); }
+.diary-month-nav .diary-month-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+.diary-month-arrow { width: 38px; min-width: 38px; height: 38px; min-height: 38px; padding: 0; border-radius: 999px; color: var(--accent-strong); }
+.diary-month-arrow:hover { border-color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .diary-month-nav { background: rgba(20, 64, 82, 0.78); border-color: rgba(145, 228, 242, 0.24); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.32); }
+}
+:root[data-theme="dark"] .diary-month-nav { background: rgba(20, 64, 82, 0.78); border-color: rgba(145, 228, 242, 0.24); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.32); }
+
 /* ② 빠른 기록 — 선택한 날짜 일지 카드 안 초슬림 1줄 */
 /* v85: 모바일 390px에서 '모든 어항 ▾' 드롭다운 글자 잘림 수정 — 줄바꿈 허용(flex-wrap: wrap) + 어항 셀렉트 최소 폭 88px·width auto·flex-shrink 0 */
 .day-quick { display: flex; align-items: center; gap: 5px; min-width: 0; flex-wrap: wrap; margin: 0 0 10px; padding: 0 0 9px; border-bottom: 1px dashed var(--border-subtle); }
@@ -3874,7 +3886,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             <span class="day-quick-when" id="tapLogWhen">오늘</span>
             <select class="taplog-tank-select day-quick-tank" id="tapLogTankSelect" aria-label="빠른 기록 어항 선택"></select>
             <div class="taplog-btns" id="tapLogBtns" role="group" aria-label="1탭 퀵 기록">
-              <button type="button" class="taplog-btn feed" id="btnTapFeed" data-quick="feed" aria-label="급여 바로 기록"><span class="taplog-emoji" aria-hidden="true">🐟</span><span id="lblTapFeed">급여</span></button>
+              <button type="button" class="taplog-btn feed" id="btnTapFeed" data-quick="feed" aria-label="먹이 바로 기록"><span class="taplog-emoji" aria-hidden="true">🐟</span><span id="lblTapFeed">먹이</span></button>
               <button type="button" class="taplog-btn water" id="btnTapWater30" data-quick="water30" aria-label="30% 환수 바로 기록"><span class="taplog-emoji" aria-hidden="true">💧</span><span id="lblTapWater30">30% 환수</span></button>
               <button type="button" class="taplog-btn water" id="btnTapTopoff" data-quick="topoff" aria-label="물보충 바로 기록"><span class="taplog-emoji" aria-hidden="true">💦</span><span id="lblTapTopoff">물보충</span></button>
             </div>
@@ -3902,19 +3914,22 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <div class="chip-scroll search-tank-hidden" id="searchTankHiddenChips" hidden></div>
         </div>
         <!-- v84: 검색창·필터가 맨 위, 월 헤더(2027년 1월 < >)는 그 아래 — 검색어/필터가 활성일 때는 월 헤더 숨김(renderDiaryView) -->
+        <!-- v117: 다이어리 월 이동 바 — < 2027년 1월 > 를 하나의 알약(pill) 그룹으로 묶어 가로 정중앙 배치 -->
         <div class="card-head diary-head">
-          <div class="diary-head-left">
-            <h2 class="card-title" id="diaryMonthTitle">2026년 12월 일지</h2>
+          <div class="diary-head-left" id="diarySearchHead" hidden>
             <h2 class="card-title" id="searchHeading" hidden>전체 일지 검색</h2>
             <span class="card-note diary-search-count" id="searchCount" hidden>0</span>
           </div>
-          <div class="cal-arrow-group" id="diaryMonthNav">
-            <button type="button" class="circle-btn" id="btnDiaryPrev" aria-label="Prev">
-              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
-            </button>
-            <button type="button" class="circle-btn" id="btnDiaryNext" aria-label="Next">
-              <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
-            </button>
+          <div class="diary-month-bar" id="diaryMonthBar">
+            <div class="diary-month-nav" id="diaryMonthNav">
+              <button type="button" class="circle-btn diary-month-arrow" id="btnDiaryPrev" aria-label="Prev">
+                <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+              </button>
+              <h2 class="card-title diary-month-title" id="diaryMonthTitle">2026년 12월</h2>
+              <button type="button" class="circle-btn diary-month-arrow" id="btnDiaryNext" aria-label="Next">
+                <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+              </button>
+            </div>
           </div>
         </div>
         <div id="diarySearchArea" hidden>
@@ -5171,7 +5186,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       guideLinkCopy: "링크 복사",
       guideLinkCopied: "링크를 복사했어요",
       guideLinkCopyFail: "복사하지 못했어요. 다시 시도해 주세요.",
-      guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "급여", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", aka: "다른 이름", endemicBadge: "한국 고유종", legalBadge: "법적 지위", careNotes: "국내종 사육 유의사항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진", termMeaning: "무슨 뜻이에요?", termAliases: "다른 말", termRelated: "함께 보면 좋은 용어", termSee: "관련 도감 항목", aiRef: "AI 참고", aiRefFull: "AI 참고 이미지", aiRefNote: "실제 생김새와 다를 수 있어요", light: "광량", co2: "CO₂", growth: "성장 속도", zone: "심는 위치", origin: "서식지 / 원산지", planting: "심는 법 · 번식", issues: "자주 생기는 문제", goodFish: "어울리는 어종 추천", avoidFish: "주의 어종 (수초를 뜯거나 파헤쳐요)", plantNote: "수초 도감은 참고용이에요. 수질·조명·수온에 따라 자람이 달라질 수 있어요.", tags: "태그" },
+      guideL: { temp: "수온", ph: "pH", tank: "권장 수조", size: "성체 크기", level: "난이도", feed: "먹이", food: "주요 먹이", temper: "성격·합사", care: "기본 관리", tip: "한 줄 팁", symptoms: "증상", cause: "원인", contagious: "전염·격리", steps: "단계별 치료", prevention: "예방", meds: "관련 약품", kind: "종류", active: "유효성분·작용", targets: "대상 질병", usage: "사용 요령", caution: "주의사항", dis: "관련 질병", back: "뒤로", myBadge: "내 어항", aka: "다른 이름", endemicBadge: "한국 고유종", legalBadge: "법적 지위", careNotes: "국내종 사육 유의사항", dist: "서식 지역", tankMates: "합사 가능한 어종", avoid: "주의·피해야 할 어종", commonDis: "자주 걸리는 병 — 증상·치료·격리·약", symptomsShort: "증상", isolation: "격리", treatment: "치료", proneSpecies: "이 병에 잘 걸리는 어종", photo: "사진", prevPhoto: "이전 사진", nextPhoto: "다음 사진", termMeaning: "무슨 뜻이에요?", termAliases: "다른 말", termRelated: "함께 보면 좋은 용어", termSee: "관련 도감 항목", aiRef: "AI 참고", aiRefFull: "AI 참고 이미지", aiRefNote: "실제 생김새와 다를 수 있어요", light: "광량", co2: "CO₂", growth: "성장 속도", zone: "심는 위치", origin: "서식지 / 원산지", planting: "심는 법 · 번식", issues: "자주 생기는 문제", goodFish: "어울리는 어종 추천", avoidFish: "주의 어종 (수초를 뜯거나 파헤쳐요)", plantNote: "수초 도감은 참고용이에요. 수질·조명·수온에 따라 자람이 달라질 수 있어요.", tags: "태그" },
       guideCatL: { fresh: "담수어", marine: "해수어", plant: "수초" },
       guideDetail: {
         anchorInfo: "상세 정보", anchorCare: "사육 팁", anchorGrow: "키우기 팁", anchorMates: "합사/주의", anchorBuy: "구매처",
@@ -5234,7 +5249,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       directPrefix: "기록 ",
       waterLabel: "환수·보충",
       cleanLabel: "청소·여과",
-      feedLabel: "마지막 급여",
+      feedLabel: "마지막 먹이",
       lumiFeed: "마지막 밥",
       lumiCount: "누적 기록",
       lumiRecent: "최근 날짜",
@@ -5243,7 +5258,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       /* v59: 어항별 카드 마지막 환수·청소 '며칠 전' 배지 */
       agoWater: "환수",
       agoClean: "청소",
-      agoFeed: "급여",
+      agoFeed: "먹이",
       agoToday: "오늘",
       agoDays: (n) => `${n}일 전`,
       agoNone: "기록 없음",
@@ -5329,7 +5344,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       cats: {
         water: "환수·물보충",
         clean: "청소·여과기",
-        feed: "급여",
+        feed: "먹이",
         health: "치료·질병",
         bio: "출산·합사",
         note: "메모"
@@ -5337,7 +5352,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       presets: [
         "물보충", "30% 환수", "50% 환수", "70% 환수",
         "여과기 세척", "스펀지 여과기 세척",
-        "냉짱 급여", "브라인쉬림프 급여", "사료 급여",
+        "냉짱 먹이", "브라인쉬림프 먹이", "사료 먹이",
         "익크 정량 투여", "밥 잘 먹음", "치어 발견"
       ]
     },
@@ -6003,6 +6018,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     return `${y}년 ${m}월`;
   }
 
+  // v117: 다이어리 월 이동 바 제목 — EN 은 'January 2027' 월 전체 이름(달력 탭의 'Jan 2027' 표기는 그대로)
+  function formatDiaryMonthLabel(y, m) {
+    if (lang === "en") {
+      const full = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      return `${full[m - 1]} ${y}`;
+    }
+    return `${y}년 ${m}월`;
+  }
+
   function diffDays(iso) {
     if (!iso) return null;
     const now = new Date();
@@ -6076,7 +6100,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       en: /\b(filter\w*|rinse\w*|rinsed|rinsing|clean\w*)\b/
     },
     feed: {
-      ko: ["냉짱", "브라인", "사료", "밥", "급여"],
+      // v117: UI 표기는 '먹이'로 통일 — 예전 기록의 '급여' 키워드도 계속 인식한다
+      ko: ["냉짱", "브라인", "사료", "밥", "급여", "먹이"],
       en: /\b(feed\w*|fed|shrimp|bloodworm\w*|pellet\w*|ate)\b/
     },
     health: {
@@ -6105,7 +6130,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   //      · 본문에 루미 언급이 있으면: 문장·줄·쉼표 단위 조각 안에서 '루미' 뒤(또는 가까이)에 밥 키워드가 있고,
   //        그 사이에 다른 어항·물고기 이름이 끼지 않은 경우만 인정
   //      · 키워드가 '루미' 앞에만 있는 경우("냉짱 급여 루미는 건강함")는 인정하지 않는다
-  const LUMI_FEED_KO = ["밥", "급여", "먹", "피딩", "귀뚜라미", "밀웜", "슈퍼푸드", "분말", "과일", "잘먹", "냉짱", "브라인", "사료"];
+  const LUMI_FEED_KO = ["밥", "급여", "먹", "먹이", "피딩", "귀뚜라미", "밀웜", "슈퍼푸드", "분말", "과일", "잘먹", "냉짱", "브라인", "사료"];
   const LUMI_OTHER_TARGET_RE = /[가-힣A-Za-z]+항|물고기|구피|금붕어|몰리|베타|구라미|시클리드|복어|새우|플래티|안시|코리|테트라|엔젤/;
   function isLumiFeedRecord(r) {
     if (!r) return false;
@@ -6809,7 +6834,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   // v73: 홈(달력) 1탭 퀵 기록 바 (v107: 홈 오늘의 돌봄 섹션 제거, v114: 알림 탭 돌봄 항목 관리 섹션 제거)
   // ===================================================================
   const QUICK_LOGS = [
-    { id: "feed", btn: "btnTapFeed", cat: "feed", ko: "급여", en: "Feed", ariaKo: "급여 바로 기록", ariaEn: "Log a feeding" },
+    { id: "feed", btn: "btnTapFeed", cat: "feed", ko: "먹이", en: "Feed", ariaKo: "먹이 바로 기록", ariaEn: "Log a feeding" },
     { id: "water30", btn: "btnTapWater30", cat: "water", ko: "30% 환수", en: "30% WC", ariaKo: "30% 환수 바로 기록", ariaEn: "Log a 30% water change" },
     { id: "topoff", btn: "btnTapTopoff", cat: "water", ko: "물보충", en: "Top-off", ariaKo: "물보충 바로 기록", ariaEn: "Log a top-off" }
   ];
@@ -6875,7 +6900,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const L = t();
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     set("tapLogLabel", L.tapLogLabel || "빠른 기록");
-    set("lblTapFeed", lang === "en" ? "Feed" : "급여");
+    set("lblTapFeed", lang === "en" ? "Feed" : "먹이");
     set("lblTapWater30", lang === "en" ? "30% WC" : "30% 환수");
     set("lblTapTopoff", lang === "en" ? "Top-off" : "물보충");
     const row = document.getElementById("tapLogBtns");
@@ -7522,12 +7547,16 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const tMonth = document.getElementById("diaryMonthTitle");
     const tSearch = document.getElementById("searchHeading");
     const nav = document.getElementById("diaryMonthNav");
+    const bar = document.getElementById("diaryMonthBar");
+    const searchHead = document.getElementById("diarySearchHead");
     const cnt = document.getElementById("searchCount");
     const monthList = document.getElementById("diaryEntryList");
     const searchArea = document.getElementById("diarySearchArea");
     if (tMonth) tMonth.hidden = active;
     if (tSearch) tSearch.hidden = !active;
     if (nav) nav.hidden = active;
+    if (bar) bar.hidden = active;
+    if (searchHead) searchHead.hidden = !active;
     if (cnt) cnt.hidden = !active;
     setDiaryFilterOpen(diaryFilterOpen);
     updateSearchClearVisibility();
@@ -7548,7 +7577,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function renderDiaryMonthList(records) {
     const L = t();
     const prefix = `${viewYear}-${pad(viewMonth)}-`;
-    document.getElementById("diaryMonthTitle").textContent = formatMonthLabel(viewYear, viewMonth);
+    document.getElementById("diaryMonthTitle").textContent = formatDiaryMonthLabel(viewYear, viewMonth);
     const listEl = document.getElementById("diaryEntryList");
     listEl.innerHTML = "";
 
@@ -9586,7 +9615,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const AI_ENDPOINT = "https://ezpfoforxpgobosxqvza.supabase.co/functions/v1/ask";
   // 공개(publishable) 키예요. 비밀 키가 아니고, 앱의 클라우드 연동에도 이미 쓰이는 값이에요. Gemini 키는 함수 서버에만 있어요.
   const AI_PUBLISHABLE_KEY = "sb_publishable_e0g9qQhDMbWrZQDFIYsYkA_2UomEKh8";
-  const AI_CAT_KO = { water: "환수·물보충", clean: "청소·여과", feed: "급여", health: "치료·질병", bio: "출산·합사", note: "메모" };
+  const AI_CAT_KO = { water: "환수·물보충", clean: "청소·여과", feed: "먹이", health: "치료·질병", bio: "출산·합사", note: "메모" };
   const AI_HISTORY_TURNS = 8;
   const AI_RECENT_LOGS = 25;
   const AI_MAX_CONTEXT = 14000;
@@ -9703,7 +9732,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       tankLines.push(`- ${tank}: 직접 기록 ${direct.length}건`
         + ` · 마지막 환수/물보충 ${lastWater ? `${lastWater.date} (${aiDaysAgo(lastWater.date)})` : "기록 없음"}`
         + ` · 마지막 청소/여과 ${lastClean ? `${lastClean.date} (${aiDaysAgo(lastClean.date)})` : "기록 없음"}`
-        + ` · 마지막 급여 ${lastFeed ? `${lastFeed.date} (${aiDaysAgo(lastFeed.date)})` : "기록 없음"}`);
+        + ` · 마지막 먹이 ${lastFeed ? `${lastFeed.date} (${aiDaysAgo(lastFeed.date)})` : "기록 없음"}`);
     }
     parts.push("[내 어항 현황 — 앱 기록 기준]\n" + tankLines.join("\n"));
 
