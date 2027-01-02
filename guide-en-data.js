@@ -15001,6 +15001,981 @@ window.GUIDE_EN_DETAIL = {
     "Engineer goby",
     "Engineer goby"
    ]
+  },
+  "chilirasbora": {
+   "aka": [
+    "Chili rasbora",
+    "Mosquito rasbora"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins, injuring tiny fish."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "As it grows, it may see tiny fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Needs a fully cycled, stable tank. Soft, acidic water with tannins (blackwater), dim lighting and dense plants bring out its colour. Keep the current gentle and change 20% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Sensitive to temperature and water-quality swings; ich appears easily."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality is unstable."
+    },
+    {
+     "id": "finrot",
+     "note": "Being chased or injured by larger fish can lead to fin rot."
+    }
+   ],
+   "distribution": "Peat swamps and blackwater streams of southern Borneo (Kalimantan), Indonesia",
+   "feed": "1–2 times a day · very small amounts, sized to its mouth",
+   "food": [
+    "Micropellet / fine floating food",
+    "Baby brine shrimp",
+    "Frozen cyclops",
+    "Microworms"
+   ],
+   "size": "1.5–2cm",
+   "tank": "40L or more · 45×30cm recommended",
+   "temper": "A peaceful but timid, tiny schooling fish. A group of 8–10 or more feels secure; larger fish may see it as food.",
+   "tip": "At about 2 cm, it is among the smallest aquarium fish. Look for a vivid chili-red body with a black lateral stripe; males are redder and slimmer than females.",
+   "captions": [
+    "Chili rasbora (male)"
+   ]
+  },
+  "phoenixrasbora": {
+   "aka": [
+    "Phoenix rasbora",
+    "Merah rasbora"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins, injuring tiny fish."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "As it grows, it may see tiny fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Needs the same blackwater care as the chili rasbora: soft, acidic water with tannins and leaf litter, dim lighting and dense plants. Keep the current gentle and change 20% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Sensitive to temperature and water-quality swings; ich appears easily."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality is unstable."
+    },
+    {
+     "id": "finrot",
+     "note": "Being chased or injured by larger fish can lead to fin rot."
+    }
+   ],
+   "distribution": "Peat swamps and blackwater of southern Borneo (Central Kalimantan), Indonesia",
+   "feed": "1–2 times a day · very small amounts, sized to its mouth",
+   "food": [
+    "Micropellet / fine floating food",
+    "Baby brine shrimp",
+    "Frozen cyclops",
+    "Microworms"
+   ],
+   "size": "1.5–2cm",
+   "tank": "40L or more · 45×30cm recommended",
+   "temper": "A peaceful, quiet, tiny schooling fish. A group of 8–10 or more feels secure; do not mix it with larger fish.",
+   "tip": "Red pigment gathers mainly around the dark blotch on the mid-flank, giving it a unique pattern. It is a close relative of the chili rasbora, and males show stronger red.",
+   "captions": [
+    "Phoenix rasbora (male)"
+   ]
+  },
+  "emeraldrasbora": {
+   "aka": [
+    "Emerald dwarf rasbora",
+    "Emerald dwarf danio"
+   ],
+   "avoid": [
+    {
+     "name": "갤럭시라스보라",
+     "reason": "A close relative; they may hybridise, so do not keep them together."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "As it grows, it may see small fish as food."
+    },
+    {
+     "name": "수마트라",
+     "reason": "Its busy chasing stresses the shy emerald dwarf rasbora."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "care": "Keep slightly alkaline, medium-hard water like the lake it comes from, at a cool 21–25°C. Acidic water and tannins do not suit it. Plant densely for cover, keep lighting dim and the current gentle.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Males spar and may tear fins; watch for fin rot afterwards."
+    },
+    {
+     "id": "velvet",
+     "note": "Velvet can appear if water quality drops."
+    }
+   ],
+   "distribution": "Lake Inle and nearby springs and wetlands, Shan State, Myanmar (endemic; endangered)",
+   "feed": "1–2 times a day · small amounts, sized to its mouth",
+   "food": [
+    "Powdered flakes",
+    "Baby brine shrimp",
+    "Frozen cyclops",
+    "Micropellet / fine floating food"
+   ],
+   "size": "2–2.5cm",
+   "tank": "40L or more · 60×30cm recommended",
+   "temper": "A timid, peaceful schooling fish. Better in a group of 10 or more; males occasionally nip each other's fins. Avoid large or boisterous tankmates.",
+   "tip": "Deep blue-green body with clear red horizontal stripes. Native to Lake Inle in Myanmar; avoid keeping it with the galaxy rasbora because the two may hybridise.",
+   "captions": [
+    "Emerald dwarf rasbora school (planted tank)"
+   ]
+  },
+  "kubotairasbora": {
+   "aka": [
+    "Kubotai rasbora",
+    "Green neon rasbora"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins, injuring tiny fish."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "As it grows, it may see tiny fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Keep it in a cycled, stable tank. Slightly acidic to neutral soft water, dense plants and a gentle current suit it; change 20–30% of the water once a week. Adding it to a brand-new tank causes water-quality shock.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or wounds."
+    }
+   ],
+   "distribution": "Clear streams and small tributaries of western Thailand and southern Myanmar (Salween drainage)",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Micropellet / fine floating food",
+    "Baby brine shrimp",
+    "Frozen cyclops",
+    "Powdered flakes"
+   ],
+   "size": "1.5–2.5cm",
+   "tank": "40L or more · 50×30cm recommended",
+   "temper": "A peaceful, lively, tiny schooling fish. Most settled in a group of 8–10 or more; it moves in shoals among the plants.",
+   "tip": "A neon-green line runs down the middle of its body above a yellow belly. Also called the green neon rasbora.",
+   "captions": [
+    "Kubotai rasbora"
+   ]
+  },
+  "hengelirasbora": {
+   "aka": [
+    "Hengeli rasbora",
+    "Glowlight rasbora"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Likes soft, slightly acidic water in a planted tank. Its orange line glows best under dim lighting. Change 20–25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or wounds."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    }
+   ],
+   "distribution": "Peat swamps and slow streams of Sumatra and Borneo, Indonesia",
+   "feed": "1–2 times a day · as much as it eats within 2–3 minutes",
+   "food": [
+    "Powdered flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)"
+   ],
+   "size": "3–4cm",
+   "tank": "40L or more",
+   "temper": "A peaceful schooling fish. A group of 6–8 or more is settled, and it mixes well with harlequin rasboras.",
+   "tip": "A thin orange-red line glows just above its black stripe, earning it the name glowlight rasbora. Smaller and slimmer than the harlequin rasbora.",
+   "captions": [
+    "Hengeli rasbora"
+   ]
+  },
+  "clownkillifish": {
+   "aka": [
+    "Clown killi",
+    "Clown killie",
+    "Banded panchax"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Chases and nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Only for a mature, cycled tank. Soft, acidic water, floating plants and hiding spots, dim lighting and a gentle current suit it. Keep a tight lid to stop it jumping, and change 20% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after male sparring or bites."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality is unstable."
+    }
+   ],
+   "distribution": "Slow streams and swamps of the coastal lowlands of Guinea, Sierra Leone and Liberia, West Africa",
+   "feed": "1–2 times a day · small amounts near the surface",
+   "food": [
+    "Powdered flakes",
+    "Baby brine shrimp",
+    "Frozen bloodworms (fine)",
+    "Frozen cyclops"
+   ],
+   "size": "3–3.5cm",
+   "tank": "40L or more · lid essential",
+   "temper": "Peaceful, though males will defend small territories. It stays near the surface and is a strong jumper, so a lid is essential.",
+   "tip": "Blue eyes, a tiger-banded body and a fan tail ringed in red, blue and yellow. Males have the showier tail.",
+   "captions": [
+    "Clown killifish (male)"
+   ]
+  },
+  "lampeye": {
+   "aka": [
+    "Norman's lampeye",
+    "Norman's lampeye killifish"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Chases and nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "As it grows, it may see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Keep water stable in a mature, cycled tank. Neutral to slightly acidic water, floating plants, dim lighting and a gentle current suit it. Keep a group of 8 or more and change 20% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or wounds."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality is unstable."
+    }
+   ],
+   "distribution": "Small rivers and swamps across the savannah of West and Central Africa (Senegal to Chad and Cameroon)",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Powdered flakes",
+    "Baby brine shrimp",
+    "Frozen cyclops",
+    "Frozen bloodworms (fine)"
+   ],
+   "size": "3–4cm",
+   "tank": "40L or more · lid recommended",
+   "temper": "A peaceful schooling fish. It shoals near the surface and jumps well, so keep a lid on.",
+   "tip": "The brighter the upper half of its eye glows electric blue, the better — the light dims, the glow shows. Males have longer, more pointed fins.",
+   "captions": [
+    "Norman's lampeye"
+   ]
+  },
+  "boesemanirainbow": {
+   "aka": [
+    "Boesemani",
+    "Boeseman's rainbowfish"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "지브라시클리드",
+     "reason": "Aggressive and requires alkaline water."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "care": "Needs a tank at least 4 feet long with room to swim, slightly alkaline to neutral harder water at 25–28°C and strong filtration. Change 25% of the water once a week. Full colour takes about a year to develop.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after fin nipping or wounds."
+    },
+    {
+     "id": "columnaris",
+     "note": "If the water is warm and quality is poor, white patches spread over the mouth and fins."
+    }
+   ],
+   "distribution": "Lake Ajamaru and Lake Aitinjo, Vogelkop Peninsula, West Papua, Indonesia (endemic)",
+   "feed": "1–2 times a day · as much as it eats in 2–3 minutes, plus greens",
+   "food": [
+    "Flakes",
+    "Brine shrimp",
+    "Frozen bloodworms",
+    "Plant-based food (spirulina)"
+   ],
+   "size": "Male 8–10cm · female 7–8cm",
+   "tank": "120L or more · 4ft recommended",
+   "temper": "An active schooling fish. In a group of 6 or more, males show their best colour as they school through a roomy tank.",
+   "tip": "The male's body is split in two: blue-grey at the front, orange-yellow at the rear. Endangered in the wild, so only captive-bred fish are sold.",
+   "captions": [
+    "Boesemani rainbowfish (male)",
+    "Boesemani rainbowfish"
+   ]
+  },
+  "forktailrainbow": {
+   "aka": [
+    "Forktail blue-eye",
+    "Popondetta"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Slightly alkaline to neutral harder water at 24–28°C, a planted tank and some water movement suit it. Change 20–25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after fin nipping or wounds."
+    },
+    {
+     "id": "columnaris",
+     "note": "If the water is warm and quality is poor, white patches spread over the mouth and fins."
+    }
+   ],
+   "distribution": "Planted rainforest streams of eastern Papua New Guinea (Northern and Milne Bay provinces)",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)",
+    "Frozen cyclops"
+   ],
+   "size": "4.5–6cm",
+   "tank": "50L or more · 60×30cm recommended",
+   "temper": "A peaceful, lively schooling fish. Keep 6–8 or more; males display by spreading their fins at each other.",
+   "tip": "Bright blue eyes, yellow fins and a deeply forked tail give it its name. Males are the showier sex.",
+   "captions": [
+    "Forktail rainbowfish (male)",
+    "Forktail rainbowfish (female)"
+   ]
+  },
+  "paskairainbow": {
+   "aka": [
+    "Paskai's blue-eye",
+    "Paska's blue-eye"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Like the slow rainforest streams of southern New Guinea, it wants soft, slightly acidic water (pH 6.0–6.5 in the wild) at 22–26°C, floating plants, hiding spots and a gentle current. Change 20% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or wounds."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality is unstable."
+    }
+   ],
+   "distribution": "Slow, tannin-stained rainforest streams of southern Papua New Guinea (upper Fly River near Kiunga)",
+   "feed": "1–2 times a day · very small amounts",
+   "food": [
+    "Powdered flakes",
+    "Baby brine shrimp",
+    "Frozen cyclops",
+    "Frozen bloodworms (fine)"
+   ],
+   "size": "3–3.5cm",
+   "tank": "40L or more · 60cm recommended",
+   "temper": "Peaceful but still rare in the hobby. Keep a group of 8 or more and fit a lid, as it jumps well.",
+   "tip": "The body is semi-translucent; males carry yellow, orange and red fins scattered with small black spots. Females have plain fins.",
+   "captions": [
+    "AI reference image (Paskai's blue-eye)"
+   ]
+  },
+  "redphantomtetra": {
+   "aka": [
+    "Red phantom tetra",
+    "Red phantom"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Likes soft, slightly acidic water in a planted tank. Dim lighting and a dark substrate bring out the red. Change 20–25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Wounds from male displaying and sparring can lead to fin rot."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    }
+   ],
+   "distribution": "Small tributaries and flooded forests of the upper and middle Orinoco basin, Colombia and Venezuela",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Powdered flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)"
+   ],
+   "size": "3–4cm",
+   "tank": "40L or more",
+   "temper": "A peaceful schooling fish. Males spread their fins and spar lightly with each other; a group of 6 or more is settled.",
+   "tip": "Similar to the black phantom tetra, but the whole body is red, with a dark blotch behind the gill and red fins.",
+   "captions": [
+    "Red phantom tetra school"
+   ]
+  },
+  "rosytetra": {
+   "aka": [
+    "Rosy tetra",
+    "Ornate tetra"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Likes soft, slightly acidic water with tannins in a planted tank. Change 20–25% of the water once a week and keep the temperature steady.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after fin nipping or wounds."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    }
+   ],
+   "distribution": "Slow tributaries of the Amazon basin in Guyana, Suriname and Brazil",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Powdered flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)"
+   ],
+   "size": "3.5–4.5cm",
+   "tank": "40L or more",
+   "temper": "A peaceful schooling fish. Males raise a black dorsal fin to display; a group of 6 or more is settled.",
+   "tip": "Pale pink body, a black dorsal fin edged in white and red fins are its marks. Also sold as the ornate tetra.",
+   "captions": [
+    "Rosy tetra (male)"
+   ]
+  },
+  "emperortetra": {
+   "aka": [
+    "Emperor tetra"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Likes soft, slightly acidic water, dim lighting and a planted tank. Change 20–25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Wounds from male displaying and sparring can lead to fin rot."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    }
+   ],
+   "distribution": "Atrato and San Juan river basins, Colombia",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Powdered flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)"
+   ],
+   "size": "4–5cm",
+   "tank": "40L or more",
+   "temper": "Peaceful, though males display with their tails and defend small spaces. Keep 6 or more with more females than males.",
+   "tip": "A dark body with metallic blue sheen and a yellow tail drawn out through the middle. Males have blue eyes and a longer tail point.",
+   "captions": [
+    "Emperor tetra (male)"
+   ]
+  },
+  "goldtetra": {
+   "aka": [
+    "Gold tetra"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Likes soft, slightly acidic water in a planted tank. Change 20–25% of the water once a week and keep the temperature at 24–28°C.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or wounds."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    }
+   ],
+   "distribution": "Coastal rivers and floodplains of Guyana, Suriname, French Guiana, Peru and Brazil",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Powdered flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)"
+   ],
+   "size": "3.5–5cm",
+   "tank": "40L or more",
+   "temper": "A peaceful schooling fish. A group of 6–8 or more is settled; avoid large or aggressive tankmates.",
+   "tip": "The golden sheen of wild fish is a skin reaction to a trematode parasite. Captive-bred fish are often silvery instead.",
+   "captions": [
+    "Gold tetra"
+   ]
+  },
+  "redeyetetra": {
+   "aka": [
+    "Red-eye tetra",
+    "Redeye tetra",
+    "Yellow-banded tetra"
+   ],
+   "avoid": [
+    {
+     "name": "엔젤피시",
+     "reason": "May chase and nip long fins."
+    },
+    {
+     "name": "베타",
+     "reason": "May nip long fins."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Adapts easily once the tank is cycled. Keep 6 or more in a roomy planted tank and change 20–25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or sparring wounds."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    }
+   ],
+   "distribution": "São Paulo, Paraná and Paraguay river basins in Brazil, Paraguay, Bolivia and Argentina",
+   "feed": "1–2 times a day · as much as it eats within 2–3 minutes",
+   "food": [
+    "Flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)",
+    "Plant-based food"
+   ],
+   "size": "4–6cm",
+   "tank": "50L or more · 60cm recommended",
+   "temper": "An active, hardy schooling fish. It may nip fins, so take care with slow fish that have long fins.",
+   "tip": "The upper half of the eye is red, and a black band with a yellow border crosses the tail base. Also sold as the redeye tetra.",
+   "captions": [
+    "Red-eye tetra"
+   ]
+  },
+  "odessabarb": {
+   "aka": [
+    "Odessa barb",
+    "Ruby barb"
+   ],
+   "avoid": [
+    {
+     "name": "엔젤피시",
+     "reason": "May chase and nip long fins."
+    },
+    {
+     "name": "베타",
+     "reason": "May nip long fins."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "수마트라",
+     "reason": "Chases and nips fins, starting fights."
+    }
+   ],
+   "care": "Likes cooler water than most, 18–25°C, with some movement. Colour shows best over a dark substrate with plants. Change 25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Ich appears easily when the temperature drops."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after fin nipping or wounds."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    }
+   ],
+   "distribution": "Central Myanmar (Mandalay region and lower Chindwin River) — recognised as its own species from wild fish in 2008",
+   "feed": "1–2 times a day · as much as it eats within 2–3 minutes",
+   "food": [
+    "Flakes",
+    "Brine shrimp",
+    "Frozen bloodworms",
+    "Plant-based food"
+   ],
+   "size": "4–5.5cm",
+   "tank": "70L or more · 80×30cm recommended",
+   "temper": "A peaceful, active schooling fish. Keep 8 or more and take care with slow, long-finned fish.",
+   "tip": "The male's vivid red and black flank band deepens with condition. It takes its name from the Ukrainian port city of Odessa.",
+   "captions": [
+    "Odessa barb (male)",
+    "Odessa barb group"
+   ]
+  },
+  "rhombobarb": {
+   "aka": [
+    "Snakeskin barb",
+    "Rhombo barb"
+   ],
+   "avoid": [
+    {
+     "name": "수마트라",
+     "reason": "Nips fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May see small fish as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Needs soft, slightly acidic blackwater with tannins, dim lighting, plants and wood, like a Bornean peat swamp. Keep the current gentle and change 20% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or wounds."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    }
+   ],
+   "distribution": "Peat swamps of the Kapuas, Barito and other river systems of southern Borneo (Kalimantan), Indonesia",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Powdered flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (fine)",
+    "Frozen cyclops"
+   ],
+   "size": "4–5.5cm",
+   "tank": "70L or more · 80×30cm recommended",
+   "temper": "A peaceful but somewhat shy schooling fish. It settles in a group of 8 or more; avoid large or boisterous tankmates.",
+   "tip": "Black diamond (rhomb) markings edged in orange-red run along the flank, giving it the name snakeskin barb. Males are redder than females.",
+   "captions": [
+    "AI reference image (snakeskin barb)"
+   ]
+  },
+  "glasscatfish": {
+   "aka": [
+    "Glass catfish",
+    "Asian glass catfish"
+   ],
+   "avoid": [
+    {
+     "name": "엔젤피시",
+     "reason": "May intimidate the timid glass catfish."
+    },
+    {
+     "name": "수마트라",
+     "reason": "Its busy chasing causes stress."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Only for a fully cycled tank. Neutral to slightly acidic soft water, dim lighting, plants and wood, and a gentle current suit it. It is sensitive to water-quality changes and medications.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding new fish. It is very sensitive to medication, so treat carefully in quarantine."
+    },
+    {
+     "id": "finrot",
+     "note": "Fin edges fray if water quality drops."
+    },
+    {
+     "id": "ammonia",
+     "note": "Signs of poor water quality show late; never add it to an immature tank."
+    },
+    {
+     "id": "wasting",
+     "note": "In groups of fewer than 6 it stops eating and wastes away from stress."
+    }
+   ],
+   "distribution": "Coastal river basins of peninsular and south-eastern Thailand draining into the Gulf of Thailand",
+   "feed": "1–2 times a day · small amounts around dusk",
+   "food": [
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Frozen daphnia",
+    "Micropellet / fine floating food"
+   ],
+   "size": "6–8cm",
+   "tank": "80L or more · 90×30cm recommended",
+   "temper": "A timid, peaceful schooling fish. It is less stressed in a group of 6 or more; avoid large or boisterous tankmates.",
+   "tip": "Its glass-clear body shows the spine and bones, and two pairs of long barbels hang under the chin. It was long misidentified as K. bicirrhis.",
+   "captions": [
+    "Glass catfish",
+    "Glass catfish group"
+   ]
   }
  },
  "plants": {

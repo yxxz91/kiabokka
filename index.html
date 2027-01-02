@@ -21,7 +21,7 @@
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="키아보까">
-<link rel="manifest" href="manifest.webmanifest?v=121">
+<link rel="manifest" href="manifest.webmanifest?v=122">
 <link rel="icon" href="icon-192-r3.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/dongle-title.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,13 +39,13 @@
   font-display: swap;
 }
 </style>
-<!-- v116: 데이터 스크립트에 버전 쿼리(?v=121)를 붙여 HTTP/CDN 캐시에 옛 guide-data.js 등이 남지 않게 한다(파일 내용·경로는 그대로) -->
-<script src="data.js?v=121"></script>
-<script src="guide-data.js?v=121"></script>
-<script src="plants-data.js?v=121"></script>
-<script src="hardscape-data.js?v=121"></script>
-<script src="terms-data.js?v=121"></script>
-<script src="guide-en-data.js?v=121"></script>
+<!-- v116: 데이터 스크립트에 버전 쿼리(?v=122)를 붙여 HTTP/CDN 캐시에 옛 guide-data.js 등이 남지 않게 한다(파일 내용·경로는 그대로) -->
+<script src="data.js?v=122"></script>
+<script src="guide-data.js?v=122"></script>
+<script src="plants-data.js?v=122"></script>
+<script src="hardscape-data.js?v=122"></script>
+<script src="terms-data.js?v=122"></script>
+<script src="guide-en-data.js?v=122"></script>
 <style>
 /*
   세 가지 시각 콘셉트:
@@ -10390,42 +10390,44 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   // v77: 어종별 수심층 3구역 — 미니 어항 CSS top 구간(약 14~34% / 35~64% / 66~80%)
   const TANK_ZONE_RANGE = { top: [0.14, 0.34], mid: [0.35, 0.64], bottom: [0.66, 0.80] };
   // 실제 그림 스프라이트가 있는 어종 → images/tank-sprites/{id}.png 를 불러옵니다.
-  // v48: 전 어종 일러스트(도감 어종 중 크레스티드 게코 루미 제외) — 256×256 투명 PNG · v71: 혈앵무 중복 통합으로 260종
+  // v48: 전 어종 일러스트(도감 어종 중 크레스티드 게코 루미 제외) — 256×256 투명 PNG · v71: 혈앵무 중복 통합으로 260종 · v122: 도감 플러스 1차 18종 추가로 278종
   // 새 그림을 추가할 때: PNG를 images/tank-sprites/에 넣고 여기 id만 추가하세요. 스프라이트는 sw.js 런타임 캐시로 받아서 ASSETS에 넣지 않습니다.
   const TANK_SPRITES = new Set([
     "albinocory", "allangnuchi", "amano", "ancistrus", "anemone", "angelfish", "apisto", "applesnail",
     "arowana", "azuredamsel", "baemjangeo", "balloonmolly", "banggai", "beodeulchi", "beodeulgae", "beodeulmaechi",
     "betta", "beullugil", "bichir", "bicolorblenny", "bicolordottyback", "bingeo", "blackaxilchromis", "blackneon",
-    "blackphantom", "blackwidow", "bleedingheart", "blenny", "bluedevil", "bluetang", "bronzecory",
+    "blackphantom", "blackwidow", "bleedingheart", "blenny", "bluedevil", "bluetang", "boesemanirainbow", "bronzecory",
     "buanjonggae", "bungeo", "cardinal", "chambungeo", "chamdukjeonggae", "chamgalgyeoni", "chamjonggae", "chamjunggogi",
-    "chammaja", "chammolgae", "chamswiri", "cherrybarb", "cherryshrimp", "chromis", "cleanershrimp", "cleanerwrasse",
-    "clownfish", "clownloach", "clownpleco", "clowntrigger", "comet", "congo", "copperband", "coralbeauty",
-    "cory", "corypanda", "daehwangeo", "daenonggaengi", "daeryukjonggae", "daeryuksongsari", "desjardinitang", "deureongheori",
-    "diamondgoby", "discus", "doenggyeongmochi", "dolgogi", "dolsangeo", "dongbeodeulgae", "dongjagae", "dongsari",
-    "dujulmangduk", "dukjeonggae", "dwarfgourami", "dwarfpuffer", "ember", "emperor", "endler", "engineergoby",
-    "eollukdongsari", "eolluksaekomikkuri", "eoreumchi", "euneo", "fantailgoldfish", "filefish", "firefish", "flameangel",
-    "flamehawkfish", "flowerhorn", "foxface", "gaksibungeo", "galaxyrasbora", "galgyeoni", "galmunmangduk", "gamdolgogi",
-    "gamulchi", "ganeundolgogi", "gangjunchi", "gasigogi", "gasinapjiri", "gasungeo", "geomjeongmangduk", "geumgangmochi",
-    "ginmolgae", "gireumjonggae", "glowlight", "goldfish", "gondeulmaegi", "greenneon", "greenpuffer", "guppy",
-    "halfbeak", "handukjeonggae", "harlequin", "heniochus", "hermit", "hillstreamloach", "honeygourami", "hongsongeo",
+    "chammaja", "chammolgae", "chamswiri", "cherrybarb", "cherryshrimp", "chilirasbora", "chromis", "cleanershrimp",
+    "cleanerwrasse", "clownfish", "clownkillifish", "clownloach", "clownpleco", "clowntrigger", "comet", "congo",
+    "copperband", "coralbeauty", "cory", "corypanda", "daehwangeo", "daenonggaengi", "daeryukjonggae", "daeryuksongsari",
+    "desjardinitang", "deureongheori", "diamondgoby", "discus", "doenggyeongmochi", "dolgogi", "dolsangeo", "dongbeodeulgae",
+    "dongjagae", "dongsari", "dujulmangduk", "dukjeonggae", "dwarfgourami", "dwarfpuffer", "ember", "emeraldrasbora",
+    "emperor", "emperortetra", "endler", "engineergoby", "eollukdongsari", "eolluksaekomikkuri", "eoreumchi", "euneo",
+    "fantailgoldfish", "filefish", "firefish", "flameangel", "flamehawkfish", "flowerhorn", "forktailrainbow", "foxface",
+    "gaksibungeo", "galaxyrasbora", "galgyeoni", "galmunmangduk", "gamdolgogi", "gamulchi", "ganeundolgogi", "gangjunchi",
+    "gasigogi", "gasinapjiri", "gasungeo", "geomjeongmangduk", "geumgangmochi", "ginmolgae", "gireumjonggae", "glasscatfish",
+    "glowlight", "goldfish", "goldtetra", "gondeulmaegi", "greenneon", "greenpuffer", "guppy", "halfbeak",
+    "handukjeonggae", "harlequin", "hengelirasbora", "heniochus", "hermit", "hillstreamloach", "honeygourami", "hongsongeo",
     "hornnerite", "huinjulnapjulgae", "huinsumaja", "hwangbok", "hwangeo", "hyangeo", "ingeo", "jagasari",
     "jankasigogi", "jeomjuljonggae", "jomgugulchi", "jomsusuchi", "jonggae", "julnapjaru", "kalnapjaru", "keunipbaeseu",
     "keunkasigogi", "kissinggourami", "kkeokjeogi", "kkeokji", "kkeuri", "kkotchidongjagae", "kkuguri", "kkuukjeogu",
-    "koi", "kuhlioach", "lemon", "lionfish", "lyretailanthias", "maegi", "mandarin", "maroonclown",
-    "melanuruswrasse", "mickeyplaty", "midasblenny", "mihoujonggae", "mikkuraji", "mikkuri", "minmulgeomjeongmangduk", "mireo",
-    "miyugi", "mochimangduk", "molgae", "molly", "moraejusa", "moraemuji", "mujigaesongeo", "munjeolmangduk",
-    "mutaejangeo", "nambangdongsari", "napjaru", "napjiri", "napjulgae", "neocaridina", "neonbluegoby", "neonrainbow",
-    "neontetra", "nerite", "nongeo", "nuchi", "nunbulgae", "nundongjagae", "onespotfoxface", "oranda",
-    "oscar", "otocinclus", "pajama", "parrot", "pearlgourami", "pearlscale", "penguin", "pepperedcory",
-    "peppermint", "perculaclown", "pirami", "platy", "pleco", "powderbluetang", "pristella", "purpledottyback",
-    "purplefirefish", "purpletang", "pygmycory", "ram", "ranchu", "rosybarb", "royalgramma", "rummynose",
-    "ryukin", "saekomikkuri", "sailfintang", "sajica", "salchi", "sancheon-eo", "sapphiredamsel", "sarugi",
-    "scopastang", "seahorse", "severum", "siamalgaeater", "silverdollar", "silvertip", "sixline", "sleepergoby",
-    "songsari", "spottedmandarin", "ssalmikkuri", "sseugari", "starryblenny", "sterbaicory", "sungeo", "susumikkuri",
-    "swiri", "swordtail", "tailspotblenny", "threespot", "tigerbarb", "tominitang", "triangleplaty", "trilineatuscory",
-    "tteokbungeo", "tunggari", "tungsari", "turbo", "valentini", "waemolgae", "watchman", "waxplaty",
-    "whitecloud", "whiteskirt", "yare", "yellowcoriswrasse", "yellowlab", "yellowtaildamsel", "yellowtang", "yeolmogeo",
-    "yeoneo", "yeonjunmochi", "yoyoloach", "zebradanio", "zebrambuna"
+    "koi", "kubotairasbora", "kuhlioach", "lampeye", "lemon", "lionfish", "lyretailanthias", "maegi",
+    "mandarin", "maroonclown", "melanuruswrasse", "mickeyplaty", "midasblenny", "mihoujonggae", "mikkuraji", "mikkuri",
+    "minmulgeomjeongmangduk", "mireo", "miyugi", "mochimangduk", "molgae", "molly", "moraejusa", "moraemuji",
+    "mujigaesongeo", "munjeolmangduk", "mutaejangeo", "nambangdongsari", "napjaru", "napjiri", "napjulgae", "neocaridina",
+    "neonbluegoby", "neonrainbow", "neontetra", "nerite", "nongeo", "nuchi", "nunbulgae", "nundongjagae",
+    "odessabarb", "onespotfoxface", "oranda", "oscar", "otocinclus", "pajama", "parrot", "paskairainbow",
+    "pearlgourami", "pearlscale", "penguin", "pepperedcory", "peppermint", "perculaclown", "phoenixrasbora", "pirami",
+    "platy", "pleco", "powderbluetang", "pristella", "purpledottyback", "purplefirefish", "purpletang", "pygmycory",
+    "ram", "ranchu", "redeyetetra", "redphantomtetra", "rhombobarb", "rosybarb", "rosytetra", "royalgramma",
+    "rummynose", "ryukin", "saekomikkuri", "sailfintang", "sajica", "salchi", "sancheon-eo", "sapphiredamsel",
+    "sarugi", "scopastang", "seahorse", "severum", "siamalgaeater", "silverdollar", "silvertip", "sixline",
+    "sleepergoby", "songsari", "spottedmandarin", "ssalmikkuri", "sseugari", "starryblenny", "sterbaicory", "sungeo",
+    "susumikkuri", "swiri", "swordtail", "tailspotblenny", "threespot", "tigerbarb", "tominitang", "triangleplaty",
+    "trilineatuscory", "tteokbungeo", "tunggari", "tungsari", "turbo", "valentini", "waemolgae", "watchman",
+    "waxplaty", "whitecloud", "whiteskirt", "yare", "yellowcoriswrasse", "yellowlab", "yellowtaildamsel", "yellowtang",
+    "yeolmogeo", "yeoneo", "yeonjunmochi", "yoyoloach", "zebradanio", "zebrambuna"
   ]);
 
   const TANK_SPECIES = {};
