@@ -1,4 +1,4 @@
-const CACHE_NAME = "kiabokka-pwa-v119";
+const CACHE_NAME = "kiabokka-pwa-v120";
 // v119: '오늘의 팁' 로테이션 간격 8초 → 10초(10000ms · 10개 한 바퀴 100초) + 소스 교체(terms-data.js 용어 short 55줄 제거 → guide-data.js diseases 20개 prevention 20줄 추가 = basics points 77 + 질병 예방 20 = 97줄, KO "{병명} 예방" 머리말 · EN guide-en-data.js diseases[id].prevention). 날짜 시드 하루 10개 고정 선택·점 10개·달력 탭에서만 타이머 동작·위치·디자인 유지. DB 스키마·Edge Function·data.js·도감 데이터 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v119로 올림.
 // v118: 달력 탭 세 가지 — ① 빈 날·빈 달 안내 문구 '아래 + 기록하기 버튼으로…' ② 오늘 기록 패널 헤더 줄 오른쪽 접기/펼치기 화살표(기본 펼침, kb:dayCollapsed 기억) ③ 달력 탭 맨 끝 '오늘의 팁' 카드(basics points 77 + terms short 55 = 132줄, 날짜 시드 하루 10개를 8초마다 순환 · EN은 guide-en-data.js). DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v118로 올림.
 // v117: 다이어리 탭 월 이동 바만 < 2027년 1월 > 알약(pill) 한 그룹으로 가로 정중앙 정렬(KO/EN·라이트/다크). 검색어/필터 활성 시 월 바 숨김(v84) 유지, 달력·리포트 탭 월 이동 바 그대로. DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v117로 올림.

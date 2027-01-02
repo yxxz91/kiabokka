@@ -21,7 +21,7 @@
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="키아보까">
-<link rel="manifest" href="manifest.webmanifest?v=119">
+<link rel="manifest" href="manifest.webmanifest?v=120">
 <link rel="icon" href="icon-192-r3.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/dongle-title.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,13 +39,13 @@
   font-display: swap;
 }
 </style>
-<!-- v116: 데이터 스크립트에 버전 쿼리(?v=119)를 붙여 HTTP/CDN 캐시에 옛 guide-data.js 등이 남지 않게 한다(파일 내용·경로는 그대로) -->
-<script src="data.js?v=119"></script>
-<script src="guide-data.js?v=119"></script>
-<script src="plants-data.js?v=119"></script>
-<script src="hardscape-data.js?v=119"></script>
-<script src="terms-data.js?v=119"></script>
-<script src="guide-en-data.js?v=119"></script>
+<!-- v116: 데이터 스크립트에 버전 쿼리(?v=120)를 붙여 HTTP/CDN 캐시에 옛 guide-data.js 등이 남지 않게 한다(파일 내용·경로는 그대로) -->
+<script src="data.js?v=120"></script>
+<script src="guide-data.js?v=120"></script>
+<script src="plants-data.js?v=120"></script>
+<script src="hardscape-data.js?v=120"></script>
+<script src="terms-data.js?v=120"></script>
+<script src="guide-en-data.js?v=120"></script>
 <style>
 /*
   세 가지 시각 콘셉트:
@@ -6598,6 +6598,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (typeof applyAriaLabels === "function") applyAriaLabels();
     // v116: 화면 테마 세그먼트 KO/EN 문구
     if (typeof applyThemeStrings === "function") applyThemeStrings();
+    // v120: 연동(설정) 시트 제목·안내·버튼 KO/EN
+    if (typeof applySyncStrings === "function") applySyncStrings();
     // v74: 수질 수치 입력·리포트 그래프·어항 프로필 시트의 KO/EN 문구
     if (typeof applyV74Lang === "function") applyV74Lang();
   }
@@ -6640,12 +6642,46 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     "#btnAlarmNumPlus": ["늘리기", "Increase"],
     "#alarmIntervalNum": ["주기 숫자", "Interval number"],
     "#btnAlarmCalPrev": ["이전 달", "Previous month"],
-    "#btnAlarmCalNext": ["다음 달", "Next month"]
+    "#btnAlarmCalNext": ["다음 달", "Next month"],
+    // v120: EN에서 한글로 남던 aria-label 보완
+    "#tapLogCard": ["빠른 기록", "Quick Log"],
+    "#profTypeChips": ["어항 유형", "Tank type"]
   };
   const PLACEHOLDER_TXT = {
     "#familyTankNameInput": ["새 어항 이름 (예: 구피항)", "New tank name (e.g. Guppy tank)"],
-    "#alarmNewRoutineInput": ["새 돌봄 항목 이름 (예: 수초 물갈이)", "New care item name (e.g. Plant water change)"]
+    "#alarmNewRoutineInput": ["새 돌봄 항목 이름 (예: 수초 물갈이)", "New care item name (e.g. Plant water change)"],
+    "#syncKey": ["eyJ... 또는 sb_publishable_...", "eyJ... or sb_publishable_..."]
   };
+  // v120: 마스코트 이미지 alt KO/EN (복어 · 루미)
+  const ALT_TXT = {
+    "#appSplashPuffer": ["복어", "Puffer"],
+    "#appSplashLumi": ["루미", "Lumi"],
+    ".mascot-wrap img": ["복어", "Puffer"],
+    "#mascotLumi img": ["루미", "Lumi"]
+  };
+  // v120: 연동(설정) 시트 문구 KO/EN — 정적 마크업에 영문 전환이 빠져 있던 제목·안내·버튼
+  const SYNC_TXT = {
+    ko: {
+      title: "☁️ PC · 모바일 자동 연동",
+      tip: "무료 Supabase 프로젝트의 <b>Project URL</b>과 <b>anon key</b>를 입력하면 PC와 휴대폰의 기록이 자동으로 맞춰져요. 같은 두 줄을 양쪽 기기에 한 번씩만 넣어 주시면 끝!",
+      save: "저장 · 지금 연동", pushAll: "현재 기록 전체 올리기", disconnect: "연동 해제 (이 기기만 사용)"
+    },
+    en: {
+      title: "☁️ PC · Mobile Auto Sync",
+      tip: "Enter your free Supabase project's <b>Project URL</b> and <b>anon key</b>, and your PC and phone records will sync automatically. Just enter the same two lines once on each device!",
+      save: "Save · Sync now", pushAll: "Upload all records now", disconnect: "Turn off sync (this device only)"
+    }
+  };
+  function applySyncStrings() {
+    const S = SYNC_TXT[lang] || SYNC_TXT.ko;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set("syncSheetTitle", S.title);
+    set("btnSaveSync", S.save);
+    set("btnPushAll", S.pushAll);
+    set("btnDisconnectSync", S.disconnect);
+    const tip = document.getElementById("syncTip");
+    if (tip) tip.innerHTML = S.tip;
+  }
   function applyAriaLabels() {
     const i = lang === "en" ? 1 : 0;
     Object.keys(ARIA_TXT).forEach((sel) => {
@@ -6653,6 +6689,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     });
     Object.keys(PLACEHOLDER_TXT).forEach((sel) => {
       document.querySelectorAll(sel).forEach((el) => el.setAttribute("placeholder", PLACEHOLDER_TXT[sel][i]));
+    });
+    Object.keys(ALT_TXT).forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => el.setAttribute("alt", ALT_TXT[sel][i]));
     });
   }
 
@@ -8268,7 +8307,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     "해수 백점병(보조)": "Marine ich (adjunct)",
     "냉수 8~22℃": "Cool 8~22℃",
     "냉수성 5~20℃": "Cool-water 5~20℃",
-    "8~24℃ (회유·기수)": "8~24℃ (migratory · brackish)"
+    "8~24℃ (회유·기수)": "8~24℃ (migratory · brackish)",
+    // v120: 합사 체크기 단일 프로필 EN 표시용 — 해수·기수 어종의 pH 표기
+    "7.5~8.3 (기수~해수)": "7.5~8.3 (brackish–marine)",
+    "8.1~8.4 · 비중 1.023~1.026": "8.1~8.4 · SG 1.023~1.026"
   };
 
   // 핵심 한 줄 영문 요약 — 인기 TOP 50 어종 · 질병 20 · 약품 48
@@ -8429,6 +8471,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function guideFindSpeciesByName(name) {
     const n = String(name || "").trim();
     return (GUIDE.species || []).find((s) => s.name === n) || null;
+  }
+  // v120: 도감 avoid의 비어종 분류 라벨(9건·9종) EN 표시 — KO 원본 데이터는 그대로 두고 EN 모드에서만 영문 라벨로
+  const GUIDE_AVOID_EN = { "소형 수조": "Small tanks", "산호·무척추동물": "Corals & invertebrates", "산호": "Corals" };
+  function guideAvoidNameText(n) {
+    if (lang !== "en") return n;
+    return GUIDE_AVOID_EN[n] || n;
   }
   function guidePhotoCountLabel(n) {
     return lang === "en" ? `${n} photo${n > 1 ? "s" : ""}` : `사진 ${n}장`;
@@ -9605,7 +9653,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           const aSp = guideFindSpeciesByName(a.name);
           const nmHtml = aSp
             ? `<button type="button" class="guide-avoid-name" data-gjump="species" data-gjid="${guideEsc(aSp.id)}">⚠️ ${guideEsc(guideEnTitle("species", aSp))}</button>`
-            : `<span class="guide-avoid-name plain">⚠️ ${guideEsc(a.name)}</span>`;
+            : `<span class="guide-avoid-name plain">⚠️ ${guideEsc(guideAvoidNameText(a.name))}</span>`;
           return `<div class="guide-avoid-item">${nmHtml}<span>${guideEsc(a.reason)}</span></div>`;
         }).join("");
         matesHtml += sec(L.guideL.avoid, `<div class="guide-avoid-list">${avHtml}</div>`);
@@ -15227,6 +15275,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       doseDropsNote: "방울 수는 1ml ≈ 20방울로 어림한 참고값이에요.",
       doseSafety: "제품 라벨의 실제 권장량과 새우·달팽이·수초 주의사항을 반드시 먼저 확인하세요.",
       doseInvalid: "물양·기준 용량·투입량을 0보다 큰 숫자로 입력해 주세요.",
+      doseRangeInvalid: "입력 범위를 넘었어요 — 물양·기준 용량은 0.1~100,000L, 권장 투입량은 0~10,000ml 사이로 입력해 주세요.",
       doseCopyBtn: "📋 결과 복사",
       doseCopied: "결과를 복사했어요",
       doseCopyFail: "복사하지 못했어요. 다시 시도해 주세요.",
@@ -15350,6 +15399,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcSubstrate: "권장 바닥재 양",
       calcSubHeight: "바닥재 높이 (cm)",
       calcSubBags: (n) => `8L 소일 약 ${n}포대 기준`,
+      calcSubNone: "바닥재 없음 (높이 0cm)",
+      calcSubAbout: "약",
       calcSubNote: "※ 권장 바닥재 양은 내경 가로 × 세로 × 바닥재 높이 ÷ 1000 기준이에요. (예: 8L 소일 1포대 기준 포대 수는 올림)",
       calcSubQuickAria: "바닥재 높이 빠른 선택",
       calcInvalid: "가로·세로·높이를 1~1000cm 사이 숫자로 입력해 주세요. (유리 두께는 0~5cm)"
@@ -15425,6 +15476,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       doseDropsNote: "Drop count is a rough guide based on 1 ml ≈ 20 drops.",
       doseSafety: "Always check the actual dose on the product label and the cautions for shrimp, snails and plants first.",
       doseInvalid: "Enter the volume, basis and dose as numbers greater than 0.",
+      doseRangeInvalid: "Out of range — enter water volume and label basis between 0.1 and 100,000 L, and dose between 0 and 10,000 ml.",
       doseCopyBtn: "📋 Copy results",
       doseCopied: "Results copied",
       doseCopyFail: "Couldn't copy. Please try again.",
@@ -15548,6 +15600,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcSubstrate: "Recommended substrate",
       calcSubHeight: "Substrate height (cm)",
       calcSubBags: (n) => `about ${n} bag${n === 1 ? "" : "s"} of 8L soil`,
+      calcSubNone: "No substrate (height 0 cm)",
+      calcSubAbout: "about",
       calcSubNote: "※ Substrate volume = inner width × depth × substrate height ÷ 1000. Bags assume 8L soil and round up.",
       calcSubQuickAria: "Quick substrate height",
       calcInvalid: "Enter width, depth and height between 1 and 1000 cm (glass 0–5 cm)."
@@ -16276,14 +16330,31 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function compatAvoidReason(a, b) {
     const list = Array.isArray(a.avoid) ? a.avoid : [];
     const hit = list.find((x) => x && (x.name === b.name || x.name === b.id || x.id === b.id));
-    return hit ? String(hit.reason || "") : "";
+    if (!hit) return "";
+    let reason = String(hit.reason || "");
+    // v120: EN 모드에서는 guide-en-data.js 의 영문 사유로 표시 (합사 판정용 avoid 키는 한글 원문 유지)
+    if (lang === "en") {
+      const en = guideEnDetail("species", a);
+      const enHit = en && Array.isArray(en.avoid) ? en.avoid.find((x) => x && x.name === hit.name) : null;
+      if (enHit && enHit.reason) reason = String(enHit.reason);
+    }
+    return reason;
   }
   function compatIsMate(a, b) {
     const list = Array.isArray(a.tankMates) ? a.tankMates : [];
     return list.some((n) => n === b.name || n === b.id);
   }
+  // v120: 합사 체크기 EN 표시 이름 — 판정 로직은 KO 원본 데이터를 그대로 쓰고, 화면에 보이는 이름만 EN으로 바꾼다
+  function compatDispName(type, obj) {
+    if (!obj) return "";
+    return lang === "en" ? guideEnTitle(type, obj) : (obj.name || "");
+  }
+  function compatStatusText(arr) {
+    return (arr || []).map((s) => lang === "en" ? (guideValEn(s) || s) : s).join(" · ");
+  }
   function compatFishPair(a, b, T) {
     const lines = [];
+    const na = compatDispName("species", a), nb = compatDispName("species", b);
     const wa = compatWater(a), wb = compatWater(b);
     let level = "good";
     let kind = null; // other | mixed | avoid | temp | ph | predator | size | temper | tempNarrow | phNarrow | mate | rule
@@ -16295,14 +16366,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       level = "bad"; kind = "mixed";
       const L = t();
       const waL = (L.guideCatL || {})[a.cat] || wa, wbL = (L.guideCatL || {})[b.cat] || wb;
-      lines.push({ kind: "bad", text: T.lineMixed(a.name, waL, b.name, wbL) });
+      lines.push({ kind: "bad", text: T.lineMixed(na, waL, nb, wbL) });
     } else {
       const aAv = compatAvoidReason(a, b), bAv = compatAvoidReason(b, a);
       const hasAvoid = !!(aAv || bAv);
       if (hasAvoid) {
         level = "bad"; kind = "avoid";
-        if (aAv) lines.push({ kind: "bad", text: T.lineAvoid(a.name, b.name, aAv) });
-        if (bAv) lines.push({ kind: "bad", text: T.lineAvoid(b.name, a.name, bAv) });
+        if (aAv) lines.push({ kind: "bad", text: T.lineAvoid(na, nb, aAv) });
+        if (bAv) lines.push({ kind: "bad", text: T.lineAvoid(nb, na, bAv) });
       }
       // 피해야 할 조합이면 수온·pH 공통 구간 문구는 생략(사유와 서로 엇갈려 보이지 않게)
       if (!hasAvoid) {
@@ -16315,7 +16386,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             lines.push({ kind: "info", text: T.lineTempCommon(toolNum(lo), toolNum(hi)) });
           } else {
             level = "bad"; if (!kind) kind = "temp";
-            lines.push({ kind: "bad", text: T.lineTempBad(a.name, a.temp, b.name, b.temp) });
+            lines.push({ kind: "bad", text: T.lineTempBad(na, guideValEn(a.temp), nb, guideValEn(b.temp)) });
           }
         }
         const pa = compatRange(a.ph, "ph"), pb = compatRange(b.ph, "ph");
@@ -16327,7 +16398,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             lines.push({ kind: "info", text: T.linePhCommon(toolNum(lo), toolNum(hi)) });
           } else {
             if (level !== "bad") { level = "bad"; if (!kind) kind = "ph"; }
-            lines.push({ kind: "bad", text: T.linePhBad(a.name, a.ph, b.name, b.ph) });
+            lines.push({ kind: "bad", text: T.linePhBad(na, guideValEn(a.ph), nb, guideValEn(b.ph)) });
           }
         }
         if (level !== "bad") {
@@ -16341,7 +16412,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           // 1) 명백한 포식·체급: 15cm 이상 포식/공격종 vs 3cm 이하 초소형어
           if (hiSize >= 15 && loSize > 0 && loSize <= 3 && bigPred) {
             level = "bad"; kind = "predator";
-            lines.push({ kind: "bad", text: T.linePredator(big.name, toolNum(hiSize), small.name, toolNum(loSize)) });
+            lines.push({ kind: "bad", text: T.linePredator(compatDispName("species", big), toolNum(hiSize), compatDispName("species", small), toolNum(loSize)) });
           } else {
             const reasons = [];
             if (ratio >= 2.5 && (bigPred || bigCls === "warn" || smallCls === "warn")) reasons.push("size");
@@ -16357,7 +16428,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
             } else if (reasons.length) {
               level = "caution"; kind = reasons[0];
               if (reasons.indexOf("size") !== -1) {
-                lines.push({ kind: "warn", text: T.lineSizeWarn(big.name, toolNum(hiSize), small.name, toolNum(loSize), toolNum(Math.round(ratio * 10) / 10)) });
+                lines.push({ kind: "warn", text: T.lineSizeWarn(compatDispName("species", big), toolNum(hiSize), compatDispName("species", small), toolNum(loSize), toolNum(Math.round(ratio * 10) / 10)) });
               }
               if (reasons.indexOf("temper") !== -1) {
                 const note = (sp, cls) => {
@@ -16369,7 +16440,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
                     // v66: 발췌문에 '합사는 사실상 어려워요·단독 사육' 같은 단정 문구가 섞이면 🟡 주의 등급과 모순 → 표준 문구로 대체
                     if (/어려워|불가|단독|못\s?살|먹이로/.test(phrase)) phrase = T.temperPhraseWarn;
                   }
-                  lines.push({ kind: "warn", text: T.lineTemperNote(sp.name, phrase) });
+                  lines.push({ kind: "warn", text: T.lineTemperNote(compatDispName("species", sp), phrase) });
                 };
                 if (aCls === "hard") note(a, "hard");
                 if (bCls === "hard") note(b, "hard");
@@ -16395,13 +16466,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (level === "bad") badge = kind === "other" ? T.badgeOtherMix : kind === "mixed" ? T.badgeMixed : kind === "avoid" ? T.badgeAvoid : kind === "predator" ? T.badgePredator : kind === "ph" ? T.badgePhBad : T.badgeTemp;
     else if (level === "caution") badge = kind === "phNarrow" ? T.badgePh : kind === "tempNarrow" ? T.badgeTempNarrow : kind === "size" ? T.badgeSizeWarn : kind === "temper" ? T.badgeTemperWarn : T.badgeCaution;
     else badge = kind === "mate" ? T.badgeMate : T.badgeGoodRule;
-    return { aType: "species", aId: a.id, aName: a.name, bType: "species", bId: b.id, bName: b.name, level, kind, badge, lines };
+    return { aType: "species", aId: a.id, aName: na, bType: "species", bId: b.id, bName: nb, level, kind, badge, lines };
   }
   function compatAskQuestion() {
     const T = toolsTxt();
     const items = compatItems.map((it) => ({ type: it.type, id: it.id, ref: guideFind(it.type, it.id) })).filter((x) => x.ref);
     if (items.length < 2) return "";
-    const names = items.map((x) => x.ref.name);
+    const names = items.map((x) => compatDispName(x.type, x.ref));
     const q = typeof T.aiAskQuestion === "function" ? T.aiAskQuestion(names) : "";
     // v66: 4종에서 잘리던 하드 컷 제거 — 선택된 전체 어종 이름을 빠짐없이 넣는다(AI 입력창 maxlength 1000)
     return String(q || "");
@@ -16424,10 +16495,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function compatPlantPair(plant, fish, T) {
     const avoid = (plant.avoidFish || []).indexOf(fish.id) !== -1;
     const good = (plant.goodFish || []).indexOf(fish.id) !== -1;
+    const pn = compatDispName("plant", plant), fn = compatDispName("species", fish);
     let level = "neutral", badge = T.badgePlantNeutral, lines = [];
-    if (avoid) { level = "caution"; badge = T.badgePlantNibble; lines = [{ kind: "warn", text: T.linePlantNibble(plant.name, fish.name) }]; }
-    else if (good) { level = "good"; badge = T.badgePlantGood; lines = [{ kind: "good", text: T.linePlantGood(plant.name, fish.name) }]; }
-    return { aType: "plant", aId: plant.id, aName: plant.name, bType: "species", bId: fish.id, bName: fish.name, level, badge, lines };
+    if (avoid) { level = "caution"; badge = T.badgePlantNibble; lines = [{ kind: "warn", text: T.linePlantNibble(pn, fn) }]; }
+    else if (good) { level = "good"; badge = T.badgePlantGood; lines = [{ kind: "good", text: T.linePlantGood(pn, fn) }]; }
+    return { aType: "plant", aId: plant.id, aName: pn, bType: "species", bId: fish.id, bName: fn, level, badge, lines };
   }
   function compatRecommend(fishIds) {
     if (!fishIds.length) return [];
@@ -16470,19 +16542,20 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
   function compatSingleProfile(item) {
     const L = t();
-    const r = item.ref;
+    // v120: EN 모드에서는 상세 번역 오버레이의 tank·size(영문)를 표시
+    const r = lang === "en" ? guideEnOverlay(item.type, item.ref) : item.ref;
     if (item.type === "plant") {
       const zL = (L.guidePlantZone || {})[r.zone] || r.zone || "";
       return `<div class="guide-profile">`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.zone)}</div><div class="guide-profile-val">${guideEsc(zL)}</div></div>`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(r.temp)}</div></div>`
-        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(r.ph)}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(guideValEn(r.temp))}</div></div>`
+        + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(guideValEn(r.ph))}</div></div>`
         + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size)}</div></div>`
         + `</div>`;
     }
     return `<div class="guide-profile">`
-      + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(r.temp)}</div></div>`
-      + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(r.ph)}</div></div>`
+      + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.temp)}</div><div class="guide-profile-val">${guideEsc(guideValEn(r.temp))}</div></div>`
+      + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.ph)}</div><div class="guide-profile-val">${guideEsc(guideValEn(r.ph))}</div></div>`
       + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.tank)}</div><div class="guide-profile-val">${guideEsc(r.tank || "-")}</div></div>`
       + `<div class="guide-profile-cell"><div class="guide-profile-label">${guideEsc(L.guideL.size)}</div><div class="guide-profile-val">${guideEsc(r.size || "-")}</div></div>`
       + `</div>`;
@@ -16500,9 +16573,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const legalSt = st.filter((s) => /멸종위기|천연기념물/.test(s));
       const invSt = st.filter((s) => /교란/.test(s));
       const watchSt = st.filter((s) => /관찰종/.test(s));
-      if (legalSt.length) { hasLegal = true; warnRows.push(T.legalWarn(it.ref.name, legalSt.join(" · "))); }
-      if (invSt.length) { hasInvasive = true; warnRows.push(T.invasiveWarn(it.ref.name, invSt.join(" · "))); }
-      if (watchSt.length) { hasWatch = true; warnRows.push(T.watchWarn(it.ref.name, watchSt.join(" · "))); }
+      const wn = compatDispName("species", it.ref);
+      if (legalSt.length) { hasLegal = true; warnRows.push(T.legalWarn(wn, compatStatusText(legalSt))); }
+      if (invSt.length) { hasInvasive = true; warnRows.push(T.invasiveWarn(wn, compatStatusText(invSt))); }
+      if (watchSt.length) { hasWatch = true; warnRows.push(T.watchWarn(wn, compatStatusText(watchSt))); }
     });
     if (warnRows.length) html += `<div class="compat-warn-box" id="compatStatusWarn">${warnRows.map(guideEsc).join("<br>")}</div>`;
     const pairs = [];
@@ -16516,7 +16590,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       }
     }
     const nibble = fish.filter((it) => (COMPAT_PLANT_NIBBLE[it.id] || 0) > 0)
-      .map((it) => `${it.ref.name} (${T.nibbleCount(COMPAT_PLANT_NIBBLE[it.id], COMPAT_PLANTS.length)})`);
+      .map((it) => `${compatDispName("species", it.ref)} (${T.nibbleCount(COMPAT_PLANT_NIBBLE[it.id], COMPAT_PLANTS.length)})`);
     if (pairs.length) {
       const hasBadPair = pairs.some((p) => p.level === "bad");
       // v66: 그룹에 🔴 조합이 하나라도 있으면 🟡 조합에 '아래 주의점을 맞추면 합사할 수 있어요' 문구가 남지 않게 정리(모순 제거)
@@ -16532,7 +16606,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     }
     if (nibble.length) html += `<div class="compat-tip plant" id="compatPlantTip">🌿 ${guideEsc(T.plantTipTitle)}<br>${guideEsc(nibble.join(" · "))}</div>`;
     if (items.length >= 2) {
-      const askNames = items.map((x) => x.ref.name);
+      const askNames = items.map((x) => compatDispName(x.type, x.ref));
       const askAria = typeof T.aiAskAria === "function" ? T.aiAskAria(askNames) : askNames.join(", ");
       html += `<div class="compat-ai-wrap"><button type="button" class="compat-ai-btn" id="btnCompatAskAi" data-compat-ask-ai="1" aria-label="${guideEsc(askAria)}">${guideEsc(T.aiAskBtn || "💬 이 조합 AI에게 물어보기")}</button></div>`;
     }
@@ -16550,7 +16624,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       const recs = compatRecommend(fish.map((f) => f.id));
       if (recs.length) {
         html += `<div class="compat-section-title">${guideEsc(T.recsSection)}</div>`;
-        html += `<div class="compat-recs" id="compatRecs">${recs.map((sp) => `<button type="button" class="compat-rec-btn" data-compat-add="species:${guideEsc(sp.id)}">＋ ${guideEsc(sp.name)}</button>`).join("")}</div>`;
+        html += `<div class="compat-recs" id="compatRecs">${recs.map((sp) => `<button type="button" class="compat-rec-btn" data-compat-add="species:${guideEsc(sp.id)}">＋ ${guideEsc(compatDispName("species", sp))}</button>`).join("")}</div>`;
         html += `<p class="compat-note">${guideEsc(T.recsNote)}</p>`;
       }
     }
@@ -16566,9 +16640,10 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       if (!ref) return "";
       const emoji = it.type === "plant" ? "🌿" : (GUIDE_CAT_EMOJI[ref.cat] || "🐟");
       const key = it.type + ":" + it.id;
+      const dnm = compatDispName(it.type, ref);
       return `<span class="compat-chip" data-compat-chip="${guideEsc(key)}">`
-        + `<button type="button" class="compat-chip-name" data-compat-detail="${guideEsc(key)}">${emoji} ${guideEsc(ref.name)}</button>`
-        + `<button type="button" class="compat-chip-x" data-compat-remove="${guideEsc(key)}" aria-label="${guideEsc(T.removeAria(ref.name))}">✕</button></span>`;
+        + `<button type="button" class="compat-chip-name" data-compat-detail="${guideEsc(key)}">${emoji} ${guideEsc(dnm)}</button>`
+        + `<button type="button" class="compat-chip-x" data-compat-remove="${guideEsc(key)}" aria-label="${guideEsc(T.removeAria(dnm))}">✕</button></span>`;
     }).join("");
     res.innerHTML = compatResultHtml();
     compatRenderSearch();
@@ -16581,7 +16656,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const sub = type === "plant" ? ((L.guidePlantZone || {})[obj.zone] || obj.zone || "") : ((L.guideCatL || {})[obj.cat] || "");
     const emoji = type === "plant" ? "🌿" : (GUIDE_CAT_EMOJI[obj.cat] || "🐟");
     return `<button type="button" class="compat-search-item" data-compat-add="${guideEsc(key)}"${added ? " disabled" : ""}>`
-      + `<span>${emoji} ${guideEsc(obj.name)}</span>`
+      + `<span>${emoji} ${guideEsc(compatDispName(type, obj))}</span>`
       + `<span class="compat-search-sub">${guideEsc(added ? T.alreadyAdded : sub)}</span></button>`;
   }
   function compatRenderSearch() {
@@ -16966,7 +17041,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       `${T.calcWeight}: ${c.weight.toFixed(1)} kg`,
       `${T.calcGlassWeight}: ${c.glassWeight.toFixed(1)} kg`,
       `${T.calcTotalWeight}: ${c.totalWeight.toFixed(1)} kg`,
-      `${T.calcSubstrate}: 약 ${c.subL.toFixed(1)} L (${T.calcSubBags(c.subBags)})`
+      `${T.calcSubstrate}: ${c.subH > 0 ? `${T.calcSubAbout || "약"} ${c.subL.toFixed(1)} L (${T.calcSubBags(c.subBags)})` : T.calcSubNone}`
     ].join("\n");
   }
   function calcCopyResult() {
@@ -17035,7 +17110,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       + `<div class="calc-res-card"><div class="calc-res-label">${guideEsc(T.calcTotal)}</div><div class="calc-res-val"><span id="calcTotalVol">${c.total.toFixed(1)}</span><span class="calc-res-unit">L</span></div></div>`
       + `<div class="calc-res-card accent"><div class="calc-res-label">${guideEsc(actualLabel)}</div><div class="calc-res-val"><span id="calcActualVol">${c.actual.toFixed(1)}</span><span class="calc-res-unit">L</span></div></div>`
       + `</div>`
-      + `<div class="calc-sub-card" id="calcSubCard"><span class="calc-sub-k" id="calcSubK">${guideEsc(T.calcSubstrate)}</span><span class="calc-sub-v"><span id="calcSubLine">약 <b id="calcSubL">${c.subL.toFixed(1)}</b> L</span><span class="calc-res-sub" id="calcSubBags">${guideEsc(T.calcSubBags(c.subBags))}</span></span></div>`
+      + `<div class="calc-sub-card" id="calcSubCard"><span class="calc-sub-k" id="calcSubK">${guideEsc(T.calcSubstrate)}</span><span class="calc-sub-v"><span id="calcSubLine">${guideEsc(T.calcSubAbout || "약")} <b id="calcSubL">${c.subL.toFixed(1)}</b> L</span><span class="calc-res-sub" id="calcSubBags">${guideEsc(c.subH > 0 ? T.calcSubBags(c.subBags) : T.calcSubNone)}</span></span></div>`
       + `<div class="calc-res-list">`
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcChange20)}</span><span class="calc-res-v"><b id="calcChange20">${c.ch20.toFixed(1)}</b> L</span></div>`
       + `<div class="calc-res-row"><span class="calc-res-k">${guideEsc(T.calcChange30)}</span><span class="calc-res-v"><b id="calcChange30">${c.ch30.toFixed(1)}</b> L</span></div>`
@@ -17084,6 +17159,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   const DOSE_KEY = "kiabokka_dose_v1";
   const DOSE_DEFAULT_VOL_L = 54.7;
   const DOSE_DROPS_PER_ML = 20;
+  // v120: 입력 상한 — doseLoad 저장 상한과 같은 값(물양·기준 100,000L · 투입량 10,000ml)
+  const DOSE_MAX_VOL = 100000;
+  const DOSE_MAX_ML = 10000;
   let doseState = { vol: null, volManual: false, volConfirmed: false, volConfirmedV2: false, baseL: 10, ml: 1, baseConfirmed: false, mlConfirmed: false, profileTank: "" };
   function doseSave() { writeStorage(DOSE_KEY, JSON.stringify(doseState)); }
   function doseLoad() {
@@ -17147,10 +17225,23 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function doseCompute(vol, baseL, ml) {
     if (![vol, baseL, ml].every((n) => typeof n === "number" && isFinite(n))) return null;
     if (!(vol > 0) || !(baseL > 0) || !(ml >= 0)) return null;
+    // v120: 극단값 입력 방어 — 저장 상한과 같은 입력 상한을 넘으면 계산하지 않는다 (약 Infinity방울 방지)
+    if (vol > DOSE_MAX_VOL || baseL > DOSE_MAX_VOL || ml > DOSE_MAX_ML) return null;
     const total = (vol / baseL) * ml;
     if (!isFinite(total)) return null;
     const drops = total * DOSE_DROPS_PER_ML;
-    return { total, drops, dropsN: Math.round(drops) };
+    const dropsN = Math.round(drops);
+    if (!isFinite(drops) || !isFinite(dropsN)) return null;
+    return { total, drops, dropsN };
+  }
+  // v120: 계산 불가 안내 문구 — 범위 초과·음수면 범위 안내, 그 외(0·빈 값)는 기본 안내
+  function doseInvalidText(T) {
+    const vol = doseEffectiveVol(), baseL = doseState.baseL, ml = doseState.ml;
+    const fin = (n) => typeof n === "number" && isFinite(n);
+    const over = (fin(vol) && vol > DOSE_MAX_VOL) || (fin(baseL) && baseL > DOSE_MAX_VOL) || (fin(ml) && ml > DOSE_MAX_ML);
+    const neg = (fin(vol) && vol < 0) || (fin(baseL) && baseL < 0) || (fin(ml) && ml < 0);
+    if (over || neg) return T.doseRangeInvalid || T.doseInvalid;
+    return T.doseInvalid;
   }
   function doseResultText() {
     if (doseIsSample()) return "";
@@ -17221,7 +17312,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const vol = doseEffectiveVol();
     const r = doseCompute(vol, doseState.baseL, doseState.ml);
     if (!r) {
-      res.innerHTML = `<div class="calc-invalid" id="doseInvalid">${guideEsc(T.doseInvalid)}</div>`;
+      res.innerHTML = `<div class="calc-invalid" id="doseInvalid">${guideEsc(doseInvalidText(T))}</div>`;
       if (copyBtn) copyBtn.disabled = true;
       return;
     }
@@ -17348,7 +17439,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const dv = document.getElementById("doseVol");
     if (dv) dv.addEventListener("input", () => {
       const v = numFromDose("doseVol");
-      doseState.vol = isFinite(v) ? Math.max(0, v) : 0;
+      doseState.vol = isFinite(v) ? v : 0;
       doseState.volManual = true; doseState.volConfirmed = true; doseState.volConfirmedV2 = true;
       doseState.profileTank = ""; // v85: 직접 입력하면 '프로필 기준' 배지 해제
       doseSave(); doseRender(); doseRenderProfileSelect();
@@ -17367,14 +17458,14 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const dbase = document.getElementById("doseBaseL");
     if (dbase) dbase.addEventListener("input", () => {
       const v = numFromDose("doseBaseL");
-      doseState.baseL = isFinite(v) ? Math.max(0, v) : 0;
+      doseState.baseL = isFinite(v) ? v : 0;
       doseState.baseConfirmed = true; // v112: 직접 입력하면 예시 해제
       doseSave(); doseRender();
     });
     const dml = document.getElementById("doseMl");
     if (dml) dml.addEventListener("input", () => {
       const v = numFromDose("doseMl");
-      doseState.ml = isFinite(v) ? Math.max(0, v) : 0;
+      doseState.ml = isFinite(v) ? v : 0;
       doseState.mlConfirmed = true; // v112: 직접 입력하면 예시 해제
       doseSave(); doseRender();
     });
@@ -17481,6 +17572,11 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   function toolsApplyLang() {
     const T = toolsTxt();
     const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
+    // v120: 도구 카드·팁 링크 버튼의 title 속성도 KO/EN으로 — 화면 라벨과 title이 어긋나 한글로 남던 것 보완
+    const toolTitleMap = lang === "en"
+      ? { btnOpenCompat: T.tipCompat, btnOpenCalc: "📏 " + T.toolCalcName, btnOpenLayout: "🎨 " + T.toolLayoutName, btnOpenDose: T.doseTitle, btnTipProfile: "⚙️ Tank profile", btnTipCompat: T.tipCompat, btnTipTop50: T.tipTop50 }
+      : { btnOpenCompat: "🤝 합사 체크기", btnOpenCalc: "📏 용량 · 환수량 계산기", btnOpenLayout: "🎨 레이아웃 꾸미기", btnOpenDose: "💧 투여량 계산기", btnTipProfile: "⚙️ 어항 프로필", btnTipCompat: "🤝 합사 체크기", btnTipTop50: "🔥 도감 인기 TOP 50" };
+    Object.keys(toolTitleMap).forEach((id) => { const el = document.getElementById(id); if (el) el.setAttribute("title", toolTitleMap[id]); });
     txt("lblToolCompat", T.toolCompatName);
     txt("lblToolCompatSub", T.toolCompatSub);
     txt("lblToolCalc", T.toolCalcName);
@@ -17594,9 +17690,13 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     const subHEl = document.getElementById("calcSubH");
     if (subHEl) subHEl.addEventListener("input", () => {
       const v = numFrom("calcSubH");
-      calcState.subH = isFinite(v) ? Math.max(0, Math.min(12, v)) : 0;
+      const hv = isFinite(v) ? Math.max(0, Math.min(12, v)) : 0;
+      calcState.subH = hv;
+      // v120: 보정된 값을 입력칸에도 반영 (99 → 12) — 결과와 표시가 어긋나지 않게
+      if (isFinite(v) && v !== hv) subHEl.value = String(hv);
       calcSave(); calcRender();
     });
+    if (subHEl) subHEl.addEventListener("change", () => { subHEl.value = String(calcState.subH); });
     const subHQuick = document.getElementById("calcSubHQuick");
     if (subHQuick) subHQuick.addEventListener("click", (e) => {
       const b = e.target && e.target.closest ? e.target.closest("[data-csubh]") : null;
@@ -17606,7 +17706,15 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       calcSave(); calcSyncInputs(); calcRender();
     });
     const pctEl = document.getElementById("calcDeductPct");
-    if (pctEl) pctEl.addEventListener("input", () => { const v = numFrom("calcDeductPct"); calcState.deductPct = isFinite(v) ? Math.max(0, Math.min(40, v)) : 10; calcState.profileTank = ""; calcSave(); calcRender(); calcRenderProfileSelect(); });
+    if (pctEl) pctEl.addEventListener("input", () => {
+      const v = numFrom("calcDeductPct");
+      const pv = isFinite(v) ? Math.max(0, Math.min(40, v)) : 10;
+      calcState.deductPct = pv; calcState.profileTank = "";
+      // v120: 보정된 차감 비율을 입력칸에도 반영 (-5 → 0)
+      if (isFinite(v) && v !== pv) pctEl.value = String(pv);
+      calcSave(); calcRender(); calcRenderProfileSelect();
+    });
+    if (pctEl) pctEl.addEventListener("change", () => { pctEl.value = String(calcState.deductPct); });
     const dedEl = document.getElementById("calcDeduct");
     if (dedEl) dedEl.addEventListener("change", () => { calcState.deduct = !!dedEl.checked; calcState.profileTank = ""; calcSave(); calcRender(); calcRenderProfileSelect(); });
     const calcCopyBtn = document.getElementById("btnCalcCopy");
@@ -17714,6 +17822,9 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       paletteLabel: "🧩 소품 고르기 — 누르면 어항에 추가",
       palSearch: "돌·유목·수초 검색 (예: 청룡석, 아누비아스)",
       palEmpty: "검색 결과가 없어요.",
+      // v120: EN 전환 빠졌던 빈 안내·팔레트 탭
+      empty: "🎨 아래에서 돌·유목·수초를 눌러 추가하고, 손가락으로 끌어 옮겨 보세요",
+      tabRock: "🪨 돌", tabWood: "🪵 유목", tabPlant: "🌿 수초",
       tplLabel: "✨ 추천 템플릿 — 한 번에 불러오기",
       tplLoaded: (n) => `✨ '${n}' 템플릿을 불러왔어요`,
       saveLabel: "💾 내 레이아웃 저장 (최대 3개)", slotPlaceholder: "레이아웃 이름 (예: 거실 수초항)",
@@ -17757,6 +17868,8 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
       paletteLabel: "🧩 Pick items — tap to add",
       palSearch: "Search rocks, wood, plants (e.g. Seiryu, Anubias)",
       palEmpty: "No matches.",
+      empty: "🎨 Tap rocks, wood or plants below to add them, then drag to move them",
+      tabRock: "🪨 Rocks", tabWood: "🪵 Wood", tabPlant: "🌿 Plants",
       tplLabel: "✨ Templates — load in one tap",
       tplLoaded: (n) => `✨ Loaded template '${n}'`,
       saveLabel: "💾 Save my layouts (up to 3)", slotPlaceholder: "Layout name (e.g. Living room plant tank)",
@@ -18344,7 +18457,8 @@ function woodSvgInner(item) {
   function layoutSubstrateChipsHtml(T) {
     const subById = {};
     HARD.substrates.forEach((s) => { subById[s.id] = s; });
-    const chip = (s) => `<button type="button" class="layout-chip${layoutState.substrateId === s.id ? " active" : ""}" data-lsub="${guideEsc(s.id)}">${guideEsc(s.name)}</button>`;
+    const subName = (s) => lang === "en" ? (s.en || s.name) : s.name;
+    const chip = (s) => `<button type="button" class="layout-chip${layoutState.substrateId === s.id ? " active" : ""}" data-lsub="${guideEsc(s.id)}">${guideEsc(subName(s))}</button>`;
     const groupActive = (gid) => LAYOUT_SUB_GROUPS[gid].ids.indexOf(layoutState.substrateId) !== -1;
     const groupBtn = (gid) => {
       const g = LAYOUT_SUB_GROUPS[gid];
@@ -18357,7 +18471,7 @@ function woodSvgInner(item) {
       if (LAYOUT_SUB_GROUPS[id]) topHtml.push(groupBtn(id));
       else if (subById[id]) {
         const s = subById[id];
-        topHtml.push(`<button type="button" class="layout-chip${layoutState.substrateId === s.id ? " active" : ""}" data-lsub="${guideEsc(s.id)}">${guideEsc(topShort[s.id] || s.name)}</button>`);
+        topHtml.push(`<button type="button" class="layout-chip${layoutState.substrateId === s.id ? " active" : ""}" data-lsub="${guideEsc(s.id)}">${guideEsc(topShort[s.id] || subName(s))}</button>`);
       }
     });
     topHtml.push(groupBtn("sea-group"));
@@ -18493,20 +18607,21 @@ function woodSvgInner(item) {
       const c = hardWaterClass(eff);
       if (c === "acid") acid.push(name); else if (c === "alk") alk.push(name);
     };
-    if (st.substrateId && HARD_BY_ID[st.substrateId]) addEffect(HARD_BY_ID[st.substrateId].name, HARD_BY_ID[st.substrateId].waterEffect);
+    const dispNm = (x) => lang === "en" ? (x.en || x.name) : x.name;
+    if (st.substrateId && HARD_BY_ID[st.substrateId]) addEffect(dispNm(HARD_BY_ID[st.substrateId]), HARD_BY_ID[st.substrateId].waterEffect);
     let tannin = false;
     const co2Must = [], co2Rec = [];
     st.items.forEach((it) => {
       if (it.kind === "rock" || it.kind === "wood") {
         const h = HARD_BY_ID[it.id];
         if (!h) return;
-        addEffect(h.name, h.waterEffect);
+        addEffect(dispNm(h), h.waterEffect);
         if (it.kind === "wood" && h.tannin && h.tannin !== "약") tannin = true;
       } else if (it.kind === "plant") {
         const pl = layoutPlantById(it.id);
         if (!pl) return;
-        if (pl.co2 === "필수") { if (co2Must.indexOf(pl.name) === -1) co2Must.push(pl.name); }
-        else if (pl.co2 === "권장") { if (co2Rec.indexOf(pl.name) === -1) co2Rec.push(pl.name); }
+        if (pl.co2 === "필수") { const pn = dispNm(pl); if (co2Must.indexOf(pn) === -1) co2Must.push(pn); }
+        else if (pl.co2 === "권장") { const pn = dispNm(pl); if (co2Rec.indexOf(pn) === -1) co2Rec.push(pn); }
       }
     });
     const uniq = (a) => a.filter((x, i) => a.indexOf(x) === i);
@@ -18672,7 +18787,10 @@ function woodSvgInner(item) {
     const setR = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(Math.round(v)); };
     setR("layoutHL", st.terrain.l); setR("layoutHM", st.terrain.m); setR("layoutHR", st.terrain.r);
     const subName = document.getElementById("layoutSubstrateName");
-    if (subName) subName.textContent = st.substrateId && HARD_BY_ID[st.substrateId] ? HARD_BY_ID[st.substrateId].name : layoutTxt().subNone;
+    if (subName) {
+      const sh = st.substrateId ? HARD_BY_ID[st.substrateId] : null;
+      subName.textContent = sh ? (lang === "en" ? (sh.en || sh.name) : sh.name) : layoutTxt().subNone;
+    }
     layoutRenderFish();
   }
   function layoutRenderFish() {
@@ -18702,7 +18820,7 @@ function woodSvgInner(item) {
     bar.hidden = false;
     const T = layoutTxt();
     const item = it.kind === "plant" ? layoutPlantById(it.id) : HARD_BY_ID[it.id];
-    const nm = document.getElementById("layoutSelName"); if (nm) nm.textContent = item ? item.name : "";
+    const nm = document.getElementById("layoutSelName"); if (nm) nm.textContent = item ? (lang === "en" ? (item.en || item.name) : item.name) : "";
     const sv = document.getElementById("layoutSizeVal"); if (sv) sv.textContent = Math.round(it.scale * 100) + "%";
     const rv = document.getElementById("layoutRotVal"); if (rv) rv.textContent = it.rot + "°";
     const lv = document.getElementById("layoutLayerVal"); if (lv) lv.textContent = T.layers[it.layer] || "";
@@ -18762,6 +18880,7 @@ function woodSvgInner(item) {
     const box = document.getElementById("layoutPalette");
     if (!box) return;
     const T = layoutTxt();
+    const palName = (x) => lang === "en" ? (x.en || x.name) : x.name;
     document.querySelectorAll("#layoutPaletteTabs .layout-tab").forEach((b) => b.classList.toggle("active", b.dataset.lpal === layoutPalTab));
     const subBox = document.getElementById("layoutPlantSubChips");
     if (subBox) {
@@ -18779,12 +18898,12 @@ function woodSvgInner(item) {
         return guideText([p.name, p.en, p.sci, p.aka, p.tags]).toLowerCase().indexOf(q) !== -1;
       });
       html = list.length
-        ? list.map((p) => `<button type="button" class="layout-pal-item" data-lpal-add="plant:${guideEsc(p.id)}" title="${guideEsc(p.name)}"><span class="layout-pal-svg">${plantItemInner(p, true)}</span><span class="layout-pal-name">${guideEsc(p.name)}</span></button>`).join("")
+        ? list.map((p) => `<button type="button" class="layout-pal-item" data-lpal-add="plant:${guideEsc(p.id)}" title="${guideEsc(palName(p))}"><span class="layout-pal-svg">${plantItemInner(p, true)}</span><span class="layout-pal-name">${guideEsc(palName(p))}</span></button>`).join("")
         : `<div class="layout-pal-empty">${guideEsc(T.palEmpty)}</div>`;
     } else {
       const list = (layoutPalTab === "rock" ? HARD.rocks : HARD.woods).filter((h) => !q || guideText([h.name, h.en, h.aka, h.tags, h.waterEffect]).toLowerCase().indexOf(q) !== -1);
       html = list.length
-        ? list.map((h) => `<button type="button" class="layout-pal-item" data-lpal-add="${layoutPalTab}:${guideEsc(h.id)}" title="${guideEsc(h.name)}"><span class="layout-pal-svg">${hardItemInner(h, true)}</span><span class="layout-pal-name">${guideEsc(h.name)}</span></button>`).join("")
+        ? list.map((h) => `<button type="button" class="layout-pal-item" data-lpal-add="${layoutPalTab}:${guideEsc(h.id)}" title="${guideEsc(palName(h))}"><span class="layout-pal-svg">${hardItemInner(h, true)}</span><span class="layout-pal-name">${guideEsc(palName(h))}</span></button>`).join("")
         : `<div class="layout-pal-empty">${guideEsc(T.palEmpty)}</div>`;
     }
     box.innerHTML = html;
@@ -18997,7 +19116,7 @@ function woodSvgInner(item) {
     const T = layoutTxt();
     if (it) {
       const item = kind === "plant" ? layoutPlantById(id) : HARD_BY_ID[id];
-      showToast(T.placed(item ? item.name : ""));
+      showToast(T.placed(item ? (lang === "en" ? (item.en || item.name) : item.name) : ""));
     }
   }
 
@@ -19107,6 +19226,9 @@ function woodSvgInner(item) {
   function layoutApplyLang() {
     const T = layoutTxt();    const txt = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
     txt("layoutTitle", T.title);
+    txt("layoutEmpty", T.empty);
+    const palTabs = { rock: T.tabRock, wood: T.tabWood, plant: T.tabPlant };
+    document.querySelectorAll("#layoutPaletteTabs .layout-tab").forEach((b) => { if (palTabs[b.dataset.lpal]) b.textContent = palTabs[b.dataset.lpal]; });
     txt("lblLayoutTank", T.tankLabel);
     txt("lblLayoutBg", T.bgLabel);
     txt("lblLayoutSubstrate", T.substrateLabel);
