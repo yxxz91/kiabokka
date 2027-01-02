@@ -1,7 +1,8 @@
-const CACHE_NAME = "kiabokka-pwa-v118";
+const CACHE_NAME = "kiabokka-pwa-v119";
+// v119: '오늘의 팁' 로테이션 간격 8초 → 10초(10000ms · 10개 한 바퀴 100초) + 소스 교체(terms-data.js 용어 short 55줄 제거 → guide-data.js diseases 20개 prevention 20줄 추가 = basics points 77 + 질병 예방 20 = 97줄, KO "{병명} 예방" 머리말 · EN guide-en-data.js diseases[id].prevention). 날짜 시드 하루 10개 고정 선택·점 10개·달력 탭에서만 타이머 동작·위치·디자인 유지. DB 스키마·Edge Function·data.js·도감 데이터 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v119로 올림.
 // v118: 달력 탭 세 가지 — ① 빈 날·빈 달 안내 문구 '아래 + 기록하기 버튼으로…' ② 오늘 기록 패널 헤더 줄 오른쪽 접기/펼치기 화살표(기본 펼침, kb:dayCollapsed 기억) ③ 달력 탭 맨 끝 '오늘의 팁' 카드(basics points 77 + terms short 55 = 132줄, 날짜 시드 하루 10개를 8초마다 순환 · EN은 guide-en-data.js). DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v118로 올림.
 // v117: 다이어리 탭 월 이동 바만 < 2027년 1월 > 알약(pill) 한 그룹으로 가로 정중앙 정렬(KO/EN·라이트/다크). 검색어/필터 활성 시 월 바 숨김(v84) 유지, 달력·리포트 탭 월 이동 바 그대로. DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v117로 올림.
-// v116: 캐시 갱신 안전장치 — ① install 프리캐시는 cache:"reload" 유지(브라우저 HTTP 캐시 무시하고 새로 받음) ② index.html 의 데이터 스크립트·manifest 에 버전 쿼리(?v=118) ③ fetch 에서 핵심 코드/데이터(index.html·data.js·guide-data.js·guide-en-data.js·plants-data.js·hardscape-data.js·terms-data.js·manifest)는 네트워크 우선 + cache:"no-cache" 재검증(성공 시 현재 캐시 갱신, 오프라인은 ignoreSearch 캐시 폴백) ④ register 에 updateViaCache:"none"(index.html) → 버전 업 시 옛 guide-data.js(261어종·혈앵무 등) 잔존 방지. updatefound 토스트·SKIP_WAITING·오프라인 폴백 흐름 유지. DB 스키마·Edge Function·data.js 변경 없음.
+// v116: 캐시 갱신 안전장치 — ① install 프리캐시는 cache:"reload" 유지(브라우저 HTTP 캐시 무시하고 새로 받음) ② index.html 의 데이터 스크립트·manifest 에 버전 쿼리(?v=119) ③ fetch 에서 핵심 코드/데이터(index.html·data.js·guide-data.js·guide-en-data.js·plants-data.js·hardscape-data.js·terms-data.js·manifest)는 네트워크 우선 + cache:"no-cache" 재검증(성공 시 현재 캐시 갱신, 오프라인은 ignoreSearch 캐시 폴백) ④ register 에 updateViaCache:"none"(index.html) → 버전 업 시 옛 guide-data.js(261어종·혈앵무 등) 잔존 방지. updatefound 토스트·SKIP_WAITING·오프라인 폴백 흐름 유지. DB 스키마·Edge Function·data.js 변경 없음.
 // v113: 도구 탭 '도감 인기 TOP 5' 카드 제거(관련 렌더링·스타일·KO/EN 문구 정리). 최근 계산·내 어항 요약 카드 유지, DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v113으로 올림.
 // v111: 어항 카드 이름 옆 '직접 N건' 표기를 '기록 N건'으로 변경(EN 숫자만 → 'Records N'). 집계 기준·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v111로 올림.
 // v110: '어항별' 탭 이름을 '어항'으로 변경(탭·제목·안내 문구·manifest·용어 설명, EN Tanks→Tank) + 실제 어항 카드에 우리 어항 슬롯·마릿수 연동 표시와 합사체크 바로가기가 없음을 재확인·유지. 내부 해시 라우트(#tanks)·변수명·저장값·DB 스키마·Edge Function·data.js 변경 없음, 새 정적 자산 없음 → ASSETS 그대로, 캐시 이름만 v110으로 올림.
@@ -146,7 +147,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // v116: 핵심 데이터 파일(버전 쿼리 ?v=118 로 요청돼도 pathname 으로 판별) — 네트워크 우선 + 재검증
+  // v116: 핵심 데이터 파일(버전 쿼리 ?v=119 로 요청돼도 pathname 으로 판별) — 네트워크 우선 + 재검증
   const isCoreData = url.origin === self.location.origin && /\/(data|guide-data|guide-en-data|plants-data|hardscape-data|terms-data)\.js$/.test(url.pathname);
   const netFirst =
     req.mode === "navigate" ||

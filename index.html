@@ -21,7 +21,7 @@
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="키아보까">
-<link rel="manifest" href="manifest.webmanifest?v=118">
+<link rel="manifest" href="manifest.webmanifest?v=119">
 <link rel="icon" href="icon-192-r3.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/dongle-title.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,13 +39,13 @@
   font-display: swap;
 }
 </style>
-<!-- v116: 데이터 스크립트에 버전 쿼리(?v=118)를 붙여 HTTP/CDN 캐시에 옛 guide-data.js 등이 남지 않게 한다(파일 내용·경로는 그대로) -->
-<script src="data.js?v=118"></script>
-<script src="guide-data.js?v=118"></script>
-<script src="plants-data.js?v=118"></script>
-<script src="hardscape-data.js?v=118"></script>
-<script src="terms-data.js?v=118"></script>
-<script src="guide-en-data.js?v=118"></script>
+<!-- v116: 데이터 스크립트에 버전 쿼리(?v=119)를 붙여 HTTP/CDN 캐시에 옛 guide-data.js 등이 남지 않게 한다(파일 내용·경로는 그대로) -->
+<script src="data.js?v=119"></script>
+<script src="guide-data.js?v=119"></script>
+<script src="plants-data.js?v=119"></script>
+<script src="hardscape-data.js?v=119"></script>
+<script src="terms-data.js?v=119"></script>
+<script src="guide-en-data.js?v=119"></script>
 <style>
 /*
   세 가지 시각 콘셉트:
@@ -3922,7 +3922,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
           <div class="entry-list" id="dayEntryList"></div>
         </div>
 
-        <!-- v118: 오늘의 팁 카드 — 달력 탭 맨 끝(달력 → 오늘 기록 → 오늘의 팁), 날짜 시드 하루 10개가 8초마다 순환 -->
+        <!-- v118: 오늘의 팁 카드 — 달력 탭 맨 끝(달력 → 오늘 기록 → 오늘의 팁), 날짜 시드 하루 10개가 10초마다 순환(v119) -->
         <div class="glass-card daily-tip-card" id="dailyTipCard" aria-labelledby="dailyTipTitle">
           <div class="card-head daily-tip-head">
             <h2 class="card-title daily-tip-title"><span aria-hidden="true">💡</span><span id="dailyTipTitle">오늘의 팁</span></h2>
@@ -7009,11 +7009,12 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
   }
 
   // ③ 오늘의 팁 — 달력 탭 맨 끝 카드.
-  //    소스: guide-data.js basics 14개의 points 77줄 + terms-data.js terms 55개 short 55줄 = 132줄
-  //    (EN은 guide-en-data.js basics·terms의 같은 항목 — 번역이 비면 그 항목만 건너뛴다).
-  //    날짜(YYYY-MM-DD)로 그날 하루 10개를 고정 선택하고, 8초마다 다음 팁으로 넘어가며 10개를 반복한다.
+  //    v119: 소스 교체 — guide-data.js basics 14개의 points 77줄 + diseases 20개 prevention 20줄 = 97줄
+  //    (terms-data.js 용어 short 55줄 제외 · 어종 팁 미포함. EN은 guide-en-data.js diseases[id].prevention — 번역이 비면 그 항목만 건너뛴다).
+  //    질병 예방 팁은 머리말을 붙인다: KO "{병명} 예방" / EN "{disease en} prevention" + ": " + 예방 문구.
+  //    날짜(YYYY-MM-DD)로 그날 하루 10개를 고정 선택하고, 10초마다 다음 팁으로 넘어가며 10개를 반복한다.
   const DAILY_TIP_PER_DAY = 10;
-  const DAILY_TIP_INTERVAL_MS = 8000;
+  const DAILY_TIP_INTERVAL_MS = 10000;
   let dailyTipPool = null;
   let dailyTipDate = "";
   let dailyTipList = [];
@@ -7024,7 +7025,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     if (dailyTipPool) return dailyTipPool;
     const EN = (window.GUIDE_EN_DETAIL && typeof window.GUIDE_EN_DETAIL === "object") ? window.GUIDE_EN_DETAIL : {};
     const enBasics = (EN.basics && typeof EN.basics === "object") ? EN.basics : {};
-    const enTerms = (EN.terms && typeof EN.terms === "object") ? EN.terms : {};
+    const enDiseases = (EN.diseases && typeof EN.diseases === "object") ? EN.diseases : {};
     const pool = [];
     (GUIDE.basics || []).forEach((b) => {
       const ep = (enBasics[b.id] && Array.isArray(enBasics[b.id].points)) ? enBasics[b.id].points : [];
@@ -7034,15 +7035,18 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
         pool.push({ head: "", headEn: "", ko, en: stripTipNum(ep[i] || "") });
       });
     });
-    (GUIDE_TERMS.terms || []).forEach((tm) => {
-      const ko = String(tm.short || "").trim();
+    // v119: 질병 20개 예방 문구 — KO "{병명} 예방" / EN "{disease en} prevention" 머리말 + 예방 문구
+    (GUIDE.diseases || []).forEach((d) => {
+      const ko = String(d.prevention || "").trim();
       if (!ko) return;
-      const et = (enTerms[tm.id] && typeof enTerms[tm.id] === "object") ? enTerms[tm.id] : {};
+      const ed = (enDiseases[d.id] && typeof enDiseases[d.id] === "object") ? enDiseases[d.id] : {};
+      const koName = String(d.name || "").trim();
+      const enName = String(d.en || (Array.isArray(ed.aka) && ed.aka[0]) || koName).trim();
       pool.push({
-        head: String(tm.term || "").trim(),
-        headEn: String(tm.en || tm.term || "").trim(),
+        head: koName ? koName + " 예방" : "",
+        headEn: enName ? enName + " prevention" : "",
         ko,
-        en: String(et.short || "").trim()
+        en: String(ed.prevention || "").trim()
       });
     });
     // 날짜와 무관하게 항상 같은 순서가 되도록 한 번만 결정적으로 섞는다(하루 10개씩 잘라 쓰기 위해)
@@ -7061,7 +7065,7 @@ html:has(.photo-viewer:not([hidden])) .fab-dock { opacity: 0; visibility: hidden
     dailyTipPool = pool;
     return pool;
   }
-  // 날짜 시드(YYYY-MM-DD → 1970-01-01부터 지난 날 수)로 132줄을 10개씩 나눠 갖는다 → 132/10 = 13.2일마다 한 바퀴
+  // 날짜 시드(YYYY-MM-DD → 1970-01-01부터 지난 날 수)로 97줄을 10개씩 나눠 갖는다 → 97/10 = 9.7일마다 한 바퀴
   function dailyTipListFor(iso) {
     const pool = dailyTipPoolBuild();
     if (!pool.length) return [];
