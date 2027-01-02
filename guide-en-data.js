@@ -15976,6 +15976,1321 @@ window.GUIDE_EN_DETAIL = {
     "Glass catfish",
     "Glass catfish group"
    ]
+  },
+  "sparklinggourami": {
+   "aka": [
+    "Pygmy gourami",
+    "Croaking gourami"
+   ],
+   "avoid": [
+    {
+     "name": "엔젤피시",
+     "reason": "As it grows, it may see small fish as food."
+    },
+    {
+     "name": "베타",
+     "reason": "They fight over the surface territory."
+    },
+    {
+     "name": "수마트라",
+     "reason": "It chases and nips fins."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    },
+    {
+     "name": "체리새우",
+     "reason": "It may eat small shrimp."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "care": "It likes a dim, planted tank with wood and a gentle current. It breathes humid air near the surface, so cover the tank and leave the water level a little low. Change 20% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after water-quality problems or nipped fins."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    }
+   ],
+   "distribution": "Southeast Asia — central and southern Thailand and the lower Mekong basin (Laos, Cambodia, Vietnam), in still streams and swamps",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Micropellet / fine floating food",
+    "Baby brine shrimp",
+    "Frozen bloodworms (chopped finely)",
+    "Frozen daphnia"
+   ],
+   "size": "3–4cm",
+   "tank": "40L or more · 45×30cm recommended",
+   "temper": "A peaceful but timid small labyrinth fish. A group of 6 or more feels secure; do not mix it with larger fish.",
+   "tip": "Males make a croaking sound, so it is also called the croaking gourami. Its shimmering blue body and big blue-green eye are its highlight, and it is one of the smallest aquarium fish.",
+   "captions": [
+    "Sparkling gourami",
+    "Sparkling gourami (planted tank)"
+   ]
+  },
+  "chocolategourami": {
+   "aka": [
+    "Chocolate gourami"
+   ],
+   "avoid": [
+    {
+     "name": "엔젤피시",
+     "reason": "As it grows, it may see small fish as food."
+    },
+    {
+     "name": "베타",
+     "reason": "They fight over the surface territory."
+    },
+    {
+     "name": "수마트라",
+     "reason": "Its busy chasing stresses the slow chocolate gourami."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    },
+    {
+     "name": "구피",
+     "reason": "Bold guppies steal its food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "care": "The key is warm 26–31°C water that is very acidic and very soft, like the peat-swamp blackwater it comes from (pH 4.0–6.5, 0–3 dGH). Keep lighting dim, add leaf litter and wood, keep the current gentle and change only 10–15% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Very sensitive to temperature and water-quality swings, so ich appears easily."
+    },
+    {
+     "id": "finrot",
+     "note": "Fin rot can appear after water-quality problems or injury."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality is unstable."
+    },
+    {
+     "id": "wasting",
+     "note": "It is fussy and wastes away if it cannot get enough food."
+    }
+   ],
+   "distribution": "Southeast Asia — peat swamps and blackwater streams of Peninsular Malaysia, Sumatra and Borneo",
+   "feed": "1–2 times a day · very small amounts",
+   "food": [
+    "Micropellet / fine floating food",
+    "Baby brine shrimp",
+    "Frozen daphnia",
+    "Frozen bloodworms (chopped finely)"
+   ],
+   "size": "4–5cm",
+   "tank": "50L or more · 60×30cm recommended",
+   "temper": "A peaceful but slow, timid schooling fish. A group of 6 or more feels secure; do not mix it with boisterous tank mates.",
+   "tip": "Its deep chocolate-brown body with cream horizontal stripes is unmistakable, and it is a mouthbrooder that carries its eggs in its mouth. Do not keep it with the close relative S. selatanensis, because the two may hybridise.",
+   "captions": [
+    "Chocolate gourami",
+    "Chocolate gourami (planted tank)"
+   ]
+  },
+  "electricblueram": {
+   "aka": [
+    "Electric blue ram",
+    "Electric blue ramirezi"
+   ],
+   "avoid": [
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Cichlids fight hard over territory."
+    },
+    {
+     "name": "지브라시클리드",
+     "reason": "Its water needs do not match and it is aggressive."
+    },
+    {
+     "name": "베타",
+     "reason": "They clash over the bottom area."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "care": "Warm 26–30°C water, soft and slightly acidic conditions and a mature, fully cycled tank are essential. This colour variety is sensitive to water-quality swings and somewhat delicate, so acclimate it slowly and change 20–25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "holehead",
+     "note": "Ram cichlids are prone to hexamita (hole-in-the-head); water-quality and temperature stress cause it."
+    },
+    {
+     "id": "ich",
+     "note": "Ich can appear after sudden temperature changes."
+    },
+    {
+     "id": "velvet",
+     "note": "Sensitive to water quality, so velvet appears easily."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or nipping."
+    }
+   ],
+   "distribution": "South America — a colour variety of the wild ram Mikrogeophagus ramirezi from the Orinoco basin (Venezuela and Colombia)",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Powdered flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (chopped finely)",
+    "High-protein micro sinking pellets"
+   ],
+   "size": "4–6cm",
+   "tank": "40L or more · 60×30cm recommended",
+   "temper": "Fairly peaceful, but pairs defend a territory at spawning time. A bonded pair mixes quietly with small, calm species.",
+   "tip": "A colour variety of the blue ram whose whole body glows electric blue. Bred for intense colour, it is even more sensitive than the ordinary blue ram and tends to live a shorter life.",
+   "captions": [
+    "Electric blue ram (pair)"
+   ]
+  },
+  "bolivianram": {
+   "aka": [
+    "Bolivian ram",
+    "Hi-fin ram",
+    "Bolivian butterfly"
+   ],
+   "avoid": [
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Cichlids fight hard over territory."
+    },
+    {
+     "name": "지브라시클리드",
+     "reason": "Its water needs do not match."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "베타",
+     "reason": "They clash over the bottom area."
+    }
+   ],
+   "care": "Fine sand is the most important thing — coarse gravel can hurt the mouth it uses to sift food. Neutral to slightly acidic soft water, hiding places (wood, stones) and a gentle current suit it; change 20–25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or nipping."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality drops."
+    }
+   ],
+   "distribution": "South America — the Mamoré and Guaporé basins of Bolivia and Brazil, in shallow water over sand",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Powdered flakes",
+    "Sinking pellets",
+    "Brine shrimp",
+    "Frozen bloodworms (chopped finely)"
+   ],
+   "size": "6–8cm",
+   "tank": "90L or more · 90×40cm recommended",
+   "temper": "A calm, peaceful dwarf cichlid. Pairs live together and defend a territory at spawning time, but mix well with small species.",
+   "tip": "Larger and hardier than the blue ram. Look for a golden-brown body, a black eye band, a flank spot and red-edged fins.",
+   "captions": [
+    "Bolivian ram (male)"
+   ]
+  },
+  "altumangelfish": {
+   "aka": [
+    "Altum angel",
+    "Altum angelfish"
+   ],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "As it grows, it may see small fish as food."
+    },
+    {
+     "name": "구피",
+     "reason": "As it grows, it may see small fish as food."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "care": "Very soft, acidic blackwater (pH 4.8–6.2, 0–5 dGH) and steady warm 28–30°C water are essential. It needs a tall tank with leaf litter and wood and a quiet setting; most fish are wild-caught, so getting them to feed at first is hard.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Wild fish are especially vulnerable to ich; observe it in quarantine."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or nipping."
+    },
+    {
+     "id": "wasting",
+     "note": "Wild fish often refuse food at first and lose weight."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality is unstable."
+    }
+   ],
+   "distribution": "South America — the upper Rio Negro and upper Orinoco tributaries (Atabapo, Inírida and others), blackwater",
+   "feed": "1–2 times a day · small amounts (live and frozen food preferred)",
+   "food": [
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Frozen daphnia",
+    "Live bloodworms"
+   ],
+   "size": "15–18cm · 40cm tall with fins",
+   "tank": "280L or more · 55cm or taller",
+   "temper": "A peaceful but delicate schooling fish. A group of 5 or more feels secure; wild fish are shy and take time to settle.",
+   "tip": "The largest and most graceful of the three angelfish species. Its notched forehead and fins longer than its body set it apart from the common angelfish (P. scalare).",
+   "captions": [
+    "Altum angelfish",
+    "Altum angelfish group"
+   ]
+  },
+  "apistocacatuoides": {
+   "aka": [
+    "Cockatoo cichlid",
+    "Cockatoo dwarf cichlid",
+    "Double red apisto"
+   ],
+   "avoid": [
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Cichlids fight hard over territory."
+    },
+    {
+     "name": "지브라시클리드",
+     "reason": "Its water needs do not match."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "베타",
+     "reason": "They clash over the bottom area."
+    }
+   ],
+   "care": "Slightly acidic soft water, hiding places (wood, small pots, caves) and a leaf-littered bottom suit it. It is sensitive to water quality, so add it to a well-cycled tank and change 20–25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Territorial scrapes can lead to fin rot."
+    },
+    {
+     "id": "holehead",
+     "note": "Sensitive to water quality and stress; watch for hole-in-the-head."
+    }
+   ],
+   "distribution": "South America — the upper Amazon basin from the Ucayali in Peru to the Solimões in Brazil, in slow tributaries with leaf litter",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Powdered flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (chopped finely)",
+    "Micro sinking pellets"
+   ],
+   "size": "5–7cm",
+   "tank": "40L or more · 60×30cm recommended",
+   "temper": "A territorial dwarf cichlid. One male with two or three females (a harem) is common, and it defends a territory at spawning time.",
+   "tip": "The male's spiny dorsal fin rays stretch out like a cockatoo's crest, which gives the species its name. Many line-bred forms such as 'double red' and 'orange flash' are available.",
+   "captions": [
+    "Cockatoo dwarf cichlid (double red male)",
+    "Cockatoo dwarf cichlid (male)"
+   ]
+  },
+  "apistoagassizii": {
+   "aka": [
+    "Agassiz's dwarf cichlid",
+    "Agassizi",
+    "Fire red agassizii"
+   ],
+   "avoid": [
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Cichlids fight hard over territory."
+    },
+    {
+     "name": "지브라시클리드",
+     "reason": "Its water needs do not match."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "베타",
+     "reason": "They clash over the bottom area."
+    }
+   ],
+   "care": "Slightly acidic soft water, hiding places (wood, caves, plants) and fine sand suit it. Sensitive to changes in water quality and temperature, so keep it in a mature tank and change 20–25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Territorial scrapes can lead to fin rot."
+    },
+    {
+     "id": "holehead",
+     "note": "Sensitive to water quality and stress; watch for hole-in-the-head."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality is unstable."
+    }
+   ],
+   "distribution": "South America — the Amazon basin from the Ucayali in Peru to Pará in Brazil, in slow tributaries and flooded forest",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Powdered flakes",
+    "Brine shrimp",
+    "Frozen bloodworms (chopped finely)",
+    "Micro sinking pellets"
+   ],
+   "size": "5–7cm",
+   "tank": "40L or more · 60×30cm recommended",
+   "temper": "A territorial dwarf cichlid. One male with several females (a harem) works well; the male's tail grows long and pointed.",
+   "tip": "The male's tail fin tapers to a spear point with red in the middle. Many colourful local forms such as 'fire red' exist.",
+   "captions": [
+    "Agassiz's dwarf cichlid (male)",
+    "Agassiz's dwarf cichlid (male)"
+   ]
+  },
+  "redheadtapajos": {
+   "aka": [
+    "Red head eartheater",
+    "Tapajos red head",
+    "Geophagus pyrocephalus"
+   ],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "As it grows, it may see small fish as food."
+    },
+    {
+     "name": "구피",
+     "reason": "As it grows, it may see small fish as food."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "care": "A fine sand bottom is essential — it takes sand into its mouth and sifts out food (eartheating). Warm 26–30°C water, fine sand with wood and stones, strong filtration and a 25–30% water change once a week are needed.",
+   "commonDiseases": [
+    {
+     "id": "holehead",
+     "note": "Sifting the substrate stirs up waste; poor water quality can bring on hole-in-the-head."
+    },
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or nipping."
+    },
+    {
+     "id": "ammonia",
+     "note": "Eartheating stirs up waste, so filtration and water changes matter."
+    }
+   ],
+   "distribution": "South America — the Tapajós River (a tributary of the Amazon) in Brazil, in warm clear water over sand",
+   "feed": "1–2 times a day · sinking pellets",
+   "food": [
+    "Sinking pellets",
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Small snails and crustaceans"
+   ],
+   "size": "15–20cm",
+   "tank": "200L or more · 120×45cm recommended",
+   "temper": "A peaceful large cichlid. It sifts the sand for food and pairs off to defend a territory when spawning.",
+   "tip": "Adults develop a vivid red-orange head, which gives it the name 'Red Head'. A black blotch mid-body and red-edged fins are also distinctive. Its scientific name was formally settled as Geophagus pyrocephalus in 2022.",
+   "captions": [
+    "Red Head Tapajos (AI reference image)"
+   ]
+  },
+  "jackdempsey": {
+   "aka": [
+    "Jack Dempsey",
+    "Jack Dempsey cichlid"
+   ],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "It sees small fish as food."
+    },
+    {
+     "name": "구피",
+     "reason": "It sees small fish as food."
+    },
+    {
+     "name": "체리새우",
+     "reason": "It eats shrimp as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "They fight hard over territory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "Sensitive to water quality, so a fully cycled tank is essential. Provide a hard bottom and stones for territory, hiding places and plenty of space, with a 25–30% water change once a week and strong filtration.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or injury."
+    },
+    {
+     "id": "holehead",
+     "note": "Poor water quality or stress can bring on hole-in-the-head."
+    },
+    {
+     "id": "ammonia",
+     "note": "It eats well and produces a lot of waste, so water management is key."
+    }
+   ],
+   "distribution": "Central America — Atlantic slope streams and swamps from southern Mexico to Honduras",
+   "feed": "1–2 times a day · as much as it eats in 2–3 minutes",
+   "food": [
+    "Flakes",
+    "Sinking pellets",
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Small crustaceans and shellfish"
+   ],
+   "size": "15–20cm",
+   "tank": "200L or more · 120×45cm recommended",
+   "temper": "Strongly territorial and aggressive. Unless tank mates are larger than it, it sees them as food or chases them, so keep it alone or only with fish large enough to hold their own.",
+   "tip": "Its name comes from the boxing champion Jack Dempsey. Dark blue-green iridescent speckles spread over the body, and the fin edges are tinged red.",
+   "captions": [
+    "Jack Dempsey",
+    "Jack Dempsey (wild)"
+   ]
+  },
+  "amazonpuffer": {
+   "aka": [
+    "Amazon puffer",
+    "South American puffer",
+    "SAP"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It chases and nips long fins."
+    },
+    {
+     "name": "베타",
+     "reason": "Nips long fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May chase and nip long fins."
+    },
+    {
+     "name": "체리새우",
+     "reason": "It eats shrimp as food."
+    },
+    {
+     "name": "애플스네일",
+     "reason": "It eats snails."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    }
+   ],
+   "care": "It is a true freshwater puffer. It is especially intolerant of organic waste, so spotless water is key: well-oxygenated water, strong filtration and a 30–50% water change once a week. Its teeth grow constantly, so offer snails and shellfish shells to wear them down, and quarantine new fish before adding them.",
+   "commonDiseases": [
+    {
+     "id": "wasting",
+     "note": "If it loses weight and energy, suspect wasting and isolate it."
+    },
+    {
+     "id": "ich",
+     "note": "It catches ich easily after import — watch it in quarantine."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after water-quality problems or bites."
+    },
+    {
+     "id": "ammonia",
+     "note": "Intolerant of waste, so keep water changes and filtration thorough."
+    }
+   ],
+   "distribution": "South America — the Amazon main channel and tributaries in Brazil, Colombia, Peru and Ecuador, plus northern Guyana and Venezuela",
+   "feed": "1–2 times a day · small amounts (include hard food to wear the teeth)",
+   "food": [
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Small snails",
+    "Shellfish and crustaceans (with shell)"
+   ],
+   "size": "8–12cm",
+   "tank": "110L or more · 120×30cm recommended",
+   "temper": "One of the gentler puffers, but its strong beak can nip fins and eat small fish or shrimp. It is most settled in a group of 6 or more with fast-swimming tank mates.",
+   "tip": "A true freshwater puffer from the Amazon. Its yellow body is blotched with black bands, and a transverse row of skin flaps across the chin separates it from its relative C. psittacus.",
+   "captions": [
+    "Amazon puffer",
+    "Amazon puffer"
+   ]
+  },
+  "figure8puffer": {
+   "aka": [
+    "Figure 8 puffer",
+    "Figure eight puffer",
+    "Eyespot puffer"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "Nips long fins."
+    },
+    {
+     "name": "베타",
+     "reason": "May chase and nip long fins."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "May chase and nip long fins."
+    },
+    {
+     "name": "체리새우",
+     "reason": "It eats shrimp as food."
+    },
+    {
+     "name": "애플스네일",
+     "reason": "It eats snails."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Puffers fight each other."
+    },
+    {
+     "name": "초록복어",
+     "reason": "Puffers are aggressive to each other."
+    }
+   ],
+   "care": "A puffer that can live in brackish water. It can be kept in freshwater, but it lives longer with a little marine salt (specific gravity about 1.005). Very sensitive to poor water quality, so change 30% of the water once a week, and feed snails and shells to wear down its teeth.",
+   "commonDiseases": [
+    {
+     "id": "wasting",
+     "note": "Worn teeth or too little food make it lose weight easily."
+    },
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after water-quality problems or bites."
+    },
+    {
+     "id": "ammonia",
+     "note": "Poor water quality harms it quickly, so keep up filtration and water changes."
+    }
+   ],
+   "distribution": "Southeast Asia — rivers and coastal waters of Cambodia, Malaysia and Indonesia (often brackish)",
+   "feed": "1–2 times a day · small amounts (include hard food)",
+   "food": [
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Small snails",
+    "Shellfish and crustaceans (with shell)"
+   ],
+   "size": "6–8cm",
+   "tank": "70L or more · 75×30cm recommended",
+   "temper": "Territorial and a fin nipper. Do not mix it with slow swimmers or long-finned fish. One alone is safest and lives longer.",
+   "tip": "Two eyespot markings on its sides and the pattern on its fins form a figure '8'. Its belly is white, its back is yellow with dark blotches, and its teeth never stop growing.",
+   "captions": [
+    "Figure 8 puffer",
+    "Figure 8 puffer"
+   ]
+  },
+  "fahakapuffer": {
+   "aka": [
+    "Fahaka puffer",
+    "Nile puffer",
+    "Globe fish"
+   ],
+   "avoid": [
+    {
+     "name": "구피",
+     "reason": "It sees them as food."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It sees them as food."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "It bites them."
+    },
+    {
+     "name": "오스카",
+     "reason": "It is aggressive even to fish its own size."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Puffers are aggressive to each other."
+    },
+    {
+     "name": "초록복어",
+     "reason": "Puffers are aggressive to each other."
+    }
+   ],
+   "care": "A true freshwater puffer; no salt is needed. It needs a tank of 450L or more with fine sand and wood and steady pH and temperature; keep the heater outside the tank or in a sump. Its teeth grow constantly, so feed snails and shellfish in the shell regularly.",
+   "commonDiseases": [
+    {
+     "id": "wasting",
+     "note": "Worn teeth or too little food make it lose weight easily."
+    },
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "ammonia",
+     "note": "It eats a lot and produces a lot of waste, so water management is key."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or poor water quality."
+    }
+   ],
+   "distribution": "Africa — large rivers and lakes of northern and western Africa, including the Nile, Gambia, Senegal and Lake Chad",
+   "feed": "1–2 times a day · shellfish and snails in the shell as the staple",
+   "food": [
+    "Clams and mussels (in shell)",
+    "Snails",
+    "Crab and shrimp (in shell)",
+    "Frozen bloodworms"
+   ],
+   "size": "35–43cm",
+   "tank": "450L or more · 120×60cm recommended",
+   "temper": "Highly aggressive and territorial, so it must be kept alone. Its powerful beak bites other fish, heaters and even silicone.",
+   "tip": "A huge freshwater puffer from Africa that grows to 43 cm. Bold yellow lines cross its olive body, and it is clever enough to recognise its keeper.",
+   "captions": [
+    "Fahaka puffer",
+    "Fahaka puffer"
+   ]
+  },
+  "hastatuscory": {
+   "aka": [
+    "Dwarf cory",
+    "Hastatus cory",
+    "Tail-spot dwarf cory"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "It attacks bottom-dwelling corys."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "It threatens the bottom area."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "As it grows, it may see small fish as food."
+    }
+   ],
+   "care": "A fine sand bottom with plants and wood for cover suits it. Keep the water soft and the current gentle, change 20% once a week and avoid sudden temperature changes.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or injury."
+    },
+    {
+     "id": "injury",
+     "note": "Coarse substrate can hurt the belly and barbels."
+    }
+   ],
+   "distribution": "South America — quiet floodplain lakes and swamps of the Amazon, Madeira and Paraguay river systems",
+   "feed": "1–2 times a day · small amounts",
+   "food": [
+    "Fine sinking pellets",
+    "Powdered flakes",
+    "Baby brine shrimp",
+    "Frozen bloodworms (finely chopped)"
+   ],
+   "size": "2–3cm",
+   "tank": "20L or more · 40×25cm recommended",
+   "temper": "A peaceful dwarf cory that, unlike most corys, swims in midwater in a shoal. A group of 10 or more feels secure; do not mix it with larger fish.",
+   "tip": "Its black arrowhead blotch at the tail base is its trademark, and it is one of the smallest corys. It shoals in midwater together with the pygmy cory.",
+   "captions": [
+    "Hastatus dwarf cory"
+   ]
+  },
+  "adolfoicory": {
+   "aka": [
+    "Adolfo's cory",
+    "Adolfo's corydoras"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "It attacks bottom-dwelling corys."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "It threatens the bottom area."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "Large fish intimidate the shy Adolfo's cory."
+    }
+   ],
+   "care": "It likes very soft, acidic water like the Rio Negro blackwater (pH 4.0–7.0, 1–5 dGH) and a cool 20–26°C. Use fine sand with leaf litter and wood, dim lighting and a 20% water change once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or injury."
+    },
+    {
+     "id": "injury",
+     "note": "Coarse substrate or a cramped hiding place can injure it."
+    },
+    {
+     "id": "velvet",
+     "note": "Prone to velvet when water quality is unstable."
+    }
+   ],
+   "distribution": "South America — blackwater tributaries of the upper Rio Negro in Brazil, near São Gabriel da Cachoeira",
+   "feed": "1–2 times a day · sinking pellets",
+   "food": [
+    "Sinking pellets",
+    "Frozen bloodworms (finely chopped)",
+    "Brine shrimp",
+    "Frozen daphnia"
+   ],
+   "size": "5–6cm",
+   "tank": "30L or more · 50×30cm recommended",
+   "temper": "A peaceful bottom-dweller. A group of 6 or more feels secure; avoid large or territorial tank mates.",
+   "tip": "A black mask across the eye, a dark band along the back and an orange patch on the nape make it beautiful. It looks much like its relative C. duplicareus and is hard to tell apart.",
+   "captions": [
+    "Adolfo's cory"
+   ]
+  },
+  "orangevenezuelacory": {
+   "aka": [
+    "Orange cory",
+    "Venezuelan cory",
+    "Orange Venezuelan corydoras"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "It attacks bottom-dwelling corys."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "It threatens the bottom area."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "As it grows, it may see small fish as food."
+    }
+   ],
+   "care": "A fine sand bottom is a must — coarse gravel hurts the barbels and invites bacterial infection. Keep the water cool at 20–26°C, with plants and wood for shade, and change 20–25% once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after bites or injury."
+    },
+    {
+     "id": "injury",
+     "note": "Coarse substrate can hurt the belly and barbels."
+    }
+   ],
+   "distribution": "South America — the Rio Tuy and Lake Valencia drainages of northern Venezuela (most aquarium fish are tank-bred)",
+   "feed": "1–2 times a day · sinking pellets",
+   "food": [
+    "Sinking pellets",
+    "Frozen bloodworms (finely chopped)",
+    "Brine shrimp",
+    "Blanched vegetables"
+   ],
+   "size": "5–6.5cm",
+   "tank": "50L or more · 60×30cm recommended",
+   "temper": "A very peaceful schooling fish. A group of 5 or more feels secure, and it mixes well with small, calm species.",
+   "tip": "Its copper-orange back and dark green-black shoulder patch set it apart. It looks like the bronze cory, but the rear body and dorsal fin turn deep orange as it matures. Some scientists treat it as the same species as — or a close relative of — the bronze cory.",
+   "captions": [
+    "Orange Venezuelan cory (AI reference image)"
+   ]
+  },
+  "pandagarra": {
+   "aka": [
+    "Panda garra",
+    "Panda algae eater",
+    "Rainbow garra"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "Strongly territorial."
+    },
+    {
+     "name": "엔젤피시",
+     "reason": "As it grows, it may see small fish as food."
+    }
+   ],
+   "care": "It likes an oxygen-rich tank with a strong current. Use smooth stones and gravel with wood, bright lighting to grow algae and biofilm, and add it only to a cycled tank. Cover the tank to stop it jumping out.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or bites."
+    },
+    {
+     "id": "injury",
+     "note": "It can scrape its belly on stones or glass."
+    },
+    {
+     "id": "ammonia",
+     "note": "As a bottom grazer, keep water changes up so water quality does not drop."
+    }
+   ],
+   "distribution": "Myanmar — fast-flowing hill streams of the Rakhine (Arakan) Mountains (endemic)",
+   "feed": "1–2 times a day · sinking pellets plus algae and biofilm",
+   "food": [
+    "Algae and biofilm",
+    "Sinking pellets",
+    "Blanched vegetables",
+    "Brine shrimp"
+   ],
+   "size": "7–9cm",
+   "tank": "80L or more · 90×30cm recommended",
+   "temper": "A peaceful, active bottom-dweller. It guards its own small patch but gets along with its own kind in a group.",
+   "tip": "Alternating golden-orange and black bands make it look like a panda's face, hence 'panda garra'. It clings to glass and stones and can even climb glass to escape.",
+   "captions": [
+    "Panda garra"
+   ]
+  },
+  "kubotailoach": {
+   "aka": [
+    "Polka dot loach",
+    "Burmese border loach",
+    "Angelicus loach"
+   ],
+   "avoid": [
+    {
+     "name": "체리새우",
+     "reason": "It eats small shrimp."
+    },
+    {
+     "name": "애플스네일",
+     "reason": "It eats snails."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "They fight hard over territory."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "Small fish can be intimidated by the size difference."
+    }
+   ],
+   "care": "Intolerant of organic waste, so a mature, well-cycled tank is essential. It likes oxygen-rich water, hiding places of wood, stones and caves, and a fine sand bottom; cover the tank to stop it jumping out. Change 30% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Loaches are especially prone to ich."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or bites."
+    },
+    {
+     "id": "whitepoop",
+     "note": "If it loses weight and passes white feces, suspect internal parasites."
+    }
+   ],
+   "distribution": "Myanmar and Thailand — headwaters of the Salween River basin (Ataran River and others)",
+   "feed": "1–2 times a day · sinking pellets",
+   "food": [
+    "Sinking pellets",
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Snails"
+   ],
+   "size": "12–15cm",
+   "tank": "200L or more · 120×45cm recommended",
+   "temper": "A peaceful, active schooling fish. A group of 3–5 or more feels secure; it may eat snails and small shrimp.",
+   "tip": "Yellow spots and bold black lines form ring-like markings, which is why it is also called the polka dot loach. Its pattern changes as it grows, and juveniles resemble other loaches.",
+   "captions": [
+    "Kubotai loach",
+    "Kubotai loach"
+   ]
+  },
+  "pandaloach": {
+   "aka": [
+    "Panda loach",
+    "Panda goby"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "네온테트라",
+     "reason": "It likes warm water, so the temperature does not match."
+    },
+    {
+     "name": "구피",
+     "reason": "It likes warm water, so the temperature does not match."
+    }
+   ],
+   "care": "A cool 18–23°C, very oxygen-rich tank with a very strong current is essential. Use smooth stones and gravel with wood and bright lighting to grow biofilm, and add it only to a mature tank. Cover the tank to stop it jumping out.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after temperature changes or new arrivals."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury."
+    },
+    {
+     "id": "ammonia",
+     "note": "Even in strong current, change water so waste does not build up."
+    }
+   ],
+   "distribution": "China — clear, fast-flowing mountain streams of the Dayao Mountains, Guangxi (endemic)",
+   "feed": "1–2 times a day · biofilm and fine sinking food",
+   "food": [
+    "Biofilm (algae)",
+    "Fine sinking pellets",
+    "Baby brine shrimp",
+    "Blanched vegetables"
+   ],
+   "size": "5–6cm",
+   "tank": "54L or more · 60×30cm recommended",
+   "temper": "A peaceful bottom-dweller. It clings to stones rather than swimming about, and gets along in a group.",
+   "tip": "As a juvenile its snow-white body with bold black bands looks like a panda, hence 'panda loach'. The pattern fades to brownish as it grows, and mostly juveniles are sold.",
+   "captions": [
+    "Panda loach (AI reference image)"
+   ]
+  },
+  "l134leopardfrogpleco": {
+   "aka": [
+    "L134",
+    "Leopard frog",
+    "Leopard frog pleco",
+    "Imperial tiger pleco"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "It threatens the bottom area."
+    },
+    {
+     "name": "파하카복어",
+     "reason": "A large fish threatens the bottom area."
+    }
+   ],
+   "care": "It needs warm 26–30°C water, clean oxygen-rich water and hiding places such as wood and caves. It is nocturnal and likes dim lighting; change 25% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or bites."
+    },
+    {
+     "id": "injury",
+     "note": "A rough substrate or a tight cave can injure it."
+    }
+   ],
+   "distribution": "South America — the Tapajós River in Brazil (near the Jamanxim confluence), in clear water over rock",
+   "feed": "1–2 times a day · sinking pellets",
+   "food": [
+    "Sinking pellets",
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Wood (to graze)"
+   ],
+   "size": "10–12cm",
+   "tank": "80L or more · 80×35cm recommended",
+   "temper": "A peaceful bottom-dweller. It can be protective of its own cave, so several hiding places help.",
+   "tip": "Black tiger-like stripes spread over a yellow base, like a leopard frog — hence 'leopard frog'. It is native to the Tapajós and is listed as endangered internationally.",
+   "captions": [
+    "L134 leopard frog pleco"
+   ]
+  },
+  "l046zebrapleco": {
+   "aka": [
+    "L046",
+    "L46",
+    "Zebra pleco",
+    "Zebra plec"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "It threatens the bottom area."
+    },
+    {
+     "name": "비파",
+     "reason": "A large pleco takes over its cave."
+    }
+   ],
+   "care": "Warm 26–30°C water, oxygen-rich current and spotless water are essential. Caves under wood and stones and dim lighting suit it. It is close to carnivorous, so feed high-protein sinking food and change 25–30% of the water once a week.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or bites."
+    },
+    {
+     "id": "wasting",
+     "note": "Shy and easily outcompeted for food — it can lose weight."
+    }
+   ],
+   "distribution": "South America — the Xingu River (Volta Grande) in Brazil, in fast clear water among rocks",
+   "feed": "1–2 times a day · small amounts (high-protein sinking food)",
+   "food": [
+    "High-protein sinking pellets",
+    "Frozen bloodworms",
+    "Brine shrimp",
+    "Frozen daphnia"
+   ],
+   "size": "7–8cm",
+   "tank": "54L or more · 60×30cm recommended",
+   "temper": "A shy, peaceful bottom-dweller. It hides in caves, so provide several, and it is easily outcompeted for food.",
+   "tip": "A beautiful pleco with black-and-white zebra stripes over its whole body and fins. Brazil banned its export in 2004, so most fish are captive-bred, and it is critically endangered.",
+   "captions": [
+    "Zebra pleco L046 (juvenile)",
+    "Zebra pleco L046"
+   ]
+  },
+  "l183whiteseampleco": {
+   "aka": [
+    "L183",
+    "White seam pleco",
+    "Starlight bristlenose",
+    "Starlight ancistrus"
+   ],
+   "avoid": [
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    },
+    {
+     "name": "초록복어",
+     "reason": "It is predatory."
+    },
+    {
+     "name": "다람쥐시클리드",
+     "reason": "It threatens the bottom area."
+    },
+    {
+     "name": "지브라시클리드",
+     "reason": "It needs alkaline water and is aggressive."
+    }
+   ],
+   "care": "It needs acidic, soft water like the Rio Negro blackwater (pH 5.0–7.0) at 26–30°C, with wood and cave hiding places. It produces a lot of waste, so change 25–30% of the water once a week with strong filtration, and cover the tank to stop it jumping out.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or bites."
+    },
+    {
+     "id": "injury",
+     "note": "A rough substrate can hurt its belly, and territorial fights can wound it."
+    },
+    {
+     "id": "ammonia",
+     "note": "It produces a lot of waste, so weak filtration or few water changes let ammonia rise."
+    }
+   ],
+   "distribution": "South America — blackwater of the middle and lower Rio Negro, Brazil (believed endemic)",
+   "feed": "1–2 times a day · sinking pellets plus wood",
+   "food": [
+    "Sinking pellets",
+    "Wood (to graze)",
+    "Blanched vegetables",
+    "Algae"
+   ],
+   "size": "10–20cm",
+   "tank": "120L or more · 100×40cm recommended",
+   "temper": "A peaceful bottom-dweller, but males guard territory against their own kind and similar-looking plecos. Several caves help.",
+   "tip": "A jet-black body dotted with star-like white spots and white edging on the dorsal and tail fins give it the name 'white seam'. The name was long confused with the common bristlenose.",
+   "captions": [
+    "Starlight bristlenose L183 (AI reference image)"
+   ]
+  },
+  "raphaelcatfish": {
+   "aka": [
+    "Striped raphael catfish",
+    "Striped raphael",
+    "Striped talking catfish",
+    "Humbug catfish"
+   ],
+   "avoid": [
+    {
+     "name": "네온테트라",
+     "reason": "Small fish that fit in its mouth are food."
+    },
+    {
+     "name": "구피",
+     "reason": "Small fish that fit in its mouth are food."
+    },
+    {
+     "name": "체리새우",
+     "reason": "It eats shrimp as food."
+    },
+    {
+     "name": "인디언복어",
+     "reason": "Aggressive."
+    }
+   ],
+   "care": "Dim lighting and hiding places such as caves, wood or clay pots are needed. Never handle it with bare hands because of the sharp pectoral spines; change 25% of the water once a week with adequate filtration.",
+   "commonDiseases": [
+    {
+     "id": "ich",
+     "note": "Watch for ich after adding a new fish."
+    },
+    {
+     "id": "finrot",
+     "note": "Watch for fin rot after injury or bites."
+    },
+    {
+     "id": "injury",
+     "note": "Its pectoral spines or a rough bottom can wound it."
+    }
+   ],
+   "distribution": "South America — the Amazon and Orinoco basins of Brazil, Peru, Bolivia and Guyana (the Paraná–Paraguay fish is the close relative P. armatulus)",
+   "feed": "1–2 times a day · sinking pellets (after lights out)",
+   "food": [
+    "Sinking pellets",
+    "Frozen bloodworms",
+    "Small earthworms",
+    "Brine shrimp"
+   ],
+   "size": "20–24cm",
+   "tank": "110L or more · 120×30cm recommended",
+   "temper": "Peaceful, but it eats any fish small enough to fit in its mouth. Nocturnal, hiding by day and coming out at night. It tolerates its own kind in a group.",
+   "tip": "Cream stripes cross its black body. It rubs its pectoral spines to make a croaking sound, which is why it is also called the 'talking catfish'.",
+   "captions": [
+    "Striped raphael catfish",
+    "Striped raphael catfish"
+   ]
   }
  },
  "plants": {
